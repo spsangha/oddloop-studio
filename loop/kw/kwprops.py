@@ -1130,7 +1130,7 @@ def tape(c, K=None, ext=0.25, blade_z=0.006, color=(0.95, 0.66, 0.02), ticks=40,
     pr = Prop('tape', c)
     yel = plastic('kwp_tape_yellow', color, 0.42, 0.6, 0.35); rub = plastic('kwp_tape_rubber', (0.035, 0.035, 0.04), 0.7, 0.5, 0.05)
     st = brushed('kwp_tape_steel', (0.72, 0.73, 0.75), 0.3); blk = L.mat('kwp_tape_ink', (0.01, 0.01, 0.012), 0.5)
-    hk = L.mat('kwp_tape_hook', (0.62, 0.6, 0.55), 0.32, 1.0); bm_ = plastic('kwp_tape_blade', (0.98, 0.84, 0.12), 0.3, 0.2, 0.5)
+    hk = L.mat('kwp_tape_hook', (0.8, 0.77, 0.7), 0.38, 0.75); bm_ = plastic('kwp_tape_blade', (0.98, 0.84, 0.12), 0.3, 0.2, 0.5)
     W, H, T = 0.075, 0.07, 0.036
     def side_loft(name, w, h, r, y0, y1, mt):
         o = loft(name, [(rrect(w, h, r), y0), (rrect(w, h, r), y1)], mt, True, True)
