@@ -56,8 +56,8 @@
  "proof_at": 1.2,
  "caveat": {
   "at": 1.2,
-  "text": "Lookout busy at sunset · go clear mornings",
-  "zh": "日落人多 · 揀天晴早上",
+  "text": "Busy at sunset · go mornings",
+  "zh": "日落人多 · 揀早上",
   "tag": "caveat",
   "until": 2.6
  },
@@ -894,7 +894,7 @@
  "pill": {
   "from": 0.9,
   "until": 4.2,
-  "en": "Bus 15 · HK$13",
+  "en": "Bus HK$13",
   "zh": "15號巴士 · HK$13"
  },
  "plate": {
