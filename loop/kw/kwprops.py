@@ -13,7 +13,7 @@ import kwlib as L
 
 KINDS = ('tray', 'burger', 'fries', 'salmon', 'wedges', 'salad', 'cup', 'penlight', 'tweezers', 'probe', 'magnifier',
          'paperclip', 'pea', 'ball', 'bulb', 'bench', 'sweet_potato', 'beans', 'ketchup', 'fork', 'bar',
-         'kidney_dish', 'sprout', 'lens_arm', 'xray_screen', 'scope', 'peas')
+         'kidney_dish', 'sprout', 'lens_arm', 'xray_screen', 'scope', 'peas', 'tape', 'block')
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 
@@ -1118,6 +1118,80 @@ def peas(c, K=None, count=40, plate_r=0.105, heap_r=0.042, heap_h=0.016, **_):
         s = pr.add(L.sphere(f'kwp_pea{i}', rr, (x, y, z), gm, None, 16, 8)); s.scale = (1, 1, rnd.uniform(0.92, 1.0))
     return pr
 
+
+
+# ===================================================================================== non-body kit: tape measure (N1)
+def tape(c, K=None, ext=0.25, blade_z=0.006, color=(0.95, 0.66, 0.02), ticks=40, travel=0.0012, **_):
+    """25-ft style tape measure: case (yellow, black rubber sides) standing on z=0, front face at x=+0.0375; the blade comes
+    out of the front along +X at height blade_z, `ext` m long, ending in the riveted L hook.
+    controls: ext (m of blade out of the case), slide (-1 pushed in .. +1 pulled out; the hook moves by `travel` = its own
+    thickness, 1.2 mm), hook_glow (0..1 rim light on the hook).  points: 'end' (outer face of the hook lip), 'hook_in'
+    (inner face of the lip), 'mouth' (blade exit), 'rivet' (front rivet)."""
+    pr = Prop('tape', c)
+    yel = plastic('kwp_tape_yellow', color, 0.42, 0.6, 0.35); rub = plastic('kwp_tape_rubber', (0.035, 0.035, 0.04), 0.7, 0.5, 0.05)
+    st = brushed('kwp_tape_steel', (0.72, 0.73, 0.75), 0.3); blk = L.mat('kwp_tape_ink', (0.01, 0.01, 0.012), 0.5)
+    hk = L.mat('kwp_tape_hook', (0.62, 0.6, 0.55), 0.32, 1.0); bm_ = plastic('kwp_tape_blade', (0.98, 0.84, 0.12), 0.3, 0.2, 0.5)
+    W, H, T = 0.075, 0.07, 0.036
+    def side_loft(name, w, h, r, y0, y1, mt):
+        o = loft(name, [(rrect(w, h, r), y0), (rrect(w, h, r), y1)], mt, True, True)
+        o.rotation_euler = (math.radians(90), 0, 0); o.location = (0, 0, h / 2 + (H - h) / 2); return pr.add(o)
+    side_loft('kwp_tape_case', W, H, 0.016, -T / 2, T / 2, yel)
+    for sg in (1, -1):
+        y0 = sg * T / 2; a_, b_ = sorted((y0 - 0.0008 * sg, y0 + 0.0016 * sg)); side_loft(f'kwp_tape_grip{sg}', W * 0.8, H * 0.8, 0.012, a_, b_, rub)
+        pr.add(L.cyl(f'kwp_tape_screw{sg}', 0.0035, 0.0012, (0.0, y0 + 0.0022 * sg, H * 0.5), st, None, rot=(90, 0, 0), verts=16))
+    pr.add(_box('kwp_tape_lock', (0.016, 0.012, 0.006), (0.012, 0, H + 0.002), rub, None, 0.0015))
+    pr.add(_box('kwp_tape_clip', (0.05, 0.004, 0.03), (-0.01, -T / 2 - 0.003, H * 0.55), st, None, 0.001))
+    mouth = pr.add(_box('kwp_tape_mouth', (0.008, 0.03, 0.01), (W / 2 + 0.002, 0, blade_z + 0.001), rub, None, 0.002))
+    # blade: unit-length concave strip along +X (scaled to ext), 25 mm wide
+    BW = 0.025; nx, ny = 2, 9; vs = []; fs = []
+    for i in range(nx):
+        for j in range(ny):
+            y = -BW / 2 + BW * j / (ny - 1); vs.append((float(i), y, 0.0012 * (1 - (2 * y / BW) ** 2)))
+    for j in range(ny - 1): fs.append((j, j + 1, ny + j + 1, ny + j))
+    blade = pr.add(_mesh('kwp_tape_blade', vs, fs, bm_, True)); sol = blade.modifiers.new('t', 'SOLIDIFY'); sol.thickness = 0.0003
+    X0 = W / 2 + 0.006                                   # where the blade leaves the mouth
+    # hook: tab on the blade top + the lip hanging down over the end (moves by `travel`)
+    hook = bpy.data.objects.new('kwp_tape_hookroot', None); c.objects.link(hook); hook.parent = pr.root
+    tab = _box('kwp_tape_tab', (0.018, BW * 0.92, 0.0006), (-0.009, 0, 0.0016), hk, None, 0.0002); tab.parent = hook
+    lip = _box('kwp_tape_lip', (travel, BW * 0.98, 0.016), (travel / 2, 0, -0.005), hk, None, 0.0003); lip.parent = hook
+    for k, yy in enumerate((-0.006, 0.006)):
+        sl = _box(f'kwp_tape_slot{k}', (0.0045, 0.0026, 0.0007), (-0.012, yy, 0.0017), blk, None, 0.0012); sl.parent = hook
+    for o in (tab, lip) + tuple(o for o in c.objects if o.name.startswith('kwp_tape_slot')): pr.objs.append(o)
+    rivets = []
+    for k, yy in enumerate((-0.006, 0.006)):
+        rv = pr.add(L.cyl(f'kwp_tape_rivet{k}', 0.0011, 0.0011, (0, yy, 0), st, None, verts=14)); rivets.append((rv, yy))
+    # ticks + numbers (cm), fixed to the blade measured from the hook's zero (rest: hook pushed in)
+    tk = []; nums = []
+    for k in range(1, ticks + 1):
+        ln = 0.011 if k % 10 == 0 else 0.007 if k % 5 == 0 else 0.0045
+        o = pr.add(_box(f'kwp_tape_tick{k}', (0.0006, ln, 0.0002), (0, 0, 0), blk, None)); tk.append((o, k, ln))
+        if k % 5 == 0:
+            n = pr.add(L.text3d(f'kwp_tape_num{k}', str(k), 0.0065, blk, None, 0.02)); n.rotation_euler = (0, 0, 0); nums.append((n, k))
+    pr.pts['mouth'] = (X0, 0, blade_z)
+    st_ = {'ext': ext, 'slide': -1.0}
+    def _s(ext=None, slide=None, hook_glow=None, **_):
+        if ext is not None: st_['ext'] = ext
+        if slide is not None: st_['slide'] = slide
+        e = max(0.03, st_['ext']); d = travel * (max(-1.0, min(1.0, st_['slide'])) + 1) / 2
+        end = X0 + e                                     # blade tip (rest: the lip's inner face sits here)
+        blade.scale = (e, 1, 1); blade.location = (X0, 0, blade_z)
+        hook.location = (end + d, 0, blade_z)
+        for rv, yy in rivets: rv.location = (end - 0.012, yy, blade_z + 0.0022)
+        zero = end + travel                              # true zero = outer face of the lip when pushed in
+        for o, k, ln in tk:
+            x = zero - k * 0.01; o.location = (x, BW / 2 - ln / 2 - 0.0005, blade_z + 0.0017); _show(o, x > X0 + 0.002)
+        for n, k in nums:
+            x = zero - k * 0.01; n.location = (x - 0.0035, -0.001, blade_z + 0.0016); _show(n, x > X0 + 0.004)
+        pr.pts['end'] = (end + d + travel, 0, blade_z); pr.pts['hook_in'] = (end + d, 0, blade_z - 0.004)
+        pr.pts['rivet'] = (end - 0.012, 0.006, blade_z + 0.0022)
+    pr._set = _s; _s(ext, -1.0); return pr
+
+
+def block(c, K=None, size=(0.3, 0.09, 0.02), wood=(0.55, 0.36, 0.18), **_):
+    """a plain wooden board / edge block resting on z=0 (x from 0 to size[0]); point 'end' = middle of its +X end face top"""
+    pr = Prop('block', c); m = L.bumpy(L.mat('kwp_block_wood', wood, 0.6), 30.0, 0.15, stretch=(8, 1, 1))
+    pr.add(_box('kwp_block', size, (size[0] / 2, 0, size[2] / 2), m, None, 0.0015))
+    pr.pts['end'] = (size[0], 0, size[2]); pr.pts['top'] = (size[0] / 2, 0, size[2]); return pr
 
 def make(kind, c, K=None, **params):
     if kind not in KINDS: raise ValueError(f'item kind {kind!r}: one of {", ".join(KINDS)}')

@@ -116,10 +116,10 @@ HANDS = ('rest', 'lap', 'wheel', 'pinch_nose', 'cover_mouth', 'cover_nose', 'tis
 ACTS = ('sneeze', 'cough', 'blow_nose', 'swallow', 'eat', 'drink', 'wince', 'nod', 'shake_head', 'gasp', 'breathe_hard', 'look_around', 'flinch', 'yawn', 'sniff', 'scratch', 'chew', 'step')
 ITEMS = ('tray', 'burger', 'fries', 'salmon', 'wedges', 'salad', 'cup', 'penlight', 'tweezers', 'probe', 'magnifier',
          'paperclip', 'pea', 'ball', 'bulb', 'bench', 'sweet_potato', 'beans', 'ketchup', 'fork', 'bar',
-         'kidney_dish', 'sprout', 'lens_arm', 'xray_screen', 'scope', 'peas')      # table-top props (kwprops) placed with fx.item
+         'kidney_dish', 'sprout', 'lens_arm', 'xray_screen', 'scope', 'peas', 'tape', 'block')      # table-top props (kwprops) placed with fx.item
 ITEM_CONTROLS = {'burger': ('eaten', 'gone'), 'fries': ('eaten', 'gone'), 'salmon': ('eaten', 'gone'), 'sweet_potato': ('gone',), 'beans': ('gone',), 'bar': ('fill', 'alpha', 'br'), 'tray': ('dx', 'dy'), 'wedges': ('eaten',), 'salad': ('eaten',),
                  'penlight': ('on',), 'pea': ('sprout',), 'ball': ('squash',),
-                 'lens_arm': ('slide',), 'xray_screen': ('power', 'ring', 'path', 'pulse'), 'scope': ('lift',)}
+                 'lens_arm': ('slide',), 'xray_screen': ('power', 'ring', 'path', 'pulse'), 'scope': ('lift',), 'tape': ('ext', 'slide', 'hook_glow')}
 PROPS = ('tissue', 'cup', 'apple', 'pill', 'phone', 'pen', 'spoon', 'bottle', 'can', 'earbud', 'swab', 'pepper', 'slushie')
 ORGANS = ('airway', 'lungs', 'esophagus', 'stomach', 'heart', 'brain', 'intestines', 'sinus', 'eyes', 'skull', 'vessels', 'kidneys', 'bladder', 'liver')
 MACRO_KINDS = ('windpipe', 'esophagus', 'artery', 'vein', 'intestine', 'stomach', 'bone', 'nerve', 'sinus')
@@ -923,7 +923,7 @@ class Episode:
     # ------------------------------------------------------------------ entry point
     def run(self):
         argv = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
-        strict = not os.environ.get('KW_NOCHECK')
+        strict = not (os.environ.get('KW_NOCHECK') or getattr(self, 'dev', False))     # ep.dev = True: prop/set test eps (never published)
         if '--cues' in argv:
             self.check(strict=strict); json.dump(self.cues(), open(argv[-1], 'w'), indent=1); print('cues written', argv[-1]); sys.exit(0)
         if bpy is None:
