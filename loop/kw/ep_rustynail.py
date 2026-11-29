@@ -82,6 +82,6 @@ ep.shot(L(6) - 0.1, 'cta', set='street', cast={ben: st(face='calm')},
         fx=[KW.fx.label('LAST SHOT?', at=0.1, pos=(0.5, 0.80), dur=t_n - L(6) - 0.1, color='yellow'),
             KW.fx.label('COMMENT BELOW', at=0.25, pos=(0.5, 0.735), dur=t_n - L(6) - 0.25, color='white', size=0.5)],
         cam=KW.cam.medium(ben, side=10, push=0.06))
-ep.shot(t_n, 'street_loop', set='street', cast={ben: st(act=KW.act.step(at=9.0))}, fx=[NAIL(9.0), lab('RUSTY NAIL', 0.0, 2.0)], cam=KW.cam.loop())
+ep.shot(t_n, 'street_loop', set='street', cast={ben: st(act=KW.act.step(at=1.75))}, fx=[NAIL(1.75), lab('RUSTY NAIL', 0.0, 2.0)], cam=KW.cam.loop())
 ep.waive = {"HOOK inside the body": "brief: vidIQ rule 1 person -> sole cut-away (skin block) at 1.0 s -> face close-up"}
 ep.run()
