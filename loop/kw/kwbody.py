@@ -559,6 +559,8 @@ class Macro:
     def _common(self):
         M0 = self.M0; rnd = self.rnd
         bub = L.mat('kw_m_bubble', (0.95, 0.98, 1.0), 0.03, trans=1.0)
+        self.bub_m = {'bubbles': bub, 'blood': L.mat('kw_m_bub_blood', (0.55, 0.01, 0.02), 0.2, coat=0.7),
+                      'fluid': L.mat('kw_m_bub_fluid', (0.95, 0.9, 0.55), 0.1, trans=0.6)}
         self.bubbles = [(L.sphere(f'kw_m_bub{i}', 1, M0, bub, self.coll, 20, 10), rnd.uniform(-1, 1), rnd.uniform(-1, 1), rnd.random(), rnd.uniform(0.02, 0.065)) for i in range(34)]
         jm, _ = L.glow('kw_m_jet', (0.6, 1.0, 0.1), 8.0, 0.97); self.jets = []
         for i in range(46):
@@ -631,8 +633,9 @@ class Macro:
             elif f.kind == 'heal':
                 k = ramp(u, at, at + o.get('dur', 1.0)); open_ *= 1 - k; crack *= 1 - k
             elif f.kind == 'leak':
-                rate = o.get('rate', 1.0)
+                rate = o.get('rate', 1.0); bm = self.bub_m.get(o.get('kind', 'bubbles'), self.bub_m['bubbles'])
                 for bo, ox, oy, ph, r in self.bubbles:
+                    if bo.data.materials[0] is not bm: bo.data.materials[0] = bm
                     s_ = max(0, (u - at - ph * 1.4 / rate)) * 0.6
                     if s_ <= 0: continue
                     bo.location = self.HOLE + V((ox * 0.05 + ox * s_ * 0.7, -s_ * 0.75, oy * 0.03 + s_ * (0.3 + 0.5 * oy) * (0.4 if self.kind == 'bone' else 1))); bo.scale = (r * min(1, s_ * 7),) * 3

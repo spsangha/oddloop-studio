@@ -746,6 +746,10 @@ class Runtime:
             own = owner is ra
             shape = h.shape or 'press2'
             pls = sum(bump(u, c, 0.14) for c in h.pulses) if h.pulses else 0.0
+            if shape == 'point' and h.part == 'nose' and own and getattr(ra, 'nostril', None):   # nose picking: index tip up into the same-side nostril
+                Mh = self.wmat(ra.p, 'head'); ns = Mh @ ra.nostril[side]
+                D = ns - Up * (0.004 + 0.006 * (0.5 + 0.5 * math.sin(t * 9)) * (h.rub or 0)) + Fp * 0.002
+                return D, 'index', 'point', orient(-Fp * 0.8 - out * 0.5, Up), sh + out * 0.42 - Up * 0.6 + Fp * 0.12
             if shape in ('press2', 'point'):
                 tip = 'pads' if shape == 'press2' else 'index'; D = pt + nr * (0.009 - 0.012 * pls)
                 upd = (Up if h.part not in ('chest', 'belly', 'back') else -out)
