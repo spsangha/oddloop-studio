@@ -17,8 +17,8 @@
  },
  "lines": [
   {
-   "text": "The Peak Tram gets the hype, but bus 15 is HK$13.",
-   "say": "The Peak Tram gets the hype, but bus fifteen is thirteen dollars.",
+   "text": "The tram gets the hype. Bus 15 is HK$13.",
+   "say": "The tram gets the hype. Bus fifteen is thirteen dollars.",
    "zh": "人人搭纜車，15號巴士只要HK$13"
   },
   {
