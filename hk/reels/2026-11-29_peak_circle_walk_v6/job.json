@@ -7,7 +7,7 @@
  "out": "HKUnlocked_peak_circle_walk_v6.mp4",
  "format_row": 0,
  "opener_pattern": "\"X gets all the hype, but Y…\" (Peak Tram vs bus 15)",
- "no_photo_reason": "route guide: the loop from the Peak Tower and which road to take first are the point, so the map look is used",
+ "no_photo_reason": "no free-licence footage of the tram, bus 15, Lugard Road or the lookout, so the ride and the walk are drawn as animated ink plates in the same look as the Tai Ping Koon Reel, then the route map",
  "voice": {
   "voice": "en-US-AvaNeural",
   "rate": "+4%",
@@ -44,7 +44,7 @@
   }
  ],
  "captions_from": 3.0,
- "tail": 2.0,
+ "tail": 2.4,
  "music": null,
  "foley": true,
  "headline": {
@@ -58,17 +58,18 @@
   "at": 1.2,
   "text": "Lookout busy at sunset · go clear mornings",
   "zh": "日落人多 · 揀天晴早上",
-  "until": "L2+0.6"
+  "tag": "caveat",
+  "until": 2.6
  },
  "map": {
   "area": "peak",
   "view": [
-   114.136,
-   22.266,
-   114.154,
-   22.282
+   114.128,
+   22.25,
+   114.166,
+   22.2885
   ],
-  "mpp": 0.6,
+  "mpp": 1.0,
   "route": [
    {
     "mode": "walk",
@@ -700,78 +701,40 @@
   "camera": [
    [
     0,
-    114.14729999999999,
-    22.2755,
-    1.0
+    114.1441,
+    22.2749,
+    1.5
    ],
    [
-    1.3,
-    114.14829999999999,
-    22.2748,
-    0.88
+    19.7,
+    114.1441,
+    22.2749,
+    1.5
    ],
    [
-    2.4,
-    114.14899999999999,
-    22.2742,
-    0.78
-   ],
-   [
-    3.3,
-    114.14729999999999,
-    22.2755,
-    0.95
-   ],
-   [
-    "L3",
-    114.1485,
-    22.2775,
-    0.5
-   ],
-   [
-    "L4",
-    114.1435,
-    22.2775,
-    0.6
-   ],
-   [
-    "L5",
-    114.146778,
-    22.2815,
-    0.5
-   ],
-   [
-    "L6",
-    114.14729999999999,
-    22.2755,
-    1.0
+    21.75,
+    114.1441,
+    22.2749,
+    1.45
    ],
    [
     "end",
-    114.14729999999999,
-    22.2755,
-    0.99
+    114.1441,
+    22.2705,
+    1.5
    ]
   ],
   "progress": [
    [
     0,
-    0.3
+    0.0
    ],
    [
-    2.8,
-    0.45
+    19.7,
+    0.0
    ],
    [
-    "L3",
-    0.45
-   ],
-   [
-    "L4-0.1",
-    0.7
-   ],
-   [
-    "L5-0.1",
+    21.5,
     1.0
    ],
    [
@@ -786,7 +749,7 @@
      22.271251
     ],
     "col": "teal",
-    "from": 0
+    "from": 19.7
    },
    {
     "at": [
@@ -794,7 +757,7 @@
      22.278173
     ],
     "col": "gold",
-    "from": 0
+    "from": 19.7
    },
    {
     "at": [
@@ -802,103 +765,76 @@
      22.272924
     ],
     "col": "coral",
-    "from": 0
+    "from": 19.7
    }
   ],
   "labels": [
    {
-    "en": "Bus 15 · HK$13 · The Peak",
-    "zh": "15號巴士 · HK$13 · 山頂",
-    "at": [
-     114.149736,
-     22.27002
-    ],
-    "off": [
-     0,
-     80
-    ],
-    "anchor": "mt",
-    "size": 42,
-    "from": "L2",
-    "until": "L3-0.1"
-   },
-   {
-    "en": "Start · Peak Tower → Lugard Road",
-    "zh": "起點 · 凌霄閣 → 盧吉道",
+    "en": "Peak Tower",
+    "zh": "凌霄閣",
     "at": [
      114.14953,
      22.271251
     ],
     "off": [
-     0,
-     80
+     -30,
+     -50
     ],
-    "anchor": "mt",
-    "size": 42,
-    "from": "L3",
-    "until": "L4-0.1"
+    "anchor": "rb",
+    "size": 60,
+    "from": 19.75,
+    "until": 21.75
    },
    {
-    "en": "Lugard Road lookout",
-    "zh": "盧吉道觀景台",
+    "en": "Lugard Road",
+    "zh": "盧吉道",
     "at": [
      114.146778,
      22.278173
     ],
     "off": [
      0,
-     -70
+     -60
     ],
     "anchor": "mb",
-    "size": 42,
-    "from": "L5",
-    "until": "L6-0.1"
+    "size": 60,
+    "from": 19.9,
+    "until": 21.75
    },
    {
-    "en": "Harlech Road · shade",
-    "zh": "夏力道 · 樹蔭",
+    "en": "Harlech Road",
+    "zh": "夏力道",
     "at": [
-     114.1435,
-     22.2722
+     114.1392,
+     22.2735
     ],
     "off": [
      0,
-     80
+     60
     ],
     "anchor": "mt",
-    "size": 42,
-    "from": "L4",
-    "until": "L5-0.1"
+    "size": 60,
+    "from": 20.05,
+    "until": 21.75
    }
-  ],
-  "price_pin": {
-   "seg": 0,
-   "at": 0.08,
-   "from": 0.9,
-   "until": "L2+0.6",
-   "price": "FREE",
-   "en": "3.5 km loop · about 1 hour",
-   "en2": "Bus 15 HK$13 · tram HK$116 return",
-   "zh": "免費 · 3.5公里 · 巴士HK$13",
-   "off": [
-    0,
-    120
-   ],
-   "anchor": "mt"
-  }
+  ]
  },
  "scenes": [
   {
    "from": 0,
+   "kind": "plate"
+  },
+  {
+   "from": 19.7,
    "kind": "map"
   },
   {
-   "from": "L6",
+   "from": 21.75,
    "kind": "summary",
    "cam": [
-    114.14729999999999,
-    22.2755,
-    0.99
+    114.1441,
+    22.2705,
+    1.5
    ],
    "title_en": "Peak Circle Walk",
    "title_zh": "山頂環迴步行徑",
@@ -933,7 +869,7 @@
   }
  ],
  "credits": [
-  "Map drawn in code by HK Unlocked",
+  "Animation drawn in code by HK Unlocked (Blender)",
   "Map data © OpenStreetMap contributors (ODbL)",
   "Synthetic spoken narration (Microsoft Azure neural voice Ava via edge-tts)"
  ],
@@ -950,9 +886,41 @@
   ]
  },
  "improve": {
-  "fixes": "2026-11-28 Lion Rock: the opening map was zoomed so far out that the route was a thin line and the first label landed after 3 s; here the opening frames the whole loop large with the FREE pill and the HK$13 vs HK$116 price contrast by 1.6 s",
+  "fixes": "2026-11-29 Peak v6 draft (render 46212874370): the whole Reel was one OSM map with half the screen empty, sea bands sliding in at 13-18 s, no tram, bus or skyline and small labels; here the ride and the walk are Blender ink plates (tram vs bus 15, Lugard Road harbour ledge, Harlech tree tunnel, sunset vs morning lookout) and the map is a 2 s full-frame loop with big labels",
   "new": "\"X gets the hype, but Y\" price-contrast opener: famous paid option vs the cheap local way in one line",
   "from": "creative_formats_v6.md opener table (Secret NYC style pattern), copied as a pattern only"
  },
- "route_guide": true
+ "route_guide": true,
+ "pill": {
+  "from": 0.9,
+  "until": 4.2,
+  "en": "Bus 15 · HK$13",
+  "zh": "15號巴士 · HK$13"
+ },
+ "plate": {
+  "file": "blender/plates/%04d.png",
+  "made_by": "HK Unlocked, Blender",
+  "frames": 591,
+  "keys": [
+   [
+    0,
+    0
+   ],
+   [
+    19.7,
+    591
+   ]
+  ],
+  "tags": [
+   {
+    "from": 4.6,
+    "until": 8.0,
+    "kind": "chip",
+    "en": "FREE · 3.5 km · ≈1 h",
+    "zh": "免費 · 3.5公里 · 約1小時"
+   }
+  ],
+  "sizzle": [],
+  "clapper": []
+ }
 }
