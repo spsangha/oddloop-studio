@@ -60,15 +60,15 @@ t_l = W(4, 'locks') - 0.15; t_s = W(4, 'spasms') - 0.2
 ep.shot(L(4) - 0.1, 'xray_climb', set='xray', xray=ben, organs=['vessels', 'brain', 'skull'], cast={ben: xr(face='worry')},
         fx=[KW.fx.flow(ben, 'toxin_up_R', at=0.0, color='purple', count=90, speed=1.2), KW.fx.counter(0, 7, 'DAYS', at=0.1, dur=0.9, pos=(0.5, 0.82))],
         cam=KW.cam.xray(ben, 'heart', view='front', dist=1.3, push=0.15))
-ep.shot(t_l, 'face_lock', set='street', cast={ben: st(face='strain', act=KW.act.wince(at=0.2))}, fx=[lab('LOCKJAW', 0.05, t_s - t_l - 0.1, color='red')],
+ep.shot(t_l, 'face_lock', set='street', cast={ben: st(face='pain', act=KW.act.wince(at=0.2))}, fx=[lab('LOCKJAW', 0.05, t_s - t_l - 0.1, color='red')],
         cam=KW.cam.face(ben, side=-20, push=0.15))
-ep.shot(t_s, 'medium_spasm', set='street', cast={ben: st(face='pain', right=KW.hand.clutch('throat'), act=KW.act.flinch(at=0.15))},
+ep.shot(t_s, 'medium_spasm', set='street', cast={ben: st(face='pain', right=KW.hand.touch(ben, 'throat'), act=KW.act.flinch(at=0.15))},
         fx=[lab('SPASMS', 0.05, 1.3, color='red')], cam=KW.cam.medium(ben, side=-22, push=0.1))
 # ---- 6: the doctor - clean it, tetanus shot, booster every 10 years ---------------------------------------------------
 t_b = W(5, 'booster') - 0.3; t_st = W(5, 'stops') - 0.15
 ep.shot(L(5) - 0.1, 'hos_exam', set='hospital',
         cast={ben: KW.pose('sit', at='bed_sit', face='worry', look=doc),
-              doc: KW.pose('stand', at='bedside_l', left='clipboard', right='point_fwd', face='focus', look=ben)},
+              doc: KW.pose('stand', at='bedside_l', left='clipboard', right='rest', face='focus', look=ben)},
         fx=[lab('CLEAN IT', 0.2, 1.2)], cam=KW.cam.two_shot(ben, doc, side=-10, push=0.08))
 ep.shot(t_b, 'hos_doc', set='hospital',
         cast={ben: KW.pose('sit', at='bed_sit', face='relief', look=doc),

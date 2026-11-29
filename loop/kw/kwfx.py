@@ -748,19 +748,19 @@ def _nail_build(self, o, c):
     an = rt.bw(p, 'foot.' + sd); toe = rt.bw(p, 'foot.' + sd, True)
     ball = an.lerp(toe, 0.72); ball.z = 0.0                    # rig space at rest (rig origin = floor under the feet)
     root = bpy.data.objects.new('kw_nail_root', None); c.objects.link(root)
-    wood = L.bumpy(L.mat('kw_nail_wood', (0.42, 0.29, 0.17), 0.7), 18.0, 0.25, stretch=(6, 1, 1))
+    wood = L.bumpy(L.mat('kw_nail_wood', (0.26, 0.16, 0.08), 0.75), 18.0, 0.25, stretch=(6, 1, 1))
     rust = L.bumpy(L.mat('kw_nail_rust', (0.36, 0.13, 0.04), 0.85, metal=0.35), 260.0, 0.5)
     board = L.box('kw_nail_board', (0.34, 0.11, 0.012), (0, 0, 0.006), wood, c, 0.003, (0, 0, 8)); board.parent = root
-    H = 0.016; B0 = 0.012
-    shaft = L.cyl('kw_nail_shaft', 0.0023, H, (0, 0, B0 + H / 2), rust, c, verts=12); shaft.parent = root
-    tip = L.prim('cone', 'kw_nail_tip', rust, c, radius1=0.0023, radius2=0.0, depth=0.006, vertices=12, location=(0, 0, B0 + H + 0.003)); tip.parent = root
+    H = 0.02; B0 = 0.012
+    shaft = L.cyl('kw_nail_shaft', 0.003, H, (0, 0, B0 + H / 2), rust, c, verts=12); shaft.parent = root
+    tip = L.prim('cone', 'kw_nail_tip', rust, c, radius1=0.003, radius2=0.0, depth=0.006, vertices=12, location=(0, 0, B0 + H + 0.003)); tip.parent = root
     blood = L.mat('kw_nail_blood', (0.3, 0.0, 0.01), 0.15, coat=0.8)
     rnd = random.Random(26); drops = []
     for i in range(7):
         a = rnd.uniform(0, 6.28); r = rnd.uniform(0.004, 0.028)
         d = L.sphere(f'kw_nail_drop{i}', 1.0, (math.cos(a) * r, math.sin(a) * r * 0.6, B0 + 0.0005), blood, c, 12, 6); d.parent = root
         drops.append((d, rnd.uniform(0.004, 0.009), i * 0.07))
-    d = L.cyl('kw_nail_wet', 0.0026, H * 0.8, (0, 0, B0 + H * 0.4), blood, c, verts=12); d.parent = root
+    d = L.cyl('kw_nail_wet', 0.0034, H * 0.8, (0, 0, B0 + H * 0.4), blood, c, verts=12); d.parent = root
     rt.reset(p); bpy.context.view_layer.update()
     return dict(root=root, ball=ball, drops=drops, wet=d, person=o['person'])
 Builder._nail_build = _nail_build

@@ -762,11 +762,11 @@ class SkinBlock:
         self._track_m = _paint("KW anatomy | puncture track", code("5A0A14"), .3, 0, .5)
         self._track = _sphere("KW Anatomy | puncture track", (.03 * s, .012 * s, 1.0), coll, self.root, self._track_m,
                               (0, -.505 * s, .5 * s), 10, 8)
-        dirt = [_paint("KW anatomy | soil speck", code(c_), .9, 0, 0) for c_ in ("4B3420", "6B4A2B", "33241A")]
+        dirt = [_paint("KW anatomy | soil speck", code(c_), .9, 0, 0) for c_ in ("3A2614", "5A3B1E", "24180E")]
         self._dirt = []
         for i in range(12):
             tz = rng.uniform(-.22, .38); tx = rng.uniform(-.05, .05)
-            r = rng.uniform(.012, .022) * s
+            r = rng.uniform(.022, .036) * s
             o = _sphere("KW Anatomy | dirt speck", (r, r * .6, r * rng.uniform(.7, 1.1)), coll, self.root, rng.choice(dirt),
                         (0, -.512 * s, .5 * s), 10, 6)
             self._dirt.append((o, tx, tz))
@@ -777,10 +777,10 @@ class SkinBlock:
             o = _sphere("KW Anatomy | spore rod", (.045 * s, .018 * s, .016 * s), coll, self.root, self._spore_m,
                         (x * s, -.514 * s, z * s), 12, 6)
             o.rotation_euler.y = a; self._spores.append((o, x, z))
-        self._tox_m = _paint("KW anatomy | toxin", code("B04DFF"), .3, 0, .3, 2.5)
+        self._tox_m = _paint("KW anatomy | toxin", code("B04DFF"), .3, 0, .3, 4.0)
         self._tox = []
         for i in range(26):
-            a = rng.uniform(0, tau); d = rng.uniform(.25, 1.0); r = rng.uniform(.012, .022) * s
+            a = rng.uniform(0, tau); d = rng.uniform(.25, 1.0); r = rng.uniform(.022, .034) * s
             o = _sphere("KW Anatomy | toxin dot", (r, r * .7, r), coll, self.root, self._tox_m, (0, -.516 * s, -.15 * s), 10, 6)
             self._tox.append((o, cos(a) * d, sin(a) * d, i / 40.))
 

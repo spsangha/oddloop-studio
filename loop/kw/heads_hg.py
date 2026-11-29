@@ -262,6 +262,15 @@ def graft(kr, ra, role):
         dst.objects = list(src.objects)
     objs = [o for o in dst.objects if o is not None]
     for o in objs: coll.objects.link(o)
+    if role.get('barefoot'):     # ep26: no HG shoes, feet unmasked
+        print('humgen barefoot: objs', [o.name for o in objs], 'masks', [(m.name, m.vertex_group) for o in objs if o.type == 'MESH' and o.name.startswith('HG_Body') for m in o.modifiers if m.type == 'MASK'])
+        for o in [o for o in objs if o.type == 'MESH' and any(k in o.name.upper() for k in ('SHOE', 'SNEAKER', 'BOOT', 'SOCK'))]:
+            print('humgen barefoot: removed', o.name); objs.remove(o); bpy.data.objects.remove(o)
+        for o in objs:
+            if o.type == 'MESH' and o.name.startswith('HG_Body'):
+                for m in o.modifiers:
+                    if m.type == 'MASK' and any(k in (m.name + ' ' + (m.vertex_group or '')).lower() for k in ('foot', 'feet', 'shoe', 'toe', 'sock')):
+                        print('humgen barefoot: mask off', m.name, m.vertex_group); m.show_render = m.show_viewport = False
     G = Graft(p, objs); rig, body = G.rig, G.body
     rig.name = f'{p.name}_HGrig'
     bpy.context.view_layer.update()
