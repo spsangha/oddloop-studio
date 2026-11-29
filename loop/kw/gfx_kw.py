@@ -751,6 +751,66 @@ class SkinBlock:
         return self
 
 
+    # ------------------------------------------------------------ ep26 puncture: rusty nail, dirt, spores, toxin
+    def _build_puncture(self):
+        s = self.size; code = _hex; coll = self._finger.users_collection[0]; rng = Random(26)
+        rust = _paint("KW anatomy | rusty nail", code("7A3A12"), .62, .55, .05, 0, 0,
+                      (code("4A1E08"), code("B8561C"), (1, 1, 3), 60, .4, .004 * s))
+        L_ = .78
+        prof = [(z * s, r * s) for z, r in ((0, 0), (.06, .026), (.09, .034), (L_, .034), (L_, .085), (L_ + .025, .085), (L_ + .025, 0))]
+        self._nail = _revolve("KW Anatomy | rusty nail", prof, coll, self.root, rust, sides=20)
+        self._track_m = _paint("KW anatomy | puncture track", code("5A0A14"), .3, 0, .5)
+        self._track = _sphere("KW Anatomy | puncture track", (.03 * s, .012 * s, 1.0), coll, self.root, self._track_m,
+                              (0, -.505 * s, .5 * s), 10, 8)
+        dirt = [_paint("KW anatomy | soil speck", code(c_), .9, 0, 0) for c_ in ("4B3420", "6B4A2B", "33241A")]
+        self._dirt = []
+        for i in range(12):
+            tz = rng.uniform(-.22, .38); tx = rng.uniform(-.05, .05)
+            r = rng.uniform(.012, .022) * s
+            o = _sphere("KW Anatomy | dirt speck", (r, r * .6, r * rng.uniform(.7, 1.1)), coll, self.root, rng.choice(dirt),
+                        (0, -.512 * s, .5 * s), 10, 6)
+            self._dirt.append((o, tx, tz))
+        self._spore_m = _paint("KW anatomy | tetanus spore", code("7DFF6A"), .3, 0, .4, 0.0)
+        self._spores = []
+        for i in range(7):
+            x = rng.uniform(-.13, .13); z = rng.uniform(-.24, -.08); a = rng.uniform(-.9, .9)
+            o = _sphere("KW Anatomy | spore rod", (.045 * s, .018 * s, .016 * s), coll, self.root, self._spore_m,
+                        (x * s, -.514 * s, z * s), 12, 6)
+            o.rotation_euler.y = a; self._spores.append((o, x, z))
+        self._tox_m = _paint("KW anatomy | toxin", code("B04DFF"), .3, 0, .3, 2.5)
+        self._tox = []
+        for i in range(26):
+            a = rng.uniform(0, tau); d = rng.uniform(.25, 1.0); r = rng.uniform(.012, .022) * s
+            o = _sphere("KW Anatomy | toxin dot", (r, r * .7, r), coll, self.root, self._tox_m, (0, -.516 * s, -.15 * s), 10, 6)
+            self._tox.append((o, cos(a) * d, sin(a) * d, i / 40.))
+
+    def set_puncture(self, nail=0.0, track=0.0, dirt=0.0, spores=0.0, toxin=0.0):
+        """nail 0..1 = tip depth (top surface -> deep fat); track = deepest reach so far; dirt 0..1 = specks carried down;
+        spores 0..1 = rods wake and glow; toxin 0..1 = purple dots spread out from the spores."""
+        if not hasattr(self, "_nail"): self._build_puncture()
+        s = self.size; _vis(self._finger, False)
+        tip = .56 - .78 * _unit(nail)
+        _vis(self._nail, nail > .001)
+        self._nail.location = (0, -.5 * s, tip * s)
+        deep = .5 - .72 * _unit(track)
+        _vis(self._track, track > .01)
+        self._track.location = (0, -.505 * s, (.5 + deep) / 2 * s); self._track.scale = (1, 1, max(.001, (.5 - deep) / 2 * s))
+        for o, tx, tz in self._dirt:
+            k = _unit(dirt); _vis(o, dirt > .001)
+            z = .5 + (tz - .5) * k
+            o.location = (tx * k * s, -.512 * s, max(z, tip - .02 if nail > .001 and k < 1 else -1) * s)
+        for o, x, z in self._spores:
+            _vis(o, dirt > .5 or spores > 0)
+            g = 1 + .35 * _smooth(spores)
+            o.scale = (g, g, g)
+        pb = self._spore_m.node_tree.nodes.get("Principled BSDF")
+        if pb: pb.inputs["Emission Strength"].default_value = 4.0 * _smooth(spores)
+        for o, dx, dz, th in self._tox:
+            k = _smooth((toxin - th) / .5); _vis(o, k > .01)
+            o.location = (dx * .42 * k * s, -.516 * s, (-.15 + dz * .32 * k) * s)
+        return self
+
+
 class Calendar:
     """A 45 cm wide wall calendar, facing -Y with a hinged top binding."""
 

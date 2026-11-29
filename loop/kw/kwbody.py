@@ -10,9 +10,9 @@ import kwlook as Q
 import kwscan as Scan
 
 XRAY_BODY = ((0.15, 0.75, 1.0), 2.2, 0.03, 0.42)     # ep_sneeze glass-body look
-PATHS = ('air_out_nose', 'air_out_mouth', 'air_in', 'nose_to_sinus', 'sinus_to_eye', 'food_down', 'blood_heart', 'brain_blood', 'blood_neck_r', 'blood_arm_L', 'blood_arm_R', 'blood_down', 'blood_leg_L', 'blood_leg_R')
+PATHS = ('air_out_nose', 'air_out_mouth', 'air_in', 'nose_to_sinus', 'sinus_to_eye', 'food_down', 'blood_heart', 'brain_blood', 'blood_neck_r', 'blood_arm_L', 'blood_arm_R', 'blood_down', 'blood_leg_L', 'blood_leg_R', 'toxin_up_L', 'toxin_up_R')
 COLORS = {'green': (0.55, 1.0, 0.05), 'red': (1.0, 0.08, 0.03), 'blue': (0.1, 0.45, 1.0), 'yellow': (1.0, 0.85, 0.05),
-          'white': (0.9, 0.95, 1.0), 'orange': (1.0, 0.42, 0.02)}
+          'white': (0.9, 0.95, 1.0), 'orange': (1.0, 0.42, 0.02), 'purple': (0.62, 0.2, 1.0)}
 
 def organ_mat(name, col, es=0.7, rough=0.25, sss=0.3, coat=0.5, bump=None):
     rich = Q.enabled('XRAY')
@@ -301,6 +301,9 @@ class Body:
             self.path('blood_leg_' + sd, [(S2, hc), (S2, arch), (S2, s3 + V((-0.01, -0.02, 0)))] + [(bb, q) for q in il] + [('upperleg01.' + sd, q) for q in fem[1:]] + [('lowerleg01.' + sd, q) for q in tib[1:]])
         self.path('blood_down', [(S2, hc), (S2, arch), (S2, arch + V((-0.01, 0.03, 0))), ('spine02', s3 + V((-0.01, -0.02, 0))), ('spine02', s5 + V((0, -0.03, 0)))])
         self.path('brain_blood', [(N1, q) for q in car[1][2:]] + [(H, bc + V((0.02, 0, 0))), (H, bc + V((0.0, -0.04, 0.03))), (H, bc + V((-0.03, 0.03, 0.02)))])
+        for sd in 'LR':                    # ep26: foot wound -> up the leg -> heart -> neck -> brain (tetanus toxin)
+            if 'blood_leg_' + sd in self.paths:
+                self.paths['toxin_up_' + sd] = list(reversed(self.paths['blood_leg_' + sd])) + self.paths['blood_heart'][1:] + self.paths['brain_blood']
         # orbit-wall crack points (for fx.crack_line): zigzag on the medial wall of each socket, facing the camera side
         for nm in 'LR':
             w = P['wall' + nm]; sx = 1 if nm == 'L' else -1

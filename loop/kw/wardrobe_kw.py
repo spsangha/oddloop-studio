@@ -91,6 +91,7 @@ def person(name, job, seed, **role):
     job = _job(job)
     role = dict(role)
     options = {key: role.pop(key) for key in ("mask", "clipboard", "gloves") if key in role}
+    barefoot = bool(role.pop("barefoot", False))     # ep26: bare feet (no shoes asset; the MPFB feet show)
     if "gender" in role:
         role["gender"] = {"male": "m", "female": "f"}.get(role["gender"], role["gender"])
     if "age" in role:
@@ -104,6 +105,8 @@ def person(name, job, seed, **role):
     outfit = tuple(explicit) if explicit else _resolve_outfit(job, options["female"])
     if any(a not in _CLOTHES for a in outfit):
         raise ValueError(f"An outfit asset is not available locally: {outfit!r}")
+    if barefoot:
+        outfit = tuple(a for a in outfit if not a.startswith("shoes")); explicit = True
     if explicit:
         options["outfit"] = outfit
     options["tee"] = spec["tee"]

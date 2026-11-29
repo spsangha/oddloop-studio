@@ -34,6 +34,8 @@ PARTSPEC = {
     'shoulder_l': ('upperarm01.L', (0, 0.0, 0.3), (0, 0, -1), 'all'), 'shoulder_r': ('upperarm01.R', (0, 0.0, 0.3), (0, 0, -1), 'all'),
     'wrist_l': ('wrist.L', (0, 0.0, 0.25), (0, 0, -1), 'body'), 'wrist_r': ('wrist.R', (0, 0.0, 0.25), (0, 0, -1), 'body'),
     'knee_l': ('lowerleg01.L', (0, 0.3, 0.0), (0, -1, 0), 'all'), 'knee_r': ('lowerleg01.R', (0, 0.3, 0.0), (0, -1, 0), 'all'),
+    # ep26: outer edge of each foot just in front of the ankle (cam.part(p, 'foot_r') = low side view of the foot on the floor)
+    'foot_l': ('foot.L', (0.3, 0.06, -0.035), (-1, 0, 0), 'all'), 'foot_r': ('foot.R', (-0.3, 0.06, -0.035), (1, 0, 0), 'all'),
 }
 FACE_PARTS = ('nose', 'mouth', 'chin', 'forehead', 'eye_l', 'eye_r', 'cheek_l', 'cheek_r', 'ear_l', 'ear_r', 'head_top')
 
@@ -541,6 +543,11 @@ class Runtime:
             Ra, ra_ = self.base_rot(qa.base, u, t), self.base_rot(qb.base, u, t)
             for b in set(Ra) | set(ra_):
                 x = Ra.get(b, (0, 0, 0)); y = ra_.get(b, (0, 0, 0)); p.rot(b, tuple(x[i] + (y[i] - x[i]) * w for i in range(3)))
+            for ac in acts:          # ep26 act.step: the foot lifts, swings forward and plants at `at` (onto fx.nail)
+                if ac.kind != 'step': continue
+                k = (ramp(u, ac.at - 0.55, ac.at - 0.3) if ac.at >= 0.6 else 1.0) * (1 - ramp(u, ac.at - 0.22, ac.at)); sd = ac.kw.get('side', 'R')
+                rec = bump(u, ac.at + 0.12, 0.16) * ac.kw.get('recoil', 1.0)       # the foot jerks up a little off the nail
+                p.rot(f'upperleg01.{sd}', (-32 * k - 10 * rec, 0, 0)); p.rot(f'lowerleg01.{sd}', (55 * k + 18 * rec, 0, 0)); p.rot(f'foot.{sd}', (12 * k, 0, 0))
             Ma, _ = self.spot_matrix(ra, shot, qa); Mb, _ = self.spot_matrix(ra, shot, qb)
             if w <= 0: M = Ma
             elif w >= 1: M = Mb

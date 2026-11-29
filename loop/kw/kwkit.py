@@ -113,7 +113,7 @@ PARTS = ('nose', 'mouth', 'chin', 'forehead', 'head_top', 'eye_l', 'eye_r', 'che
 HAND_SHAPES = ('relaxed', 'open', 'fist', 'pinch', 'point', 'press2', 'hold', 'cup', 'claw', 'inspect')
 HANDS = ('rest', 'lap', 'wheel', 'pinch_nose', 'cover_mouth', 'cover_nose', 'tissue_nose', 'wave', 'point_fwd', 'clipboard', 'write', 'hips',
          'to_mouth', 'phone_ear') + tuple('touch_' + p for p in PARTS) + tuple('clutch_' + p for p in ('chest', 'belly', 'neck', 'head', 'throat', 'forehead', 'eye_l', 'eye_r', 'cheek_l', 'cheek_r', 'ear_l', 'ear_r'))
-ACTS = ('sneeze', 'cough', 'blow_nose', 'swallow', 'eat', 'drink', 'wince', 'nod', 'shake_head', 'gasp', 'breathe_hard', 'look_around', 'flinch', 'yawn', 'sniff', 'scratch', 'chew')
+ACTS = ('sneeze', 'cough', 'blow_nose', 'swallow', 'eat', 'drink', 'wince', 'nod', 'shake_head', 'gasp', 'breathe_hard', 'look_around', 'flinch', 'yawn', 'sniff', 'scratch', 'chew', 'step')
 ITEMS = ('tray', 'burger', 'fries', 'salmon', 'wedges', 'salad', 'cup', 'penlight', 'tweezers', 'probe', 'magnifier',
          'paperclip', 'pea', 'ball', 'bulb', 'bench', 'sweet_potato', 'beans', 'ketchup', 'fork', 'bar',
          'kidney_dish', 'sprout', 'lens_arm', 'xray_screen', 'scope', 'peas')      # table-top props (kwprops) placed with fx.item
@@ -219,6 +219,11 @@ class act:
     def sniff(at=0.4): return Act('sniff', at=at)
     @staticmethod
     def scratch(at=0.2): return Act('scratch', at=at)
+    @staticmethod
+    def step(at=0.5, side='R', recoil=1.0):
+        """standing: the foot lifts (from at-0.55 s), swings and plants at `at`, then jerks up a little (recoil). Pair with fx.nail."""
+        if side not in ('L', 'R'): raise ValueError('step side: L | R')
+        return Act('step', at=at, side=side, recoil=recoil)
 
 class Hand:
     """What one hand does.  Strings are shortcuts: 'rest', 'wheel', 'pinch_nose', 'touch_neck_l', 'clutch_chest' ...
@@ -409,7 +414,7 @@ class cam:
     @staticmethod
     def part(p, part, **o):
         """close-up of one body part (neck_l, eye_l, belly, wrist_r ...), seen from outside the body"""
-        _check_name('part', part, PARTS + ('calf_r', 'calf_l')); return Cam('part', p, part=part, **o)
+        _check_name('part', part, PARTS + ('calf_r', 'calf_l', 'foot_r', 'foot_l')); return Cam('part', p, part=part, **o)
     @staticmethod
     def plunge(p, into='nose', **o):
         """fly into the nose / mouth / ear_l / ear_r / eye_l / eye_r: the transition into the body (next shot = xray/macro)"""
@@ -476,8 +481,9 @@ class FX:
         if k == 'pressure': return [(o.get('at', 0.0), 'pressure', 0.8)]
         if k == 'calendar': return [(o.get('at', 0.1) + 0.3 * i, 'pinch', 0.5) for i in range(max(1, int(o.get('weeks', 5)) - 1))]
         if k == 'scan': return [(o.get('heal_at', 0.6), 'heal', 0.7)] if o.get('heal', True) else []
-        if k == 'skin_block': return [(o.get('at', 0.2), 'bubbles', 0.6)]
+        if k == 'skin_block': return [(o.get('at'), 'bubbles', 0.6)] if o.get('at') is not None else []
         if k == 'crackle': return [(t, 'crackle', 1.0) for t in o.get('times', (0.4,))]
+        if k == 'nail': return [(o.get('at', 0.5), 'thud', 1.0)]
         if k == 'swell_air': return [(o.get('at', 0.2), 'bubbles', 0.6)]
         return []
     def is_prop(self): return self.kind in ('calendar', 'scan', 'skin_block', 'earth') or (self.kind == 'gauge' and self.o.get('place') == 'station')
@@ -558,7 +564,7 @@ class fx:
     def flow_path(points, at=0.0, dur=None, color='green', size=0.004, count=40, speed=1.0, spread=0.003, sound=False):
         """glowing particles streaming along any world curve (points smoothed); size = particle radius (m), speed = laps
         per ~1.1 s, count = density, spread = sideways jitter (m)."""
-        if color not in ('green', 'red', 'blue', 'yellow', 'white', 'orange'): raise ValueError('flow color: green | red | blue | yellow | white | orange')
+        if color not in ('green', 'red', 'blue', 'yellow', 'white', 'orange', 'purple'): raise ValueError('flow color: green | red | blue | yellow | white | orange | purple')
         return FX('flow_path', points=[tuple(p) for p in points], at=at, dur=dur, color=color, size=size, count=count, speed=speed, spread=spread, sound=sound)
     @staticmethod
     def wound(person, keys, side='R'):
@@ -577,9 +583,17 @@ class fx:
         if kind not in ('neck', 'head', 'chest', 'belly'): raise ValueError('scan kind: neck | head | chest | belly')
         return FX('scan', kind=kind, heal=heal, heal_at=heal_at, title=title)
     @staticmethod
-    def skin_block(at=0.2, press_at=None):
-        """cut block of skin: air bubbles grow under it from `at`; a finger presses at press_at"""
-        return FX('skin_block', at=at, press_at=press_at)
+    def skin_block(at=0.2, press_at=None, nail_at=None, nail_out=None, dirt_at=None, spores_at=None, toxin_at=None):
+        """cut block of skin: air bubbles grow under it from `at` (at=None: no bubbles); a finger presses at press_at.
+        Puncture (ep26): a rusty nail drives down through the layers at nail_at (pulls out at nail_out), dirt specks ride
+        down its track (dirt_at), rod spores glow green deep in the fat (spores_at), purple toxin dots spread out (toxin_at)."""
+        return FX('skin_block', at=at, press_at=press_at, nail_at=nail_at, nail_out=nail_out, dirt_at=dirt_at, spores_at=spores_at, toxin_at=toxin_at)
+    @staticmethod
+    def nail(person, side='R', at=0.5, blood=True):
+        """a board with a rusty nail sticking up, on the floor under `person`'s foot; the nail goes into the sole when the
+        foot plants at `at` (pair with act.step(at=...)); blood drops spread on the board after it."""
+        if side not in ('L', 'R'): raise ValueError('nail side: L | R')
+        return FX('nail', person=person, side=side, at=at, blood=blood)
     @staticmethod
     def crackle(near, times=(0.4,)):
         """yellow crackle ticks at an Anchor (ned.part('neck_l')) at local times (with the crackle sound)"""
@@ -589,7 +603,7 @@ class fx:
         """particles stream along an organ path of `person` (x-ray shots). paths: see kwbody.PATHS
         (e.g. 'air_out_nose', 'air_out_mouth', 'air_in', 'nose_to_sinus', 'sinus_to_eye', 'food_down', 'blood_heart', 'brain_blood').
         stop<1 makes particles bunch up at that fraction of the path (blocked flow)."""
-        if color not in ('green', 'red', 'blue', 'yellow', 'white', 'orange'): raise ValueError('flow color: green | red | blue | yellow | white | orange')
+        if color not in ('green', 'red', 'blue', 'yellow', 'white', 'orange', 'purple'): raise ValueError('flow color: green | red | blue | yellow | white | orange | purple')
         return FX('flow', person=person, path=path, at=at, dur=dur, color=color, count=count, speed=speed, heat=heat, sound=sound, stop=stop)
     @staticmethod
     def pressure(person, organ, at=0.0, dur=2.0, swell=0.45):

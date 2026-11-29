@@ -155,6 +155,8 @@ class Builder:
             if o.get('title'):
                 pass
             return dict(gauge=g, label=lab)
+        if k == 'nail':
+            return self._nail_build(o, c)
         if k == 'wound':
             ws = self.__dict__.setdefault('wounds', {}); a = o['person']
             if a not in ws:
@@ -438,6 +440,8 @@ class Builder:
             for a, w in ws.items():
                 if a in act: w.set(**_wound_vals(act[a], u))
                 else: w.set(show=False)
+        for f in shot.fx:                 # ep26 fx.nail: board + rusty nail under the planted foot
+            if f.kind == 'nail' and self.items.get(f): self._nail_update(f, self.items[f], u)
         # table-top items, beams, counters' lights (kwprops)
         items = [(f, self.items.get(f)) for f in shot.fx if f.kind == 'item' and self.items.get(f)]
         for f, it in items:
@@ -485,7 +489,15 @@ class Builder:
                     if o['kind'] == 'head': self._scan_heal_node.outputs[0].default_value = hl
                 elif k == 'skin_block':
                     pr = bump(u, o['press_at'], 0.22) if o.get('press_at') is not None else 0.0
-                    ob.set(bubbles=ramp(u, o['at'], o['at'] + 0.85), press=pr)
+                    ob.set(bubbles=ramp(u, o['at'], o['at'] + 0.85) if o.get('at') is not None else 0.0, press=pr)
+                    if o.get('nail_at') is not None:       # ep26 puncture
+                        na = o['nail_at']; dn = ramp(u, na, na + 0.35)
+                        no = ramp(u, o['nail_out'], o['nail_out'] + 0.35) if o.get('nail_out') is not None else 0.0
+                        da = o.get('dirt_at'); sa = o.get('spores_at'); ta = o.get('toxin_at')
+                        ob.set_puncture(nail=dn * (1 - no), track=dn,
+                                        dirt=ramp(u, da, da + 0.4) if da is not None else 0.0,
+                                        spores=ramp(u, sa, sa + 0.7) if sa is not None else 0.0,
+                                        toxin=ramp(u, ta, ta + 1.2) if ta is not None else 0.0)
                 elif k == 'gauge':
                     gv = 0.1 + (o['to'] - 0.1) * ramp(u, o['at'], o['at'] + o['dur']); ob.set(gv, shake=0.8 * ramp(u, o['at'] + o['dur'] - 0.2, o['at'] + o['dur']))
                     if st['label'] is not None:
@@ -727,3 +739,41 @@ def _wound_vals0(keys, u):
                 else: r[k] = a[k] + (b[k] - a[k]) * x
             return {k: v for k, v in r.items() if v is not None}
     return {k: v for k, v in full[-1][1].items() if v is not None}
+
+
+# ====================================================================== ep26: board + rusty nail under a foot (fx.nail)
+def _nail_build(self, o, c):
+    rt = self.rt; ra = rt.actors[o['person']]; p = ra.p; sd = o.get('side', 'R')
+    rt.reset(p); rt.rig_at(p, (0, 0, 0), 0); bpy.context.view_layer.update()
+    an = rt.bw(p, 'foot.' + sd); toe = rt.bw(p, 'foot.' + sd, True)
+    ball = an.lerp(toe, 0.72); ball.z = 0.0                    # rig space at rest (rig origin = floor under the feet)
+    root = bpy.data.objects.new('kw_nail_root', None); c.objects.link(root)
+    wood = L.bumpy(L.mat('kw_nail_wood', (0.42, 0.29, 0.17), 0.7), 18.0, 0.25, stretch=(6, 1, 1))
+    rust = L.bumpy(L.mat('kw_nail_rust', (0.36, 0.13, 0.04), 0.85, metal=0.35), 260.0, 0.5)
+    board = L.box('kw_nail_board', (0.34, 0.11, 0.012), (0, 0, 0.006), wood, c, 0.003, (0, 0, 8)); board.parent = root
+    H = 0.016; B0 = 0.012
+    shaft = L.cyl('kw_nail_shaft', 0.0023, H, (0, 0, B0 + H / 2), rust, c, verts=12); shaft.parent = root
+    tip = L.prim('cone', 'kw_nail_tip', rust, c, radius1=0.0023, radius2=0.0, depth=0.006, vertices=12, location=(0, 0, B0 + H + 0.003)); tip.parent = root
+    blood = L.mat('kw_nail_blood', (0.3, 0.0, 0.01), 0.15, coat=0.8)
+    rnd = random.Random(26); drops = []
+    for i in range(7):
+        a = rnd.uniform(0, 6.28); r = rnd.uniform(0.004, 0.028)
+        d = L.sphere(f'kw_nail_drop{i}', 1.0, (math.cos(a) * r, math.sin(a) * r * 0.6, B0 + 0.0005), blood, c, 12, 6); d.parent = root
+        drops.append((d, rnd.uniform(0.004, 0.009), i * 0.07))
+    d = L.cyl('kw_nail_wet', 0.0026, H * 0.8, (0, 0, B0 + H * 0.4), blood, c, verts=12); d.parent = root
+    rt.reset(p); bpy.context.view_layer.update()
+    return dict(root=root, ball=ball, drops=drops, wet=d, person=o['person'])
+Builder._nail_build = _nail_build
+
+
+def _nail_update(self, f, it, u):
+    rt = self.rt; o = f.o; ra = rt.actors[it['person']]; M = ra.p.rig.matrix_world
+    it['root'].matrix_world = M @ Matrix.Translation(it['ball'])
+    at = o.get('at', 0.5); bl = o.get('blood', True)
+    for d, r, dl in it['drops']:
+        k = ramp(u, at + 0.25 + dl, at + 0.6 + dl) if bl else 0.0
+        d.scale = (max(r * k, 1e-5), max(r * k, 1e-5), max(r * 0.3 * k, 1e-5))
+    w = ramp(u, at + 0.2, at + 0.35) if bl else 0.0
+    it['wet'].scale = (1.0, 1.0, max(w, 1e-4))
+Builder._nail_update = _nail_update
+
