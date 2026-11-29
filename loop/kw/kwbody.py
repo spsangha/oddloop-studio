@@ -559,7 +559,7 @@ class Macro:
     def _common(self):
         M0 = self.M0; rnd = self.rnd
         bub = L.mat('kw_m_bubble', (0.95, 0.98, 1.0), 0.03, trans=1.0)
-        self.bub_m = {'bubbles': bub, 'blood': L.mat('kw_m_bub_blood', (0.55, 0.01, 0.02), 0.2, coat=0.7),
+        self.bub_m = {'bubbles': bub, 'blood': L.mat('kw_m_bub_blood', (0.28, 0.0, 0.008), 0.35, coat=0.25),
                       'fluid': L.mat('kw_m_bub_fluid', (0.95, 0.9, 0.55), 0.1, trans=0.6)}
         self.bubbles = [(L.sphere(f'kw_m_bub{i}', 1, M0, bub, self.coll, 20, 10), rnd.uniform(-1, 1), rnd.uniform(-1, 1), rnd.random(), rnd.uniform(0.02, 0.065)) for i in range(34)]
         jm, _ = L.glow('kw_m_jet', (0.6, 1.0, 0.1), 8.0, 0.97); self.jet_m = jm; self.jets = []
