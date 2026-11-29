@@ -23,6 +23,9 @@ PAPER_TEX = (1 + 0.022 * _g1 + 0.008 * _g2 + 0.03 * _fib).astype(np.float32)[...
 def load(d, kind, f):
     return cv2.imread(os.path.join(d, f'{kind}_{f:04d}.png'), cv2.IMREAD_UNCHANGED)
 
+STARTS = [0, 132, 244, 348, 496]
+GRAPH = np.array([72, 66, 60], np.float32)        # warm graphite grey (BGR), not the black ink of the plate Reels
+
 def frame(d, f):
     img = load(d, 'img', f)[..., :3].astype(np.float32)
     idx = load(d, 'idx', f)[..., 0].astype(np.int32)
@@ -79,7 +82,20 @@ def frame(d, f):
     halo = (0.6 * g1 + 0.45 * g2)[..., None]
     col = col * (1 - halo) + (col * 0.35 + BULB * 0.75) * halo                 # soft warm halo, screen-like, no tube look
     col = np.where(bright[..., None] > 0, BULB * 0.95 + col * 0.05, col)
-    out = col * (1 - 0.92 * la[..., None]) + INK * 0.92 * la[..., None]
+    # --- sketchbook device: every scene is pencilled onto blank paper, then the wash floods in behind the pencil ---
+    s0 = max(x for x in STARTS if x <= f); u = f - s0; L = 9.0 if s0 == 0 else 16.0
+    g = gx / W * 0.55 + (1 - gy / H) * 0.45 + 0.10 * smooth_noise(H, W, 45, 77 + s0)
+    pen = np.clip((u / L * 1.35 - g) / 0.07, 0, 1)                       # pencil front
+    wsh = cv2.GaussianBlur(np.clip(((u - L * 0.45) / (L * 0.9) * 1.45 - g - 0.12 * smooth_noise(H, W, 20, 91 + s0)) / 0.12, 0, 1).astype(np.float32), (0, 0), 6)[..., None]
+    # graphite hatching in the shadows (diagonal, boils with the lines)
+    lum = img.mean(-1) / 255
+    hat = (np.sin((gx + gy + dx * 3) * 0.55) > 0.55).astype(np.float32) * np.clip((0.62 - lum) / 0.35, 0, 1)
+    hat[sky] = 0
+    hat *= pen * (0.42 - 0.24 * wsh[..., 0])
+    base = col * wsh + PAPER * PAPER_TEX * (1 - wsh)
+    la = la * pen
+    out = base * (1 - 0.9 * la[..., None]) + GRAPH * 0.9 * la[..., None]
+    out = out * (1 - hat[..., None]) + GRAPH * hat[..., None]
     return np.clip(out, 0, 255).astype(np.uint8)
 
 if __name__ == '__main__':

@@ -700,6 +700,24 @@ for p in CROWD:
     s0 = p.scale[0]
     kv(p, 'scale', [(0, (s0,) * 3), (fw, (s0,) * 3), (fw + 1, (0.001,) * 3)], interp='CONSTANT')
 sc.frame_set(0)
+
+# --- birds: little flapping flocks so the sky is never still ---
+BIRDM = mat('bird', hx('4a4640'), haze=None, flat=True)
+def flock(prefix, x0, y0, z0, vx, n=4, seed=0, F=0, vy=0.0):
+    rr = random.Random(seed)
+    for i in range(n):
+        bx, by, bz = x0 + rr.uniform(-2.5, 2.5), y0 + rr.uniform(-2, 2), z0 + rr.uniform(-1.0, 1.0)
+        B = empty(f'{prefix}{i}', (bx, by, bz))
+        ph = rr.uniform(0, 6.28); k = rr.uniform(0.85, 1.15)
+        drv(B, 'location', 0, f'{bx}+{vx * k:.3f}*(frame-{F})/30'); drv(B, 'location', 1, f'{by}+{vy * k:.3f}*(frame-{F})/30')
+        drv(B, 'location', 2, f'{bz}+0.25*sin(frame*0.05+{ph:.2f})')
+        for side in (-1, 1):
+            P = empty(f'{prefix}{i}p{side}', (0, 0, 0), parent=B)
+            ob_box(f'{prefix}{i}w{side}', (side * 0.36, 0, 0), (0.75, 0.16, 0.05), BIRDM, parent=P)
+            drv(P, 'rotation_euler', 1, f'{-side}*0.55*sin(frame*0.62+{ph:.2f})')
+flock('s2_bird', X2 - 7.8, 30, 11.3, 2.2, 5, 1, F2)
+flock('s3_bird', X3 - 17.5, 26.9, 7.1, 1.9, 5, 2, F3, 0.5)
+flock('s5_bird', X5 - 5.9, 20.4, 8.3, 1.9, 5, 3, F5)
 # ---------------- passes for our own ink pass (Freestyle is 138 s/frame on this box) ----------------
 sc.render.use_freestyle = False
 vl = sc.view_layers[0]; vl.use_pass_z = True; vl.use_pass_normal = True; vl.use_pass_object_index = True

@@ -887,8 +887,8 @@
  },
  "improve": {
   "fixes": "2026-11-29 Peak v6 draft (render 46212874370): the whole Reel was one OSM map with half the screen empty, sea bands sliding in at 13-18 s, no tram, bus or skyline and small labels; here the ride and the walk are Blender ink plates (tram vs bus 15, Lugard Road harbour ledge, Harlech tree tunnel, sunset vs morning lookout) and the map is a 2 s full-frame loop with big labels",
-  "new": "\"X gets the hype, but Y\" price-contrast opener: famous paid option vs the cheap local way in one line",
-  "from": "creative_formats_v6.md opener table (Secret NYC style pattern), copied as a pattern only"
+  "new": "sketchbook draw-on: every scene is pencilled onto blank paper in warm graphite (with shadow hatching), then the watercolour wash floods in behind the pencil line; flapping birds cross each sky so something always moves",
+  "from": "owner note 29 Nov: sketch animation like the last Shorts but not the same, something creative in every Short"
  },
  "route_guide": true,
  "pill": {
