@@ -46,7 +46,7 @@ ep.shot(L(2) + 3.0, 'pick_again', set='room', cast={maya: pick(face='focus', flu
 ep.shot(L(3) - 0.1, 'xray_years', set='xray', xray=maya, organs=['airway', 'sinus', 'skull'], cast={maya: xr(face='focus')},
         fx=[KW.fx.counter(0, 43, 'YEARS', at=0.1, dur=1.2, pos=(0.5, 0.80))],
         cam=KW.cam.xray(maya, 'sinus', view='34', dist=0.55, push=0.2, orbit=20))
-ep.shot(L(3) + 2.05, 'macro_through', set='macro', macro=lining, fx=[KW.fx.tear(at=0.2, size=1.4), lab('THROUGH', 0.1, 1.5, color='red')],
+ep.shot(L(3) + 2.05, 'macro_through', set='macro', macro=lining, fx=[KW.fx.tear(at=0.2, size=1.4), lab('THROUGH', 0.1, 1.5, color='red', size=0.85)],
         cam=KW.cam.macro(lining, view='hole', push=0.35, hits=[0.2]))
 # ---- 5 (~55 %): into the sinus beside her eye ---------------------------------------------------------------------------
 ep.shot(L(4) - 0.1, 'xray_sinus', set='xray', xray=maya, organs=['airway', 'sinus', 'skull', 'eyes'], cast={maya: xr(face='pain')},
@@ -71,8 +71,8 @@ ep.shot(L(5) + 2.7, 'hos_doc', set='hospital',
 ep.shot(L(6) - 0.1, 'hos_face', set='hospital', cast={maya: KW.pose('sit', at='bed_sit', face='worry', look=doc)},
         fx=[lab('SELF-MADE', 0.1, 1.6)], cam=KW.cam.face(maya, side=-25, push=0.15))
 ep.shot(L(6) + 1.6, 'cta', set='room', cast={maya: KW.pose('sit', at='desk', face='calm')},
-        fx=[KW.fx.label('DO YOU PICK?', at=0.1, pos=(0.5, 0.30), dur=1.4, color='yellow'),
-            KW.fx.label('COMMENT BELOW', at=0.25, pos=(0.5, 0.235), dur=1.25, color='white', size=0.5)],
+        fx=[KW.fx.label('DO YOU PICK?', at=0.1, pos=(0.5, 0.80), dur=1.4, color='yellow'),
+            KW.fx.label('COMMENT BELOW', at=0.25, pos=(0.5, 0.735), dur=1.25, color='white', size=0.5)],
         cam=KW.cam.medium(maya, side=10, push=0.06))
 ep.shot(L(6) + 3.1, 'room_loop', set='room', cast={maya: pick(face='focus')}, fx=[lab('PICK', 0.0, 2.0)], cam=KW.cam.loop())
 ep.run()

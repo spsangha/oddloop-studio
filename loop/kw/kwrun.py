@@ -1213,6 +1213,8 @@ class Runtime:
             o.data.materials.append(m); self.BD = o; self.BD_EM = em
         o = self.BD
         c = shot.cam if isinstance(shot.cam, KW.Cam) else None
+        if c is not None and c.kind == 'loop' and self.ep.shots and self.ep.shots[0].set == shot.set:
+            c = self.ep.shots[0].cam if isinstance(self.ep.shots[0].cam, KW.Cam) else c   # the loop lands on shot 0: same backdrop as frame 0
         on = (shot.set in self.BACKDROP and c is not None and c.kind in self.BD_KINDS and isinstance(c.subj, KW.Actor) and c.subj in self.actors
               and os.environ.get('KW_BACKDROP', '1') == '1')
         if on and Q.enabled('DRESSING') and c.kind in ('medium', 'two_shot', 'over_shoulder'):
