@@ -562,7 +562,7 @@ class Macro:
         self.bub_m = {'bubbles': bub, 'blood': L.mat('kw_m_bub_blood', (0.55, 0.01, 0.02), 0.2, coat=0.7),
                       'fluid': L.mat('kw_m_bub_fluid', (0.95, 0.9, 0.55), 0.1, trans=0.6)}
         self.bubbles = [(L.sphere(f'kw_m_bub{i}', 1, M0, bub, self.coll, 20, 10), rnd.uniform(-1, 1), rnd.uniform(-1, 1), rnd.random(), rnd.uniform(0.02, 0.065)) for i in range(34)]
-        jm, _ = L.glow('kw_m_jet', (0.6, 1.0, 0.1), 8.0, 0.97); self.jets = []
+        jm, _ = L.glow('kw_m_jet', (0.6, 1.0, 0.1), 8.0, 0.97); self.jet_m = jm; self.jets = []
         for i in range(46):
             o = L.ico(f'kw_m_jet{i}', 1, M0, jm, self.coll, 2); a = rnd.uniform(-0.5, 0.5); b = rnd.uniform(-0.4, 0.4)
             self.jets.append((o, V((math.sin(a), -math.cos(a) * math.cos(b), math.sin(b))) * rnd.uniform(1.5, 3.6), rnd.uniform(0.012, 0.03), rnd.random() * 0.5))
@@ -626,7 +626,10 @@ class Macro:
                 wob = 0.05 * strain * (0.7 + 0.3 * math.sin(t * 40))
                 self.tube.scale = (1, 1 + wob, 1 + wob) if self.kind != 'bone' else (1, 1 + 3 * wob, 1)
                 self.flash.data.energy = 400 * math.exp(-max(0, u - at) * 5) * (u > at)
+                jk = next((g.o.get('kind') for g in shot.fx if g.kind == 'leak'), None)
+                jmat = self.bub_m['blood'] if jk == 'blood' else self.jet_m
                 for jo, v, r, d in self.jets:
+                    if jo.data.materials[0] is not jmat: jo.data.materials[0] = jmat
                     dt = u - at - d * 0.5
                     if 0 < dt < 1.2 and f.kind == 'tear': jo.location = self.HOLE + v * dt * 0.8 + V((0, 0, 0.3 * dt * dt)); jo.scale = (r * (1 - dt / 1.2),) * 3
                     elif 0 < dt < 0.8 and f.kind == 'crack': jo.location = self.HOLE + v * dt * 0.35 + V((0, 0, -0.4 * dt * dt)); jo.scale = (r * 0.5 * (1 - dt / 0.8),) * 3

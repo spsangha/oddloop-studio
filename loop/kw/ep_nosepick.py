@@ -46,7 +46,7 @@ ep.shot(L(2) + 3.0, 'pick_again', set='room', cast={maya: pick(face='focus', flu
 ep.shot(L(3) - 0.1, 'xray_years', set='xray', xray=maya, organs=['airway', 'sinus', 'skull'], cast={maya: xr(face='focus')},
         fx=[KW.fx.counter(0, 43, 'YEARS', at=0.1, dur=1.2, pos=(0.5, 0.80))],
         cam=KW.cam.xray(maya, 'sinus', view='34', dist=0.55, push=0.2, orbit=20))
-ep.shot(L(3) + 2.05, 'macro_through', set='macro', macro=lining, fx=[KW.fx.tear(at=0.2, size=1.4), lab('THROUGH', 0.1, 1.5, color='red')],
+ep.shot(L(3) + 2.05, 'macro_through', set='macro', macro=lining, fx=[KW.fx.tear(at=0.2, size=1.4), KW.fx.leak(at=0.4, rate=0.6, kind='blood'), lab('THROUGH', 0.1, 1.5, color='red')],
         cam=KW.cam.macro(lining, view='hole', push=0.35, hits=[0.2]))
 # ---- 5 (~55 %): into the sinus beside her eye ---------------------------------------------------------------------------
 ep.shot(L(4) - 0.1, 'xray_sinus', set='xray', xray=maya, organs=['airway', 'sinus', 'skull', 'eyes'], cast={maya: xr(face='pain')},
