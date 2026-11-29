@@ -79,3 +79,4 @@ Originally fetched by research/fetch_assets.sh (Poly Haven HDRIs / textures / mo
 - models/wooden_bowl_01: https://polyhaven.com/a/wooden_bowl_01
 - models/wooden_cutting_board: https://polyhaven.com/a/wooden_cutting_board
 - models/wooden_ladder: https://polyhaven.com/a/wooden_ladder
+- measuring_tape_01, Poly Haven, CC0 (https://polyhaven.com/a/measuring_tape_01): tape measure case for the KW tape Short (kwprops.tape_case_ph), 29 Nov 2026.
