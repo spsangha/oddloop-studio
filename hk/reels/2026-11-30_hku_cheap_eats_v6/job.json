@@ -1,0 +1,393 @@
+{
+ "slug": "hku_cheap_eats",
+ "date": "2026-11-30",
+ "category": "eats",
+ "format": "map",
+ "look": "map_day",
+ "out": "HKUnlocked_hku_cheap_eats_v6.mp4",
+ "format_row": 4,
+ "opener_pattern": "price promise with a running balance: \"3 meals for under HK$130\" while a drawn Octopus card ticks down",
+ "no_photo_reason": "no free-licence photos of the three shops or their food, so the meals are drawn as moving sketches on lecture-note paper, then a small route map",
+ "voice": {
+  "voice": "en-US-AvaNeural",
+  "rate": "+4%",
+  "gaps": {
+   "default": 0.3
+  }
+ },
+ "lines": [
+  {
+   "text": "Three meals near HKU for under HK$130.",
+   "say": "Three meals near H K U for under a hundred and thirty dollars.",
+   "zh": "港大附近三餐 唔使HK$130"
+  },
+  {
+   "text": "Sun Hing does dim sum from HK$24, open from 3 am. Night owls, this one's yours.",
+   "say": "Sun Hing does dim sum from twenty-four dollars, open from 3 am. Night owls, this one's yours.",
+   "zh": "新興食家：點心HK$24起，凌晨3點開"
+  },
+  {
+   "text": "Ho Ho, Belcher's Street: fried noodles or congee, about HK$50.",
+   "say": "Ho Ho, Belcher's Street: fried noodles or congee, about fifty dollars.",
+   "zh": "可可店（卑路乍街）：炒麵或粥約HK$50"
+  },
+  {
+   "text": "Ba Fang, same street: dumplings for about $45.",
+   "say": "Ba Fang, same street: dumplings for about forty-five dollars.",
+   "zh": "八方雲集：餃子約HK$45"
+  },
+  {
+   "text": "All three: minutes from Kennedy Town MTR.",
+   "zh": "三間都離堅尼地城站幾分鐘"
+  },
+  {
+   "text": "Know a cheaper spot? Comment below.",
+   "zh": "識更平嘅？留言話我知"
+  }
+ ],
+ "captions_from": 3.0,
+ "tail": 1.2,
+ "music": null,
+ "foley": true,
+ "headline": {
+  "en": "3 meals under\n{HK$130}",
+  "zh": "{三餐} 港大平食",
+  "until": 2.5,
+  "max_w": 760
+ },
+ "proof_at": 1.2,
+ "pill": {
+  "from": 0.9,
+  "until": 3.3,
+  "en": "Total HK$127",
+  "zh": "三餐合共 HK$127"
+ },
+ "caveat": {
+  "at": 1.2,
+  "text": "Prices approx · cash/Octopus vary",
+  "zh": "價錢約數 · 付款方式各異",
+  "tag": "caveat",
+  "until": 2.6
+ },
+ "credits": [
+  "Animation drawn in code by HK Unlocked",
+  "Map data © OpenStreetMap contributors (ODbL)",
+  "Synthetic spoken narration (Microsoft Azure neural voice Ava via edge-tts)"
+ ],
+ "topic": {
+  "place": "Belcher's Street & Smithfield eats near HKU: Sun Hing, Ho Ho, Ba Fang Dumpling",
+  "angle": "student eats near uni ep 1: three meals under HK$130 near Kennedy Town MTR, ask viewers for cheaper spots",
+  "category": "eats",
+  "tags": [
+   "hku",
+   "cheap eats",
+   "sun hing dim sum",
+   "student eats",
+   "belcher's street"
+  ]
+ },
+ "improve": {
+  "fixes": "2026-11-29 Peak contact sheet: the plate scenes ran 3-4 s on one wide shot each with the type away from the action and the map card cramped at the end; here every meal has a close food shot with motion (steam, noodles lifting, sizzling dumplings) and the Octopus balance changes on the beat of each meal",
+  "new": "a student's drawn Octopus card in the corner of lined lecture notes ticks down HK$150 → 118 → 68 → 23 with a beep as each meal is eaten",
+  "from": "creative_formats_v6.md row 4 (cost of a day, running bill), turned into a running Octopus balance"
+ },
+ "series": "student eats near uni, ep 1 (HKU)",
+ "plate": {
+  "file": "plates/%04d.png",
+  "made_by": "HK Unlocked, drawn in Python (pycairo)",
+  "frames": 604,
+  "keys": [
+   [
+    0,
+    0
+   ],
+   [
+    20.0,
+    600
+   ]
+  ],
+  "tags": [
+   {
+    "from": 4.2,
+    "until": 9.9,
+    "kind": "chip",
+    "en": "Sun Hing · from HK$24",
+    "zh": "新興食家 · 凌晨3點開"
+   },
+   {
+    "from": 10.8,
+    "until": 14.95,
+    "kind": "chip",
+    "en": "Ho Ho · ≈HK$50",
+    "zh": "可可店 · 卑路乍街"
+   },
+   {
+    "from": 15.6,
+    "until": 18.9,
+    "kind": "chip",
+    "en": "Ba Fang · ≈HK$45",
+    "zh": "八方雲集 · 卑路乍街"
+   }
+  ],
+  "sizzle": [
+   15.4,
+   19.3
+  ],
+  "clapper": []
+ },
+ "map": {
+  "area": "kennedytown",
+  "view": [
+   114.1225,
+   22.277,
+   114.1325,
+   22.2875
+  ],
+  "mpp": 0.3,
+  "camera": [
+   [
+    0,
+    114.1278,
+    22.2821,
+    0.3
+   ],
+   [
+    19.28,
+    114.1278,
+    22.2821,
+    0.34
+   ],
+   [
+    22.45,
+    114.1278,
+    22.2821,
+    0.3
+   ],
+   [
+    "end",
+    114.1278,
+    22.2805,
+    0.45
+   ]
+  ],
+  "progress": [
+   [
+    0,
+    0.0
+   ],
+   [
+    19.28,
+    0.0
+   ],
+   [
+    20.8,
+    1.0
+   ],
+   [
+    "end",
+    1.0
+   ]
+  ],
+  "route": [
+   {
+    "mode": "walk",
+    "pts": [
+     [
+      114.128541,
+      22.281179
+     ],
+     [
+      114.12845,
+      22.28205
+     ],
+     [
+      114.128246,
+      22.282951
+     ]
+    ]
+   },
+   {
+    "mode": "walk",
+    "pts": [
+     [
+      114.128036,
+      22.281283
+     ],
+     [
+      114.1277,
+      22.2818
+     ],
+     [
+      114.127075,
+      22.282145
+     ]
+    ]
+   },
+   {
+    "mode": "walk",
+    "pts": [
+     [
+      114.128036,
+      22.281283
+     ],
+     [
+      114.1274,
+      22.2818
+     ]
+    ]
+   }
+  ],
+  "pins": [
+   {
+    "at": [
+     114.128246,
+     22.282951
+    ],
+    "col": "gold",
+    "from": 19.28
+   },
+   {
+    "at": [
+     114.127075,
+     22.282145
+    ],
+    "col": "coral",
+    "from": 19.28
+   },
+   {
+    "at": [
+     114.1274,
+     22.2818
+    ],
+    "col": "teal",
+    "from": 19.28
+   },
+   {
+    "at": [
+     114.1283,
+     22.2812
+    ],
+    "col": "ink",
+    "from": 19.28
+   }
+  ],
+  "labels": [
+   {
+    "en": "Sun Hing",
+    "zh": "新興食家",
+    "at": [
+     114.128246,
+     22.282951
+    ],
+    "off": [
+     30,
+     -40
+    ],
+    "anchor": "lb",
+    "size": 60,
+    "from": 19.35,
+    "until": 22.45
+   },
+   {
+    "en": "Ho Ho",
+    "zh": "可可店",
+    "at": [
+     114.127075,
+     22.282145
+    ],
+    "off": [
+     -30,
+     -40
+    ],
+    "anchor": "rb",
+    "size": 60,
+    "from": 19.5,
+    "until": 22.45
+   },
+   {
+    "en": "Ba Fang",
+    "zh": "八方雲集",
+    "at": [
+     114.1274,
+     22.2818
+    ],
+    "off": [
+     -40,
+     40
+    ],
+    "anchor": "rt",
+    "size": 60,
+    "from": 19.65,
+    "until": 22.45
+   },
+   {
+    "en": "MTR Exit B/C",
+    "zh": "堅尼地城站",
+    "at": [
+     114.1283,
+     22.2812
+    ],
+    "off": [
+     0,
+     50
+    ],
+    "anchor": "lt",
+    "size": 60,
+    "from": 19.45,
+    "until": 22.45
+   }
+  ]
+ },
+ "route_guide": true,
+ "scenes": [
+  {
+   "from": 0,
+   "kind": "plate"
+  },
+  {
+   "from": 5.95,
+   "kind": "plate"
+  },
+  {
+   "from": 15.05,
+   "kind": "plate"
+  },
+  {
+   "from": 18.95,
+   "kind": "plate"
+  },
+  {
+   "from": 19.28,
+   "kind": "map"
+  },
+  {
+   "from": 22.45,
+   "kind": "summary",
+   "cam": [
+    114.1278,
+    22.2805,
+    0.45
+   ],
+   "title_en": "Cheap eats near HKU",
+   "title_zh": "港大平價三餐",
+   "rows": [
+    {
+     "en": "Sun Hing, dim sum",
+     "zh": "新興食家 · 3am-4pm",
+     "value": "HK$24+"
+    },
+    {
+     "en": "Ho Ho, noodles/congee",
+     "zh": "可可店 · 卑路乍街",
+     "value": "≈HK$50"
+    },
+    {
+     "en": "Ba Fang, dumplings",
+     "zh": "八方雲集 · 卑路乍街",
+     "value": "≈HK$45"
+    }
+   ],
+   "foot": "Checked 29 Nov 2026 · OpenRice · map: OSM"
+  }
+ ]
+}
