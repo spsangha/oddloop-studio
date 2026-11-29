@@ -35,6 +35,7 @@ BLINK0 = 40                             # lead ruling 2: one natural blink after
 PX0, PX1 = 48, 76                       # penlight eases out of frame (before the pull-back passes the face close)
 PB0 = 62                                # pull-back starts
 f_nobody, f_hours, f_alive, f_blood = fw(1, 'Nobody'), fw(2, 'twenty-one'), fw(3, 'alive,'), fw(3, 'blood')
+f_donor = fw(0, 'donor.')                # 3-6 s rule (29 Nov): push in on both eyes at 'donor', DONOR EYE on his left eye
 f_its, f_fired, f_signals, f_light = fl(4), fw(4, 'fired'), fw(4, 'signals'), fw(4, 'light')
 f_L5, f_cant, f_see5, f_L6 = fl(5), fw(5, "can't"), fw(5, 'see'), fl(6)
 f_last = fle(6)
@@ -325,7 +326,7 @@ def cam_keys():
     SCR2 = K((-0.135, 0.30, 0.26), (0.07, -1.0, -0.03), 0.80, 40.0)
     EYES = K((-0.0355, 0.0, 0.002), (0.0, -1.0, 0.02), 0.47, 85.0)
     EYEW = K((0.003, 0.0, 0.004), (0.0, -1.0, 0.016), 0.285, 100.0)
-    return [(0, E0), (PB0, E0), (PB0 + 40, FACE), (f_nobody - 2, MED), (f_hours + 30, MED2), (f_alive - 20, SCR), (FL0 + 12, SCR2),
+    return [(0, E0), (PB0, E0), (PB0 + 40, FACE), (f_donor + 10, EYES), (f_nobody + 2, EYES), (f_nobody + 22, MED), (f_hours + 30, MED2), (f_alive - 20, SCR), (FL0 + 12, SCR2),
             (f_signals + 1, EYES), (f_L5 + 2, EYES), (f_see5 + 14, EYEW), (FN - 30, E0), (FN, E0)]
 
 def cam_fn(rt, t):
@@ -358,6 +359,7 @@ def camdist(f):
     return A[2] * (B[2] / A[2]) ** x
 ep.label_dk = lambda f: (camdist(f) - 0.05) if camdist(f) < 0.36 else None     # closes: the word rides 11 mm in front of the eye (sharp at f/40)
 labels = [KW.fx.label('HIS NEW EYE', at=-1.0, pos=(0.5, Y), dur=1.0 + (PB0 - 4) * F, **YL),          # opening rule (3): the title promise on frame 0
+          KW.fx.label('DONOR EYE', at=(f_donor - 2) * F, pos=(0.5, Y), dur=(f_nobody + 2 - f_donor) * F, **YL),
           KW.fx.label('WORLD FIRST', at=(f_nobody + 4) * F, pos=(0.5, YB), dur=(fl(2) - 8 - f_nobody) * F, **YL),
           KW.fx.counter(0, 21, 'HOURS', at=(f_hours - 3) * F, dur=0.8, pos=(0.5, YB), size=1.0, color='yellow'),
           KW.fx.label('BLOOD FLOW', at=f_blood * F, pos=(0.5, YB), dur=(FL0 + 6 - f_blood) * F, **YL),
@@ -367,7 +369,7 @@ labels = [KW.fx.label('HIS NEW EYE', at=-1.0, pos=(0.5, Y), dur=1.0 + (PB0 - 4) 
           KW.fx.label('COMMENT BELOW', at=(CTA0 + 3) * F, pos=(0.5, 0.575), dur=(FN - 13 - CTA0) * F, color='white', size=0.125),
           KW.fx.label('HIS NEW EYE', at=(FN - 9) * F, pos=(0.5, Y), dur=2.0, **YL)]
 labels[-1].o['nopop'] = True
-labels[2].o['end'] = CNT_END * F
+labels[3].o['end'] = CNT_END * F
 ep.sound(0.0, 'thud', 0.6)
 for f_ in (f_nobody + 4, f_blood, f_signals, f_cant): ep.sound(f_ * F, 'thud', 0.45)
 ep.sound(FL0 * F, 'tick', 0.4); ep.sound(FL2 * F, 'tick', 0.4)     # penlight clicks
