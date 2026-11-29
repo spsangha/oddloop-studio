@@ -85,8 +85,12 @@ def frame(d, f):
     # --- sketchbook device: every scene is pencilled onto blank paper, then the wash floods in behind the pencil ---
     s0 = max(x for x in STARTS if x <= f); u = f - s0; L = 9.0 if s0 == 0 else 16.0
     g = gx / W * 0.55 + (1 - gy / H) * 0.45 + 0.10 * smooth_noise(H, W, 45, 77 + s0)
-    pen = np.clip((u / L * 1.35 - g) / 0.07, 0, 1)                       # pencil front
-    wsh = cv2.GaussianBlur(np.clip(((u - L * 0.45) / (L * 0.9) * 1.45 - g - 0.12 * smooth_noise(H, W, 20, 91 + s0)) / 0.12, 0, 1).astype(np.float32), (0, 0), 6)[..., None]
+    if s0 == 0:                                                          # cover frame: S1 is already pencilled at frame 0, wash floods in over 0.6 s
+        pen = np.ones((H, W), np.float32)
+        wsh = cv2.GaussianBlur(np.clip((u / 18.0 * 1.45 - g - 0.12 * smooth_noise(H, W, 20, 91)) / 0.12, 0, 1).astype(np.float32), (0, 0), 6)[..., None]
+    else:
+        pen = np.clip((u / L * 1.35 - g) / 0.07, 0, 1)                   # pencil front
+        wsh = cv2.GaussianBlur(np.clip(((u - L * 0.45) / (L * 0.9) * 1.45 - g - 0.12 * smooth_noise(H, W, 20, 91 + s0)) / 0.12, 0, 1).astype(np.float32), (0, 0), 6)[..., None]
     # graphite hatching in the shadows (diagonal, boils with the lines)
     lum = img.mean(-1) / 255
     hat = (np.sin((gx + gy + dx * 3) * 0.55) > 0.55).astype(np.float32) * np.clip((0.62 - lum) / 0.35, 0, 1)
