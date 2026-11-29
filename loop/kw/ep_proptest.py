@@ -3,6 +3,7 @@ import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import kwkit as KW
 ep = KW.Episode('ep_proptest', voice_lines=["Prop test."], duration=4.1)
 ep.dev = True
+ben = ep.person('Ben', 'civilian', 'eatmore-ben', gender='m', age='young', race='caucasian', hair='short02', tee='teal')   # sets need a reference person (hidden)
 I = KW.fx.item; TZ = 0.9
 tbl = I('bench', (63.0, 0.0, 0.0), style='table', top=(1.2, 0.7), h=TZ, soft=True, wood=(0.27, 0.155, 0.075))
 blk = I('block', (62.75, 0.0, TZ), size=(0.4, 0.09, 0.02))
