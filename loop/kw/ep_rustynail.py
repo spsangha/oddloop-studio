@@ -62,7 +62,7 @@ ep.shot(L(4) - 0.1, 'xray_climb', set='xray', xray=ben, organs=['vessels', 'brai
         cam=KW.cam.xray(ben, 'heart', view='front', dist=1.3, push=0.15))
 ep.shot(t_l, 'face_lock', set='street', cast={ben: st(face='pain', act=KW.act.wince(at=0.2))}, fx=[lab('LOCKJAW', 0.05, t_s - t_l - 0.1, color='red')],
         cam=KW.cam.face(ben, side=-20, push=0.15))
-ep.shot(t_s, 'medium_spasm', set='street', cast={ben: st(face='pain', right=KW.hand.touch(ben, 'throat'), act=KW.act.flinch(at=0.15))},
+ep.shot(t_s, 'medium_spasm', set='street', cast={ben: st(face='pain', act=KW.act.flinch(at=0.15))},
         fx=[lab('SPASMS', 0.05, 1.3, color='red')], cam=KW.cam.medium(ben, side=-22, push=0.1))
 # ---- 6: the doctor - clean it, tetanus shot, booster every 10 years ---------------------------------------------------
 t_b = W(5, 'booster') - 0.3; t_st = W(5, 'stops') - 0.15
