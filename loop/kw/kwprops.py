@@ -13,7 +13,7 @@ import kwlib as L
 
 KINDS = ('tray', 'burger', 'fries', 'salmon', 'wedges', 'salad', 'cup', 'penlight', 'tweezers', 'probe', 'magnifier',
          'paperclip', 'pea', 'ball', 'bulb', 'bench', 'sweet_potato', 'beans', 'ketchup', 'fork', 'bar',
-         'kidney_dish', 'sprout', 'lens_arm', 'xray_screen', 'scope', 'peas', 'tape', 'block')
+         'kidney_dish', 'sprout', 'lens_arm', 'xray_screen', 'scope', 'peas', 'tape', 'block', 'tape_case_ph')
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 
@@ -1192,6 +1192,18 @@ def block(c, K=None, size=(0.3, 0.09, 0.02), wood=(0.55, 0.36, 0.18), **_):
     pr = Prop('block', c); m = L.bumpy(L.mat('kwp_block_wood', wood, 0.6), 30.0, 0.15, stretch=(8, 1, 1))
     pr.add(_box('kwp_block', size, (size[0] / 2, 0, size[2] / 2), m, None, 0.0015))
     pr.pts['end'] = (size[0], 0, size[2]); pr.pts['top'] = (size[0] / 2, 0, size[2]); return pr
+
+def tape_case_ph(c, K=None, rz=0.0, **_):
+    """Poly Haven measuring_tape_01 (CC0) at real size, raw: bottom on z=0, centred on x/y; rz turns it (deg). Comparison prop."""
+    pr = Prop('tape_case_ph', c); objs = _gltf('measuring_tape_01')
+    o = next(x for x in objs if x.type == 'MESH')
+    for x in objs:
+        if x is not o: bpy.data.objects.remove(x, do_unlink=True)
+    o.parent = None; o.matrix_world = Matrix.Rotation(math.radians(rz), 4, 'Z'); bpy.context.view_layer.update()
+    pts = [o.matrix_world @ V(b) for b in o.bound_box]
+    cx = (min(p.x for p in pts) + max(p.x for p in pts)) / 2; cy = (min(p.y for p in pts) + max(p.y for p in pts)) / 2
+    o.location -= V((cx, cy, min(p.z for p in pts))); pr.add(o); bpy.context.view_layer.update(); return pr
+
 
 def make(kind, c, K=None, **params):
     if kind not in KINDS: raise ValueError(f'item kind {kind!r}: one of {", ".join(KINDS)}')
