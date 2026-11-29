@@ -402,15 +402,15 @@ ep.cam_fn = cam_fn
 
 YL = dict(color='yellow', size=1.2); Y = 0.89
 ep.label_outline = True; ep.label_maxw = 820.0; ep.label_lens_fix = True
-def lab(txt, f0, f1, **k): return KW.fx.label(txt, at=f0 * F, pos=(0.5, Y), dur=(f1 - f0) * F, **(k or YL))
+def lab(txt, f0, f1, y=None, **k): return KW.fx.label(txt, at=f0 * F, pos=(0.5, y or Y), dur=(f1 - f0) * F, **(k or YL))
 wd = fw
 labels = [KW.fx.label('WATER', at=-1.0, pos=(0.5, Y), dur=1.0 + 44 * F, **YL),
-          lab('HIVES', 46, fl(1) - 6, color='red'),
+          lab('HIVES', 46, fl(1) - 6, y=0.45, color='red'),   # arm close: below the raised hand (it hid the top label)
           lab('CHLORINE?', fl(1) - 2, wd(1, 'plain') - 1),
           lab('ANY WATER', wd(1, 'plain'), fl(2) - 6),
           lab('SWEAT', wd(2, 'sweat'), wd(2, 'tears') - 1),
           lab('TEARS', wd(2, 'tears'), fl(3) - 6, color='red'),
-          lab('HISTAMINE', wd(3, 'histamine.') - 4, fl(4) - 6),
+          lab('HISTAMINE', wd(3, 'histamine.') - 4, fl(4) - 6, y=0.45),
           lab('30 MIN', fl(4) - 2, FSP + 8),
           lab('SPREADING', FSP + 10, FCL - 2, color='red'),
           lab('RARELY', wd(5, 'rarely') - 2, wd(5, 'welts') - 1),
