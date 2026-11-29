@@ -1,0 +1,350 @@
+{
+ "slug": "midlevels_escalator",
+ "date": "2026-11-30",
+ "category": "transport",
+ "format": "map",
+ "look": "map_day",
+ "out": "HKUnlocked_midlevels_escalator_v6.mp4",
+ "format_row": 5,
+ "opener_pattern": "timing trick: \"Go before 10:20? You'll walk the whole hill.\" with a drawn clock flipping 10:19 to 10:20 and the arrow flipping down to up",
+ "no_photo_reason": "no free-licence photos used (owner: drawn only); the escalator is drawn as one continuous sketchbook page traced from the OSM escalator line",
+ "voice": {
+  "voice": "en-US-AvaNeural",
+  "rate": "+4%",
+  "gaps": {
+   "default": 0.3
+  }
+ },
+ "lines": [
+  {
+   "text": "Go before 10:20? You'll walk the whole hill.",
+   "say": "Go before ten twenty? You'll walk the whole hill.",
+   "zh": "10:20前去？成條斜要自己行"
+  },
+  {
+   "text": "Mid-Levels Escalator: 800 metres, 135 up, free.",
+   "say": "The Mid-Levels Escalator: 800 metres, 135 up, free.",
+   "zh": "半山扶手電梯：800米，升135米，免費"
+  },
+  {
+   "text": "Downhill 6 to 10 am, uphill from about 10:20 to midnight.",
+   "say": "Downhill 6 to 10 am, uphill from about ten twenty to midnight.",
+   "zh": "朝早6至10點落山，約10:20至半夜上山"
+  },
+  {
+   "text": "Hop off at Hollywood Road, or Staunton Street for SoHo.",
+   "zh": "荷李活道落，或士丹頓街去蘇豪"
+  },
+  {
+   "text": "Top: Conduit Road. Heading down after 10? 782 steps.",
+   "say": "Top: Conduit Road. Heading down after 10? 782 steps.",
+   "zh": "頂站干德道。10點後落山？行782級"
+  },
+  {
+   "text": "Which stop do you get off at? Comment below.",
+   "zh": "你喺邊個站落？留言話我知"
+  }
+ ],
+ "captions_from": 3.0,
+ "tail": 1.9,
+ "music": null,
+ "foley": true,
+ "proof_at": 1.2,
+ "credits": [
+  "Animation drawn in code by HK Unlocked",
+  "Paper texture: ambientCG Paper001 (CC0)",
+  "Map data © OpenStreetMap contributors (ODbL)",
+  "Synthetic spoken narration (Microsoft Azure neural voice Ava via edge-tts)"
+ ],
+ "headline": {
+  "en": "Before {10:20}?\nWalk the hill",
+  "zh": "{10:20}前 要自己行",
+  "until": 2.5,
+  "max_w": 760
+ },
+ "pill": {
+  "from": 0.9,
+  "until": 3.3,
+  "en": "Up at 10:20",
+  "zh": "10:20轉上山"
+ },
+ "caveat": {
+  "at": 1.2,
+  "text": "Switch takes ~20 min",
+  "zh": "轉向約需20分鐘",
+  "tag": "caveat",
+  "until": 2.6
+ },
+ "topic": {
+  "place": "Central-Mid-Levels Escalator",
+  "angle": "timing trick: direction switch at 10:20, stops at Hollywood Rd and SoHo, 782 steps down",
+  "category": "transport",
+  "tags": [
+   "mid-levels escalator",
+   "central",
+   "soho",
+   "escalator timing"
+  ]
+ },
+ "improve": {
+  "fixes": "2026-11-30 HKU cheap eats contact sheet: the page scrolled in 3 jumps with near-empty paper between meals; here one continuous camera climb with no cuts, so every frame has the escalator and riders in it",
+  "new": "one continuous vertical sketchbook page; the camera climbs it like the escalator while riders move and the drawn clock rides along",
+  "from": "creative_formats_v6.md row 5 (one strange rule / why): why the escalator only goes up after 10:20"
+ },
+ "plate": {
+  "file": "plates/%04d.png",
+  "made_by": "HK Unlocked, drawn in Python (pycairo); riders: Open Peeps CC0 recoloured",
+  "frames": 648,
+  "keys": [
+   [
+    0,
+    0
+   ],
+   [
+    21.6,
+    648
+   ]
+  ],
+  "tags": [
+   {
+    "from": 13.4,
+    "until": 14.7,
+    "kind": "chip",
+    "en": "Hollywood Rd",
+    "zh": "荷李活道"
+   },
+   {
+    "from": 14.75,
+    "until": 16.1,
+    "kind": "chip",
+    "en": "Staunton St · SoHo",
+    "zh": "士丹頓街 · 蘇豪"
+   }
+  ],
+  "sizzle": [],
+  "clapper": []
+ },
+ "map": {
+  "area": "hkcore2",
+  "view": [
+   114.146,
+   22.274,
+   114.16,
+   22.288
+  ],
+  "mpp": 1.1,
+  "camera": [
+   [
+    0,
+    114.1528,
+    22.278,
+    1.1
+   ],
+   [
+    "end",
+    114.1528,
+    22.278,
+    1.05
+   ]
+  ],
+  "progress": [
+   [
+    0,
+    0.0
+   ],
+   [
+    21.58,
+    0.0
+   ],
+   [
+    22.8,
+    1.0
+   ],
+   [
+    "end",
+    1.0
+   ]
+  ],
+  "route": [
+   {
+    "mode": "walk",
+    "pts": [
+     [
+      114.154972,
+      22.28384
+     ],
+     [
+      114.154942,
+      22.283706
+     ],
+     [
+      114.154932,
+      22.283629
+     ],
+     [
+      114.154881,
+      22.283569
+     ],
+     [
+      114.154464,
+      22.283162
+     ],
+     [
+      114.154397,
+      22.283103
+     ],
+     [
+      114.153941,
+      22.282651
+     ],
+     [
+      114.153932,
+      22.282485
+     ],
+     [
+      114.153475,
+      22.282162
+     ],
+     [
+      114.153877,
+      22.282087
+     ],
+     [
+      114.153344,
+      22.282031
+     ],
+     [
+      114.153211,
+      22.281872
+     ],
+     [
+      114.153093,
+      22.281754
+     ],
+     [
+      114.152908,
+      22.281561
+     ],
+     [
+      114.152699,
+      22.281346
+     ],
+     [
+      114.152644,
+      22.281296
+     ],
+     [
+      114.152494,
+      22.281181
+     ],
+     [
+      114.152369,
+      22.281014
+     ],
+     [
+      114.152083,
+      22.280769
+     ],
+     [
+      114.151881,
+      22.280581
+     ],
+     [
+      114.151713,
+      22.280425
+     ],
+     [
+      114.151516,
+      22.280241
+     ],
+     [
+      114.151407,
+      22.280156
+     ],
+     [
+      114.150955,
+      22.280094
+     ],
+     [
+      114.151102,
+      22.280075
+     ],
+     [
+      114.150877,
+      22.279964
+     ],
+     [
+      114.150778,
+      22.279804
+     ],
+     [
+      114.150915,
+      22.27943
+     ],
+     [
+      114.150801,
+      22.279228
+     ],
+     [
+      114.150678,
+      22.278987
+     ]
+    ]
+   }
+  ],
+  "pins": [
+   {
+    "at": [
+     114.154972,
+     22.28384
+    ],
+    "col": "teal",
+    "from": 21.58
+   },
+   {
+    "at": [
+     114.150678,
+     22.278987
+    ],
+    "col": "gold",
+    "from": 21.58
+   }
+  ],
+  "labels": []
+ },
+ "scenes": [
+  {
+   "from": 0,
+   "kind": "plate"
+  },
+  {
+   "from": 21.58,
+   "kind": "summary",
+   "cam": [
+    114.1528,
+    22.278,
+    1.1
+   ],
+   "title_en": "Mid-Levels Escalator",
+   "title_zh": "中環至半山自動扶梯",
+   "rows": [
+    {
+     "en": "Downhill",
+     "zh": "落山",
+     "value": "6-10 am"
+    },
+    {
+     "en": "Uphill, from about",
+     "zh": "上山 約",
+     "value": "10:20-24:00"
+    },
+    {
+     "en": "800 m · 135 m up",
+     "zh": "全程免費",
+     "value": "Free"
+    }
+   ],
+   "foot": "Checked 29 Nov 2026 · HKTB · Wikipedia · route: OSM"
+  }
+ ]
+}
