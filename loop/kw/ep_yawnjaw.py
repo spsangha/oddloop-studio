@@ -105,7 +105,9 @@ def build_screen(c):
     def img(nm):
         n = N.new('ShaderNodeTexImage'); n.image = bpy.data.images.load(os.path.join(tex, nm + '.png'), check_existing=True)
         n.interpolation = 'Cubic'; Lk(uv.outputs['UV'], n.inputs['Vector']); return n
-    iA, iB = img('out'), img('in'); mb = N.new('ShaderNodeValue')
+    import kwreal
+    sfx = '_bp3d' if kwreal.on('bp3d') else ''          # KW_REAL: BodyParts3D mandible + teeth X-ray (kwjawcard_bp3d.py)
+    iA, iB = img('out' + sfx), img('in' + sfx); mb = N.new('ShaderNodeValue')
     x = N.new('ShaderNodeMix'); x.data_type = 'RGBA'; Lk(mb.outputs[0], x.inputs['Factor']); Lk(iA.outputs['Color'], x.inputs['A']); Lk(iB.outputs['Color'], x.inputs['B'])
     Lk(x.outputs['Result'], em.inputs['Color']); em.inputs['Strength'].default_value = float(os.environ.get('KW_SCRE', 1.4)); Lk(em.outputs[0], out.inputs[0])
     R['scr'] = mb; R['scre'] = em
