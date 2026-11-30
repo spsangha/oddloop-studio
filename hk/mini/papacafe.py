@@ -39,7 +39,7 @@ SHOTS = [  # (start frame, spec)
     (350, tl(up(ETRAY, 0.01), up(ETRAY, 0.01), -84, -78, 44, 42, 0.95, 0.85, 50, 50)),       # missed it? empty tray
     (372, tl(up(MAPC, -0.1), up(MAPC, -0.1), -90, -90, 62, 65, 3.4, 3.1, 32, 32)),           # map table overview
     (410, tl(add(MAPT['ssp'], (0.1, 0.02, 0.1)), add(MAPT['ssp'], (0.1, 0.02, 0.1)), -98, -90, 32, 35, 1.7, 1.5, 40, 40)),
-    (450, tl(add(MAPT['kt'], (0.1, 0.02, 0.1)), add(MAPT['kt'], (0.1, 0.02, 0.1)), -84, -92, 32, 35, 1.7, 1.5, 40, 40)),
+    (450, tl(add(MAPT['kt'], (0.1, 0.02, 0.1)), add(MAPT['kt'], (0.1, 0.02, 0.1)), -84, -92, 48, 50, 1.7, 1.5, 40, 40)),
     (484, tl(add(MAPT['np'], (0.1, 0.02, 0.1)), add(MAPT['np'], (0.1, 0.02, 0.1)), -98, -90, 32, 35, 1.7, 1.5, 40, 40)),
     (525, tl(up(MAPC, -0.1), up(MAPC, -0.1), -92, -88, 66, 68, 3.2, 3.6, 32, 32)),           # end card plate
 ]
@@ -262,9 +262,9 @@ for i in range(3):
         tarts.append(c_); shells.append(s_)
         if i == 1 and j == 0: hero_custard = c_
 M_TRUF = mat('truffle', (0.07, 0.045, 0.03), 0.45)
-tn = M_TRUF.node_tree; tb = tn.nodes['Principled BSDF']; tz = tn.nodes.new('ShaderNodeTexWave'); tz.inputs['Scale'].default_value = 260; tz.inputs['Distortion'].default_value = 14
-tr_ = tn.nodes.new('ShaderNodeValToRGB'); tr_.color_ramp.elements[0].color = (0.05, 0.03, 0.02, 1); tr_.color_ramp.elements[1].color = (0.42, 0.33, 0.26, 1)
-tr_.color_ramp.elements[0].position = 0.45; tn.links.new(tz.outputs['Fac'], tr_.inputs['Fac']); tn.links.new(tr_.outputs['Color'], tb.inputs['Base Color'])
+tn = M_TRUF.node_tree; tb = tn.nodes['Principled BSDF']; tz = tn.nodes.new('ShaderNodeTexWave'); tz.inputs['Scale'].default_value = 5; tz.inputs['Distortion'].default_value = 9; tz.wave_type = 'RINGS'
+tr_ = tn.nodes.new('ShaderNodeValToRGB'); tr_.color_ramp.elements[0].color = (0.025, 0.015, 0.01, 1); tr_.color_ramp.elements[1].color = (0.36, 0.28, 0.21, 1)
+tr_.color_ramp.elements[0].position = 0.55; tr_.color_ramp.elements[1].position = 0.75; tn.links.new(tz.outputs['Fac'], tr_.inputs['Fac']); tn.links.new(tr_.outputs['Color'], tb.inputs['Base Color'])
 M_PIST = mat('pistachio', (0.32, 0.55, 0.12), 0.5)
 tops = []
 def topping(c, r_scale=1.0, n_truf=4):
