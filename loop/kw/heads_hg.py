@@ -273,6 +273,27 @@ def _true_res(objs):
     print('humgen true-res maps:', done)
 
 
+DRAPE = os.environ.get('KW_HG_DRAPE', '') if os.environ.get('KW_DRAPE', '1') != '0' else ''   # cast v1.3+: baked tee drape
+
+
+def _drape(objs, slot):
+    """Cast v1.3: the one-off cloth drape bake (kw-assets tools/tee_drape.py) as shape key kw_drape on the HG tee:
+    folds from the yoke, cloth settled on the body.  Added before the kit's own fit keys, so they act on top of it."""
+    f = os.path.join(DRAPE, slot + '_tee.npy') if DRAPE else ''
+    if not f or not os.path.isfile(f): return
+    import numpy as np
+    tee = next((o for o in objs if o.type == 'MESH' and 'TSHIRT' in o.name.upper()), None)
+    d = np.load(f)
+    if tee is None or len(d) != len(tee.data.vertices):
+        print('humgen drape: skipped', slot, tee and len(tee.data.vertices), len(d)); return
+    if not tee.data.shape_keys: tee.shape_key_add(name='Basis')
+    k = tee.shape_key_add(name='kw_drape', from_mix=False)
+    base = tee.data.shape_keys.key_blocks[0]
+    co = np.empty(3 * len(d), dtype=np.float32); base.data.foreach_get('co', co)
+    k.data.foreach_set('co', co + d.reshape(-1)); k.value = 1.0
+    print(f'humgen drape {slot}: {tee.name} kw_drape on, mean {1000 * float(np.linalg.norm(d, axis=1).mean()):.1f} mm')
+
+
 def graft(kr, ra, role):
     """Called before kwrun._calibrate. kr: kwrun Runtime (reset/rig_at/bw/wmat), ra: runtime actor. Returns Graft or None."""
     slot = slot_for(role)
@@ -283,7 +304,7 @@ def graft(kr, ra, role):
         dst.objects = list(src.objects)
     objs = [o for o in dst.objects if o is not None]
     for o in objs: coll.objects.link(o)
-    _true_res(objs)
+    _true_res(objs); _drape(objs, slot)
     if role.get('barefoot'):     # ep26: no HG shoes, feet unmasked
         print('humgen barefoot: objs', [o.name for o in objs], 'masks', [(m.name, m.vertex_group) for o in objs if o.type == 'MESH' and o.name.startswith('HG_Body') for m in o.modifiers if m.type == 'MASK'])
         for o in [o for o in objs if o.type == 'MESH' and any(k in o.name.upper() for k in ('SHOE', 'SNEAKER', 'BOOT', 'SOCK'))]:
@@ -307,6 +328,15 @@ def graft(kr, ra, role):
     Sim = _sim(s, R, t) @ rig.matrix_world
     res = [(V(_pt(a, rig, kr, p, Sim)) - V(d)).length for (a, b), d in zip(pairs, dstp)]
     print(f'humgen {p.name}: slot {slot} global scale {s:.3f} joint residual cm', [round(100 * r, 1) for r in res])
+    try:   # report only (cast height check)
+        _sk = body.data.shape_keys.key_blocks if body.data.shape_keys else None
+        _co = [V(v.co) for v in body.data.vertices]
+        if _sk:
+            for kb in _sk[1:]:
+                if kb.value and not kb.mute: _co = [c + kb.value * (kb.data[i].co - kb.relative_key.data[i].co) for i, c in enumerate(_co)]
+        _Mb = Sim @ rig.matrix_world.inverted() @ body.matrix_world; _zz = [(_Mb @ c).z for c in _co]
+        print(f'humgen {p.name}: stature in the kit {100 * (max(_zz) - min(_zz)):.1f} cm (rest mesh, x global scale)')
+    except Exception as e: print('humgen stature report failed', e)
     G.rest_world = {b.name: (Sim @ b.head_local, Sim @ b.tail_local, Sim @ b.matrix_local) for b in rig.data.bones}
     # --- 2. unparent the mapped bones (each follows its own MakeHuman twin)
     bpy.context.view_layer.objects.active = rig

@@ -82,6 +82,7 @@ jobs:
           test -d "$RUNNER_TEMP/kw-assets/humgen/cast"; echo "cast files: $(ls "$RUNNER_TEMP/kw-assets/humgen/cast" | wc -l)"
           echo "KW_HEADS=humgen" >> "$GITHUB_ENV"; echo "KW_HG_LIB=$RUNNER_TEMP/kw-assets/humgen/cast" >> "$GITHUB_ENV"
           if [ -d "$RUNNER_TEMP/kw-assets/humgen/tex" ]; then echo "KW_HG_TEX=$RUNNER_TEMP/kw-assets/humgen/tex" >> "$GITHUB_ENV"; fi
+          if [ -d "$RUNNER_TEMP/kw-assets/humgen/drape" ]; then echo "KW_HG_DRAPE=$RUNNER_TEMP/kw-assets/humgen/drape" >> "$GITHUB_ENV"; fi
           echo "cast tag $CAST, true-res maps: $(ls "$RUNNER_TEMP/kw-assets/humgen/tex" 2>/dev/null | wc -l)"
       - name: Render shard
         env: {PCT: '${{ github.event.inputs.pct }}', SAMPLES: '${{ github.event.inputs.samples }}', KW_REAL: '${{ github.event.inputs.real }}', ZK_TEX: '${{ github.workspace }}/assets/tex'}
