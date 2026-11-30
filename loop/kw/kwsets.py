@@ -8,6 +8,7 @@ import kwlook as Q
 HERE = os.path.dirname(os.path.abspath(__file__))
 A = os.environ.get('KW_ASSETS', os.path.normpath(os.path.join(HERE, '..', '..', 'assets', 'real')))
 class Set: pass
+BENCH_SEAT = 0.45          # street bench seat top (m): a real park bench is 0.43-0.46
 
 def _tex(K, name, folder, scale, tint=None, nor=1.0, fallback=(0.6, 0.6, 0.6)):
     try:
@@ -31,6 +32,30 @@ def gltf_fit(c, model, loc, rz=0.0, dim=None):
     T = Matrix.Translation(V(loc)) @ Matrix.Rotation(math.radians(rz), 4, 'Z') @ Matrix.Scale(s, 4) @ Matrix.Translation(-ctr)
     for o in roots: o.matrix_world = T @ o.matrix_world
     return objs
+
+def seat_surface(objs, xy=None, r=0.6, zr=(0.25, 0.95)):
+    """measured seat of imported meshes: the 1 cm height bin with the most upward-facing area (seat, not arms / shelf / back).
+    -> dict(top, xmin, xmax, ymin, ymax) in world metres, or None"""
+    import numpy as np
+    acc = {}; pts = {}
+    dg = bpy.context.evaluated_depsgraph_get()
+    for o in objs:
+        if o.type != 'MESH': continue
+        oe = o.evaluated_get(dg); me = oe.to_mesh(); M = o.matrix_world; N3 = M.to_3x3().inverted().transposed()
+        for pl in me.polygons:
+            n = (N3 @ pl.normal).normalized()
+            if n.z < 0.85: continue
+            c = M @ pl.center
+            if not (zr[0] < c.z < zr[1]): continue
+            if xy is not None and math.hypot(c.x - xy[0], c.y - xy[1]) > r: continue
+            a = pl.area * abs(M.determinant()) ** (2 / 3); b = int(round(c.z / 0.01))
+            acc[b] = acc.get(b, 0.0) + a; pts.setdefault(b, []).extend([M @ me.vertices[v].co for v in pl.vertices])
+        oe.to_mesh_clear()
+    if not acc: return None
+    b = max(acc, key=acc.get); P = [q for k in (b - 1, b, b + 1) for q in pts.get(k, [])]
+    zs = sorted(q.z for q in P)
+    return dict(top=zs[int(0.9 * (len(zs) - 1))], xmin=min(q.x for q in P), xmax=max(q.x for q in P), ymin=min(q.y for q in P), ymax=max(q.y for q in P))
+
 
 def _area(c, name, loc, e, size, col, tgt, sy=None):
     Ld = bpy.data.lights.new(name, 'AREA'); Ld.energy = e; Ld.size = size; Ld.color = col
@@ -108,7 +133,9 @@ def room(S, ref, K):
     # desk in front of the person, chair under them
     desk_y = -0.55
     gltf_fit(c, 'WoodenTable_01', (0.0, desk_y, 0.0), 0, ('z', seat + 0.27))
-    gltf_fit(c, 'dining_chair_02', (0.0, 0.08, 0.0), 0, ('z', seat + 0.43))
+    ch = gltf_fit(c, 'dining_chair_02', (0.0, 0.08, 0.0), 0, ('z', seat + 0.43)); bpy.context.view_layer.update()
+    sf = seat_surface(ch, (0.0, 0.08), 0.5)
+    if sf: s.seat_top = sf['top']; print('Saved-set room chair seat', round(sf['top'], 3), flush=True)
     top = seat + 0.27
     # laptop + mug + papers + tissue box on the desk (simple bevelled shapes)
     dark = L.mat('kw_r_laptop', (0.08, 0.085, 0.09), 0.3, 0.6); scr = (K._screen('kw_r_screen', 'map') if K and hasattr(K, '_screen') else L.emis('kw_r_screen', (0.2, 0.5, 1.0), 1.5)[0])
@@ -190,8 +217,21 @@ def street(S, ref, K):
     L.box('s_grass', (60, 12, 0.05), (0, 7.4, -0.03), grass, c, 0)
     line = L.mat('kw_s_line', (0.95, 0.85, 0.2), 0.5)
     for k in range(-8, 9): L.box(f's_line{k}', (1.6, 0.12, 0.005), (k * 3.2, -5.6, -0.118), line, c, 0)
-    gltf_fit(c, 'painted_wooden_bench', (0.0, by + 0.12, 0.0), 180, ('z', None) if False else None)
-    bpy.context.view_layer.update()
+    # street bench: the unscaled Poly Haven model has its seat top at 0.651 m (people sat in front of it at KW.SEAT_H 0.46).
+    # Scale it uniformly about its footprint so the measured seat top is BENCH_SEAT (ground contact kept), then place it so
+    # the seat's front edge is 13 cm in front of the sitter's hip; the kit seat height then reads this measured top (kwrun).
+    bo = gltf_fit(c, 'painted_wooden_bench', (0.0, by + 0.12, 0.0), 180, None); bpy.context.view_layer.update()
+    sf = seat_surface(bo, (0.0, by + 0.12), 0.8)
+    if sf:
+        k = BENCH_SEAT / sf['top']; roots = [o for o in bo if o.parent is None or o.parent not in bo]
+        piv = V((0.0, by + 0.12, 0.0)); T = Matrix.Translation(piv) @ Matrix.Scale(k, 4) @ Matrix.Translation(-piv)
+        for o in roots: o.matrix_world = T @ o.matrix_world
+        bpy.context.view_layer.update(); sf = seat_surface(bo, (0.0, by + 0.12), 0.8)
+        dy = (by - 0.13) - sf['ymin']              # person faces -y: the seat's front edge is its min y
+        for o in roots: o.matrix_world = Matrix.Translation(V((0.0, dy, 0.0))) @ o.matrix_world
+        bpy.context.view_layer.update(); sf = seat_surface(bo, (0.0, by + 0.12 + dy), 0.8)
+        s.seat_top = sf['top']; s.seat_box = sf
+        print('Saved-set street bench scale', round(k, 4), 'seat', {kk: round(v, 3) for kk, v in sf.items()}, flush=True)
     gltf_fit(c, 'street_lamp_01', (-1.6, 1.25, 0), 0, ('z', 4.2))
     gltf_fit(c, 'metal_trash_can', (1.05, 1.2, 0), 0, ('z', 0.9))
     gltf_fit(c, 'fire_hydrant', (2.4, -1.15, 0), 20, ('z', 0.75))
@@ -212,6 +252,7 @@ def studio(S, ref, K):
     P = ref.bone_world('spine05'); seat = P.z - 0.075; x, y = ref.rig.location.x, ref.rig.location.y
     m = L.mat('kw_st_stool', (0.9, 0.25, 0.1), 0.3, coat=0.6); st = L.mat('kw_st_steel', (0.8, 0.8, 0.82), 0.25, 1.0)
     L.cyl('st_seat', 0.2, 0.05, (x, y + 0.05, seat - 0.025), m, c, verts=40)
+    s.seat_top = seat
     L.cyl('st_post', 0.025, seat - 0.05, (x, y + 0.05, (seat - 0.05) / 2), st, c)
     L.cyl('st_foot', 0.22, 0.02, (x, y + 0.05, 0.01), st, c)
     s.lights = []

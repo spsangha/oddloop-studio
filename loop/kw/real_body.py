@@ -29,6 +29,11 @@ log = lambda *a: print('Saved-rb ' + ' '.join(str(x) for x in a), flush=True)
 RATIO = {'m': dict(stature=1.755, foot=10.67 / 69.09, hand=7.60 / 69.09), 'f': dict(stature=1.626, foot=9.59 / 64.02, hand=7.09 / 64.02)}
 TOL, KMAX = 0.03, 1.15                      # scale only if more than 3 % short, never more than +15 %
 RELAX_REST = {2: (8, 14, 6), 3: (10, 16, 6), 4: (12, 18, 8), 5: (14, 20, 8)}      # flatter fingers for a hand resting on the thigh
+# relaxed neutral stand (owner round 3): loose natural curl - MCP 15-20, PIP 30-35, DIP ~15; thumb alongside, not tucked
+STAND_FINGERS = {2: (15, 30, 13), 3: (17, 32, 15), 4: (19, 34, 15), 5: (20, 35, 16)}
+STAND_THUMB = ((10, 0, 6), (8, 0, 0), (8, 0, 0))
+# relaxed neutral stand targets (deg): replace the real-mean head 13 / elbow 27 / lumbar -18 that read slouched and tense
+TUNE = dict(lumbar=-10.0, head_fwd=6.0, elbow=13.5, clav_back=4.0, thoracic=(-8.0, 14.0), gap_max=0.009)
 SURF = 0.003                               # skin stand-off from cloth (m): fingertips / palm never below the jeans surface
 SW = lambda k, d='1': os.environ.get(k, d) != '0'
 
@@ -191,14 +196,14 @@ def apply_scale(p):
 def relax_fingers(p, busy=(), rest=False):
     """relaxed resting cascade (RELAX) or flatter fingers for a hand lying on the thigh (rest=True); 'busy' sides skipped"""
     if not SW('KW_RB_FINGERS'): return
-    R = RELAX_REST if rest else RELAX
+    R = RELAX_REST if rest else STAND_FINGERS; TH = THUMB if rest else STAND_THUMB
     for side in 'LR':
         if side in busy or not has(p, f'finger3-1.{side}'): continue
         sg = -1 if side == 'L' else 1
         for f, ang in R.items():
             for j in (1, 2, 3): p.rot(f'finger{f}-{j}.{side}', (ang[j - 1], 0, 0))
         for j in (1, 2, 3):
-            a_ = THUMB[j - 1]; k = 0.6 if rest else 1.0; p.rot(f'finger1-{j}.{side}', (a_[0] * k, a_[1] * sg, a_[2] * sg))
+            a_ = TH[j - 1]; k = 0.6 if rest else 1.0; p.rot(f'finger1-{j}.{side}', (a_[0] * k, a_[1] * sg, a_[2] * sg))
     upd()
 
 
@@ -269,9 +274,27 @@ def stand_real(p, G, ra=None, knee=11.0, rep=None, busy=()):
     foot_rot = {s: (PS.A(p) @ p.pb(f'foot.{s}').matrix).to_3x3().normalized() for s in 'LR'}
     ank = {s: hw(p, f'foot.{s}') for s in 'LR'}
     head_rot = (PS.A(p) @ p.pb('head').matrix).to_3x3().normalized()
-    PS.spine(p, D, f, l); PS.shoulder_tilt(p, f, l, m['shoulder_tilt_lat_deg']); PS.spine(p, D, f, l, only=('neckhead',))
-    PS.set_world_rot(p, 'head', head_rot)
+    sag = lambda a: [math.sin(math.radians(a)), 0.0, math.cos(math.radians(a))]
+    D = dict(D); D['lumbar'] = sag(TUNE['lumbar']); D['neckhead'] = sag(TUNE['head_fwd'])
+    PS.spine(p, D, f, l, only=('lumbar',))
     PS.clavicles(p, D, f, l, rep)
+    for s in 'LR':
+        if s not in busy: clav_back(p, s, f, TUNE['clav_back'])        # shoulders back a little (round 2 read rolled forward)
+    # thoracic solved so the shoulder joints sit over the hip joints (ear over shoulder over hip), lumbar fixed
+    hip = lambda: (hw(p, 'upperleg01.L') + hw(p, 'upperleg01.R')) / 2; sho = lambda: (hw(p, 'upperarm01.L') + hw(p, 'upperarm01.R')) / 2
+    def off(a): D['thoracic'] = sag(a); PS.spine(p, D, f, l, only=('thoracic',)); return (sho() - hip()).dot(f)
+    lo, hi = TUNE['thoracic']; flo, fhi = off(lo), off(hi)
+    if flo * fhi < 0:
+        for _ in range(9):
+            mid = (lo + hi) / 2; fm = off(mid)
+            if fm * flo > 0: lo, flo = mid, fm
+            else: hi, fhi = mid, fm
+        off((lo + hi) / 2)
+    else: off(lo if abs(flo) < abs(fhi) else hi)
+    rep['thoracic_deg'] = round(math.degrees(math.atan2(D['thoracic'][0], D['thoracic'][2])), 1)
+    PS.shoulder_tilt(p, f, l, m['shoulder_tilt_lat_deg']); PS.spine(p, D, f, l, only=('neckhead',))
+    PS.set_world_rot(p, 'head', head_rot)
+    rep['shoulder_over_hip_cm'] = round(100 * (sho() - hip()).dot(f), 1); rep['head_over_shoulder_cm'] = round(100 * (hw(p, 'head') - sho()).dot(f), 1)
     # legs: stance width / weight shift from the real means; knee flex solved with the shoe sole on the floor
     hwid = (hw(p, 'upperleg01.L') - hw(p, 'upperleg01.R')).dot(l); st = m['stance_width_over_hipw'] * hwid
     pel = (hw(p, 'upperleg01.L') + hw(p, 'upperleg01.R')) / 2; shift = m['weight_shift_pct'] / 100 * st
@@ -297,7 +320,7 @@ def stand_real(p, G, ra=None, knee=11.0, rep=None, busy=()):
         for s in 'LR': goal[s].z += err             # move the feet, not the rig: re-solve (the old rig lift straightened the knees)
     rep['knee_deg'] = [round(knee_deg(p, s), 1) for s in 'LR']; rep['sole_mm'] = round(1000 * sole_z(C), 1) if C.shoe else None
     if SW('KW_RB_ARMS'):
-        ud = D['upperarm']; phi = math.atan2(ud[0], -ud[2]); el = math.radians(m['elbow_flex_deg'])
+        ud = D['upperarm']; phi = math.atan2(ud[0], -ud[2]); el = math.radians(TUNE['elbow'])
         for s in 'LR':
             if s not in busy: hang_arm(p, C, s, f, l, phi, el, rep)
     relax_fingers(p, busy)
@@ -647,12 +670,19 @@ def post_clear(p, G, rep, busy=()):
     for s in 'LR':
         if s in busy: continue
         S_ = hw(p, f'upperarm01.{s}'); sg = 1 if s == 'L' else -1; g0 = None
-        for ab in range(0, 11):
-            if ab: PS.rot_about(p, f'upperarm01.{s}', Matrix.Rotation(math.radians(sg), 3, f), S_)
+        R_ = lambda d: PS.rot_about(p, f'upperarm01.{s}', Matrix.Rotation(math.radians(sg * d), 3, f), S_)
+        for ab in range(0, 21):                    # out 0.5 deg at a time until the whole hand is >= 2 mm off
+            if ab: R_(0.5)
             g, pn = C.gap(s, 'hand', 'lower', None, SL)
             if g0 is None: g0 = g
             if g is None or (pn == 0 and g >= 0.002): break
-        rep[f'post_{s}'] = dict(before_mm=round(1000 * g0, 1) if g0 is not None else None, after_mm=round(1000 * g, 1) if g is not None else None, out_deg=ab)
+        out = ab * 0.5
+        for _ in range(20):                        # arm gap under 1 cm: back in 0.5 deg while it stays >= 2 mm
+            if g is None or g <= TUNE['gap_max']: break
+            R_(-0.5); g2, pn2 = C.gap(s, 'hand', 'lower', None, SL)
+            if g2 is None or pn2 or g2 < 0.002: R_(0.5); break
+            g = g2; out -= 0.5
+        rep[f'post_{s}'] = dict(before_mm=round(1000 * g0, 1) if g0 is not None else None, after_mm=round(1000 * g, 1) if g is not None else None, out_deg=out)
 
 
 # ---------------------------------------------------------------- kit install

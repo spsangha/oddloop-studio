@@ -253,6 +253,10 @@ class Runtime:
                 import traceback; traceback.print_exc(); print('set build failed', st, repr(e)); c = L.coll('kw_' + st + '_fallback')
                 fl = L.box(st + '_floor', (12, 12, 0.05), (seat0[0], seat0[1], -0.025), L.mat(st + '_floor', (0.4, 0.42, 0.45), 0.6), c, 0)
             self.colls[st] = c; self.set_obj[st] = obj
+            mt = getattr(obj, 'seat_top', None)          # the kit seat height reads the measured top of the seat actually built
+            if mt is not None and st in KW.SEAT_H and 0.3 < mt < 0.75:
+                if abs(mt - KW.SEAT_H[st]) > 0.003: print('Saved-set seat_h', st, KW.SEAT_H[st], '->', round(mt, 4), flush=True)
+                KW.SEAT_H[st] = mt
             if st == 'car' and obj is not None and hasattr(obj, 'config') and getattr(ep, 'car_drive', None):
                 try: obj.config(**ep.car_drive)
                 except Exception as e: import traceback; traceback.print_exc(); print('car_drive failed', repr(e))
