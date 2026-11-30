@@ -80,3 +80,5 @@ Originally fetched by research/fetch_assets.sh (Poly Haven HDRIs / textures / mo
 - models/wooden_cutting_board: https://polyhaven.com/a/wooden_cutting_board
 - models/wooden_ladder: https://polyhaven.com/a/wooden_ladder
 - measuring_tape_01, Poly Haven, CC0 (https://polyhaven.com/a/measuring_tape_01): tape measure case for the KW tape Short (kwprops.tape_case_ph), 29 Nov 2026.
+- tex/brown_mud_02, Poly Haven, CC0 (https://polyhaven.com/a/brown_mud_02): mud under the road in kwprops.road_section (KW flood Short n02), 30 Nov 2026. Free source checked first; no free flooded-road cut-away model found, so the diorama boxes are ours.
+- tex/asphalt_02, Poly Haven, CC0 (https://polyhaven.com/a/asphalt_02): road slabs in kwprops.road_section (KW flood Short n02), 30 Nov 2026.
