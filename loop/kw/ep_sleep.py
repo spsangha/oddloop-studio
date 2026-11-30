@@ -76,8 +76,10 @@ def v_puff(f): return ramp(f, fw(1, 'swollen.'))
 def v_dark(f): return ramp(f, fw(2, 'Dark'), 14)
 def v_pale(f): return ramp(f, fw(2, 'pale,'), 14)
 
-PB = (KW.pose('sit', at='bed_sit', face='fresh', blend=5 * F)
-      .then(8 * F, face='tired1', blend=30 * F)
+# vidIQ gate 30 Nov: frame 0 (and the loop) show the tired result; it cuts to the clock, then the night plays from rested
+PB = (KW.pose('sit', at='bed_sit', face='tired3', head=(7, 0, 0), blend=5 * F)
+      .then(22 * F, face='fresh', head=(0, 0, 0), blend=6 * F)
+      .then(30 * F, face='tired1', blend=22 * F)
       .then((fw(1, 'eyelids') + 4) * F, face='tired2', head=(4, 0, 0), blend=8 * F)
       .then((fw(2, 'droop.') - 3) * F, face='tired3', head=(7, 0, 0), blend=8 * F)
       .then((fl(3) - 2) * F, face='heavy', head=(10, 0, 1), blend=14 * F)          # 17 h: lids sink, eyes glaze
@@ -88,7 +90,8 @@ PB = (KW.pose('sit', at='bed_sit', face='fresh', blend=5 * F)
       .then((fl(5) - 4) * F, face='tired3', act=KW.act.yawn(at=(fl(5) - 1) * F), blend=4 * F)   # 28 h test: a jaw-cracking yawn
       .then((fl(6) - 4) * F, face='sadder', head=(9, 0, -2), blend=10 * F)          # faces rated sadder: corners sink further
       .then((fw(6, 'rated') - 3) * F, face='tired3', head=(7, 0, 0), blend=10 * F)
-      .then((FN - 14) * F, face='fresh', head=(0, 0, 0), blend=5 * F))
+      .then((FN - 14) * F, face='fresh', head=(0, 0, 0), blend=5 * F)
+      .then((FN - 9) * F, face='tired3', head=(7, 0, 0), blend=0.01))
 ep.blinks = {'Ben': [fl(1) + 14, fl(2) - 2, fl(3) + 30, FSN + 1, fl(5) + 40, fl(6) + 10]}
 
 # ------------------------------------------------------------------ screen (same mount as ep14-16), 4 cards
@@ -212,7 +215,7 @@ def frame_hook(rt, t):
     f = t * FPS; hb = rt.actors[ben].p.hg
     fv = float(FORCE) if FORCE is not None else None
     red, puff, dark, pale = [(fv if fv is not None else fn(f)) for fn in (v_red, v_puff, v_dark, v_pale)]
-    if f >= FN - 9 and fv is None: red = puff = dark = pale = 0.0
+    if (f >= FN - 9 or f < 22) and fv is None: red = puff = dark = pale = 1.0
     set_key(hb, 'kw17_puff', puff)
     vd, vr, vp = R['ov']
     for n_ in vd: n_.outputs[0].default_value = OV * dark
