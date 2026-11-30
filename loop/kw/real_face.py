@@ -374,6 +374,37 @@ def _gaze(G, st):
 
 
 # ---------------- install (monkey-patch the kit's HG face + head rotation; nothing else changes) ----------------
+CORNEA = dict(spec=0.5, facing=(0.18, 0.55), cut=0.9)    # 30 Nov lead: the blue wall in the cornea turned Maya's brown irises blue
+
+
+def cornea_fix(G):
+    """Cut the cornea's environment reflection, keep the lamp catch light: the cornea specular level x CORNEA['spec'], and
+    toward grazing (Layer Weight 'Facing' mapped over CORNEA['facing']) the cornea mixes into a Transparent BSDF (up to
+    CORNEA['cut']), so the wall / sky mirrored at the cornea edge goes, while the near-normal highlight over the iris (where
+    the catch light sits) stays.  Every cast member; in memory only.  KW_RF_EYE=0 turns it off."""
+    if os.environ.get('KW_RF_EYE', '1') == '0': return
+    eye = next((o for o in G.meshes if o.name.startswith('HG_Eyes')), None)
+    if eye is None: return
+    done = []
+    for m in eye.data.materials:
+        if m is None or not m.name.startswith('.HG_Eyes_Outer') or not m.use_nodes or m.get('kw_rf_cornea'): continue
+        nt = m.node_tree; N, Lk = nt.nodes, nt.links.new
+        for b in (n for n in N if n.type == 'BSDF_PRINCIPLED'):
+            k = 'Specular IOR Level' if 'Specular IOR Level' in b.inputs else ('Specular' if 'Specular' in b.inputs else None)
+            if k and not b.inputs[k].is_linked: b.inputs[k].default_value *= CORNEA['spec']
+        out = next((n for n in N if n.type == 'OUTPUT_MATERIAL' and n.is_active_output), None) or next((n for n in N if n.type == 'OUTPUT_MATERIAL'), None)
+        if out is None or not out.inputs['Surface'].is_linked: continue
+        src = out.inputs['Surface'].links[0].from_socket
+        lw = N.new('ShaderNodeLayerWeight'); lw.inputs['Blend'].default_value = 0.5
+        mr = N.new('ShaderNodeMapRange'); mr.inputs['From Min'].default_value, mr.inputs['From Max'].default_value = CORNEA['facing']
+        mr.inputs['To Max'].default_value = CORNEA['cut']
+        tr = N.new('ShaderNodeBsdfTransparent'); mx = N.new('ShaderNodeMixShader')
+        Lk(lw.outputs['Facing'], mr.inputs['Value']); Lk(mr.outputs['Result'], mx.inputs['Fac'])
+        Lk(src, mx.inputs[1]); Lk(tr.outputs['BSDF'], mx.inputs[2]); Lk(mx.outputs['Shader'], out.inputs['Surface'])
+        m['kw_rf_cornea'] = 1; done.append(m.name)
+    print('Saved KWRF cornea', G.p.name, done, flush=True)
+
+
 def install(ep=None):
     if not on(): return False
     import heads_hg as H, person as P
@@ -385,6 +416,10 @@ def install(ep=None):
     def face(self, exprs):
         st = _state.setdefault(self.p.name, {})
         if 'skin' not in st: st['skin'] = apply_skin(self)          # first call: kit keys still at the cast rest
+        if 'cornea' not in st:
+            st['cornea'] = True
+            try: cornea_fix(self)
+            except Exception as e: print('Saved KWRF cornea skipped', repr(e), flush=True)
         face0(self, exprs)
         mode = _mode(self.p.name)
         set_skin(st['skin'], mode)
