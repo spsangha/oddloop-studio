@@ -32,7 +32,7 @@ fl = lambda i: int(round(ep.line(i) * FPS))
 fle = lambda i: int(round((ep.line(i) + ep.vo_dur[i]) * FPS))
 f_last = fle(7); FN = max(f_last + 30, 680); NF = FN + 1; ep.duration = round(NF / FPS, 4)
 CTA0 = FN - 40
-CUTS = [(0, 'MED0'), (26, 'SCR'), (55, 'CLOSE'), (fl(1) - 4, 'FRONT1'), (fl(2) - 4, 'SIDE2'), (fl(3) - 4, 'SCR2'), (fw(3, 'match') - 3, 'FRONT3'),
+CUTS = [(0, 'MED0'), (23, 'SCR'), (55, 'CLOSE'), (fl(1) - 4, 'FRONT1'), (fl(2) - 4, 'SIDE2'), (fl(3) - 4, 'SCR2'), (fw(3, 'match') - 3, 'FRONT3'),
         (fl(4) - 4, 'GLOW'), (fl(5) - 4, 'SCR3'), (fl(6) - 4, 'MOSA'), (fl(7) - 4, 'FACE7'), (FN - 9, 'MED0')]
 def shot_of(f):
     cur = CUTS[0]
@@ -54,8 +54,9 @@ def v_cheek(f): return on_at(f, fw(4, 'cheek,'))
 def v_skin(f): return on_at(f, fw(4, 'skin'))
 def v_blood(f): return on_at(f, fw(4, 'blood'))
 def v_preg(f): return 0.0 if LOOP(f) else keys(f, [(B0, 0.0), (B1 - 8, 1.0), (B1 + 2, 1.0), (B1 + 12, 0.0)])
-def v_mos(f): return 0.0 if LOOP(f) else keys(f, [(fw(6, 'chimera,') - 2, 0.0), (fw(6, 'chimera,') + 14, 1.0), (fw(7, 'dismissed'), 1.0), (CTA0 - 6, 0.0)])   # gone before the CTA
+def v_mos(f): return 1.0 if (f < 23 or LOOP(f)) else keys(f, [(fw(6, 'chimera,') - 2, 0.0), (fw(6, 'chimera,') + 14, 1.0), (fw(7, 'dismissed'), 1.0), (CTA0 - 6, 0.0)])   # gone before the CTA
 
+# vidIQ gate 30 Nov: frame 0 and the loop show her two-DNA mosaic; it cuts to the screen at 23
 # pose timeline (local time = global, one kit shot at 0): belly grows into line 3, flat at "birth"; faces ease over 6 frames
 B0 = fl(2) - 4; B1 = fw(2, 'birth')
 P = (KW.pose('sit', at='bed_sit', face={'worry': 0.45}, blend=5 * F)
