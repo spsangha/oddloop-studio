@@ -23,7 +23,7 @@ YL = dict(color='yellow')
 def lab(t, at, dur=1.2, y=0.80, **k): return KW.fx.label(t, at=at, pos=(0.5, y), dur=dur, **(k or YL))
 I = KW.fx.item
 # ---- geometry: bench top TZ; the tape case sits on the bench, the blade (13 mm up) runs out along +X to the hook at E ----
-TZ = 0.9; TR = 0.0015; E0 = 0.22; X0 = 0.0435
+TZ = 0.9; TR = 0.002; E0 = 0.22; X0 = 0.0435
 TX = 62.88; E = TX + X0 + E0                          # hook lip inner face (rest) = board end
 HZ = TZ + 0.0128                                      # blade height
 def bench(): return I('bench', (63.0, 0.0, 0.0), style='table', top=(1.2, 0.7), h=TZ, soft=True, wood=(0.27, 0.155, 0.075))

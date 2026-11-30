@@ -1157,7 +1157,7 @@ def tape(c, K=None, ext=0.25, blade_z=0.006, color=(0.95, 0.66, 0.02), ticks=40,
     tab = _box('kwp_tape_tab', (0.018, BW * 0.92, 0.0006), (-0.009, 0, 0.0016), hk, None, 0.0002); tab.parent = hook
     lip = _box('kwp_tape_lip', (travel, BW * 0.98, 0.016), (travel / 2, 0, -0.005), hk, None, 0.0003); lip.parent = hook
     for k, yy in enumerate((-0.006, 0.006)):
-        sl = _box(f'kwp_tape_slot{k}', (0.0045, 0.0026, 0.0007), (-0.012, yy, 0.0017), blk, None, 0.0012); sl.parent = hook
+        sl = _box(f'kwp_tape_slot{k}', (travel + 0.0026, 0.0026, 0.0007), (-0.012 - travel / 2, yy, 0.0017), blk, None, 0.0012); sl.parent = hook   # rivet rides end to end
     for o in (tab, lip) + tuple(o for o in c.objects if o.name.startswith('kwp_tape_slot')): pr.objs.append(o)
     rivets = []
     for k, yy in enumerate((-0.006, 0.006)):
