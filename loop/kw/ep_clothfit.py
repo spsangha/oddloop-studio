@@ -34,6 +34,7 @@ def depth(b):
 def build(char, outfit, pose):
     sc = bpy.context.scene
     for o in list(bpy.data.objects): bpy.data.objects.remove(o)
+    WH.WORN.clear()
     slot = SLOT[char]
     with bpy.data.libraries.load(os.path.join(LIB, slot + '.blend'), link=False) as (s, d): d.objects = list(s.objects)
     objs = [o for o in d.objects if o]

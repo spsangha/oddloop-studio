@@ -228,26 +228,27 @@ PULL = int(_os.environ.get('KW_SNUG_PULL', '6'))   # max visible pokes per pose 
 HEM_KEEP = float(_os.environ.get('KW_SNUG_HEMKEEP', '0.02'))
 
 
-def hide_occluded(body, garments, frames, already=None, cand_dist=0.03, ndir=24, cone=1.2, reach=0.6, hem=None, self_occ=True):
+def hide_occluded(body, garments, frames, already=None, cand_dist=0.03, ndir=24, cone=1.2, reach=0.6, hem=None, self_occ=True, cand=None):
     """skin that every outward ray (a cone of ndir directions, half-angle `cone` rad) meets a garment - or, with self_occ,
     another part of the body more than 1 cm away (an arm over the armpit) - in EVERY listed frame is hidden from every
     camera side -> hidden too. Candidates: visible skin within cand_dist of a garment at rest. Skin within `hem` of an
     open garment edge must pass a near-hemisphere test (cone 1.5 rad, 3x the rays): grazing views under a hem."""
     sc = bpy.context.scene; f0 = sc.frame_current; n = len(body.data.vertices)
-    hem = HEM_KEEP if hem is None else hem
+    hem = HEM_KEEP if hem is None else hem; frames = list(frames) or [f0]
     ok = np.zeros(n, bool); near = np.zeros(n, bool); first = True
     rng = np.random.default_rng(7)
     def dirs(k):
         D = rng.normal(size=(k, 3)); return D / np.linalg.norm(D, axis=1, keepdims=True)
     D1 = dirs(ndir); D2 = dirs(ndir * 3)
     for f in frames:
-        sc.frame_set(f); bco, bP = evaluated(body); bn = vnormals(bco, bP)
+        if f != sc.frame_current: sc.frame_set(f)
+        bco, bP = evaluated(body); bn = vnormals(bco, bP)
         co = []; P = []
         for g in garments:
             c, p = evaluated(g); o = sum(len(x) for x in co); co.append(c); P += [tuple(i + o for i in pl) for pl in p]
         gt = bvh(np.concatenate(co), P); bt = bvh(bco, bP) if self_occ else None
         if first:
-            cand = [i for i in range(n) if (already is None or not already[i]) and gt.find_nearest(V(bco[i]), cand_dist)[0] is not None]
+            if cand is None: cand = [i for i in range(n) if (already is None or not already[i]) and gt.find_nearest(V(bco[i]), cand_dist)[0] is not None]
             ok[cand] = True; first = False
             if hem > 0:
                 bd = []
@@ -273,7 +274,7 @@ def hide_occluded(body, garments, frames, already=None, cand_dist=0.03, ndir=24,
                     q = V(bco[i] + nv * 0.003 + d * 0.01); h = bt.ray_cast(q, V(d), reach)
                     if h[0] is not None: continue
                 ok[i] = False; break
-    sc.frame_set(f0)
+    if sc.frame_current != f0: sc.frame_set(f0)
     return ok
 
 

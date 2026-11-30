@@ -24,6 +24,7 @@ ON = os.environ.get('KW_SNUG') == '1'
 LIB = os.environ.get('KW_HG_LIB', '/tmp/kw-assets/humgen/cast')
 READY = os.environ.get('KW_HG_READY') or os.path.join(os.path.dirname(LIB), 'ready')
 TOL_MM = 1.0
+OPEN_R = float(os.environ.get('KW_SNUG_OPEN_R', '0.12'))   # hidden skin this close to an opening is re-tested per pose
 WORN = []          # [dict(p, G, garments, cov, flip, visible, fix, cache, last)]
 
 
@@ -80,14 +81,16 @@ def wear(p, outfit, G=None, slot=None):
         d.objects = [n for n in s.objects if n in meta['garments']]
     gs = [o for o in d.objects if o]
     if outfit != 'cast': castmats = {}    # pack outfits wear the pack's own materials (ready/materials.blend), the cast keeps its own
-    mats = _materials(sorted({_base(n) for g in gs for n in meta.get('materials', {}).get(g.name, [])} - set(castmats)))
+    want = {_base(n) for g in gs for n in meta.get('materials', {}).get(g.name, [])} - set(castmats)
+    sex = 'female' if slot.startswith('f_') else 'male'
+    mats = _materials(sorted({f'{sex}/{outfit}|{n}' for n in want} | want))     # the outfit's own colours first, else the base material
     for g in gs:
         coll.objects.link(g); g.parent = rig; g.matrix_parent_inverse = pinv; g['cloth'] = 1
         for m in g.modifiers:
             if m.type == 'ARMATURE': m.object = rig
         names = meta.get('materials', {}).get(g.name, [])
         g.data.materials.clear()
-        for mn in names: g.data.materials.append(castmats.get(_base(mn)) or mats.get(_base(mn)))
+        for mn in names: g.data.materials.append(castmats.get(_base(mn)) or mats.get(f'{sex}/{outfit}|{_base(mn)}') or mats.get(_base(mn)))
         kb = g.data.shape_keys.key_blocks if g.data.shape_keys else {}
         for kn in ('KW_Snug', 'KW_Cuff'):
             if kn in kb: kb[kn].value = 1.0
@@ -113,8 +116,23 @@ def wear(p, outfit, G=None, slot=None):
     for g in gs:
         cco, cP = SF.evaluated(g); fl = SF.winding(cco, cP, bt); cov[g.name] = (SF.covered(bco, bP, cco, cP, fl), fl)
     rig.data.pose_position = old; SF.upd()
+    # hidden skin near a garment opening (sleeve, hem, collar) may come into view in a pose (arm raised: looking up
+    # the sleeve) -> re-tested per held pose in frame(); measured at rest, within OPEN_R of an open edge
+    rig.data.pose_position = 'REST'; SF.upd(); bco, _ = SF.evaluated(body); pts = []
+    for g in gs:
+        cco, _ = SF.evaluated(g); cnt = {}
+        for pl in g.data.polygons:
+            for k_ in pl.edge_keys: cnt[k_] = cnt.get(k_, 0) + 1
+        pts += [cco[v] for v in sorted({v for k_, c_ in cnt.items() if c_ == 1 for v in k_})]
+    rig.data.pose_position = old; SF.upd()
+    cand = []
+    if pts:
+        from mathutils.kdtree import KDTree
+        from mathutils import Vector
+        kd = KDTree(len(pts)); [kd.insert(Vector(x), j) for j, x in enumerate(pts)]; kd.balance()
+        cand = [int(i) for i in np.where(hid)[0] if kd.find(Vector(bco[i]))[2] < OPEN_R]
     fix = meta.get('fix', {})
-    W = dict(p=p, G=G, garments=gs, cov=cov, visible=vis & ~hid, gap=fix.get('gap', SF.GAP), iso=fix.get('iso', SF.ISO), pull=fix.get('pull', SF.PULL), cache={}, last=None, outfit=outfit)
+    W = dict(p=p, G=G, garments=gs, cov=cov, vis0=vis, hid0=hid, cand=cand, hid=hid, visible=vis & ~hid, gap=fix.get('gap', SF.GAP), iso=fix.get('iso', SF.ISO), pull=fix.get('pull', SF.PULL), cache={}, last=None, outfit=outfit)
     WORN.append(W); G.snug = W
     log(p.name, slot, outfit, 'worn:', [g.name for g in gs], 'materials', sum(1 for g in gs for x in g.data.materials if x),
         'hidden skin', int(hid.sum()), 's', round(time.time() - t0, 1))
@@ -139,25 +157,40 @@ def _set_held(W, delta):
         SF._key(g, 'KW_Snug_held', d, 1.0)
 
 
+def _set_hid(W, hid):
+    if W.get('hid') is not None and np.array_equal(W['hid'], hid): return
+    body = W['G'].body; vg = body.vertex_groups['kw_snug_hide']
+    vg.remove(list(range(len(body.data.vertices)))); vg.add([int(i) for i in np.where(hid)[0]], 1.0, 'REPLACE'); W['hid'] = hid.copy()
+
+
 def frame(kr=None):
     """after the pose of the current frame: held pose -> its corrective key (cached), moving -> key 0"""
     if not ON or not WORN: return
     import snugfit_kw as SF
     SF.upd()
-    for W in WORN:
+    for W in list(WORN):
+        try: W['G'].rig.name
+        except ReferenceError: WORN.remove(W); continue     # actor deleted (a new scene build)
         sg = _sig(W['G'].rig); held = W['last'] is None or (len(sg) == len(W['last']) and np.abs(sg - W['last']).max() < 1e-4)
         W['last'] = sg
         if not held: _set_held(W, None); continue
         key = sg.tobytes()
         if key not in W['cache']:
             t0 = time.time(); _set_held(W, None); SF.upd(); d = {}; iso0 = SF.ISO; SF.ISO = W['iso']   # the outfit's own tuning
+            hid = W['hid0'].copy(); nexp = 0
+            if W['cand']:     # hidden skin that this pose brings into view from some side: show it again
+                _set_hid(W, W['hid0'])
+                ok = SF.hide_occluded(W['G'].body, W['garments'], [], cand=W['cand'])
+                exp = [i for i in W['cand'] if not ok[i]]; hid[exp] = False; nexp = len(exp)
+            _set_hid(W, hid); W['visible'] = W['vis0'] & ~hid
             for g in W['garments']:
                 c, fl = W['cov'][g.name]
                 k, tot, _, npull = SF.pose_delta(W['G'].body, g, c, fl, 'KW_Snug_held', gap=W['gap'], visible=W['visible'], pull=W['pull'])
                 if k is not None: d[g.name] = tot.copy(); k.value = 0.0
             SF.ISO = iso0
-            W['cache'][key] = d; log(W['p'].name, 'held pose corrected', len(d), 'garments s', round(time.time() - t0, 1))
-        _set_held(W, W['cache'][key])
+            W['cache'][key] = (d, hid); log(W['p'].name, 'held pose corrected', len(d), 'garments, skin shown again', nexp, 's', round(time.time() - t0, 1))
+        d, hid = W['cache'][key]; _set_hid(W, hid); W['visible'] = W['vis0'] & ~hid
+        _set_held(W, d)
     SF.upd()
 
 
@@ -168,17 +201,18 @@ def clip_check(actor, garment=None, frame_start=1, frame_end=1, kr=None, fps=Non
     if W is None: print(f'CLIPCHECK {getattr(p, "name", p)} SKIP no snug outfit'); return None
     gs = [g for g in W['garments'] if garment is None or (garment if isinstance(garment, str) else garment.name).upper() in g.name.upper()]
     sc = bpy.context.scene; f0 = sc.frame_current; fps = fps or sc.render.fps
-    worst = (0.0, None, None); poke = (0.0, None, None)
+    worst = (0.0, None, None); poke = (0.0, None, None); raw = 0.0   # judged outside the contact zones (skin on skin), as the test rule
     for f in range(frame_start, frame_end + 1, step):
         if kr is not None: kr.update(f / fps)
         else: sc.frame_set(f)
         frame(kr)
         for g in gs:
             c, fl = W['cov'][g.name]; r = SF.measure(W['G'].body, g, c, fl, W['visible'])
-            if r['worst_vis_mm'] > worst[0]: worst = (r['worst_vis_mm'], f, g.name)
-            if r.get('poke_vis_mm', 0.0) > poke[0]: poke = (r['poke_vis_mm'], f, g.name)
+            raw = max(raw, r['worst_vis_mm'])
+            if r.get('worst_vis_free_mm', 0.0) > worst[0]: worst = (r['worst_vis_free_mm'], f, g.name)
+            if r.get('poke_vis_free_mm', 0.0) > poke[0]: poke = (r['poke_vis_free_mm'], f, g.name)
     if kr is None: sc.frame_set(f0)
     ok = worst[0] <= TOL_MM and poke[0] <= TOL_MM
     print(f'CLIPCHECK {"PASS" if ok else "FAIL"} {p.name} {W["outfit"]} f{frame_start}-{frame_end}: cloth in skin {worst[0]:.1f} mm'
-          f'{" @f%s %s" % (worst[1], worst[2]) if worst[1] else ""}, skin through cloth {poke[0]:.1f} mm{" @f%s %s" % (poke[1], poke[2]) if poke[1] else ""}', flush=True)
+          f'{" @f%s %s" % (worst[1], worst[2]) if worst[1] else ""}, skin through cloth {poke[0]:.1f} mm{" @f%s %s" % (poke[1], poke[2]) if poke[1] else ""} (incl. contact zones {raw:.1f} mm)', flush=True)
     return ok
