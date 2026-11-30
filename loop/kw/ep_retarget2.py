@@ -78,7 +78,13 @@ log('probes', len(probes), 'driver targets', nd)
 bpy.context.view_layer.update()
 try: HGH._fit(P_(), G)
 except Exception as e: log('kit fit failed', repr(e))
+BF.WRAP = None          # run 2 showed the shrinkwrap creases the chest: off
 BF.fix_build(P_(), G)
+TEE = next((o for o in meshes if 'SHIRT' in o.name.upper()), None)
+TEE_DRV = sorted(BF.driven(TEE)) if TEE else []
+for k in TEE_DRV:      # test: tee pose correctives muted (suspected shoulder balloon in this standalone path); values still logged
+    if k in TEE.data.shape_keys.key_blocks: TEE.data.shape_keys.key_blocks[k].mute = True
+log('tee driven keys muted', TEE_DRV)
 
 MAP = {'spine': 'Hips', 'spine.001': 'Spine1', 'spine.002': 'Spine2', 'spine.003': 'Spine3', 'neck': 'Neck', 'head': 'Head'}
 TORSO = set(MAP)
@@ -230,17 +236,19 @@ def pose_at(f, ik=True):
             w, a0 = weight(FOOT[s], f)
             if w > 0:
                 if (s, a0) not in LOCKF:
-                    Rw0, root0, _ = fk(a0); P0 = chain(Rw0, root0); LOCKF[(s, a0)] = W(P0, f'foot.{s}'); fk(f)
-                goals[s] = W(P, f'foot.{s}').lerp(LOCKF[(s, a0)], w)
+                    Rw0, root0, _ = fk(a0); P0 = chain(Rw0, root0); LOCKF[(s, a0)] = (W(P0, f'foot.{s}'), Rw0.get(f'foot.{s}')); fk(f)
+                goals[s] = (W(P, f'foot.{s}').lerp(LOCKF[(s, a0)][0], w), LOCKF[(s, a0)][1], w)
         # pelvis: lower when a locked leg would over-reach
         drop = 0.0
-        for s, gl in goals.items():
+        for s, (gl, _r, _w) in goals.items():
             la, lb = LEN['leg' + s]; d = (gl - W(P, f'thigh.{s}')).length - 0.995 * (la + lb)
             drop = max(drop, d)
         if drop > 0: root = root - V((0, 0, drop * 1.05)); P = chain(Rw, root)
         info['pelvis_drop_cm'] = round(100 * drop, 1)
-        for s, gl in goals.items():
+        for s, (gl, r0, w) in goals.items():
             two_bone(Rw, P, f'thigh.{s}', f'shin.{s}', f'foot.{s}', gl, *LEN['leg' + s])
+            fb = f'foot.{s}'      # foot orientation held too (no toe swivel while planted)
+            if r0 is not None and fb in Rw: Rw[fb] = Rw[fb].to_quaternion().slerp(r0.to_quaternion(), w).to_matrix()
         P = chain(Rw, root)
         for s in 'LR':
             w, a0 = weight(HAND[s], f)
@@ -341,13 +349,13 @@ sc.render.image_settings.file_format = 'PNG'; sc.render.resolution_percentage = 
 for f in sorted(ONLY):
     inf = pose_at(f); stick(); bpy.context.view_layer.update()
     if f in SHEET:
-        dg = bpy.context.evaluated_depsgraph_get(); Bw = HGH._verts_world(G.body, dg)
-        bt = BVHTree.FromPolygons([V(x) for x in Bw], [list(pl.vertices) for pl in G.body.data.polygons])
         P = inf['P']; rep = {}
         for s in 'LR':      # palm-to-thigh gap: palm centre (hand mid) to the nearest body point that is NOT the hand itself
             pc = (W(P, f'hand.{s}') + WT(P, f'hand.{s}')) / 2; th = (W(P, f'thigh.{s}') + WT(P, f'thigh.{s}')) / 2
             rep['palm_to_thigh_axis_cm' + s] = round(100 * (pc - th).length, 1)
             rep['ankle_z_cm' + s] = round(100 * W(P, f'foot.{s}').z, 1)
+        if TEE is not None:
+            kbt = TEE.data.shape_keys.key_blocks; rep['tee_driven'] = {k: round(kbt[k].value, 2) for k in TEE_DRV if k in kbt}
         log('frame', f, json.dumps(rep))
         sc.cycles.samples = 32; sc.render.resolution_x = sc.render.resolution_y = 1000
         sc.render.filepath = os.path.abspath(os.path.join(OUT, f's_f{f:04d}.png')); bpy.ops.render.render(write_still=True)

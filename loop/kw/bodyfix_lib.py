@@ -78,7 +78,7 @@ def fix_build(p, G):
     bpy.context.view_layer.update()
     # 2. tee lies on the body in POSE too: shrinkwrap (outside, 6 mm) weighted by the rest stand-off; cuffs/hem/neck kept
     tee = next((o for o in G.meshes if 'SHIRT' in o.name.upper()), None)
-    if tee is not None:
+    if tee is not None and WRAP:
         bw = HGH._mix_world(body); tw = HGH._mix_world(tee)
         bt = BVHTree.FromPolygons([V(x) for x in bw], [list(pl.vertices) for pl in body.data.polygons])
         ec = {}
