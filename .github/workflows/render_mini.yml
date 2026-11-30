@@ -1,0 +1,62 @@
+name: Render the HK miniature look test
+# Blender Cycles (CPU) renders hk/mini/scene.py in parallel shards; frames artifacts only (the sandbox adds sticker + audio).
+on:
+  workflow_dispatch:
+    inputs:
+      only: {description: "Stills: comma frame list (empty = all frames)", required: false, default: ''}
+      pct: {description: 'Render size percent of 1080x1920', required: false, default: '100'}
+      samples: {description: 'Cycles samples', required: false, default: '40'}
+      shards: {description: 'Shards', required: false, default: '18'}
+      nf: {description: 'Frame count', required: false, default: '216'}
+      dof: {description: 'MINI_DOF fstop multiplier', required: false, default: '1.0'}
+env:
+  BLENDER: blender-4.2.3-linux-x64
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs: {list: '${{ steps.p.outputs.list }}', n: '${{ steps.p.outputs.n }}'}
+    steps:
+      - id: p
+        run: |
+          python3 - >> "$GITHUB_OUTPUT" <<'PY'
+          import json
+          only, sh = '${{ github.event.inputs.only }}', int('${{ github.event.inputs.shards }}')
+          n = min(sh, len([x for x in only.split(',') if x.strip()])) if only else sh
+          print('n=%d' % n); print('list=' + json.dumps(list(range(n))))
+          PY
+  render:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: true
+      matrix: {shard: '${{ fromJSON(needs.plan.outputs.list) }}'}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        id: bc
+        with: {path: '${{ env.BLENDER }}', key: '${{ env.BLENDER }}'}
+      - name: Blender
+        if: steps.bc.outputs.cache-hit != 'true'
+        run: |
+          for u in https://download.blender.org/release/Blender4.2/$BLENDER.tar.xz https://mirrors.ocf.berkeley.edu/blender/release/Blender4.2/$BLENDER.tar.xz; do
+            curl -fsSL --retry 3 -o b.tar.xz "$u" && break; done
+          tar xf b.tar.xz && rm b.tar.xz
+      - name: Libraries
+        run: |
+          ./$BLENDER/blender -b --python-expr "import bpy" >/dev/null 2>&1 || { sudo apt-get update -qq; sudo apt-get install -y -qq --no-install-recommends libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libxkbcommon0 libsm6; }
+      - name: Render shard
+        env: {PCT: '${{ github.event.inputs.pct }}', SAMPLES: '${{ github.event.inputs.samples }}', MINI_DOF: '${{ github.event.inputs.dof }}'}
+        run: |
+          S=${{ matrix.shard }}; NS=${{ needs.plan.outputs.n }}; NF=${{ github.event.inputs.nf }}; ONLY_ALL='${{ github.event.inputs.only }}'
+          mkdir -p frames; START=$(date +%s)
+          if [ -n "$ONLY_ALL" ]; then
+            MINE=$(python3 -c "l='$ONLY_ALL'.split(',');print(','.join(x for i,x in enumerate(l) if i%$NS==$S))")
+            ONLY=$MINE ./$BLENDER/blender -b -P hk/mini/scene.py 2>&1 | grep -E "MINI|Error|Traceback|line [0-9]|fail" | tail -80
+          else
+            I0=$(( NF * S / NS )); I1=$(( NF * (S + 1) / NS ))
+            ./$BLENDER/blender -b -P hk/mini/scene.py -- frames $I0 $I1 2>&1 | grep -E "MINI|Error|Traceback|line [0-9]|fail" | tail -80
+          fi
+          echo "shard took $(( $(date +%s) - START ))s"; nproc; ls frames | wc -l; test "$(ls frames | wc -l)" -gt 0
+      - uses: actions/upload-artifact@v4
+        with: {name: 'frames-${{ matrix.shard }}', path: 'frames/', retention-days: 3}
