@@ -459,7 +459,7 @@ def rest_palm(p, C, s, f, l, rep, w=1.0, keep=None):
     S_ = hw(p, f'upperarm01.{s}'); a = (hw(p, f'lowerarm01.{s}') - S_).length; b = (hw(p, f'wrist.{s}') - hw(p, f'lowerarm01.{s}')).length
     el_real = REAL['sit']['mean']['elbow_flex_deg']; fl_real = REAL['sit']['mean']['arm_flex_deg']; best = None; hk = p._rb['K']['hand']
     keep_m = {b: p.pb(b).matrix_basis.copy() for b in (f'upperarm01.{s}', f'lowerarm01.{s}')}
-    for t, pf in [(t_, pf_) for pf_ in (-0.2, 0.0, 0.2) for t_ in np.arange(0.40, 0.96, 0.05)]:   # pole fwd variants: elbow not behind the trunk
+    for t, pf in [(t_, pf_) for pf_ in (-0.2, 0.0, 0.2, 0.45, 0.7, 1.0) for t_ in np.arange(0.40, 1.01, 0.05)]:   # pole fwd variants: elbow not behind the trunk (1 Dec: wider, Maya was -3 to -5 deg)
         pole = f * pf + out * 0.4 - UP * 0.8
         T = H.lerp(K, float(t)) + out * 0.02; top = thigh_top(C, T.x, T.y, T.z)
         top = top.z if top is not None else T.z + 0.07
@@ -468,7 +468,7 @@ def rest_palm(p, C, s, f, l, rep, w=1.0, keep=None):
         PS.two_bone(p, f'upperarm01.{s}', f'lowerarm01.{s}', f'wrist.{s}', wr, pole)
         E_ = hw(p, f'lowerarm01.{s}'); u_ = E_ - S_; flex = math.degrees(math.atan2(u_.dot(f), -u_.z))
         el = math.degrees(u_.angle(hw(p, f'wrist.{s}') - E_))
-        sc = abs(flex - fl_real) + 0.3 * abs(el - el_real) + 10.0 * max(0.0, FLEX_MIN - flex)   # upper arm never behind the trunk line: slide the palm along the thigh instead
+        sc = abs(flex - fl_real) + 0.3 * abs(el - el_real) + 10.0 * max(0.0, FLEX_MIN - flex) + (1000.0 if flex < FLEX_MIN + 0.2 else 0.0)   # 1 Dec lead: the floor is hard   # upper arm never behind the trunk line: slide the palm along the thigh instead
         if best is None or sc < best[0]: best = (sc, float(t), T, top, el, pole.copy())
         for b_, m_ in keep_m.items(): p.pb(b_).matrix_basis = m_
         upd()
@@ -487,6 +487,15 @@ def rest_palm(p, C, s, f, l, rep, w=1.0, keep=None):
         err = SURF - g                            # Newton step on the lowest hand vertex
         if abs(err) < 0.0015 and pn == 0: break
         lift_ += err
+    if w >= 1:                                    # 1 Dec: hard floor after the lift; swing the elbow forward (wrist fixed)
+        wr_f = hw(p, f'wrist.{s}').copy(); k_ = 0
+        while k_ < 8:
+            u_ = hw(p, f'lowerarm01.{s}') - S_
+            if math.degrees(math.atan2(u_.dot(f), -u_.z)) >= FLEX_MIN: break
+            pole = pole + f * 0.3; k_ += 1
+            PS.two_bone(p, f'upperarm01.{s}', f'lowerarm01.{s}', f'wrist.{s}', wr_f, pole)
+            PS.orient_hand(p, s, (along + out * 0.12 * (-1) - UP * 0.08).normalized(), out); upd()
+        if rep is not None and k_: rep[f'flex_floor_steps_{s}'] = k_
     if rep is not None and w >= 1:
         rep[f'palm_t_{s}'] = round(t, 2); rep[f'palm_cloth_mm_{s}'] = round(1000 * g, 1) if g is not None else None; rep[f'palm_pen_{s}'] = pn
         E_, W_ = hw(p, f'lowerarm01.{s}'), hw(p, f'wrist.{s}'); rep[f'elbow_deg_{s}'] = round(math.degrees((E_ - S_).angle(W_ - E_)), 1)
@@ -724,7 +733,15 @@ def install(ep, auto=False, who=None, moves=None, seats=None):
                     if seats is not None and key in seats: sz = seats[key]
                     else: sz = find_seat((hp.x, hp.y), face=(f.x, f.y), r=0.9, hint=_seat_hint(shot.set))
                     rep['seat'] = {k: v for k, v in (sz or {}).items() if k in ('obj', 'top')}
-                    sit_real(p, G, ra, seat=sz, rep=rep, busy=bz); p._rb_kind = 'sit'
+                    if not sz or sz.get('top') is None:
+                        # 1 Dec (ep16 hospital bed): no measured seat near the hips -> keep the kit's seated pose; the real seated
+                        # still assumes soles on the floor (a high bed lifted Ben ~20 cm, off the doctor's hand on his chin)
+                        rep['skipped'] = 'no seat found'; p._rb_kind = None; undo(p)
+                        for s_ in 'LR':           # setup() muted the kit arm IK: hand it back (the kit sets its influence per frame)
+                            for c_ in p.pb(f'lowerarm02.{s_}').constraints:
+                                if c_.type == 'IK': c_.mute = False
+                    else:
+                        sit_real(p, G, ra, seat=sz, rep=rep, busy=bz); p._rb_kind = 'sit'
                 else: p._rb_kind = None
             except Exception as e:
                 import traceback; log('failed', p.name, base, repr(e), traceback.format_exc()[-700:].replace('\n', ' | '))
