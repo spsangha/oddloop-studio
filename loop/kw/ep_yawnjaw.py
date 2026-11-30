@@ -96,6 +96,7 @@ PD = (KW.pose('stand', at='bedside_l', face='focus', blend=5 * F)
 import kwreal
 if kwreal.on('face'):        # KW_REAL: Ben's yawn build-up is the captured yawn (facecap/yawn_lock.json), mouth included; the kit
     import real_face as RF   # 'locked' face takes over at the lock (the clip eases out by frame 49, FLK = 35)
+    if hasattr(RF, 'RULES'): RF.RULES['yawn_lock'] = RF.RULES.get('yawn')     # lids close toward the peak, as on the full yawn
     RF.play_capture(ben, 'yawn_lock', 0, ease=6, mouth=True)
 ep.blinks = {'Ben': [100, 190, 296, 400, 600], 'Howard': [120, 260, 380, 520, 640]}
 

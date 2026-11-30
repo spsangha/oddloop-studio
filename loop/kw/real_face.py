@@ -39,6 +39,8 @@ PORE_SCALE, PORE_DIST = 700.0, 0.00035                    # Voronoi cells per me
 SEX_PORE = {'m': 1.0, 'f': 0.55}                          # women: finer-looking skin (Maya at 0.7 read bumpy on the forehead)
 SEX_ZONE = {'m': (0.72, 1.12, (0.75, 1.25)), 'f': (1.0, 1.1, (0.9, 1.1))}   # (forehead+nose, cheeks, sheen range) roughness x
 SEX_NG = {'m': 1.0, 'f': 0.62}                            # x NORMAL_GAIN (Maya's forehead rippled at x2.0)
+FOREHEAD_CUT = {'m': 0.7, 'f': 1.0}                      # share of the pore bump AND the extra normal gain removed on the forehead
+                                                          # (Maya's forehead highlight went wavy; Ben slightly)
 ROUGH_FLOOR = 0.26                                        # never glossier than this (Maya's forehead went oily at 0.72 x HG)
 AGE_PORE = {'young': 1.0, 'middle': 1.1, 'old': 1.2}
 WET_COAT, WET_COAT_ROUGH, WET_ROUGH_CUT = 0.8, 0.06, 0.6
@@ -96,7 +98,7 @@ def masks(G):
     body = G.body; me = body.data; kb = me.shape_keys.key_blocks if me.shape_keys else None; n = len(me.vertices)
     cw, ok_b = _eval_co(body)
     eyes = next((o for o in G.meshes if o.name.startswith('HG_Eyes')), None)
-    lips = np.zeros(n); lid = np.zeros(n); corner = np.zeros(n); tz = np.zeros(n)
+    lips = np.zeros(n); lid = np.zeros(n); corner = np.zeros(n); tz = np.zeros(n); fh = np.zeros(n)
     if kb is not None:
         b0 = np.empty(n * 3); kb[0].data.foreach_get('co', b0); b0 = b0.reshape(-1, 3); dl = np.zeros(n)
         for k in ('mouthRollLower', 'mouthRollUpper'):
@@ -108,6 +110,12 @@ def masks(G):
         mid, sx, up, fw = _head_frame(G, ew)
         L = lambda P: np.stack([(P - mid) @ sx, (P - mid) @ up, (P - mid) @ fw], 1)
         cl, el = L(cw), L(ew)
+        try:     # eye material per side (iris colour check)
+            pm = np.array([pl.material_index for pl in eyes.data.polygons]); pc = np.array([el[list(pl.vertices)].mean(0)[0] for pl in eyes.data.polygons])
+            for sg in (-1, 1):
+                ids, cnt = np.unique(pm[pc * sg > 0], return_counts=True)
+                print(f'Saved KWRF eyemat {G.p.name} side {sg}', [(eyes.material_slots[k].material.name if eyes.material_slots[k].material else None, int(c_)) for k, c_ in zip(ids, cnt)], flush=True)
+        except Exception as e_: print('Saved KWRF eyemat skipped', repr(e_), flush=True)
         for sgn in (-1, 1):
             E = el[(el[:, 0] * sgn) > 0]
             if len(E) < 10: continue
@@ -124,10 +132,11 @@ def masks(G):
         forehead = _sm(cl[:, 1], ey + 0.022, ey + 0.035) * (1 - _sm(cl[:, 1], ey + 0.075, ey + 0.09)) * (1 - _sm(np.abs(cl[:, 0]), ex * 0.9, ex * 1.2))
         nose = (1 - _sm(np.abs(cl[:, 0]), 0.010, 0.018)) * _sm(cl[:, 1], ey - 0.055, ey - 0.045) * (1 - _sm(cl[:, 1], ey + 0.005, ey + 0.02))
         tz = np.clip(np.maximum(forehead, nose) * fr, 0, 1)
-    for nm, v in (('kw_rf_lips', lips), ('kw_rf_eye', np.maximum(lid, corner)), ('kw_rf_tzone', tz)):
+        fh = np.clip(_sm(cl[:, 1], ey + 0.015, ey + 0.03) * (1 - _sm(np.abs(cl[:, 0]), ex * 1.1, ex * 1.5)) * fr, 0, 1)   # whole forehead (wide)
+    for nm, v in (('kw_rf_lips', lips), ('kw_rf_eye', np.maximum(lid, corner)), ('kw_rf_tzone', tz), ('kw_rf_fh', fh)):
         at = me.attributes.get(nm) or me.attributes.new(nm, 'FLOAT', 'POINT'); at.data.foreach_set('value', np.clip(v, 0, 1).astype(np.float32))
     print(f'Saved KWRF masks {G.p.name} eval {ok_b} lips {int((lips > 0.5).sum())} lid {int((lid > 0.5).sum())} '
-          f'corner {int((corner > 0.5).sum())} tzone {int((tz > 0.5).sum())}', flush=True)
+          f'corner {int((corner > 0.5).sum())} tzone {int((tz > 0.5).sum())} forehead {int((fh > 0.5).sum())}', flush=True)
 
 
 def _maps(m):
@@ -165,7 +174,7 @@ def apply_skin(G, role=None):
     ng = float(os.environ.get('KW_RF_NG', 0) or max(1.0, _tier(NORMAL_GAIN, size) * SEX_NG.get(sex, 1.0)))
     pore = _tier(PORES, size) * SEX_PORE.get(sex, 1.0) * AGE_PORE.get(role.get('age', 'young'), 1.0) * float(os.environ.get('KW_RF_PORES', 1.0))
     ins = b.inputs
-    st = dict(b=b, nt=nt, norm=[], v11=[], ng=ng, pore=pore, zone=SEX_ZONE.get(sex, SEX_ZONE['m']))
+    st = dict(b=b, nt=nt, norm=[], v11=[], ng=ng, pore=pore, zone=SEX_ZONE.get(sex, SEX_ZONE['m']), fcut=FOREHEAD_CUT.get(sex, 0.7))
 
     def coll(t):
         for nd in t.nodes:
@@ -173,6 +182,8 @@ def apply_skin(G, role=None):
                 st['norm'].append((nd, nd.inputs['Strength'].default_value))
             elif nd.bl_idname == 'ShaderNodeGroup' and nd.node_tree: coll(nd.node_tree)
     coll(nt)
+    st['top'] = [(nd, v) for nd, v in st['norm'] if nd.bl_idname == 'ShaderNodeNormalMap' and nd.id_data == nt]
+    st['norm'] = [(nd, v) for nd, v in st['norm'] if (nd, v) not in st['top']]
     # cast v1.1 pore bump (Voronoi -> Bump, strength from a mask x PORE) -> muted while on
     for bp in [n for n in N if n.bl_idname == 'ShaderNodeBump' and n.inputs['Strength'].is_linked]:
         src = bp.inputs['Strength'].links[0].from_node
@@ -187,7 +198,12 @@ def apply_skin(G, role=None):
             if isinstance(v, (int, float)): m.inputs[i].default_value = v
             else: Lk.new(v, m.inputs[i])
         return m
-    LA, EA, TA = attr('kw_rf_lips'), attr('kw_rf_eye'), attr('kw_rf_tzone')
+    LA, EA, TA, FA = attr('kw_rf_lips'), attr('kw_rf_eye'), attr('kw_rf_tzone'), attr('kw_rf_fh')
+    FC = math_('MULTIPLY_ADD', FA.outputs['Fac'], 0.0, 1.0)             # 1 - cut * forehead (set in set_skin)
+    st['FC'] = FC; st['NMG'] = []
+    for nd, v in st['top']:                                              # strength = v * (1 + (gain - 1) * FC)
+        g1 = math_('MULTIPLY_ADD', FC.outputs[0], 0.0, 1.0); g2 = math_('MULTIPLY', g1.outputs[0], v)
+        Lk.new(g2.outputs[0], nd.inputs['Strength']); st['NMG'].append((g1, v))
     EM = N.new('ShaderNodeMapRange'); EM.inputs['From Min'].default_value, EM.inputs['From Max'].default_value = EYE_LINE
     Lk.new(EA.outputs['Fac'], EM.inputs['Value'])
     WL = math_('MULTIPLY', LA.outputs['Fac'], LIP_WET)
@@ -212,7 +228,8 @@ def apply_skin(G, role=None):
     FL = math_('MAXIMUM', R4.outputs[0], 0.0); Lk.new(FL.outputs[0], rin)
     VO = N.new('ShaderNodeTexVoronoi'); VO.feature = 'SMOOTH_F1'; VO.inputs['Scale'].default_value = PORE_SCALE; VO.inputs['Randomness'].default_value = 1.0
     Lk.new(VM.outputs[0], VO.inputs['Vector'])
-    PB = N.new('ShaderNodeBump'); PB.inputs['Distance'].default_value = PORE_DIST; PB.inputs['Strength'].default_value = 0.0
+    PB = N.new('ShaderNodeBump'); PB.inputs['Distance'].default_value = PORE_DIST
+    PS = math_('MULTIPLY', FC.outputs[0], 0.0); Lk.new(PS.outputs[0], PB.inputs['Strength']); st['PS'] = PS
     Lk.new(VO.outputs['Distance'], PB.inputs['Height'])
     nin = ins['Normal']
     if nin.is_linked: Lk.new(nin.links[0].from_socket, PB.inputs['Normal'])
@@ -234,7 +251,9 @@ def set_skin(st, mode):
     tzr, chr_, sheen = st['zone']
     st['ZT'].inputs[1].default_value = (tzr - chr_) if on_ else 0.0; st['ZT'].inputs[2].default_value = chr_ if on_ else 1.0
     st['FL'].inputs[1].default_value = ROUGH_FLOOR if on_ else 0.0
-    st['PB'].inputs['Strength'].default_value = st['pore'] if on_ else 0.0
+    st['PS'].inputs[1].default_value = st['pore'] if on_ else 0.0
+    st['FC'].inputs[1].default_value = -st['fcut'] if on_ else 0.0
+    for g1, v in st['NMG']: g1.inputs[1].default_value = (min(v * st['ng'], 3.0) / max(v, 1e-3) - 1.0) if on_ else 0.0
     st['RN'].inputs['To Min'].default_value, st['RN'].inputs['To Max'].default_value = sheen if on_ else (1.0, 1.0)
     em = ins['Emission Color']
     if mode == 'mask' and not em.is_linked: nt.links.new(st['WX'].outputs[0], em); ins['Emission Strength'].default_value = 3.0
@@ -247,6 +266,20 @@ _clips = {}
 def clip(name):
     if name not in _clips: _clips[name] = json.load(open(os.path.join(DATA, name + '.json')))
     return _clips[name]
+
+
+YAWN_LIDS = dict(blink=0.55, squint=0.3, brow=0.35, cheek=0.4, on=(0.6, 0.9))   # at the jaw peak (capture lids stay ~0.2)
+
+
+def _yawn_rule(c, i, vals):
+    """a yawn closes the eyes at the jaw peak: lids 60-80 % closed, brows down, cheeks up (the captured lids stay open)"""
+    j = c['keys']['jawOpen']; e = float(_sm(np.array(j[i] / max(max(j), 1e-3)), *YAWN_LIDS['on']))
+    for s_ in ('L', 'R'):
+        for k, a in ((f'eyeBlink_{s_}', 'blink'), (f'eyeSquint_{s_}', 'squint'), (f'browDown_{s_}', 'brow'), (f'cheekSquint_{s_}', 'cheek')):
+            vals[k] = max(vals.get(k, 0.0), YAWN_LIDS[a] * e)
+
+
+RULES = {'yawn': _yawn_rule}
 
 
 def play_capture(person, name, start_frame, gain=1.0, jaw_gain=1.0, head_gain=1.0, ease=7, mouth=None, upper=True):
@@ -282,15 +315,18 @@ def _capture(G, exprs, st):
     c, i, w, o = cu
     speaking = exprs.get('talk', 0) > 0.05 or exprs.get('x_gap', 0) > 0
     use_mouth = o['mouth'] if o['mouth'] is not None else not speaking
+    vals = {k: v[i] for k, v in c['keys'].items()}
+    rule = RULES.get(c.get('name'))
+    if rule: rule(c, i, vals)
     for kb in G.keys:
-        for k, v in c['keys'].items():
+        for k, v in vals.items():
             b = kb.get(k)
             if b is None: continue
             if MOUTH(k) and not use_mouth: continue
             if not MOUTH(k) and not o['upper']: continue
             g = o['jaw_gain'] if k == 'jawOpen' else o['gain']
             mx = H.KEY_MAX.get(k, 0.8 if k == 'cheekPuff' else 1.0) if H.V11 else 1.0
-            cv = min(mx, v[i] * g); tch.add(k)
+            cv = min(mx, v * g); tch.add(k)
             if mx > 1.0 and b.slider_max < mx: b.slider_max = mx
             b.value = (1 - w) * b.value + w * cv
     tg = getattr(G, 'v11_tongue', None)
