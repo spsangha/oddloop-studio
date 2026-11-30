@@ -107,15 +107,17 @@ def pose_hook(rt, t):
             J0 = src(F0); legS = np.linalg.norm(J0['hip_R'] - J0['knee_R']) + np.linalg.norm(J0['knee_R'] - J0['ankle_R'])
             ST.update(init=1, Rz=Rz, k=legB / legS, loc0=p.rig.location.copy(), pel0=V(Jb['pelvis']), s0=J0['pelvis'].copy(), C=C0,
                       lock={}, z0=None, yaw=math.degrees(yaw))
-            # seat: the HOLD chair box (corner joints at the seated frame), mapped into Ben's space
-            cs = [n for n in SP if n.startswith('Chair_') and 'corner' in n]
-            if cs:
-                C_ = np.array([ST['Rz'] @ ((SP[n][1139] - ST['s0']) * ST['k']) for n in cs]) + np.array(ST['pel0'])
-                lo, hi = C_.min(0), C_.max(0)
-                bpy.ops.mesh.primitive_cube_add(size=1, location=tuple((lo + hi) / 2)); bx = bpy.context.active_object; bx.name = 'r3_seat'
-                bx.scale = tuple(np.maximum(hi - lo, 0.02)); mt = bpy.data.materials.new('r3_seat'); mt.diffuse_color = (0.55, 0.42, 0.3, 1)
-                mt.use_nodes = True; mt.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = (0.45, 0.33, 0.22, 1); bx.data.materials.append(mt)
-                ST['seat'] = (lo.tolist(), hi.tolist())
+            # seat (attempt 5: the HOLD chair corner joints are static offsets, the box came out 0 size):
+            # a plain box under the seated pelvis of HOLD frame 1139, top 10 cm below the hip joints
+            Js_ = {n: Rz @ ((v - J0['pelvis']) * (legB / legS)) + np.array(Jb['pelvis']) for n, v in Js.items()}
+            pz = Js_['pelvis']; lat = Js_['hip_L'] - Js_['hip_R']; lat[2] = 0; lat /= np.linalg.norm(lat)
+            fw = (Js_['knee_L'] + Js_['knee_R']) / 2 - pz; fw[2] = 0; fw /= np.linalg.norm(fw)
+            top = pz[2] - 0.10; ctr = pz + fw * 0.08; ctr[2] = top / 2
+            bpy.ops.mesh.primitive_cube_add(size=1, location=tuple(ctr)); bx = bpy.context.active_object; bx.name = 'r3_seat'
+            bx.rotation_euler = (0, 0, math.atan2(fw[1], fw[0])); bx.scale = (0.46, 0.50, max(0.05, top))
+            mt = bpy.data.materials.new('r3_seat'); mt.use_nodes = True
+            mt.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = (0.36, 0.25, 0.16, 1); bx.data.materials.append(mt)
+            ST['seat'] = [round(float(x), 3) for x in (*ctr[:2], top)]
             log('init yaw', round(ST['yaw'], 1), 'scale k', round(ST['k'], 3), 'seat', ST.get('seat'))
         PS.ik_off(p); Rz, kk = ST['Rz'], ST['k']; J = src(h)
         W = {n: V(Rz @ ((v - ST['s0']) * kk)) + ST['pel0'] for n, v in J.items()}       # source joints in Ben space
@@ -144,6 +146,9 @@ def pose_hook(rt, t):
         # 3. one constant floor offset (first frame: shoe sole at -3 mm)
         if ST['z0'] is None:
             sh = PS.piece(G, 'SNEAKER') or PS.piece(G, 'SHOE'); zmin = float(PS.ev(sh)[0][:, 2].min()); ST['z0'] = -0.003 - zmin
+            bx = bpy.data.objects.get('r3_seat')
+            if bx is not None:
+                tz = ST['seat'][2] + ST['z0']; bx.location.z = tz / 2; bx.scale.z = max(0.05, tz); ST['seat'][2] = round(tz, 3); log('seat', ST['seat'])
         p.rig.location.z += ST['z0']; PS.upd()
         f, l = PS.frame_of(p); rep = {'k': k, 'hold': h}
         # 4. feet locked while planted (ankle position + foot rotation), pelvis lowered on over-reach
