@@ -34,7 +34,7 @@ MID = {s[0]: int(round((s[1] + s[2] / 2) * KW.FPS)) for s in SHOTS}
 
 # ---- skin (ladder items 1 + 2) ----
 SSS_RADIUS = (1.0, 0.35, 0.2)     # relative R/G/B mean free path (Blender skin default ratio, softened blue)
-SSS_SCALE = 0.004                 # m: red ~4 mm, the measured skin mean free path order; HG cast is real scale
+SSS_SCALE = 0.0025                # m: red 2.5 mm (HG default Burley 5 mm read waxy); HG cast is real scale
 WET_COAT, WET_COAT_ROUGH, WET_ROUGH_CUT = 0.8, 0.06, 0.6
 
 
@@ -64,7 +64,7 @@ def _wet_mask(G):
         for k in ('mouthRollLower', 'mouthRollUpper'):
             if kb.get(k) is None: continue
             a = np.empty(n * 3); kb[k].data.foreach_get('co', a); dl += np.linalg.norm(a.reshape(-1, 3) - b0, axis=1)
-        if dl.max() > 0: lips = _smooth01(dl / dl.max(), 0.22, 0.55)
+        if dl.max() > 0: lips = _smooth01(dl / dl.max(), 0.5, 0.85)     # vermilion only (round-1 0.22 spread onto the skin)
     eyes = next((o for o in G.meshes if o.name.startswith('HG_Eyes')), None)
     lid = np.zeros(n); corner = np.zeros(n)
     if eyes is not None:
@@ -72,13 +72,17 @@ def _wet_mask(G):
         We = np.array(eyes.matrix_world); ew = ev @ We[:3, :3].T + We[:3, 3]
         mid = ew[:, 0].mean()
         for side in (ew[:, 0] < mid, ew[:, 0] >= mid):
-            E = ew[side]; c = E.mean(0); r = float(np.linalg.norm(E - c, axis=1).max())
+            E = ew[side]; c = E.mean(0); dd = np.linalg.norm(E - c, axis=1)
+            r = float(np.percentile(dd, 75))       # robust eyeball radius (max hit 16 mm: extra eye parts)
+            print('Saved KWSKIN eye pct', [round(float(np.percentile(dd, q)) * 1000, 1) for q in (10, 50, 75, 90, 100)], flush=True)
             d = np.linalg.norm(cw - c, axis=1) - r
-            low = cw[:, 2] < c[2] - 0.25 * r
-            lid = np.maximum(lid, (1 - _smooth01(d, 0.06 * r, 0.16 * r)) * low * (d > -0.3 * r))
-            medial = abs(cw[:, 0] - mid) < abs(c[0] - mid) - 0.55 * r
-            band = abs(cw[:, 2] - c[2]) < 0.35 * r
-            corner = np.maximum(corner, (1 - _smooth01(d, 0.12 * r, 0.32 * r)) * medial * band * (d > -0.3 * r))
+            front = cw[:, 1] < c[1]
+            low = (cw[:, 2] < c[2] - 0.2 * r) & (cw[:, 2] > c[2] - 0.95 * r) & (abs(cw[:, 0] - c[0]) < 0.9 * r)
+            lid = np.maximum(lid, (1 - _smooth01(d, 0.0010, 0.0022)) * low * front * (d > -0.002))
+            medial = (abs(cw[:, 0] - mid) < abs(c[0] - mid) - 0.6 * r) & (abs(cw[:, 0] - mid) > abs(c[0] - mid) - 1.1 * r)
+            band = abs(cw[:, 2] - c[2]) < 0.3 * r
+            corner = np.maximum(corner, (1 - _smooth01(d, 0.0015, 0.003)) * medial * band * front * (d > -0.002))
+            print('Saved KWSKIN near verts', int(((d < 0.002) & (d > -0.002) & front).sum()), flush=True)
             print(f'Saved KWSKIN eye r={r * 1000:.1f}mm c={tuple(round(float(x), 3) for x in c)}', flush=True)
     m = np.clip(np.maximum.reduce([0.6 * lips, lid, corner]), 0, 1)
     at = me.attributes.get('kw_wet') or me.attributes.new('kw_wet', 'FLOAT', 'POINT'); at.data.foreach_set('value', m.astype(np.float32))
@@ -143,6 +147,11 @@ def _patch():
     def face(self, exprs):
         face0(self, exprs)
         name, i, cap, skin = _now()
+        f_ = bpy.context.scene.frame_current
+        if state.get('f') != f_:
+            now_ = time.time()
+            if state.get('f') is not None: print(f"Saved KWTIME frame {state['f']} {state['n']} {now_ - state['t']:.1f}s", flush=True)
+            state.update(f=f_, t=now_, n=name)
         if state['S'] is None: state['S'] = _skin_setup(self)
         if skin != state['mode']: _skin_mode(state['S'], skin); state['mode'] = skin
         if not isinstance(cap, str): return
