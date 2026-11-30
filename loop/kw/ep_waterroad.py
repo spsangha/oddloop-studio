@@ -37,9 +37,10 @@ def _dist(t, ks=SPEED, dt=1 / 48.0):
     return d
 WATER_AT = _dist(2.2) + 2.0                     # stops 2 m short of the edge
 ep.car_drive = dict(speed=SPEED, water_at=WATER_AT, depth=0.28, flow=1.6)   # the car never enters the water (slate #12)
-def pov(t, push=0.0, shake=0.0, **o):          # over Ben's right shoulder through the windscreen
-    return KW.cam.path([(0.0, (0.34, 0.32, 0.95), (-0.05, -14.0, 0.05), 26.0), (2.2, (0.32, 0.30 - push, 0.94), (-0.05, -14.0, 0.0), 26.0)],
-                       fstop=8.0, shake=shake, **o)
+def pov(t, push=0.0, shake=0.0, **o):          # just beside Ben's head (passenger side) through the windscreen, offsets from his face
+    return KW.cam.at((0.30, 0.10, 0.05), (-0.15, -14.0, -1.3), 26, rel=ben, push=push, shake=shake, fstop=8.0, **o)
+def ots(**o):                                   # from the passenger seat: Ben's profile + the flooded road through the windscreen
+    return KW.cam.at((0.62, 0.22, 0.02), (-0.20, -1.2, -0.16), 24, rel=ben, fstop=5.6, **o)
 I = KW.fx.item
 TZ = 0.9; RX = 62.75
 def road(keys, toy=False): return I('road_section', (RX, 0.0, TZ), length=0.5, depth=0.2, toy=toy, keys=keys)
@@ -47,7 +48,7 @@ def bench(): return I('bench', (63.0, 0.0, 0.0), style='table', top=(1.2, 0.7), 
 def dio(t, name, keys, fx, c0, c1, toy=False): ep.shot(t, name, set='studio', fx=[bench(), road(keys, toy)] + fx, cam=KW.cam.path([(0.0, *c0), (2.2, *c1)], fstop=11.0))
 ep.sound(0.0, 'pinch', 0.6)
 # ---- HOOK 0-3 s: Ben driving, chewing (person) -> the flooded road ahead (cutaway) -> his face (close-up) ---------------------
-ep.shot(0.0, 'drive_side', set='car', cast={ben: drive('calm', chew(0.0, 1.2))}, cam=KW.cam.medium(ben, side=62, height=0.08, push=0.12))
+ep.shot(0.0, 'drive_side', set='car', cast={ben: drive('calm', chew(0.0, 1.2))}, cam=ots(push=0.1))
 ep.shot(0.85, 'pov_water', set='car', cast={ben: drive('focus', chew(0.0, 0.9))}, fx=[lab('FLOOD', 0.15, 1.0)], cam=pov(0.85, push=0.06))
 ep.shot(1.75, 'face_stop', set='car', cast={ben: drive('worry', chew(0.0, 0.6))}, cam=KW.cam.face(ben, side=16, push=0.15, shake=0.3))
 # ---- 2: over half of flood drownings --------------------------------------------------------------------------------------------
@@ -83,7 +84,7 @@ dio(W(5, 'sweep') - 0.25, 'dio_sweep', [(0.0, {'water': 1.0, 'murk': 1.0, 'lift'
 ep.shot(W(5, 'trucks') - 0.1, 'face_sweep', set='car', cast={ben: drive('fear')}, cam=KW.cam.face(ben, side=20, push=0.1, shake=0.2))
 # ---- 7: payoff - he never went in: reverses out, relief; loop -----------------------------------------------------------------
 ep.shot(t_turn, 'reverse', set='car', cast={ben: drive('focus', head=(0, 0, 60))}, fx=[lab('TURN BACK', 0.15, 1.3, color='white')],
-        cam=KW.cam.medium(ben, side=40, height=0.1, push=0.1))
+        cam=KW.cam.medium(ben, side=66, height=0.06, push=0.1))
 ep.shot(W(6, 'find') - 0.3, 'loop_drive', set='car', cast={ben: drive('relief', chew(0.3, 2.0))}, cam=KW.cam.loop())
 ep.waive = {"HOOK inside the body": "lead 30 Nov ALL TYPES rule: non-body SURVIVAL Short, the flooded road ahead stands in"}
 

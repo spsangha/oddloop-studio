@@ -1075,7 +1075,10 @@ class Runtime:
             if o.get('shake') or o.get('hits'): pos = pos + self._shake(t, o, u)     # no base drift: the loop's last frame = frame 0
             return pos, tgt, up, ln, fstop or 4.0, tgt
         if kind == 'at':
-            pos = V(o['pos']); tgt = V(o['look']); pos = pos.lerp(tgt, push * mv * 0.5) + self._shake(t, o, u)
+            pos = V(o['pos']); tgt = V(o['look'])
+            if o.get('rel') is not None:     # ep_waterroad: offsets from a person's canonical face point (POV over their shoulder)
+                _, C0r = anc(o['rel']); base = C0r['face']; pos = base + pos; tgt = base + tgt
+            pos = pos.lerp(tgt, push * mv * 0.02) + self._shake(t, o, u) if o.get('rel') is not None else pos.lerp(tgt, push * mv * 0.5) + self._shake(t, o, u)
             return pos, tgt, up, o.get('lens', 40), fstop or 4.0, tgt
         raise ValueError('unknown camera ' + kind)
 
