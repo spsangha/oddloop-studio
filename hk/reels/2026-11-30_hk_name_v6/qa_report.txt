@@ -1,0 +1,45 @@
+PASS  video 1080x1920                                                                                                                              1080x1920
+PASS  30 fps                                                                                                                                       30.00
+PASS  has one audio stream (AAC)                                                                                                                   aac
+PASS  length 20-26 s                                                                                                                               25.88 s
+PASS  word count 48-62                                                                                                                             62
+PASS  first sentence <= 8 words                                                                                                                    5: Heung Gong means Fragrant Harbour.
+PASS  natural speech rate 2.3-3.2 words/s (no speed-up)                                                                                            2.55 w/s
+PASS  voice en-US-AvaNeural +4%                                                                                                                    {'voice': 'en-US-AvaNeural', 'rate': '+4%', 'gaps': {'default': 0.15}}
+PASS  music: none or a licensed kit file                                                                                                           None
+PASS  voice onset <= 0.20 s (measured from the mp4)                                                                                                0.07 s
+PASS  loudness -14 +/-1 LUFS                                                                                                                       -14.0 LUFS
+PASS  true peak <= -1.0 dBTP                                                                                                                       -1.5 dBTP
+PASS  headline visible at 0.00 s                                                                                                                   
+PASS  headline gone by 3.0 s (never pinned)                                                                                                        last 2.73 s
+PASS  one bilingual headline pair (EN <= 7 words, ZH <= 14 glyphs)                                                                                 5 words / 7 glyphs
+PASS  second proof state by 1.6 s                                                                                                                  price_pin at 1.00 s
+PASS  caveat on screen by 3.0 s                                                                                                                    'Three theories, simplified' at 1.33 s
+PASS  type inside x70-900 / y270-1230 (0-3 s) and x70-900 / y230-1400 after                                                                        
+PASS  captions: one pair inside x70-900, above y 1400                                                                                              
+PASS  nothing below y 1420                                                                                                                         
+PASS  at most one floating pill at a time                                                                                                          1
+PASS  OSM credit on every map frame                                                                                                                
+PASS  ends on a saveable summary card >= 2.0 s                                                                                                     summary
+PASS  frame 0 not black                                                                                                                            mean 225
+PASS  motion by 0.35 s (route already moving)                                                                                                      diff 1.37
+PASS  no frame held >= 2.0 s                                                                                                                       longest still 0.20 s
+PASS  >= 3 visual changes in 0-3 s                                                                                                                 [1.0, 1.3, 2.6]
+INFO  average shot length 1.0-2.2 s                                                                                                                2.59 s over 10 states
+INFO  bright frame (mean luma ~120-175 for drawn day maps)                                                                                         mean 230 (gray, full range)
+PASS  no real video clip or footage (owner 24 Nov: real clips off)                                                                                 none
+PASS  plate: our own render, "made_by" set, every frame file on disk                                                                               made_by 'HK Unlocked, drawn in Python (pycairo); coastline OSM (ODbL); people: Open Peeps CC0 recoloured', 690/690 frames
+PASS  look named in job.json and in the rotation ('map_day', 'sketch')                                                                             map_day
+PASS  look differs from the previous Reel (route guides exempt; map_day may repeat only with "no_photo_reason" saying why no sketch photo exists)  this map_day, previous map_day, route_guide False, no_photo_reason 'history topic with no free-licence perio'
+PASS  format_row (0-8, creative_formats_v6.md; 0 = our own route guide, may repeat) and opener_pattern set, both different from the previous Reel  row 8 / 'myth-bust vote: "香港 means Fragrant Harbour. But why? Three stories." brush already writing 香港, then 3 numbered cards to vote on' vs previous row 0 / '"X gets all the hype, but Y…" (Peak Tram vs bus 15)'
+PASS  thumbnails at 0 s and 3.0 s differ from the last two Reels (mean abs diff >= 18)                                                             dq_zanmai_firsts 42.6, peak_circle_walk 23.4
+PASS  caption.txt one block <= 2200 chars                                                                                                          928 chars
+PASS  caption: hashtags last line, 3-5 tags                                                                                                        #hongkong #香港 #hongkonghistory #aberdeen #香港仔
+PASS  caption credits OpenStreetMap                                                                                                                
+PASS  caption has Chinese summary                                                                                                                  
+PASS  sources.md with URLs                                                                                                                         5 URLs
+PASS  contact_sheet_1s.jpg present                                                                                                                 
+PASS  contact_sheet_0-3s.jpg present                                                                                                               
+PASS  topic not a repeat (norepeat.py; job.json "topic")                                                                                           NOREPEAT OK (30 earlier Reels checked)
+
+GATE: PASS

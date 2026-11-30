@@ -1,0 +1,170 @@
+{
+ "slug": "hk_name",
+ "date": "2026-11-30",
+ "category": "brief",
+ "format": "map",
+ "look": "map_day",
+ "out": "HKUnlocked_hk_name_v6.mp4",
+ "format_row": 8,
+ "opener_pattern": "myth-bust vote: \"香港 means Fragrant Harbour. But why? Three stories.\" brush already writing 香港, then 3 numbered cards to vote on",
+ "no_photo_reason": "history topic with no free-licence period photos used (owner: drawn only); told as a moving brush-and-pencil sketch over an OSM coastline",
+ "voice": {
+  "voice": "en-US-AvaNeural",
+  "rate": "+4%",
+  "gaps": {
+   "default": 0.15
+  }
+ },
+ "lines": [
+  {
+   "text": "Heung Gong means Fragrant Harbour. But why? Three stories.",
+   "say": "Heung Gong means Fragrant Harbour. But why? Three stories.",
+   "zh": "香港即係芬芳嘅海港。點解？有三個講法"
+  },
+  {
+   "text": "One, pirate queen Auntie Heung ruled this coast.",
+   "zh": "一：女海盜香姑曾經稱霸呢個海岸"
+  },
+  {
+   "text": "Two, a sweet waterfall where ships stopped to drink.",
+   "zh": "二：一條清甜瀑布，船隻埋岸取水"
+  },
+  {
+   "text": "Three, incense wood shipped from one small south-side bay, Heung Gong.",
+   "zh": "三：香木由港島南邊一個小灣運出，叫「香港」"
+  },
+  {
+   "text": "Historians pick three; the British named the island after it.",
+   "zh": "歷史學家多數揀三；英國人用個名叫成個島"
+  },
+  {
+   "text": "That bay is Aberdeen, Heung Gong Jai, Little Hong Kong.",
+   "say": "That bay is Aberdeen, Heung Gong Jai, Little Hong Kong.",
+   "zh": "嗰個灣就係香港仔"
+  },
+  {
+   "text": "Which one did you believe?",
+   "zh": "你信邊個？"
+  }
+ ],
+ "captions_from": 3.0,
+ "tail": 1.6,
+ "music": null,
+ "foley": true,
+ "proof_at": 1.2,
+ "credits": [
+  "Animation drawn in code by HK Unlocked",
+  "Coastline © OpenStreetMap contributors (ODbL)",
+  "People: Open Peeps (CC0)",
+  "Paper: ambientCG (CC0)",
+  "Synthetic spoken narration (Microsoft Azure neural voice Ava via edge-tts)"
+ ],
+ "headline": {
+  "en": "Hong Kong = {Fragrant}\nHarbour",
+  "zh": "{香} 芬芳 · {港} 海港",
+  "until": 2.6,
+  "max_w": 760
+ },
+ "pill": {
+  "from": 0.9,
+  "until": 3.3,
+  "en": "3 stories",
+  "zh": "三個講法"
+ },
+ "caveat": {
+  "at": 1.2,
+  "text": "Three theories, simplified",
+  "zh": "三個講法（簡化）",
+  "tag": "caveat",
+  "until": 2.7
+ },
+ "topic": {
+  "place": "Aberdeen (香港仔) and the name Hong Kong",
+  "angle": "myth-bust: three stories behind the name Hong Kong (pirate Auntie Heung, waterfall, incense trade); historians favour incense and the Aberdeen bay",
+  "category": "brief",
+  "tags": [
+   "hong kong name",
+   "fragrant harbour",
+   "aberdeen",
+   "incense",
+   "hk history"
+  ],
+  "series": "What HK Names Really Mean #1"
+ },
+ "improve": {
+  "fixes": "2026-11-30 Mid-Levels contact sheet: the top of the climb ran out of map data and showed empty paper; here the map is the whole territory from the OSM coastline so no frame is blank paper, and the brush already writes 香港 on frame 0",
+  "new": "brush-written 香港 + three numbered story cards that get crossed out / ticked, then the name spreads from one small bay over the island",
+  "from": "creative_formats_v6.md row 8 (this or that, viewers vote): three name stories, vote 1, 2 or 3"
+ },
+ "plate": {
+  "file": "plates/%04d.png",
+  "made_by": "HK Unlocked, drawn in Python (pycairo); coastline OSM (ODbL); people: Open Peeps CC0 recoloured",
+  "frames": 690,
+  "keys": [
+   [
+    0,
+    0
+   ],
+   [
+    23.0,
+    690
+   ]
+  ],
+  "tags": [
+   {
+    "from": 11.5,
+    "until": 11.95,
+    "kind": "chip",
+    "en": "Incense tree",
+    "zh": "土沉香",
+    "pos": [
+     70,
+     1000
+    ]
+   },
+   {
+    "from": 19.85,
+    "until": 20.55,
+    "kind": "chip",
+    "en": "Aberdeen",
+    "zh": "香港仔",
+    "pos": [
+     70,
+     1000
+    ]
+   }
+  ],
+  "sizzle": [],
+  "clapper": []
+ },
+ "scenes": [
+  {
+   "from": 0,
+   "kind": "plate"
+  },
+  {
+   "from": 23.0,
+   "kind": "summary",
+   "title_en": "Which did you believe?",
+   "title_zh": "你信邊個？",
+   "rows": [
+    {
+     "en": "1 Pirate queen Auntie Heung",
+     "zh": "女海盜香姑",
+     "value": "?"
+    },
+    {
+     "en": "2 Sweet waterfall",
+     "zh": "瀑布清泉",
+     "value": "?"
+    },
+    {
+     "en": "3 Incense bay (Aberdeen)",
+     "zh": "香木港口 · 香港仔",
+     "value": "Likely"
+    }
+   ],
+   "foot": "HK NAMES #1 · Herbarium HK · Zolima · Wikipedia"
+  }
+ ]
+}
