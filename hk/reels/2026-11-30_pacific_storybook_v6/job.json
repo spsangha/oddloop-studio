@@ -1,0 +1,266 @@
+{
+ "format": "map",
+ "look": "map_day",
+ "voice": {
+  "voice": "en-US-AvaNeural",
+  "rate": "+4%",
+  "gaps": {
+   "default": 0.15
+  }
+ },
+ "captions_from": 3.6,
+ "music": null,
+ "foley": true,
+ "proof_at": 1.2,
+ "slug": "pacific_storybook",
+ "date": "2026-11-30",
+ "category": "event",
+ "out": "HKUnlocked_pacific_storybook_v6.mp4",
+ "route_guide": true,
+ "format_row": 0,
+ "opener_pattern": "pop-up storybook: frame 0 a page is mid-turn and a moon pops up, headline '7 free Christmas spots, 1 walk' (practical first)",
+ "no_photo_reason": "no free-licence photos of the 2026 installations (owner: drawn only); each stop is a code-drawn pop-up storybook page, route from OSM",
+ "lines": [
+  {
+   "text": "Seven free Christmas spots, one walk, zero dollars.",
+   "zh": "七個免費聖誕位，一條路，零蚊"
+  },
+  {
+   "text": "Start at Admiralty, into Pacific Place.",
+   "zh": "由金鐘站出發，入太古廣場"
+  },
+  {
+   "text": "On LG1, a giant moving moon over a lake.",
+   "say": "On L G one, a giant moving moon over a lake.",
+   "zh": "LG1：湖上一個會郁嘅巨型月亮"
+  },
+  {
+   "text": "Up on L1: Santa's village, Acorn Hut, golden star, giant storybook.",
+   "say": "Up on L one: Santa's village, Acorn Hut, golden star, giant storybook.",
+   "zh": "L1：聖誕村、橡果屋、金星、故事書"
+  },
+  {
+   "text": "Then out to Star Street: a wishing well and floating bear.",
+   "zh": "再出去星街：許願井同漂浮熊"
+  },
+  {
+   "text": "Open 10am to 10pm until 3 January; Santa's Grotto needs a members' ticket.",
+   "say": "Open ten to ten until January third; Santa's Grotto needs a members' ticket.",
+   "zh": "10am-10pm 開放至1月3日；聖誕屋要會員票"
+  },
+  {
+   "text": "Which spot first?",
+   "zh": "你會先去邊個？"
+  }
+ ],
+ "tail": 1.75,
+ "credits": [
+  "Animation drawn in code by HK Unlocked",
+  "Paper texture: ambientCG Paper001 (CC0)",
+  "People: Open Peeps (CC0)",
+  "Map data © OpenStreetMap contributors (ODbL)",
+  "Synthetic spoken narration (Microsoft Azure neural voice Ava via edge-tts)"
+ ],
+ "headline": {
+  "en": "7 free {Christmas}\nspots, 1 walk",
+  "zh": "{7個}免費聖誕打卡位",
+  "until": 2.6,
+  "max_w": 760
+ },
+ "pill": {
+  "from": 0.9,
+  "until": 3.3,
+  "en": "FREE",
+  "zh": "免費 · 10am-10pm · 至1月3日"
+ },
+ "caveat": {
+  "at": 1.2,
+  "text": "Santa's Grotto: members' ticket",
+  "zh": "聖誕老人屋需會員門票",
+  "tag": "caveat",
+  "until": 2.7
+ },
+ "topic": {
+  "place": "Pacific Place & Starstreet Precinct (Admiralty) Christmas",
+  "angle": "7 free Christmas installations on one walk from Admiralty Exit F to Star Street, hours and the members-only Santa catch",
+  "category": "event",
+  "tags": [
+   "christmas",
+   "pacific place",
+   "admiralty",
+   "starstreet",
+   "free event"
+  ]
+ },
+ "improve": {
+  "fixes": "2026-11-30 HK name Reel: the hook brush sat under the pill and caveat; here the frame-0 pop-up sits right of the hook cards and the practical facts lead (peer note: decor-first got 59 likes)",
+  "new": "pop-up storybook pages that turn and pop up per stop, with a 7-dot route strip counting the stops",
+  "from": "route guide (format_row 0): one walk, 7 free stops, mapped on OSM"
+ },
+ "map": {
+  "area": "hkcore2",
+  "view": [
+   114.1612,
+   22.264,
+   114.1728,
+   22.2822
+  ],
+  "mpp": 1.0,
+  "camera": [
+   [
+    0,
+    114.167,
+    22.2731,
+    1.0
+   ],
+   [
+    "end",
+    114.167,
+    22.2731,
+    0.97
+   ]
+  ],
+  "progress": [
+   [
+    0,
+    0.0
+   ],
+   [
+    23.1,
+    0.0
+   ],
+   [
+    24.2,
+    1.0
+   ],
+   [
+    "end",
+    1.0
+   ]
+  ],
+  "route": [
+   {
+    "mode": "walk",
+    "pts": [
+     [
+      114.16584,
+      22.27883
+     ],
+     [
+      114.1658,
+      22.2782
+     ],
+     [
+      114.1653,
+      22.2777
+     ],
+     [
+      114.166,
+      22.27745
+     ],
+     [
+      114.1668,
+      22.2773
+     ],
+     [
+      114.1676,
+      22.2772
+     ],
+     [
+      114.1683,
+      22.277
+     ],
+     [
+      114.16825,
+      22.27685
+     ],
+     [
+      114.1681,
+      22.2765
+     ],
+     [
+      114.16816,
+      22.27623
+     ]
+    ]
+   }
+  ],
+  "pins": [
+   {
+    "at": [
+     114.16584,
+     22.27883
+    ],
+    "col": "teal",
+    "from": 23.1
+   },
+   {
+    "at": [
+     114.16816,
+     22.27623
+    ],
+    "col": "gold",
+    "from": 23.1
+   }
+  ],
+  "labels": []
+ },
+ "plate": {
+  "file": "plates/%04d.png",
+  "made_by": "HK Unlocked, drawn in Python (pycairo) as a pop-up storybook; walkers: Open Peeps CC0 recoloured",
+  "frames": 693,
+  "keys": [
+   [
+    0,
+    0
+   ],
+   [
+    23.1,
+    693
+   ]
+  ],
+  "tags": [],
+  "sizzle": [],
+  "clapper": []
+ },
+ "scenes": [
+  {
+   "from": 0,
+   "kind": "plate"
+  },
+  {
+   "from": 23.1,
+   "kind": "summary",
+   "cam": [
+    114.167,
+    22.2731,
+    1.0
+   ],
+   "title_en": "7 free spots, 1 walk",
+   "title_zh": "太古廣場聖誕",
+   "rows": [
+    {
+     "en": "Admiralty Exit F to Star St",
+     "zh": "金鐘站F出口 → 星街",
+     "value": "FREE"
+    },
+    {
+     "en": "Daily, until 3 Jan 2027",
+     "zh": "每日 至2027年1月3日",
+     "value": "10am-10pm"
+    },
+    {
+     "en": "Musical 19, 25, 26 Dec",
+     "zh": "音樂劇 L1 Park Court",
+     "value": "2:30 & 4pm"
+    },
+    {
+     "en": "Santa's Grotto",
+     "zh": "聖誕老人屋",
+     "value": "Members' ticket"
+    }
+   ],
+   "foot": "Checked 30 Nov 2026 · Pacific Place · Swire Properties · route: OSM"
+  }
+ ]
+}
