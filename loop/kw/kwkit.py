@@ -929,6 +929,13 @@ class Episode:
         if bpy is None:
             self.check(strict=False); return
         self.check(strict=strict)
+        import kwreal                     # KW_REAL (default off): the real-character layer, installed once before the runtime
+        if kwreal.active():
+            print('Saved KW_REAL parts:', ','.join(kwreal.active()), flush=True)
+            if kwreal.on('face'): import real_face; real_face.install(self)
+            if kwreal.on('body'):
+                try: import real_body; real_body.install(self)
+                except ImportError as e: print('Saved KW_REAL body: module missing', e, flush=True)
         import kwrun
         kwrun.Runtime(self).main(argv)
 
