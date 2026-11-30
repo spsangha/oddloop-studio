@@ -1,0 +1,5 @@
+# FLIP Fluids (runner-only)
+
+- Source: [rlguy/Blender-FLIP-Fluids](https://github.com/rlguy/Blender-FLIP-Fluids/tree/838988ed13ad46114fec2168d7a94723bdfc4d9a), public-source version 1.8.9, commit `838988ed13ad46114fec2168d7a94723bdfc4d9a`, pinned 30 November 2026. Licence: GPL-3.0 add-on; MIT engine. Notice: “FLIP Fluids, Ryan L. Guy & Dennis Fassbaender.”
+- Changes: no source, binary or paid asset in Git. Optional setup compiles Linux x64 code from the pinned public commit with media, Mixbox and Alembic disabled. The workflow caches the built add-on only if setup succeeds, not the CMake workspace. The smoke input is off by default; no completed FLIP build, registration or simulation bake has been validated.
+- Use: opt in with the `flip_fluids` workflow input or run `bash third_party/setup_optional.sh flip-fluids` with absolute `BLENDER_BIN` and `KW_SMOKE_CACHE`. Install the built add-on into the Short’s own Blender profile. Before production, independently validate a small bake and make sure domain, liquid and whitewater caches are self-contained. The workflow's domain cage is not a simulation test.

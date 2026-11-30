@@ -1,0 +1,10 @@
+# HumGen3D builder notes
+
+- Source: [OliverJPost/HumGen3D](https://github.com/OliverJPost/HumGen3D/tree/2c33841f6ab74b99580ff21c94dfd2beea37e335), public add-on commit `2c33841f6ab74b99580ff21c94dfd2beea37e335`, read 30 November 2026. Licence: GPL-3.0 for inspected code only. Credit: “HumGen3D by Oliver J. Post and contributors.”
+- Changes: original notes only. No HumGen3D source, rigs, textures, render, content pack, or derivative of the purchased cast copied here. Public smoke workflow never fetches or uses the private assets.
+
+## Builder reference
+
+- [Facial rig](https://github.com/OliverJPost/HumGen3D/blob/2c33841f6ab74b99580ff21c94dfd2beea37e335/human/expression/expression.py#L25): `FACE_RIG_BONE_NAMES` includes blink/open controls for both eyes and `jaw_open_lt_rt_frwd`. The add-on resolves its external `models/face_rig.json`, creates facial keys and adds bone drivers. For a private duplicate, key the existing driver inputs, or deliberately remove drivers and validate the independent shape keys before using direct face scores. Check left/right, jaw response and neutral pose before baking; never remove drivers from the cast master.
+- [Age and skin](https://github.com/OliverJPost/HumGen3D/blob/2c33841f6ab74b99580ff21c94dfd2beea37e335/human/age.py#L29): normal intensity is `human.age.age_wrinkles`, backed by the `HG_Age` node’s `Strength` input. Preserve character baseline age; modulate expression wrinkles locally with a compression mask and compare calm vs. expressive frames on a private duplicate. Do not run the chronological age setter each frame: it also changes keys and skin-age controls.
+- [Body animation](https://github.com/OliverJPost/HumGen3D/blob/2c33841f6ab74b99580ff21c94dfd2beea37e335/human/animation/animation.py#L210): `import_mixamo()` is a Mixamo-oriented entry point, not proof that HOLD or KinemiQ matches the private HumGen skeleton. Remap bones/rest axes, separate root from prop joints, verify feet/hands and bake a Short-specific action on the private duplicate at production fps.

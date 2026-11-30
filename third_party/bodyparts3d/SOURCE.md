@@ -1,0 +1,13 @@
+# BodyParts3D 4.0
+
+- Source: [DBCLS release](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html), [is-a OBJ ZIP](https://dbarchive.biosciencedbc.jp/data/bodyparts3d/LATEST/isa_BP3D_4.0_obj_99.zip), compatibility release 4.0. Fetched by byte range on 30 November 2026. [human-atlas](https://github.com/ashemag/human-atlas) was used only to locate parts; no index code or repacked meshes were copied.
+- Licence: [CC BY 4.0](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html). Credit exactly: “BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International”.
+- Changes: 40 unmodified OBJ entries were extracted, with no remeshing or origin changes. Smoke-test scale, shader and subdivision are not written back. Retain the common atlas origin if assembling parts. OBJ comments identify coordinates in millimetres.
+
+| Parts | IDs |
+|---|---|
+| Cervical C1 through C7 | FJ3176, FJ3177, FJ3161, FJ3164, FJ3167, FJ3170, FJ3172 |
+| Right and left vertebral arteries | FJ1725, FJ1725M |
+| Mandible | FJ3289 |
+| Upper and lower gingiva | FJ1252, FJ1253 |
+| 28 individual teeth, no wisdom teeth | FJ1254–FJ1281 |
