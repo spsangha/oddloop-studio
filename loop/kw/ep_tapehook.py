@@ -34,20 +34,20 @@ def pull(t, dt=0.35): return [(t, {'slide': -1.0, 'ext': E0}), (t + dt, {'slide'
 def push(t, dt=0.35): return [(t, {'slide': 1.0, 'ext': E0}), (t + dt, {'slide': -1.0, 'ext': E0 + TR})]           # case moves in, hook stays on the wall
 def wiggle(t0, n, dt=0.22): return [(t0 + k * dt, {'slide': 1.0 if k % 2 == 0 else -1.0}) for k in range(n)]
 def C(pos, look, lens): return (tuple(pos), tuple(look), float(lens))
-SIDE0, SIDE1 = C((E - 0.004, -0.085, HZ + 0.010), (E - 0.002, 0, HZ - 0.003), 100), C((E - 0.002, -0.075, HZ + 0.008), (E - 0.001, 0, HZ - 0.003), 100)
+SIDE0, SIDE1 = C((E - 0.012, -0.15, HZ + 0.030), (E - 0.004, -0.012, HZ - 0.004), 85), C((E - 0.008, -0.13, HZ + 0.024), (E - 0.003, -0.012, HZ - 0.004), 85)
 TOP0, TOP1 = C((E - 0.035, -0.055, HZ + 0.075), (E - 0.010, 0, HZ), 70), C((E - 0.030, -0.045, HZ + 0.065), (E - 0.010, 0, HZ), 70)
-WIDE0, WIDE1 = C((63.00, -0.56, TZ + 0.22), (63.01, 0, TZ + 0.03), 35), C((63.02, -0.50, TZ + 0.19), (63.02, 0, TZ + 0.03), 35)
+WIDE0, WIDE1 = C((63.01, -0.46, TZ + 0.19), (63.02, 0, TZ + 0.03), 35), C((63.03, -0.41, TZ + 0.17), (63.03, 0, TZ + 0.03), 35)
 CASE0, CASE1 = C((TX + 0.10, -0.20, TZ + 0.09), (TX + 0.03, 0, TZ + 0.03), 50), C((TX + 0.11, -0.18, TZ + 0.08), (TX + 0.04, 0, TZ + 0.03), 50)
-def shot(t, name, fx, *cam, fs=8.0): ep.shot(t, name, set='studio', fx=[bench()] + fx, cam=KW.cam.path([(0.0, *cam[0]), (2.2, *cam[-1])], fstop=fs))
+def shot(t, name, fx, *cam, fs=16.0): ep.shot(t, name, set='studio', fx=[bench()] + fx, cam=KW.cam.path([(0.0, *cam[0]), (2.2, *cam[-1])], fstop=fs))
 ep.sound(0.0, 'pinch', 0.9); ep.sound(0.05, 'tick', 1.0)
 # ---- HOOK 0-3 s: the loose hook already rattling (macro) -> the whole tape (cutaway) -> the slots close-up ----------------
-shot(0.0, 'hook_rattle', [tape(wiggle(0.0, 5)), board(), lab('LOOSE?', 0.1, 0.85)], SIDE0, SIDE1)
+shot(0.0, 'hook_rattle', [tape(wiggle(0.0, 5)), board(), lab('LOOSE?', 0.1, 0.85)], SIDE0, SIDE1, fs=22.0)
 shot(0.8, 'tape_wide', [tape(wiggle(0.1, 4, 0.25)), board()], WIDE0, WIDE1)
-shot(1.55, 'slots_top', [tape(wiggle(0.0, 5, 0.2)), board()], TOP0, TOP1, fs=11.0)
+shot(1.55, 'slots_top', [tape(wiggle(0.0, 5, 0.2)), board()], TOP0, TOP1, fs=22.0)
 # ---- 2: people think it's broken / tighten the rivets ----------------------------------------------------------------------
 t_sq = W(1, 'wiggle') - 0.05
 shot(L(1) - 0.1, 'case_broken', [tape(wiggle(0.6, 3, 0.3)), board(), lab('BROKEN?', 0.1, t_sq - L(1) - 0.1)], CASE0, CASE1)
-shot(t_sq, 'rivet_close', [tape(), board(), lab('NOPE', 0.5, 1.0, color='red')], TOP1, TOP0, fs=11.0)
+shot(t_sq, 'rivet_close', [tape(), board(), lab('NOPE', 0.5, 1.0, color='red')], TOP1, TOP0, fs=22.0)
 # ---- 3 (re-hook ~9 s): hook it over the board end and pull ------------------------------------------------------------------
 t_pl = W(2, 'pull') - 0.1
 shot(L(2) - 0.1, 'board_wide', [tape(), board(), lab('WATCH', 0.1, 1.0)], WIDE1, WIDE0)
@@ -55,26 +55,26 @@ shot(W(2, 'end') - 0.35, 'board_end', [tape(pull(t_pl - W(2, 'end') + 0.35)), bo
      C((E - 0.06, -0.16, HZ + 0.06), (E - 0.01, 0, HZ - 0.004), 60), C((E - 0.045, -0.14, HZ + 0.05), (E - 0.005, 0, HZ - 0.004), 60))
 # ---- 4: it slides out by its own thickness ------------------------------------------------------------------------------------
 t_th = W(3, 'thickness') - 0.2
-shot(L(3) - 0.1, 'gap_side', [tape(pull(0.15, 0.4)), board(), lab('SLIDES OUT', 0.2, t_th - L(3) - 0.1)], SIDE0, SIDE1)
-shot(t_th, 'gap_top', [tape(slide=1.0, ext=E0 - TR), board(), lab('THICKNESS', 0.05, 1.3)], TOP0, TOP1, fs=11.0)
+shot(L(3) - 0.1, 'gap_side', [tape(pull(0.15, 0.4)), board(), lab('SLIDES OUT', 0.2, t_th - L(3) - 0.1)], SIDE0, SIDE1, fs=22.0)
+shot(t_th, 'gap_top', [tape(slide=1.0, ext=E0 - TR), board(), lab('THICKNESS', 0.05, 1.3)], TOP0, TOP1, fs=22.0)
 # ---- 5: push it against a wall, it slides back in ----------------------------------------------------------------------------
 t_bk = W(4, 'back') - 0.2
 shot(L(4) - 0.1, 'wall_wide', [tape(push(W(4, 'wall') - L(4) + 0.1), slide=1.0), wall(), lab('PUSH', W(4, 'wall') - L(4), 1.1)],
      C((E - 0.10, -0.40, TZ + 0.16), (E - 0.10, 0, TZ + 0.03), 40), C((E - 0.08, -0.36, TZ + 0.14), (E - 0.08, 0, TZ + 0.03), 40))
 shot(t_bk, 'wall_side', [tape(push(0.15, 0.4), slide=1.0), wall(), lab('SLIDES IN', 0.2, 1.3)],
-     C((E - 0.008, -0.085, HZ + 0.010), (E - 0.002, 0, HZ - 0.003), 100), C((E - 0.006, -0.075, HZ + 0.008), (E - 0.001, 0, HZ - 0.003), 100))
+     C((E - 0.016, -0.15, HZ + 0.030), (E - 0.004, -0.012, HZ - 0.004), 85), C((E - 0.012, -0.13, HZ + 0.024), (E - 0.003, -0.012, HZ - 0.004), 85), fs=22.0)
 # ---- 6 (~55 %): same zero both ways ---------------------------------------------------------------------------------------------
 t_out = W(5, 'outside') - 0.15; t_z = W(5, 'zero') - 0.2
-shot(L(5) - 0.1, 'zero_in', [tape(slide=1.0, ext=E0 - TR), board(), lab('INSIDE', 0.05, t_out - L(5) - 0.05)], SIDE1, SIDE0)
+shot(L(5) - 0.1, 'zero_in', [tape(slide=1.0, ext=E0 - TR), board(), lab('INSIDE', 0.05, t_out - L(5) - 0.05)], SIDE1, SIDE0, fs=22.0)
 shot(t_out, 'zero_out', [tape(slide=-1.0, ext=E0 + TR), wall(), lab('OUTSIDE', 0.05, t_z - t_out - 0.1)],
-     C((E - 0.006, -0.075, HZ + 0.008), (E - 0.001, 0, HZ - 0.003), 100), C((E - 0.010, -0.09, HZ + 0.02), (E - 0.003, 0, HZ - 0.003), 90))
+     C((E - 0.012, -0.13, HZ + 0.024), (E - 0.003, -0.012, HZ - 0.004), 85), C((E - 0.016, -0.15, HZ + 0.032), (E - 0.004, -0.012, HZ - 0.004), 85), fs=22.0)
 shot(t_z, 'same_zero', [tape(slide=-1.0, ext=E0 + TR), wall(), lab('SAME ZERO', 0.05, 1.2, color='white')],
      C((E - 0.05, -0.12, HZ + 0.07), (E - 0.02, 0, HZ), 60), C((E - 0.04, -0.10, HZ + 0.06), (E - 0.015, 0, HZ), 60))
 shot(t_z + 1.3, 'tape_wall', [tape(slide=-1.0, ext=E0 + TR), wall()], WIDE0, WIDE1)
 # ---- 7: payoff - hammer it tight and it's off; leave it alone; loop ----------------------------------------------------------
 t_off = W(6, 'off') - 0.3; t_lv = W(6, 'leave') - 0.2
-shot(L(6) - 0.1, 'tight_top', [tape(), board(), lab('BENT', 0.1, t_off - L(6) - 0.15, color='red')], TOP0, TOP1, fs=11.0)
-shot(t_off, 'off_side', [tape(), board(), lab('OFF', 0.05, t_lv - t_off - 0.1, color='red')], SIDE1, SIDE0)
+shot(L(6) - 0.1, 'tight_top', [tape(), board(), lab('BENT', 0.1, t_off - L(6) - 0.15, color='red')], TOP0, TOP1, fs=22.0)
+shot(t_off, 'off_side', [tape(), board(), lab('OFF', 0.05, t_lv - t_off - 0.1, color='red')], SIDE1, SIDE0, fs=22.0)
 ep.shot(t_lv, 'loop_hook', set='studio', fx=[bench(), tape(wiggle(0.4, 6, 0.25)), board(), lab('LEAVE IT', 0.05, 1.2)], cam=KW.cam.loop())
 ep.waive = {"HOOK inside the body": "lead 30 Nov ALL TYPES rule: non-body HOW Short, macro of the hook stands in",
             "HOOK frame-0 shot shows a person": "lead 29 Nov: the tape Short has no person on screen"}
