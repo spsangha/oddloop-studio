@@ -358,13 +358,21 @@ def sit_real(p, G, ra=None, seat=None, rep=None, busy=()):
     foot_rot = {s: (PS.A(p) @ p.pb(f'foot.{s}').matrix).to_3x3().normalized() for s in 'LR'}
     head_rot = (PS.A(p) @ p.pb('head').matrix).to_3x3().normalized()
     # seat contact: trouser bottom under the hips onto the seat top (3 mm sink)
+    if seat and seat.get('top') is not None and seat.get('face') is not None:
+        # render 3/4: the kit seats people at KW.SEAT_H (street 0.46) in front of its bench, whose real top is 0.651 -
+        # slide the hips back onto the seat (12 cm behind its front edge, max 0.35 m) before the height match
+        fv = V((seat['face'][0], seat['face'][1], 0)); hp = (hw(p, 'upperleg01.L') + hw(p, 'upperleg01.R')) / 2
+        pr = hp.x * fv.x + hp.y * fv.y; want = seat['front'] - 0.12
+        if pr > want:
+            d_ = min(0.35, pr - want); p.rig.location -= fv * d_; p._rb_off = getattr(p, '_rb_off', V()) - fv * d_; upd()
+            rep['seat_slide_cm'] = round(100 * d_, 1)
     if seat and seat.get('top') is not None and C.lower:
         co = np.concatenate([_eval(o, False)[0] for o in C.lower]); hp = (hw(p, 'upperleg01.L') + hw(p, 'upperleg01.R')) / 2
         m_ = np.hypot(co[:, 0] - hp.x, co[:, 1] - hp.y) < 0.14
         if m_.any():
             bot = float(np.percentile(co[m_, 2], 1)); dz = seat['top'] - 0.003 - bot
             rep['seat_gap_mm_before'] = round(-1000 * dz, 1)
-            if abs(dz) < 0.12: lift(p, dz)
+            if abs(dz) < 0.25: lift(p, dz)              # the 0.46 -> 0.651 bench gap is 0.19
     PS.spine(p, D, f, l)
     PS.clavicles(p, D, f, l, rep)
     for s in 'LR': clav_back(p, s, f, 8.0)           # shoulders back (round 2: hunched)
@@ -427,9 +435,9 @@ def rest_palm(p, C, s, f, l, rep, w=1.0, keep=None):
     H, K = hw(p, f'upperleg01.{s}'), hw(p, f'lowerleg01.{s}'); along = (K - H); along.z = min(along.z, 0); along.normalize()
     S_ = hw(p, f'upperarm01.{s}'); a = (hw(p, f'lowerarm01.{s}') - S_).length; b = (hw(p, f'wrist.{s}') - hw(p, f'lowerarm01.{s}')).length
     el_real = REAL['sit']['mean']['elbow_flex_deg']; fl_real = REAL['sit']['mean']['arm_flex_deg']; best = None; hk = p._rb['K']['hand']
-    pole = -f * 0.2 + out * 0.4 - UP * 0.8
     keep_m = {b: p.pb(b).matrix_basis.copy() for b in (f'upperarm01.{s}', f'lowerarm01.{s}')}
-    for t in np.arange(0.40, 0.96, 0.05):
+    for t, pf in [(t_, pf_) for pf_ in (-0.2, 0.0, 0.2) for t_ in np.arange(0.40, 0.96, 0.05)]:   # pole fwd variants: elbow not behind the trunk
+        pole = f * pf + out * 0.4 - UP * 0.8
         T = H.lerp(K, float(t)) + out * 0.02; top = thigh_top(C, T.x, T.y, T.z)
         top = top.z if top is not None else T.z + 0.07
         wr = V((T.x, T.y, top + 0.02)) - along * 0.055 * hk; d = (wr - S_).length
@@ -438,11 +446,11 @@ def rest_palm(p, C, s, f, l, rep, w=1.0, keep=None):
         E_ = hw(p, f'lowerarm01.{s}'); u_ = E_ - S_; flex = math.degrees(math.atan2(u_.dot(f), -u_.z))
         el = math.degrees(u_.angle(hw(p, f'wrist.{s}') - E_))
         sc = abs(flex - fl_real) + 0.3 * abs(el - el_real) + 10.0 * max(0.0, FLEX_MIN - flex)   # upper arm never behind the trunk line: slide the palm along the thigh instead
-        if best is None or sc < best[0]: best = (sc, float(t), T, top, el)
+        if best is None or sc < best[0]: best = (sc, float(t), T, top, el, pole.copy())
         for b_, m_ in keep_m.items(): p.pb(b_).matrix_basis = m_
         upd()
-    if best is None: t = 0.75; T = H.lerp(K, t) + out * 0.02; top = T.z + 0.07; el = None
-    else: _, t, T, top, el = best
+    if best is None: t = 0.75; T = H.lerp(K, t) + out * 0.02; top = T.z + 0.07; el = None; pole = -f * 0.2 + out * 0.4 - UP * 0.8
+    else: _, t, T, top, el, pole = best
     lift_ = keep if keep is not None else 0.02
     g = pn = None
     for it in range(5):
