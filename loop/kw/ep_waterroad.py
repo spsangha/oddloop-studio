@@ -67,7 +67,7 @@ ep.shot(L(3) - 0.1, 'face_grip', set='car', cast={ben: drive('fear')}, fx=[lab('
         cam=KW.cam.face(ben, side=-14, push=0.12, shake=0.3))
 dio(W(3, 'floats') - 0.2, 'dio_float', [(0.0, {'water': 1.0, 'murk': 1.0, 'lift': 1.0, 'drift': 0.35, 'flow': 0.0}), (2.4, {'drift': 0.7, 'flow': 1.4})],
     [lab('FLOATS', 0.1, 1.0, color='red')], TOYC2, ((RX + 0.32, -0.40, TZ + 0.29), (RX + 0.32, 0.0, TZ + 0.12), 40.0), toy=True)
-ep.shot(W(3, 'steering') - 0.2, 'wheel_hands', set='car', cast={ben: drive('worry')}, fx=[lab('NO STEER', 0.3, 1.0, color='red')],
+ep.shot(W(3, 'steering') - 0.2, 'wheel_hands', set='car', cast={ben: drive('worry')}, fx=[lab('NO STEER', 0.3, 1.0, y=0.45, color='red')],
         cam=ots(push=0.15))
 # ---- 5 (~55 %): the hidden washout - murky, then clear, then the slab drops ------------------------------------------------------
 t_wo = W(4, 'washed') - 0.25
