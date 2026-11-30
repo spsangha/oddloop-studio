@@ -417,6 +417,9 @@ def thigh_top(C, x, y, z0):
     return hit[0]
 
 
+FLEX_MIN = 1.5          # seated upper-arm flexion floor (deg); run 2 Maya -6.5 at t 0.75
+
+
 def rest_palm(p, C, s, f, l, rep, w=1.0, keep=None):
     """palm on the top-outer thigh: target along hip->knee picked so the elbow bend is near the real seated 94 deg;
     elbow pole back + out (near the ribs); lift solved on the signed cloth distance of every hand vertex (fingertips too)"""
@@ -426,7 +429,7 @@ def rest_palm(p, C, s, f, l, rep, w=1.0, keep=None):
     el_real = REAL['sit']['mean']['elbow_flex_deg']; fl_real = REAL['sit']['mean']['arm_flex_deg']; best = None; hk = p._rb['K']['hand']
     pole = -f * 0.2 + out * 0.4 - UP * 0.8
     keep_m = {b: p.pb(b).matrix_basis.copy() for b in (f'upperarm01.{s}', f'lowerarm01.{s}')}
-    for t in np.arange(0.40, 0.86, 0.05):
+    for t in np.arange(0.40, 0.96, 0.05):
         T = H.lerp(K, float(t)) + out * 0.02; top = thigh_top(C, T.x, T.y, T.z)
         top = top.z if top is not None else T.z + 0.07
         wr = V((T.x, T.y, top + 0.02)) - along * 0.055 * hk; d = (wr - S_).length
@@ -434,7 +437,7 @@ def rest_palm(p, C, s, f, l, rep, w=1.0, keep=None):
         PS.two_bone(p, f'upperarm01.{s}', f'lowerarm01.{s}', f'wrist.{s}', wr, pole)
         E_ = hw(p, f'lowerarm01.{s}'); u_ = E_ - S_; flex = math.degrees(math.atan2(u_.dot(f), -u_.z))
         el = math.degrees(u_.angle(hw(p, f'wrist.{s}') - E_))
-        sc = abs(flex - fl_real) + 0.3 * abs(el - el_real)
+        sc = abs(flex - fl_real) + 0.3 * abs(el - el_real) + 10.0 * max(0.0, FLEX_MIN - flex)   # upper arm never behind the trunk line: slide the palm along the thigh instead
         if best is None or sc < best[0]: best = (sc, float(t), T, top, el)
         for b_, m_ in keep_m.items(): p.pb(b_).matrix_basis = m_
         upd()

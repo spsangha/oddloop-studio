@@ -33,7 +33,13 @@ import kwkit as KW
 ep = KW.Episode('ep_retarget4', voice_lines=["Sit test."], duration=DUR + 0.05)
 ep.dev = True
 ben = ep.person('Ben', 'civilian', 'eatmore-ben', gender='m', age='young', race='caucasian', hair='short02', tee='teal')
-cam = KW.cam.at((2.7, -2.7, 1.3), (-0.3, 0.05, 0.8), lens=28) if MODE == 'q' else KW.cam.at((3.6, 0.35, 1.0), (0.0, 0.35, 0.8), lens=30)
+# camera follows the hips (render 3: fixed cameras cut him off at the start; the side view was blocked by the bench end
+# and the trash can). Eased from the walk start (logged hip, render 3) to the seat; side view from -x, clear of the lamp.
+A_, B_ = (-0.9, -1.07), (0.0, 1.22)
+OFF = dict(q=((2.4, -2.4), 1.35, 0.95, 30), side=((-3.2, -0.5), 1.0, 0.85, 30))[MODE or 'q']
+def _k(t, xy, lz):
+    (ox, oy), cz, _, ln = OFF; return (t, (xy[0] + ox, xy[1] + oy, cz), (xy[0], xy[1], lz), ln)
+cam = KW.cam.path([_k(0.5, A_, OFF[2]), _k(5.5, B_, OFF[2] - 0.15)])
 ep.shot(0.0, 'clip', set='street', cast={ben: KW.pose('stand', at='stand', face='calm')}, cam=cam)
 
 import bpy, numpy as np
