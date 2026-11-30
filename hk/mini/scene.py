@@ -23,19 +23,19 @@ def cam(f):
     """-> position, target, lens mm"""
     if f < A_END:                                  # fast push-in, already moving at frame 0 (ease-out only)
         u = f / A_END; s = 1 - (1 - u) ** 1.8
-        return lerp((-2.0, -17.0, 8.6), (0.45, -2.4, 1.85), s), lerp((0.0, 0.0, 2.8), (0.55, -0.3, 1.15), s), 30 + 14 * s
+        return lerp((-4.5, -17.5, 12.5), (0.45, -2.9, 2.15), s), lerp((0.0, 0.0, 2.6), (0.55, -0.3, 1.15), s), 30 + 14 * s
     if f < B_END:                                  # close-up: slow orbit + push on the hero tart
         u = (f - A_END) / (B_END - A_END)
-        az = math.radians(-112 + 24 * u); el = math.radians(30 - 4 * u); d = 0.30 - 0.05 * u
+        az = math.radians(-112 + 24 * u); el = math.radians(35 - 4 * u); d = 0.50 - 0.08 * u
         dv = (math.cos(el) * math.cos(az), math.cos(el) * math.sin(az), math.sin(el))
-        return add(HERO, mul(dv, d)), HERO, 85.0
+        return add(HERO, mul(dv, d)), HERO, 70.0
     u = (f - B_END) / (NF - 1 - B_END); v = 1 - (1 - u) ** 2.2   # pull-out: fast start, settles wide
-    az = math.radians(-88); el = math.radians(26); d0 = 0.25
+    az = math.radians(-88); el = math.radians(31); d0 = 0.42
     dv0 = (math.cos(el) * math.cos(az), math.cos(el) * math.sin(az), math.sin(el))
-    T1 = (0.3, -3.2, 4.2); P1 = (0.6, -22.5, 12.2); d1 = length(sub(P1, T1)); dv1 = norm(sub(P1, T1))
+    T1 = (3.0, -3.6, 2.4); P1 = (9.3, -20.9, 17.9); d1 = length(sub(P1, T1)); dv1 = norm(sub(P1, T1))
     d = d0 * (d1 / d0) ** v; w = ease(v) ** 1.5
     T = lerp(HERO, T1, w); dv = norm(lerp(dv0, dv1, ease(v)))
-    return add(T, mul(dv, d)), T, 85 - 47 * ease(v)
+    return add(T, mul(dv, d)), T, 70 - 38 * ease(v)
 def fstop(f, P, T, lens):
     d = length(sub(T, P)); k = float(os.environ.get('MINI_DOF', '1.0'))
     return max(0.06, k * 4.6 * d ** -1.1 * (lens / 40.0) ** 0.5)
@@ -173,18 +173,22 @@ for yy in (TRAM_Y - 0.72, TRAM_Y + 0.72):
     box('rail', (0, yy, 0.012), (140, 0.07, 0.025), M_RAIL)
 for x in range(-60, 61, 6): box('dash', (x, -12.2, 0.005), (3.0, 0.15, 0.01), M_WHT)
 box('yel1', (0, -3.95, 0.005), (140, 0.12, 0.01), M_YEL); box('yel2', (0, -4.15, 0.005), (140, 0.12, 0.01), M_YEL)
-for x in (-1.6, -0.8, 0.0, 0.8, 1.6): box('zebra', (x + 9.0, -9.0, 0.006), (0.45, 9.0, 0.01), M_WHT)
+for x in (-1.6, -0.8, 0.0, 0.8, 1.6): box('zebra', (x + 10.3, -8.0, 0.006), (0.45, 7.6, 0.01), M_WHT)
+box('side_road', (10.3, 20, -0.04), (5.0, 40, 0.1), M_ASPH)
 
 # ---------------------------------------------------------------- buildings (tong lau colours), shop floors, signs
 PAL = [(0.62, 0.86, 0.72), (0.98, 0.62, 0.52), (0.98, 0.84, 0.42), (0.55, 0.72, 0.92), (0.94, 0.7, 0.8), (0.75, 0.9, 0.55),
        (0.98, 0.76, 0.5), (0.66, 0.8, 0.86)]
-M_INT = mat('shop_inside', (0.9, 0.65, 0.42), 0.6, emit=0.6, ecol=(1.0, 0.7, 0.42))
+M_INT = tex_mat('shop_inside', 'Tiles043', '', 2.2, tint=(0.45, 0.75, 0.62))
 M_SHUT = mat('shutter', (0.55, 0.56, 0.58), 0.4, 0.6); M_AC = mat('ac', (0.88, 0.88, 0.84), 0.5); M_LEDGE = mat('ledge', (0.85, 0.83, 0.78), 0.7)
 M_DARK = mat('dark', (0.06, 0.06, 0.07), 0.4); M_POLE = mat('pole', (0.25, 0.27, 0.28), 0.4, 0.8)
 FASCIAS = ['f_store', 'f_hw', 'f_stat', 'f_congee']; VERT = ['v_bakery', 'v_tea', 'v_pharm', 'v_gold', 'v_bread', 'v_noodle']
 x = -42.0; bi = 0; hero_done = False
 while x < 42:
     w = random.uniform(5.0, 7.5)
+    if x < 12.8 and x + w > 7.8 and x >= 7.8 - 7.5:
+        if x < 7.8: w = 7.8 - x
+        else: x = 12.8; continue
     if not hero_done and x + w > -3.2: x, w = -3.2, 7.4; hero = True; hero_done = True
     else: hero = False
     cx = x + w / 2; H = 46.0 if hero else random.uniform(30, 52); col = PAL[bi % len(PAL)]
@@ -208,23 +212,28 @@ while x < 42:
     x += w; bi += 1
 
 # ---------------------------------------------------------------- hero shop front: counter, tray of egg tarts, bread, crates
-M_CNT = mat('counter', (0.72, 0.14, 0.12), 0.35, coat=0.6); M_GLASSTOP = mat('steel', (0.8, 0.8, 0.82), 0.2, 1.0)
+M_CNT = mat('counter', (0.72, 0.08, 0.06), 0.35, coat=0.6); M_GLASSTOP = mat('wood_top', (0.62, 0.38, 0.2), 0.45)
 box('counter', (0.0, -0.3, 0.5), (4.8, 0.62, 1.0), M_CNT, 0.01); box('counter_top', (0.0, -0.3, 1.005), (4.9, 0.7, 0.012), M_GLASSTOP)
 plane_img('tart_card', (-0.25, -0.62, 0.72), 0.9, 0.3, os.path.join(SIGNS, 'card_tart.png'), emit=0.3)
-M_TRAY = mat('tray', (0.68, 0.66, 0.62), 0.32, 1.0)
+for k, (mx_, mn) in enumerate(((-1.6, 'menu1'), (1.6, 'menu2'))):
+    plane_img(mn, (mx_, 1.37, 2.55), 2.0, 1.4, os.path.join(SIGNS, mn + '.png'), emit=0.4)
+for k in range(5):
+    lm = bpy.data.lights.new('pend', 'POINT'); lm.energy = 25; lm.color = (1.0, 0.72, 0.42); lm.shadow_soft_size = 0.08
+    lo = bpy.data.objects.new('pend', lm); bpy.context.collection.objects.link(lo); lo.location = (-2.6 + k * 1.3, 0.8, 3.2)
+    cyl('lampshade', (-2.6 + k * 1.3, 0.8, 3.32), 0.16, 0.16, mat('shade', (0.95, 0.75, 0.2), 0.4, emit=1.5, ecol=(1.0, 0.8, 0.45)), v=16)
+M_TRAY = mat('tray', (0.72, 0.7, 0.66), 0.55, 1.0)
 tray = box('tray', (TRAY[0], TRAY[1], TRAY[2] - 0.004), (0.30, 0.30, 0.008), M_TRAY, 0.003)
 # egg tart: fluted short-crust shell + glossy custard (lathe), 3x3 on the tray
 sh = bpy.data.materials.new('shell'); sh.use_nodes = True; nt = sh.node_tree; b = nt.nodes['Principled BSDF']
-b.inputs['Base Color'].default_value = (0.86, 0.56, 0.24, 1); b.inputs['Roughness'].default_value = 0.7
+b.inputs['Base Color'].default_value = (0.78, 0.42, 0.12, 1); b.inputs['Roughness'].default_value = 0.65
 nz = nt.nodes.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 900; nz.inputs['Detail'].default_value = 6
 bp = nt.nodes.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = 0.5; bp.inputs['Distance'].default_value = 0.0008
 nt.links.new(nz.outputs['Fac'], bp.inputs['Height']); nt.links.new(bp.outputs['Normal'], b.inputs['Normal'])
 cu = bpy.data.materials.new('custard'); cu.use_nodes = True; nt = cu.node_tree; b = nt.nodes['Principled BSDF']
 b.inputs['Roughness'].default_value = 0.18; b.inputs['Coat Weight'].default_value = 1.0; b.inputs['Coat Roughness'].default_value = 0.04
-b.inputs['Subsurface Weight'].default_value = 0.35; b.inputs['Subsurface Radius'].default_value = (0.004, 0.002, 0.001)
 n2 = nt.nodes.new('ShaderNodeTexNoise'); n2.inputs['Scale'].default_value = 140; n2.inputs['Detail'].default_value = 4
-cr = nt.nodes.new('ShaderNodeValToRGB'); cr.color_ramp.elements[0].position = 0.6; cr.color_ramp.elements[0].color = (1.0, 0.66, 0.06, 1)
-cr.color_ramp.elements[1].position = 0.72; cr.color_ramp.elements[1].color = (0.78, 0.36, 0.05, 1)
+cr = nt.nodes.new('ShaderNodeValToRGB'); cr.color_ramp.elements[0].position = 0.56; cr.color_ramp.elements[0].color = (1.0, 0.55, 0.0, 1)
+cr.color_ramp.elements[1].position = 0.66; cr.color_ramp.elements[1].color = (0.55, 0.2, 0.02, 1)
 nt.links.new(n2.outputs['Fac'], cr.inputs['Fac']); nt.links.new(cr.outputs['Color'], b.inputs['Base Color'])
 SHELL = [(0.0, 0.0), (0.024, 0.0), (0.03, 0.003), (0.0345, 0.015), (0.0365, 0.0195), (0.0345, 0.0215), (0.031, 0.019), (0.028, 0.008), (0.0, 0.007)]
 CUST = [(0.0, 0.0182), (0.012, 0.0181), (0.021, 0.0176), (0.027, 0.0166), (0.0302, 0.0148), (0.0308, 0.009)]
@@ -251,14 +260,14 @@ def MM(op, a, b_):
     return n.outputs[0]
 vfade = MM('MULTIPLY', MM('SINE', MM('MULTIPLY', gr.outputs['Y'], 3.14159), 0.0), 1.0)
 hfade = MM('SINE', MM('MULTIPLY', gr.outputs['X'], 3.14159), 0.0)
-dens = MM('MULTIPLY', MM('MULTIPLY', MM('POWER', MM('MULTIPLY', MM('SUBTRACT', sn.outputs['Fac'], 0.38), 2.4), 1.6), MM('MULTIPLY', vfade, hfade)), 0.55)
+dens = MM('MULTIPLY', MM('MULTIPLY', MM('MINIMUM', MM('MAXIMUM', MM('MULTIPLY', MM('SUBTRACT', sn.outputs['Fac'], 0.40), 4.0), 0.0), 1.0), MM('MULTIPLY', vfade, hfade)), 0.85)
 fadeN = N.new('ShaderNodeValue'); fadeN.name = 'steam_fade'; dens = MM('MULTIPLY', dens, fadeN.outputs[0])
 Lk(MM('MINIMUM', dens, 0.8), mx.inputs['Fac']); Lk(tr.outputs[0], mx.inputs[1]); Lk(em.outputs[0], mx.inputs[2]); Lk(mx.outputs[0], out.inputs['Surface'])
 M_STEAM.blend_method = 'BLEND'
 steam = []
 for k in range(3):
     bpy.ops.mesh.primitive_plane_add(size=1, location=(HERO[0] + (k - 1) * 0.012, HERO[1], HERO[2] + 0.07)); o = bpy.context.object
-    o.scale = (0.07, 0.13, 1); o.data.materials.append(M_STEAM); o.visible_shadow = False; steam.append(o)
+    o.scale = (0.08, 0.16, 1); o.data.materials.append(M_STEAM); o.visible_shadow = False; steam.append(o)
 for nm, loc, rz in (('croissant', (-0.55, -0.32, 1.012), 0.4), ('croissant', (-0.78, -0.25, 1.012), 2.1), ('hamburger_buns', (1.25, -0.3, 1.012), 0.0),
                     ('tea_set_01', (-1.6, -0.3, 1.012), 0.8)):
     try: gltf(nm, loc, rz)
@@ -329,13 +338,13 @@ W = bpy.data.worlds.new('w'); S.world = W; W.use_nodes = True; wn = W.node_tree.
 sky = wn.new('ShaderNodeTexSky'); sky.sky_type = 'NISHITA'; sky.sun_elevation = math.radians(14); sky.sun_rotation = math.radians(-35); sky.sun_disc = False
 sky.air_density = 2.0; sky.dust_density = 3.0
 W.node_tree.links.new(sky.outputs['Color'], wn['Background'].inputs['Color']); wn['Background'].inputs['Strength'].default_value = 0.32
-sun = bpy.data.lights.new('sun', 'SUN'); sun.energy = 4.2; sun.color = (1.0, 0.7, 0.45); sun.angle = math.radians(1.5)
+sun = bpy.data.lights.new('sun', 'SUN'); sun.energy = 3.6; sun.color = (1.0, 0.7, 0.45); sun.angle = math.radians(1.5)
 so = bpy.data.objects.new('sun', sun); bpy.context.collection.objects.link(so); so.rotation_euler = Euler((math.radians(72), 0, math.radians(-35)), 'XYZ')
 for lx in (-1.8, 0.0, 1.8):
     ld = bpy.data.lights.new('shopl', 'AREA'); ld.energy = 90; ld.size = 1.2; ld.color = (1.0, 0.74, 0.48)
     lo = bpy.data.objects.new('shopl', ld); bpy.context.collection.objects.link(lo); lo.location = (lx, 0.6, 3.9)
-kd = bpy.data.lights.new('key_tart', 'AREA'); kd.energy = 6; kd.size = 0.5; kd.color = (1.0, 0.82, 0.62)
-ko = bpy.data.objects.new('key_tart', kd); bpy.context.collection.objects.link(ko); ko.location = (HERO[0] - 0.4, HERO[1] - 0.5, HERO[2] + 0.45)
+kd = bpy.data.lights.new('key_tart', 'AREA'); kd.energy = 14; kd.size = 0.3; kd.color = (1.0, 0.88, 0.72)
+ko = bpy.data.objects.new('key_tart', kd); bpy.context.collection.objects.link(ko); ko.location = (HERO[0] + 0.05, HERO[1] + 0.32, HERO[2] + 0.36)
 ko.rotation_euler = (Vector(HERO) - ko.location).to_track_quat('-Z', 'Y').to_euler()
 
 # ---------------------------------------------------------------- render settings
@@ -346,10 +355,9 @@ S.cycles.use_denoising = True; S.cycles.denoiser = 'OPENIMAGEDENOISE'; S.cycles.
 S.cycles.caustics_reflective = S.cycles.caustics_refractive = False; S.cycles.blur_glossy = 1.0
 S.render.resolution_x, S.render.resolution_y = 1080, 1920; S.render.resolution_percentage = int(os.environ.get('PCT', '100') or 100)
 S.render.fps = FPS; S.render.image_settings.file_format = 'PNG'; S.render.image_settings.color_mode = 'RGB'
-S.view_settings.view_transform = 'AgX'
-for lk in ('AgX - Punchy', 'Punchy', 'High Contrast'):
-    try: S.view_settings.look = lk; break
-    except Exception: pass
+S.view_settings.view_transform = 'Standard'; S.view_settings.look = 'None'; S.view_settings.exposure = -0.35
+S.render.use_persistent_data = True; S.cycles.adaptive_threshold = 0.03
+S.cycles.diffuse_bounces = 2; S.cycles.glossy_bounces = 2; S.cycles.transmission_bounces = 2
 S.render.film_transparent = False
 
 def set_frame(f):

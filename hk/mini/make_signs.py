@@ -36,3 +36,11 @@ board('f_stat', '大利文具', 1800, 420, (30, 140, 90), (255, 240, 120), borde
 board('f_congee', '興記粥麵', 1800, 420, WHITE, RED, border=RED, serif=True)
 board('card_tart', '蛋撻 新鮮出爐', 900, 300, CREAM, RED, border=RED)
 print(sorted(os.listdir(D)))
+def menu(name, rows, bg, fg, pc):
+    w, h = 1000, 700; im = Image.new('RGB', (w, h), bg); d = ImageDraw.Draw(im); d.rectangle([12, 12, w - 13, h - 13], outline=fg, width=10)
+    f = font(92); fp = ImageFont.truetype('/tmp/oddloop-studio/hk/fonts/Montserrat-ExtraBold.ttf', 80)
+    for i, (a, p) in enumerate(rows):
+        y = 70 + i * 150; d.text((70, y), a, font=f, fill=fg); bb = d.textbbox((0, 0), p, font=fp); d.text((w - 70 - bb[2], y + 12), p, font=fp, fill=pc)
+    im.save(os.path.join(D, name + '.png'))
+menu('menu1', [('奶茶', '$22'), ('菠蘿油', '$15'), ('蛋撻', '$12'), ('西多士', '$30')], (18, 70, 50), (255, 255, 255), (255, 205, 70))
+menu('menu2', [('鴛鴦', '$23'), ('餐蛋麵', '$38'), ('檸檬茶', '$22'), ('雞批', '$14')], (150, 20, 24), (255, 245, 220), (255, 205, 70))
