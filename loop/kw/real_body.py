@@ -38,6 +38,22 @@ def hw(p, b): return PS.hw(p, b)
 def has(p, *bs): return all(b in p.rig.pose.bones for b in bs)
 
 
+def busy_sides(rt, ra):
+    """sides whose hand the kit is using this frame (prop / touch jobs): left to the kit"""
+    return {j[1] for j in getattr(rt, '_hand_jobs', []) if j[0] is ra and j[8] is not None}
+
+
+def ik_off(p, busy=()):
+    """mute the kit arm IK on free sides (round 2: a live wrist IK kept the hands at the kit spot); busy sides keep theirs"""
+    for b in p.rig.pose.bones:
+        sd = b.name[-1] if b.name[-2:] in ('.L', '.R') else None
+        for c in b.constraints:
+            if c.type != 'IK': continue
+            if sd is not None and sd in busy: c.mute = False
+            else: c.influence = 0.0; c.mute = True
+    upd()
+
+
 # ---------------------------------------------------------------- cloth / skin surfaces with a signed distance
 LOWER = ('JEANS', 'TROUSER', 'PANTS', 'SHORTS', 'SKIRT', 'LEGGING', 'DRESS')
 UPPER = ('SHIRT', 'TEE', 'TOP', 'COAT', 'JACKET', 'HOODIE', 'SWEAT', 'BLOUSE', 'DRESS')
@@ -144,7 +160,7 @@ def ext_lengths(p, G, C, B=None):
 def setup(p, G, ra=None):
     """once per person: contact groups, rest stature, own hand/foot ratios -> scale factors (only if short)"""
     if getattr(p, '_rb', None) is not None: return p._rb
-    PS.ik_off(p); C = Contact(G); g = gender(ra) if ra is not None else 'm'; T = RATIO[g]
+    ik_off(p); C = Contact(G); g = gender(ra) if ra is not None else 'm'; T = RATIO[g]
     H = rest_stature(p, G)
     for s in 'LR':
         p.pb(f'wrist.{s}').scale = (1, 1, 1); p.pb(f'foot.{s}').scale = (1, 1, 1)
@@ -246,9 +262,9 @@ def lean_deg(p):
 
 
 # ---------------------------------------------------------------- stand
-def stand_real(p, G, ra=None, knee=11.0, rep=None):
+def stand_real(p, G, ra=None, knee=11.0, rep=None, busy=()):
     rep = {} if rep is None else rep
-    rb = setup(p, G, ra); C = rb['C']; PS.ik_off(p); apply_scale(p)
+    rb = setup(p, G, ra); C = rb['C']; ik_off(p, busy); apply_scale(p)
     R = REAL['stand']; D = R['dirs']; m = R['mean']; f, l = PS.frame_of(p)
     foot_rot = {s: (PS.A(p) @ p.pb(f'foot.{s}').matrix).to_3x3().normalized() for s in 'LR'}
     ank = {s: hw(p, f'foot.{s}') for s in 'LR'}
@@ -282,8 +298,9 @@ def stand_real(p, G, ra=None, knee=11.0, rep=None):
     rep['knee_deg'] = [round(knee_deg(p, s), 1) for s in 'LR']; rep['sole_mm'] = round(1000 * sole_z(C), 1) if C.shoe else None
     if SW('KW_RB_ARMS'):
         ud = D['upperarm']; phi = math.atan2(ud[0], -ud[2]); el = math.radians(m['elbow_flex_deg'])
-        for s in 'LR': hang_arm(p, C, s, f, l, phi, el, rep)
-    relax_fingers(p)
+        for s in 'LR':
+            if s not in busy: hang_arm(p, C, s, f, l, phi, el, rep)
+    relax_fingers(p, busy)
     rep['lean_deg'] = lean_deg(p); rep['stature_cm'] = round(100 * rb['H'], 1)
     return rep
 
@@ -316,7 +333,10 @@ def find_seat(xy, face=None, r=1.2):
         n /= a; c = q.mean(0)
         if abs(n[2]) > 0.85 and 0.25 < c[2] < 0.75 and math.hypot(c[0] - xy[0], c[1] - xy[1]) < 0.45: cz.append(c[2]); cs.append(c); ar.append(a)
     if not cz: return dict(obj=o.name, top=None)
-    cz = np.array(cz); top = float(np.percentile(cz, 90)); cs = np.array(cs)[cz > top - 0.03]
+    cz = np.array(cz); ar = np.array(ar); bins = np.round(cz / 0.01).astype(int); acc = {}
+    for b_, a_ in zip(bins, ar): acc[b_] = acc.get(b_, 0.0) + a_
+    zb = max(acc, key=acc.get) * 0.01                       # the biggest flat area = the seat (not rails / armrests)
+    sel = np.abs(cz - zb) < 0.012; top = float(np.percentile(cz[sel], 90)); cs = np.array(cs)[sel]
     out = dict(obj=o.name, top=round(top, 4), xy=tuple(round(float(x), 3) for x in cs[:, :2].mean(0)))
     if face is not None:
         fv = np.array([face[0], face[1]]) / np.hypot(face[0], face[1]); pr = cs[:, :2] @ fv
@@ -325,11 +345,11 @@ def find_seat(xy, face=None, r=1.2):
 
 
 # ---------------------------------------------------------------- sit
-def sit_real(p, G, ra=None, seat=None, rep=None):
+def sit_real(p, G, ra=None, seat=None, rep=None, busy=()):
     """real seated still: trunk from the real seated dirs (pelvis roll back), shoulders down + back, upper arms near the ribs,
     forearms along the thighs, palms on the top-outer thigh (cloth stand-off), shins ~8 deg, soles on the floor, head level."""
     rep = {} if rep is None else rep
-    rb = setup(p, G, ra); C = rb['C']; PS.ik_off(p); apply_scale(p)
+    rb = setup(p, G, ra); C = rb['C']; ik_off(p, busy); apply_scale(p)
     R = REAL['sit']; D = R['dirs']; f, l = PS.frame_of(p)
     foot_rot = {s: (PS.A(p) @ p.pb(f'foot.{s}').matrix).to_3x3().normalized() for s in 'LR'}
     head_rot = (PS.A(p) @ p.pb('head').matrix).to_3x3().normalized()
@@ -359,10 +379,28 @@ def sit_real(p, G, ra=None, seat=None, rep=None):
             c = max(0.5, min(1.0, math.cos(math.radians(ang)) * (1 + (sz + 0.003) / Lg)))
             ang = max(0.0, min(30.0, math.degrees(math.acos(c))))
         rep[f'shin_deg_{s}'] = round(ang, 1)
+    sz = sole_z(C)
+    if sz is not None and sz > 0.004:
+        # legs too short for this seat (shins already vertical): perch - thighs slope down, hips forward toward the seat edge
+        Lt = (hw(p, 'lowerleg01.L') - hw(p, 'upperleg01.L')).length; th = math.degrees(math.asin(min(0.26, (sz + 0.003) / Lt)))
+        for s in 'LR':
+            PS.rot_about(p, f'upperleg01.{s}', Matrix.Rotation(math.radians(th), 3, l), hw(p, f'upperleg01.{s}'))
+            PS.set_world_rot(p, f'foot.{s}', foot_rot[s])
+        fwd = 0.0
+        if seat and seat.get('front') is not None:
+            hp = (hw(p, 'upperleg01.L') + hw(p, 'upperleg01.R')) / 2; fv = V((seat['face'][0], seat['face'][1], 0))
+            room = seat['front'] - hp.dot(fv); need = 0.015 / max(1e-3, math.tan(math.radians(th)))
+            fwd = max(0.0, min(0.12, room - need)); p.rig.location += f * fwd; p._rb_off = getattr(p, '_rb_off', V()) + f * fwd; upd()
+        rep['perch'] = dict(thigh_down_deg=round(th, 1), hips_fwd_cm=round(100 * fwd, 1))
+        for s in 'LR':
+            K = hw(p, f'lowerleg01.{s}'); Af = lambda s=s: hw(p, f'foot.{s}'); Lg = (Af() - K).length; lat = (Af() - K).dot(l)
+            d = (f * math.sin(math.radians(4)) - UP * math.cos(math.radians(4))); T = K + d * math.sqrt(max(1e-6, Lg * Lg - lat * lat)) + l * lat
+            PS.aim(p, f'lowerleg01.{s}', Af, T, 2); PS.set_world_rot(p, f'foot.{s}', foot_rot[s])
     rep['sole_mm'] = round(1000 * sole_z(C), 1) if C.shoe else None
-    relax_fingers(p, rest=True)
+    relax_fingers(p, busy, rest=True)
     if SW('KW_RB_ARMS'):
-        for s in 'LR': rest_palm(p, C, s, f, l, rep)
+        for s in 'LR':
+            if s not in busy: rest_palm(p, C, s, f, l, rep)
     rep['lean_deg'] = lean_deg(p)
     return rep
 
@@ -381,19 +419,24 @@ def rest_palm(p, C, s, f, l, rep, w=1.0, keep=None):
     out = l if s == 'L' else -l
     H, K = hw(p, f'upperleg01.{s}'), hw(p, f'lowerleg01.{s}'); along = (K - H); along.z = min(along.z, 0); along.normalize()
     S_ = hw(p, f'upperarm01.{s}'); a = (hw(p, f'lowerarm01.{s}') - S_).length; b = (hw(p, f'wrist.{s}') - hw(p, f'lowerarm01.{s}')).length
-    el_real = REAL['sit']['mean']['elbow_flex_deg']; best = None; hk = p._rb['K']['hand']
-    for t in np.arange(0.45, 0.81, 0.05):
+    el_real = REAL['sit']['mean']['elbow_flex_deg']; fl_real = REAL['sit']['mean']['arm_flex_deg']; best = None; hk = p._rb['K']['hand']
+    pole = -f * 0.2 + out * 0.4 - UP * 0.8
+    keep_m = {b: p.pb(b).matrix_basis.copy() for b in (f'upperarm01.{s}', f'lowerarm01.{s}')}
+    for t in np.arange(0.40, 0.86, 0.05):
         T = H.lerp(K, float(t)) + out * 0.02; top = thigh_top(C, T.x, T.y, T.z)
         top = top.z if top is not None else T.z + 0.07
         wr = V((T.x, T.y, top + 0.02)) - along * 0.055 * hk; d = (wr - S_).length
         if d >= 0.995 * (a + b): continue
-        el = 180 - math.degrees(math.acos(max(-1, min(1, (a * a + b * b - d * d) / (2 * a * b)))))
-        sc = abs(el - el_real)
+        PS.two_bone(p, f'upperarm01.{s}', f'lowerarm01.{s}', f'wrist.{s}', wr, pole)
+        E_ = hw(p, f'lowerarm01.{s}'); u_ = E_ - S_; flex = math.degrees(math.atan2(u_.dot(f), -u_.z))
+        el = math.degrees(u_.angle(hw(p, f'wrist.{s}') - E_))
+        sc = abs(flex - fl_real) + 0.3 * abs(el - el_real)
         if best is None or sc < best[0]: best = (sc, float(t), T, top, el)
+        for b_, m_ in keep_m.items(): p.pb(b_).matrix_basis = m_
+        upd()
     if best is None: t = 0.75; T = H.lerp(K, t) + out * 0.02; top = T.z + 0.07; el = None
     else: _, t, T, top, el = best
     lift_ = keep if keep is not None else 0.02
-    pole = -f * 0.6 + out * 0.5 - UP * 0.4
     g = pn = None
     for it in range(5):
         wr0 = V((T.x, T.y, top + lift_)) - along * 0.055 * hk
@@ -409,7 +452,7 @@ def rest_palm(p, C, s, f, l, rep, w=1.0, keep=None):
     if rep is not None and w >= 1:
         rep[f'palm_t_{s}'] = round(t, 2); rep[f'palm_cloth_mm_{s}'] = round(1000 * g, 1) if g is not None else None; rep[f'palm_pen_{s}'] = pn
         E_, W_ = hw(p, f'lowerarm01.{s}'), hw(p, f'wrist.{s}'); rep[f'elbow_deg_{s}'] = round(math.degrees((E_ - S_).angle(W_ - E_)), 1)
-        rep[f'elbow_behind_shoulder_cm_{s}'] = round(100 * (S_ - E_).dot(f), 1)
+        rep[f'elbow_behind_shoulder_cm_{s}'] = round(100 * (S_ - E_).dot(f), 1); u_ = E_ - S_; rep[f'arm_flex_deg_{s}'] = round(math.degrees(math.atan2(u_.dot(f), -u_.z)), 1)
     return lift_
 
 
@@ -443,13 +486,15 @@ def _rot_between(a, b):
 class Move:
     """one clip window mapped onto one person. clip: real_moves.Clip; h0/h1 source frames (start on a standing still);
     seat: find_seat() dict (the seated source pelvis lands on it); start_xy/face: where a standing start goes when no seat"""
-    def __init__(self, clip, h0, h1, fps=24.0, seat=None, start_xy=None, face=(0, -1), locks=('feet', 'palms'), still=0.5, ramp=0.25):
+    def __init__(self, clip, h0, h1, fps=24.0, seat=None, start_xy=None, face=(0, -1), locks=('feet', 'palms'), still=0.5, ramp=0.25, start_shift=None):
         self.c = clip; self.h0, self.h1 = h0, h1; self.fps = fps; self.seat = seat; self.start_xy = start_xy; self.face = face
-        self.locks = locks; self.still = still; self.ramp = int(ramp / clip.dt); self.st = {}
+        self.locks = locks; self.still = still; self.shift = start_shift; self.ramp = int(ramp / clip.dt); self.st = {}
         J = clip.J; S = [h for a, b in clip.stills_stand for h in range(a, b + 1)] or [h0]
         D = [_dirs(clip.at(h)) for h in S]; self.src_stand = {k: np.mean([d[k] for d in D], 0) for k in DELTA}
         self.sit_h = int(np.mean(clip.stills_sit[0])) if clip.stills_sit else None
         self.nk = int((h1 - h0) * clip.dt * fps) + 1
+        # approach warp: start_shift (m, world xy) applied fully at h0, faded out (smoothstep) by the frame the sit begins
+        self.h_arr = next((h for h in range(h0, h1) if clip.sit_weight(h) > 0.05), h1)
 
     def h(self, t):
         return self.h0 + t / self.c.dt
@@ -477,22 +522,26 @@ class Move:
         off = tgt - Rz @ (Js['pelvis'] * k)
         st.update(Rz=Rz, k=k, off=off, yaw=math.degrees(yaw), lock={}, lift={})
         # standing height: the person's own real stand pelvis at the (standing) window start; planted ankle height = own stand
-        W0 = self.W(self.c.at(self.h0)); st['zs'] = Jb['pelvis'][2] - W0['pelvis'].z
+        W0 = self.W(self.c.at(self.h0), self.h0); st['zs'] = Jb['pelvis'][2] - W0['pelvis'].z
         st['ank_z'] = float((Jb['ankle_L'][2] + Jb['ankle_R'][2]) / 2)
         st['foot0'] = {s: ((PS.A(p) @ p.pb(f'foot.{s}').matrix).to_3x3().normalized(), V(Jb[f'toe_{s}']) - V(Jb[f'ankle_{s}'])) for s in 'LR'}
         # vertical: standing by the source floor (ankle height kept), seated by the seat
         log('move init', p.name, json.dumps(dict(k=round(k, 3), yaw=round(math.degrees(yaw), 1), tgt=[round(float(x), 3) for x in tgt],
                                                  sit_h=self.sit_h, stand_rep=rep, src_stills=self.c.stills_stand)))
 
-    def W(self, J):
-        st = self.st; return {n: V(st['Rz'] @ (v * st['k']) + st['off']) for n, v in J.items()}
+    def W(self, J, h=None):
+        st = self.st; off = st['off']
+        if self.shift is not None and h is not None:
+            x = min(1.0, max(0.0, (h - self.h0) / max(1, self.h_arr - self.h0))); w = 1 - x * x * (3 - 2 * x)
+            off = off + np.array([self.shift[0], self.shift[1], 0.0]) * w
+        return {n: V(st['Rz'] @ (v * st['k']) + off) for n, v in J.items()}
 
     def pose(self, rt, ra, t):
         p = ra.p; G = getattr(p, 'hg', None)
         if G is None or not has(p, 'upperarm01.L', 'upperleg01.L', 'foot.L', 'spine05'): return None
         if not self.st: self.init(p, G, ra)
-        st = self.st; C = p._rb['C']; PS.ik_off(p); apply_scale(p)
-        h = min(self.h1, self.h(t)); hi = int(round(h)); J = self.c.at(h); Wd = self.W(J)
+        st = self.st; C = p._rb['C']; ik_off(p); apply_scale(p)
+        h = min(self.h1, self.h(t)); hi = int(round(h)); J = self.c.at(h); Wd = self.W(J, h)
         sw = self.c.sit_weight(hi)
         rep = dict(t=round(t, 3), h=round(h, 1), sit_w=round(sw, 2))
         Wd['pelvis'] = Wd['pelvis'] + V((0, 0, (1 - sw) * st['zs']))       # standing part: own stand height; seated part: seat (step 3)
@@ -530,7 +579,7 @@ class Move:
             if (s, a0) not in st['lock']:
                 # deterministic per span (shards start anywhere): mapped source ankle at the span start, own planted ankle height,
                 # own stand foot rotation turned by the source toe direction
-                Wa = self.W(self.c.at(a0)); Lp = V((Wa[f'ankle_{s}'].x, Wa[f'ankle_{s}'].y, st['ank_z']))
+                Wa = self.W(self.c.at(a0), a0); Lp = V((Wa[f'ankle_{s}'].x, Wa[f'ankle_{s}'].y, st['ank_z']))
                 R0, t0 = st['foot0'][s]; ts = Wa[f'toe_{s}'] - Wa[f'ankle_{s}']; t0 = V((t0.x, t0.y, 0)); ts = V((ts.x, ts.y, 0))
                 ang = math.atan2(t0.cross(ts).z, t0.dot(ts)); st['lock'][(s, a0)] = (Lp, Matrix.Rotation(ang, 3, 'Z') @ R0)
             Lp, Lr = st['lock'][(s, a0)]; goals[s] = (hw(p, f'foot.{s}').lerp(Lp, w), Lr, w, a0)
@@ -574,6 +623,23 @@ def play_move(rt, ra, move, t):
         import traceback; log('move failed', ra.p.name, repr(e), traceback.format_exc()[-700:].replace('\n', ' | ')); return None
 
 
+def post_clear(p, G, rep, busy=()):
+    """after the HG frame pass (it re-curls the fingers): swing a free arm out 1 deg at a time until the whole hand,
+    fingertips included, is >= 2 mm outside the trousers (max 10 deg)"""
+    if not SW('KW_RB_ARMS'): return
+    C = p._rb['C']; SL = C.surface('lower'); f, l = PS.frame_of(p)
+    if SL is None: return
+    for s in 'LR':
+        if s in busy: continue
+        S_ = hw(p, f'upperarm01.{s}'); sg = 1 if s == 'L' else -1; g0 = None
+        for ab in range(0, 11):
+            if ab: PS.rot_about(p, f'upperarm01.{s}', Matrix.Rotation(math.radians(sg), 3, f), S_)
+            g, pn = C.gap(s, 'hand', 'lower', None, SL)
+            if g0 is None: g0 = g
+            if g is None or (pn == 0 and g >= 0.002): break
+        rep[f'post_{s}'] = dict(before_mm=round(1000 * g0, 1) if g0 is not None else None, after_mm=round(1000 * g, 1) if g is not None else None, out_deg=ab)
+
+
 # ---------------------------------------------------------------- kit install
 def pose_base(rt, ra, t):
     shot = rt.ep.shot_at(t)
@@ -595,19 +661,19 @@ def install(ep, auto=False, who=None, moves=None, seats=None):
             if G is None or (who and p.name not in who) or not has(p, 'upperarm01.L', 'upperleg01.L', 'foot.L', 'spine05', 'head'): continue
             base, pose_, shot = pose_base(rt, ra, t)
             if base is None: continue
-            undo(p); rep = {}
+            undo(p); rep = {}; bz = busy_sides(rt, ra); p._rb_busy = bz
             try:
                 if p.name in moves:
                     mv, t0 = moves[p.name]; rep = play_move(rt, ra, mv, max(0.0, t - t0)) or {}; p._rb_kind = 'move'
                 elif base == 'stand':
-                    stand_real(p, G, ra, rep=rep); p._rb_kind = 'stand'
+                    stand_real(p, G, ra, rep=rep, busy=bz); p._rb_kind = 'stand'
                 elif base == 'sit':
                     rb = setup(p, G, ra); f, l = PS.frame_of(p); hp = (hw(p, 'upperleg01.L') + hw(p, 'upperleg01.R')) / 2
                     key = (shot.set, getattr(pose_, 'at', None))
                     if seats is not None and key in seats: sz = seats[key]
                     else: sz = find_seat((hp.x, hp.y), face=(f.x, f.y), r=0.9)
                     rep['seat'] = {k: v for k, v in (sz or {}).items() if k in ('obj', 'top')}
-                    sit_real(p, G, ra, seat=sz, rep=rep); p._rb_kind = 'sit'
+                    sit_real(p, G, ra, seat=sz, rep=rep, busy=bz); p._rb_kind = 'sit'
                 else: p._rb_kind = None
             except Exception as e:
                 import traceback; log('failed', p.name, base, repr(e), traceback.format_exc()[-700:].replace('\n', ' | '))
@@ -624,6 +690,8 @@ def install(ep, auto=False, who=None, moves=None, seats=None):
                 p = ra.p; G = getattr(p, 'hg', None)
                 if G is None or getattr(p, '_rb_kind', None) != 'stand': continue
                 r2 = {}; reground(p, G, r2); mark(p); upd(); r2['knee_deg'] = [round(knee_deg(p, s), 1) for s in 'LR']
+                try: post_clear(p, G, r2, getattr(p, '_rb_busy', ()))
+                except Exception as e: r2['post_failed'] = repr(e)
                 log('reground', p.name, json.dumps(r2))
             return r
         kwrun.Runtime.update = update; kwrun.Runtime._rb_wrapped = True

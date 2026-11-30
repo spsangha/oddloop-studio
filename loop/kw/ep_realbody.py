@@ -35,7 +35,7 @@ st = KW.pose('stand', at='stand', face='calm'); si = KW.pose('sit', at='bench', 
 TILES = []
 for a in (ben, maya):
     TILES += [(f'{a.name}_stand_front', a, st, KW.cam.wide(a, side=0, push=0.0)), (f'{a.name}_stand_side', a, st, KW.cam.wide(a, side=90, push=0.0)),
-              (f'{a.name}_sit_front', a, si, KW.cam.wide(a, side=0, push=0.0)), (f'{a.name}_sit_side', a, si, KW.cam.wide(a, side=90, push=0.0))]
+              (f'{a.name}_sit_front', a, si, KW.cam.wide(a, side=0, push=0.0)), (f'{a.name}_sit_side', a, si, KW.cam.wide(a, side=-90, push=0.0))]
 TILES.append(('Howard_stand_front', howard, st, KW.cam.wide(howard, side=0, push=0.0)))
 for i, (nm, a, pose_, cam_) in enumerate(TILES):
     ep.shot(round(i * SHOT, 3), nm, set='street', cast={a: pose_}, cam=cam_)
@@ -46,7 +46,7 @@ log = lambda *a: print('Saved-m ' + ' '.join(str(x) for x in a), flush=True)
 if MODE == 'module': RB.install(ep)
 
 DONE = set(); CM = {}
-def frame_hook(rt, t):
+def measure(rt, t):
     shot = rt.ep.shot_at(t)
     for ra in rt.actors.values():
         p = ra.p; G = getattr(p, 'hg', None)
@@ -83,5 +83,9 @@ def frame_hook(rt, t):
             log('meas', p.name, shot.name, json.dumps(m))
         except Exception as e:
             import traceback; log('meas failed', p.name, shot.name, repr(e), traceback.format_exc()[-600:].replace(chr(10), ' | '))
-ep.frame_hook = frame_hook
+import kwrun
+_upd = kwrun.Runtime.update          # wrapped after RB.install: measures after the module's post pass
+def update(self, t):
+    r = _upd(self, t); bpy.context.view_layer.update(); measure(self, t); return r
+kwrun.Runtime.update = update
 ep.run()
