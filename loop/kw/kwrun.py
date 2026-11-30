@@ -253,6 +253,9 @@ class Runtime:
                 import traceback; traceback.print_exc(); print('set build failed', st, repr(e)); c = L.coll('kw_' + st + '_fallback')
                 fl = L.box(st + '_floor', (12, 12, 0.05), (seat0[0], seat0[1], -0.025), L.mat(st + '_floor', (0.4, 0.42, 0.45), 0.6), c, 0)
             self.colls[st] = c; self.set_obj[st] = obj
+            if st == 'car' and obj is not None and hasattr(obj, 'config') and getattr(ep, 'car_drive', None):
+                try: obj.config(**ep.car_drive)
+                except Exception as e: import traceback; traceback.print_exc(); print('car_drive failed', repr(e))
             self.reset(p); self.rig_at(p, (0, 0, 0), 0)
         bpy.context.view_layer.update()
         self.hz_hosp = self.ref['hospital'].sit_head if 'hospital' in self.ref else None
@@ -432,6 +435,7 @@ class Runtime:
                     F('x_gap', gp); F('lipsclose', CHEW_SEAL * gp / 7.0)
                     F('chewside', CHEW_SIDE * kw.get('side', 1.0) * env * max(0.0, -math.sin(2 * math.pi * ph_)))
                     F('cheekfull', kw.get('bulge', 0.35) * env * (1.0 if ph_ < 6 else 0.6) * (0.75 + 0.25 * c_))
+                    F('x_temple', kw.get('temple', 1.0) * env * (1 - c_) ** 2)      # rung 6: temple + masseter bulge on each close
             elif k == 'eat':
                 for i in range(int(kw.get('bites', 2))):
                     c = at + i * 0.6; F('open', 0.55 * bump(u, c, 0.1)); F('open', 0.18 * max(0, math.sin((u - c) * 14)) * window_(u, c + 0.15, c + 0.55))

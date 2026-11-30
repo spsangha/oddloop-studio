@@ -388,10 +388,13 @@ def build_car(S, ned, paint=(0.02, 0.1, 0.5)):
         for o in bay:
             d = o.copy(); c.objects.link(d); d.parent = mover; d.matrix_parent_inverse = Matrix.Identity(4)
             d.matrix_basis = Matrix.Translation((0, k * PERIOD, 0)) @ wm[o]; copies.append(d)
-    car.mover = mover; car.road_z = road_z
+    car.mover = mover; car.road_z = road_z; car.c = c; car.XL, car.XR, car.YF, car.YB = XL, XR, YF, YB
+    car.dist = lambda t: SPEED * t; car.water = None; car.ring = None; car.flood_o = {}
     def update(t):
-        mover.location.y = (SPEED * t) % PERIOD
+        d = car.dist(t); mover.location.y = d % PERIOD
+        if car.water is not None: _flood_update(car, t, d)
     car.update = update
+    car.config = lambda **o: car_config(car, **o)
     # ---------- lights carried by the set: soft window light from the front + cool sky rim from the driver window
     car.lights = [_area(c, 'car_key', (0.55, -1.5, H + 0.45), 230, 1.6, (1.0, 0.93, 0.85), (0, 0, H - 0.05)),
                   _area(c, 'car_rim', (-1.1, 0.35, H + 0.25), 70, 0.9, (0.65, 0.8, 1.0), (0, 0, H - 0.05)),
@@ -409,6 +412,83 @@ def build_car(S, ned, paint=(0.02, 0.1, 0.5)):
         rim.data.energy, fill.data.energy = 66, 16
     car.H, car.BL, car.RF = H, BL, RF
     return car
+
+def _water_mat(name, col=(0.16, 0.13, 0.08)):
+    """muddy floodwater: dark brown glossy surface, animated ripple bump (mapping 'kw_flow' location driven by update)"""
+    m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; b = nt.nodes['Principled BSDF']; Lk = nt.links.new
+    b.inputs['Base Color'].default_value = (*col, 1); b.inputs['Roughness'].default_value = 0.06
+    b.inputs['Coat Weight'].default_value = 0.6; b.inputs['Coat Roughness'].default_value = 0.02
+    tc = nt.nodes.new('ShaderNodeTexCoord'); mp = nt.nodes.new('ShaderNodeMapping'); mp.name = 'kw_flow'
+    mp.inputs['Scale'].default_value = (1.0, 2.5, 1.0); Lk(tc.outputs['Object'], mp.inputs['Vector'])
+    nz = nt.nodes.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 1.6; nz.inputs['Detail'].default_value = 6.0
+    Lk(mp.outputs[0], nz.inputs['Vector'])
+    bp = nt.nodes.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = 0.35; bp.inputs['Distance'].default_value = 0.05
+    Lk(nz.outputs['Fac'], bp.inputs['Height']); Lk(bp.outputs['Normal'], b.inputs['Normal'])
+    cr = nt.nodes.new('ShaderNodeValToRGB'); Lk(nz.outputs['Fac'], cr.inputs['Fac'])     # foam streaks on the crests
+    cr.color_ramp.elements[0].position = 0.62; cr.color_ramp.elements[0].color = (*col, 1)
+    cr.color_ramp.elements[1].position = 0.78; cr.color_ramp.elements[1].color = (0.42, 0.37, 0.28, 1)
+    Lk(cr.outputs[0], b.inputs['Base Color']); return m
+
+
+def _grid_hole(name, x0, x1, y0, y1, hole, c, m):
+    """flat rectangle (x0..x1, y0..y1) with a rectangular hole hole=(hx0, hx1, hy0, hy1) -> object on z=0"""
+    xs = sorted({x0, x1, hole[0], hole[1]}); ys = sorted({y0, y1, hole[2], hole[3]}); vs = [(x, y, 0) for y in ys for x in xs]; fs = []
+    for j in range(len(ys) - 1):
+        for i in range(len(xs) - 1):
+            cx = (xs[i] + xs[i + 1]) / 2; cy = (ys[j] + ys[j + 1]) / 2
+            if hole[0] < cx < hole[1] and hole[2] < cy < hole[3]: continue
+            a = j * len(xs) + i; fs.append((a, a + 1, a + len(xs) + 1, a + len(xs)))
+    me = bpy.data.meshes.new(name); me.from_pydata(vs, [], fs); me.update()
+    for f in me.polygons: f.use_smooth = True
+    o = bpy.data.objects.new(name, me); c.objects.link(o); o.data.materials.append(m); return o
+
+
+def _keyed(keys, t, default=None):
+    """eased piecewise value of [(t, v)] at t (v None = off)"""
+    if not keys: return default
+    if t <= keys[0][0]: return keys[0][1]
+    for (t0, v0), (t1, v1) in zip(keys, keys[1:]):
+        if t0 <= t <= t1:
+            if v0 is None or v1 is None: return v0 if t < t1 else v1
+            x = (t - t0) / max(t1 - t0, 1e-6); x = x * x * (3 - 2 * x); return v0 + (v1 - v0) * x
+    return keys[-1][1]
+
+
+def car_config(car, speed=None, water_at=None, depth=0.3, flow=1.6, ring=None, water_len=60.0):
+    """episode controls for the car set (ep.car_drive = dict(...)):
+    speed = [(t, m/s), ...] linear between keys (the outside world's distance is the integral; default SPEED forever);
+    water_at = metres ahead of the car's front bumper where floodwater starts across the road at distance 0 (moves with
+    the world, so it comes closer as the car drives); depth = water surface above the road; flow = m/s sideways
+    (the surface ripples stream across the road, -X to +X); ring = [(t, z or None)]: water surface around the car itself
+    (hole for the body; z above the road), e.g. to show the car standing in water."""
+    if speed:
+        ks = sorted((float(a), float(b)) for a, b in speed); dt = 1 / 48.0; T = [0.0]; D = [0.0]
+        while T[-1] < 60.0:
+            t = T[-1] + dt; v = _keyed(ks, t - dt / 2); D.append(D[-1] + v * dt); T.append(t)
+        def dist(t, T=T, D=D, dt=dt):
+            i = max(0, min(len(D) - 2, int(t / dt))); x = (t - T[i]) / dt; return D[i] + (D[i + 1] - D[i]) * x
+        car.dist = dist
+    m = _water_mat('kw_flood'); rz = car.road_z
+    if water_at is not None:
+        y0 = car.YF - 1.6 - water_at
+        w = _grid_hole('kw_flood_water', -40.0, 40.0, y0 - water_len, y0, (0, 0, 0, 0), car.c, m)
+        w.location = (0, 0, rz + depth); car.water = w
+        bank = _B(car.c).box('kw_flood_edge', (80.0, 0.6, 0.03), (0, y0 - 0.1, rz + depth * 0.5), m, 0.0, (-14, 0, 0))
+        bank.parent = w; bank.matrix_parent_inverse = w.matrix_world.inverted()
+    if ring:
+        r = _grid_hole('kw_flood_ring', -40.0, 40.0, -60.0, 40.0, (car.XL - 0.16, car.XR + 0.16, car.YF - 1.62, car.YB + 0.7), car.c, m)
+        r.location = (0, 0, rz); car.ring = r; car.water = car.water or r
+    car.flood_o = dict(depth=depth, flow=flow, ring=ring, rz=rz, m=m)
+
+
+def _flood_update(car, t, d):
+    o = car.flood_o; nt = o['m'].node_tree; mp = nt.nodes.get('kw_flow')
+    if mp: mp.inputs['Location'].default_value = (-o['flow'] * t, 0.0, 0.0)
+    if car.water is not None and car.water is not car.ring: car.water.location.y = d - car.dist(0.0)
+    if car.ring is not None:
+        z = _keyed(o['ring'], t); car.ring.hide_render = z is None
+        if z is not None: car.ring.location.z = o['rz'] + z
+
 
 def _belt(S, ned, c, m, BL, XL):
     """Belt from the B-pillar over the driver's right shoulder (door side, -X) down to the left hip. Each point is projected

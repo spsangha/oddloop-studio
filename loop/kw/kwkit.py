@@ -116,10 +116,10 @@ HANDS = ('rest', 'lap', 'wheel', 'pinch_nose', 'cover_mouth', 'cover_nose', 'tis
 ACTS = ('sneeze', 'cough', 'blow_nose', 'swallow', 'eat', 'drink', 'wince', 'nod', 'shake_head', 'gasp', 'breathe_hard', 'look_around', 'flinch', 'yawn', 'sniff', 'scratch', 'chew', 'step')
 ITEMS = ('tray', 'burger', 'fries', 'salmon', 'wedges', 'salad', 'cup', 'penlight', 'tweezers', 'probe', 'magnifier',
          'paperclip', 'pea', 'ball', 'bulb', 'bench', 'sweet_potato', 'beans', 'ketchup', 'fork', 'bar',
-         'kidney_dish', 'sprout', 'lens_arm', 'xray_screen', 'scope', 'peas', 'tape', 'block', 'tape_case_ph')      # table-top props (kwprops) placed with fx.item
+         'kidney_dish', 'sprout', 'lens_arm', 'xray_screen', 'scope', 'peas', 'tape', 'block', 'tape_case_ph', 'road_section')      # table-top props (kwprops) placed with fx.item
 ITEM_CONTROLS = {'burger': ('eaten', 'gone'), 'fries': ('eaten', 'gone'), 'salmon': ('eaten', 'gone'), 'sweet_potato': ('gone',), 'beans': ('gone',), 'bar': ('fill', 'alpha', 'br'), 'tray': ('dx', 'dy'), 'wedges': ('eaten',), 'salad': ('eaten',),
                  'penlight': ('on',), 'pea': ('sprout',), 'ball': ('squash',),
-                 'lens_arm': ('slide',), 'xray_screen': ('power', 'ring', 'path', 'pulse'), 'scope': ('lift',), 'tape': ('ext', 'slide', 'hook_glow')}
+                 'lens_arm': ('slide',), 'xray_screen': ('power', 'ring', 'path', 'pulse'), 'scope': ('lift',), 'tape': ('ext', 'slide', 'hook_glow'), 'road_section': ('collapse', 'water', 'murk', 'flow')}
 PROPS = ('tissue', 'cup', 'apple', 'pill', 'phone', 'pen', 'spoon', 'bottle', 'can', 'earbud', 'swab', 'pepper', 'slushie')
 ORGANS = ('airway', 'lungs', 'esophagus', 'stomach', 'heart', 'brain', 'intestines', 'sinus', 'eyes', 'skull', 'vessels', 'kidneys', 'bladder', 'liver')
 MACRO_KINDS = ('windpipe', 'esophagus', 'artery', 'vein', 'intestine', 'stomach', 'bone', 'nerve', 'sinus')
@@ -192,11 +192,11 @@ class act:
         if chew is not None: kw['chew'] = tuple(chew)
         return Act('eat', **kw)
     @staticmethod
-    def chew(at=0.5, until=3.0, rate=1.5, gap=7.0, side=1.0, bulge=0.35, swallow=None):
+    def chew(at=0.5, until=3.0, rate=1.5, gap=7.0, side=1.0, bulge=0.35, swallow=None, temple=1.0):
         """closed-lip chewing (humgen): `rate` chews a second from local `at` to `until`; jaw opens `gap` mm (front teeth)
         with the lips sealed, chin to his left on each close (side 0..1), cheek bulge (first six chews, then 60 %).
         swallow = local time: 10-frame pause in the chew with a 1 deg chin dip."""
-        return Act('chew', at=at, until=until, rate=rate, gap=gap, side=side, bulge=bulge, swallow=swallow)
+        return Act('chew', at=at, until=until, rate=rate, gap=gap, side=side, bulge=bulge, swallow=swallow, temple=temple)   # temple: rung 6 bulge on each close (0 off)
     @staticmethod
     def drink(at=0.3, dur=1.2): return Act('drink', at=at, dur=dur)
     @staticmethod

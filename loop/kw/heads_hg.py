@@ -43,6 +43,7 @@ ARK = {   # kit expression -> HG ARKit shape keys (weight)
     'cheekswell_l': {'cheekPuff': 0.3}, 'cheekswell_r': {'cheekPuff': 0.3}, 'lipswell': {'mouthPucker': 0.3},
     'bloat': {'kw_bloat': 1.0},
     'chewside': {'jawLeft': 1.0}, 'cheekfull': {'cheekPuff': 1.0},     # ep08 chew: chin to his left on each close, cheek bulge
+    'x_temple': {'kw_temple': 1.0},        # ladder rung 6: temporalis + masseter bulge as the jaw closes on a chew
     'jaw': {'jawOpen': 1.0}, 'lipsclose': {'mouthClose': 1.0},     # humgen spoon bite (ruling d): jaw open + lips closed on the handle
 }
 # cast v1.1 (KW_CAST=v1.1, kindawild/cast/v11_brief.md part A/B2): six expressions + named jaw openings; unused on v1.0
@@ -369,6 +370,8 @@ def graft(kr, ra, role):
     p.body = body
     p.parts.extend(G.meshes)
     _bloat(p, G)
+    try: _temple(p, G)
+    except Exception as e: print('humgen temple skipped', p.name, repr(e))
     _fit(p, G)
     _hide_under(p, G)
     _skin_tone(p, G)
@@ -503,6 +506,35 @@ def _bloat(p, G):
     G.keys = [o.data.shape_keys.key_blocks for o in G.meshes if o.data.shape_keys]
 
 
+TEMPLE = dict(temple=(0.040, 0.020, 0.012, 0.012, 0.0011), masseter=(0.044, 0.030, -0.060, 0.014, 0.0017))   # lateral, back, up from the eye centre (m), sigma, bulge (m)
+
+
+def _temple(p, G):
+    """ladder rung 6 (chew): shape key kw_temple on the HG body - the temporalis (in front of / above the ear) and the
+    masseter (jaw angle) swell out along the skin normal, both sides, gaussian falloff. Driven by fx x_temple in chew."""
+    body = next((o for o in G.meshes if o.name.startswith('HG_Body')), None); rig = getattr(G, 'rig', None)
+    if body is None or rig is None: print('humgen temple: no body/rig'); return
+    bpy.context.view_layer.update()
+    eb = {n: rig.matrix_world @ rig.pose.bones[n].head for n in ('eyeball.L', 'eyeball.R') if n in rig.pose.bones}
+    if len(eb) < 2: print('humgen temple: no eye bones'); return
+    mid = (eb['eyeball.L'] + eb['eyeball.R']) / 2
+    if body.data.shape_keys is None: body.shape_key_add(name='Basis', from_mix=False)
+    ks = body.data.shape_keys.key_blocks; nk = body.shape_key_add(name='kw_temple', from_mix=False); nk.slider_max = 1.5
+    Mw = body.matrix_world; Mi3 = np.array(Mw.to_3x3().inverted()); W3 = np.array(Mw.to_3x3()); n = len(body.data.vertices)
+    co = np.empty(n * 3); ks[0].data.foreach_get('co', co); co = co.reshape(-1, 3); cw = co @ W3.T + np.array(Mw.translation)
+    nr = np.empty(n * 3); body.data.vertices.foreach_get('normal', nr); nw = nr.reshape(-1, 3) @ W3.T; nw /= np.maximum(1e-9, np.linalg.norm(nw, axis=1))[:, None]
+    disp = np.zeros((n, 3)); moved = 0
+    for nm, e in eb.items():
+        lat = 1.0 if e.x > mid.x else -1.0
+        for (lx, by, uz, sg, amp) in TEMPLE.values():
+            a = np.array((e.x + lat * lx, e.y + by, e.z + uz))
+            d2 = ((cw - a) ** 2).sum(1); w = np.exp(-d2 / (2 * sg * sg)) * ((cw[:, 0] - mid.x) * lat > 0.02)
+            disp += nw * (amp * w)[:, None]; moved += int((w > 0.05).sum())
+    out = co + disp @ Mi3.T; nk.data.foreach_set('co', out.ravel())
+    G.keys = [o.data.shape_keys.key_blocks for o in G.meshes if o.data.shape_keys]
+    print(f'humgen temple {p.name}: {moved} verts, max {1000 * np.linalg.norm(disp, axis=1).max():.2f} mm')
+
+
 def _mix_world(o):
     """rest-pose mixed shape (all key values) in world space"""
     kb = o.data.shape_keys.key_blocks if o.data.shape_keys else None; n = len(o.data.vertices)
@@ -511,7 +543,7 @@ def _mix_world(o):
     else:
         kb[0].data.foreach_get('co', co); co = co.reshape(-1, 3); out = co.copy(); a = np.empty(n * 3); b = np.empty(n * 3)
         for k in kb[1:]:
-            if k.mute or abs(k.value) < 1e-4 or k.name == 'kw_bloat': continue
+            if k.mute or abs(k.value) < 1e-4 or k.name in ('kw_bloat', 'kw_temple'): continue
             k.data.foreach_get('co', a); k.relative_key.data.foreach_get('co', b); out += k.value * (a - b).reshape(-1, 3)
         co = out
     W = np.array(o.matrix_world); return co @ W[:3, :3].T + W[:3, 3]

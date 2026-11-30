@@ -1241,6 +1241,53 @@ def tape_case_ph(c, K=None, rz=0.0, **_):
     o.location -= V((cx, cy, min(p.z for p in pts))); pr.add(o); bpy.context.view_layer.update(); return pr
 
 
+def _pbr(name, folder, scale, tint=None, fallback=(0.3, 0.3, 0.3)):
+    import kw_realism as R
+    try: return R.pbr_dir(name, os.path.normpath(os.path.join(HERE, '..', '..', 'assets', 'real', 'tex', folder)), scale=scale, tint=tint)
+    except Exception as e: print('pbr fallback', folder, e); return L.mat(name, fallback, 0.8)
+
+
+def road_section(c, K=None, length=0.5, depth=0.2, **_):
+    """flooded-road cut-away diorama (x 0..length, y +-depth/2, z up from 0): mud (Poly Haven brown_mud_02, CC0) under an
+    asphalt slab (Poly Haven asphalt_02, CC0) with a washed-out cavity in the middle; floodwater over the top.
+    controls: collapse (0 flat .. 1 the middle slab has dropped into the hole), water (0 dry .. 1 surface 3 cm over the road),
+    murk (1 muddy, can't see down .. 0 clear: the hole shows), flow (ripple offset, key it rising for a current).
+    points: 'top' (road centre, top), 'hole' (cavity centre)."""
+    pr = Prop('road_section', c); Lx, D = length, depth
+    mud = _pbr('kwp_rs_mud', 'brown_mud_02', 6.0, fallback=(0.25, 0.17, 0.1)); asp = _pbr('kwp_rs_asphalt', 'asphalt_02', 3.0, fallback=(0.08, 0.08, 0.085))
+    line = L.mat('kwp_rs_line', (0.9, 0.85, 0.3), 0.6); ZR = 0.12; TS = 0.016; h0, h1 = 0.36 * Lx, 0.64 * Lx
+    pr.add(_box('kwp_rs_mud_bot', (Lx, D, 0.04), (Lx / 2, 0, 0.02), mud, None, 0.002))
+    pr.add(_box('kwp_rs_mud_l', (h0, D, ZR - 0.04), (h0 / 2, 0, 0.04 + (ZR - 0.04) / 2), mud, None, 0.002))
+    pr.add(_box('kwp_rs_mud_r', (Lx - h1, D, ZR - 0.04), ((Lx + h1) / 2, 0, 0.04 + (ZR - 0.04) / 2), mud, None, 0.002))
+    for k, (a, b) in enumerate(((0.0, h0 + 0.025), (h1 - 0.025, Lx))):   # slabs overhang the washout a little
+        pr.add(_box(f'kwp_rs_slab{k}', (b - a, D, TS), ((a + b) / 2, 0, ZR + TS / 2), asp, None, 0.0015))
+        pr.add(_box(f'kwp_rs_line{k}', (b - a, 0.008, 0.0008), ((a + b) / 2, 0, ZR + TS + 0.0004), line, None))
+    hinge = bpy.data.objects.new('kwp_rs_hinge', None); c.objects.link(hinge); hinge.parent = pr.root; hinge.location = (h0 + 0.026, 0, ZR + TS)
+    mid = _box('kwp_rs_slabmid', (h1 - h0 - 0.054, D, TS), ((h1 - h0 - 0.054) / 2, 0, -TS / 2), asp, None, 0.0015); mid.parent = hinge; pr.objs.append(mid)
+    ml = _box('kwp_rs_linemid', (h1 - h0 - 0.054, 0.008, 0.0008), ((h1 - h0 - 0.054) / 2, 0, 0.0004), line, None); ml.parent = hinge; pr.objs.append(ml)
+    wm = L.mat('kwp_rs_water', (0.30, 0.24, 0.14), 0.04, trans=0.0, coat=0.5); b = L.bsdf(wm); nt = wm.node_tree
+    tc = nt.nodes.new('ShaderNodeTexCoord'); mp = nt.nodes.new('ShaderNodeMapping'); nt.links.new(tc.outputs['Object'], mp.inputs['Vector'])
+    mp.inputs['Scale'].default_value = (14.0, 30.0, 14.0); nz = nt.nodes.new('ShaderNodeTexNoise'); nz.inputs['Detail'].default_value = 5.0
+    nt.links.new(mp.outputs[0], nz.inputs['Vector']); bp = nt.nodes.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = 0.25
+    bp.inputs['Distance'].default_value = 0.004; nt.links.new(nz.outputs['Fac'], bp.inputs['Height']); nt.links.new(bp.outputs['Normal'], b.inputs['Normal'])
+    water = pr.add(_box('kwp_rs_water', (Lx - 0.002, D - 0.002, 1.0), (Lx / 2, 0, 0.5), wm, None))
+    cav = pr.add(_box('kwp_rs_cavity', (h1 - h0 - 0.002, D - 0.002, ZR - 0.04), ((h0 + h1) / 2, 0, (0.04 + ZR) / 2), wm, None))
+    pr.pts['top'] = (Lx / 2, 0, ZR + TS); pr.pts['hole'] = (Lx / 2, 0, (0.04 + ZR) / 2)
+    st_ = dict(collapse=0.0, water=1.0, murk=1.0, flow=0.0)
+    def _s(**kw):
+        for k, v in kw.items():
+            if k in st_ and v is not None: st_[k] = v
+        hinge.rotation_euler = (0, math.radians(38.0 * st_['collapse']), 0)
+        zb = ZR + 0.001; top = ZR + TS + 0.03 * st_['water']; h = max(1e-4, top - zb)
+        water.scale = (1, 1, h); water.location = (Lx / 2, 0, zb + h / 2)
+        _show(water, st_['water'] > 0.01); _show(cav, st_['water'] > 0.01)
+        m_ = st_['murk']; b.inputs['Transmission Weight'].default_value = 0.92 * (1 - m_)
+        b.inputs['Base Color'].default_value = (0.30 - 0.12 * (1 - m_), 0.24 - 0.06 * (1 - m_), 0.14, 1)
+        b.inputs['Alpha'].default_value = 0.55 + 0.45 * m_
+        mp.inputs['Location'].default_value = (-st_['flow'], 0, 0)
+    pr._set = _s; _s(); return pr
+
+
 def make(kind, c, K=None, **params):
     if kind not in KINDS: raise ValueError(f'item kind {kind!r}: one of {", ".join(KINDS)}')
     return globals()[kind](c, K, **params)
