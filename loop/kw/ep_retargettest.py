@@ -160,12 +160,12 @@ def mat(name, rgb, rough=0.6):
 fw = src.matrix_world
 hipsL = fw @ src.pose.bones['LeftUpLeg'].head; hipsR = fw @ src.pose.bones['RightUpLeg'].head
 left = (hipsL - hipsR); left.z = 0; left.normalize()
-fwd = V((0, 0, 1)).cross(left).normalized()        # character forward when seated
+fwd = left.cross(V((0, 0, 1))).normalized()        # character forward when seated
 corners = [fw @ src.pose.bones[n].tail for n in src.pose.bones.keys() if n.startswith('Chair_') and 'corner' in n]
 SIDE = None
 def hull(name, pts, m, shift):
     me = bpy.data.meshes.new(name); bm = bmesh.new()
-    for p in pts: bm.verts.new(p + shift)
+    for p in pts: bm.verts.new(p + shift); bm.verts.new(V((p.x, p.y, 0.0)) + shift)   # seat plate down to the floor
     bmesh.ops.convex_hull(bm, input=bm.verts); bm.to_mesh(me); bm.free()
     o = bpy.data.objects.new(name, me); sc.collection.objects.link(o); me.materials.append(m); return o
 cam_dir = (fwd * math.cos(math.radians(35)) + left * math.sin(math.radians(35))).normalized()
@@ -193,16 +193,16 @@ def stick(f):
     bm.to_mesh(me); bm.free(); me.materials.append(stick_m); me.materials.append(stick_l)
     o = bpy.data.objects.new('stick', me); sc.collection.objects.link(o)
 
-cdata = bpy.data.cameras.new('cam'); cdata.lens = 32; cam = bpy.data.objects.new('cam', cdata); sc.collection.objects.link(cam); sc.camera = cam
-centre = V((hipsL.x + hipsR.x, hipsL.y + hipsR.y, 0)) / 2 + SIDE / 2; centre.z = 0.85
-cam.location = centre + cam_dir * 4.6 + V((0, 0, 0.35))
+cdata = bpy.data.cameras.new('cam'); cdata.lens = 45; cam = bpy.data.objects.new('cam', cdata); sc.collection.objects.link(cam); sc.camera = cam
+centre = V((hipsL.x + hipsR.x, hipsL.y + hipsR.y, 0)) / 2 + SIDE / 2; centre.z = 0.72
+cam.location = centre + cam_dir * 4.4 + V((0, 0, 0.25))
 cam.rotation_euler = (centre - cam.location).to_track_quat('-Z', 'Y').to_euler()
 sun = bpy.data.lights.new('sun', 'SUN'); sun.energy = 3.0; so = bpy.data.objects.new('sun', sun); sc.collection.objects.link(so)
 so.rotation_euler = (math.radians(50), 0, math.atan2(cam_dir.y, cam_dir.x) + math.radians(110))
 sc.world = bpy.data.worlds.new('w'); sc.world.use_nodes = True; sc.world.node_tree.nodes['Background'].inputs['Strength'].default_value = 0.9
 sc.world.node_tree.nodes['Background'].inputs['Color'].default_value = (0.6, 0.62, 0.66, 1)
 sc.render.engine = 'CYCLES'; sc.cycles.device = 'CPU'; sc.cycles.samples = int(os.environ.get('KW_SAMPLES', '24'))
-sc.cycles.use_denoising = True; sc.render.resolution_x, sc.render.resolution_y = 960, 720; sc.render.resolution_percentage = 100
+sc.cycles.use_denoising = True; sc.render.resolution_x, sc.render.resolution_y = 900, 900; sc.render.resolution_percentage = 100
 sc.render.image_settings.file_format = 'PNG'; sc.render.film_transparent = False
 
 for f in ONLY:
