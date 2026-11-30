@@ -266,7 +266,7 @@ def clip(name):
     return _clips[name]
 
 
-YAWN_LIDS = dict(blink=0.72, squint=0.35, brow=0.35, cheek=0.4, on=(0.6, 0.9))   # at the jaw peak (capture lids stay ~0.2)
+YAWN_LIDS = dict(blink=0.55, squint=0.3, brow=0.35, cheek=0.4, on=(0.6, 0.9))   # at the jaw peak (capture lids stay ~0.2)
 
 
 def _yawn_rule(c, i, vals):
