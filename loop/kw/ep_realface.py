@@ -12,7 +12,7 @@ import real_face as RF
 
 CAL = 0.75
 YAWN_N, LAUGH_N = 120, 96
-ep = KW.Episode('ep_realface', voice_lines=["Real face proof."], duration=11 * CAL + YAWN_N / 24 + LAUGH_N / 24 + 0.1)
+ep = KW.Episode('ep_realface', voice_lines=["Real face proof."], duration=12 * CAL + YAWN_N / 24 + LAUGH_N / 24 + 0.1)
 ep.dev = True
 ben = ep.person('Ben', 'civilian', 'eatmore-ben', gender='m', age='young', race='caucasian', hair='short02', tee='teal')
 maya = ep.person('Maya', 'civilian', 'cast-maya', gender='f', age='young', race='hispanic', hair='short02', tee='red')
@@ -31,6 +31,7 @@ for who, tag in ((ben, 'B'), (maya, 'M')):
 add('M5_mask', maya, KW.cam.face(maya, side=25, push=0.0), 'mask')
 fy = add('M6_yawn', maya, KW.cam.face(maya, side=10, push=0.0), True, YAWN_N / 24, 'neutral')
 fl = add('M7_laugh', maya, KW.cam.face(maya, side=10, push=0.0), True, LAUGH_N / 24, 'neutral')
+add('M8_face_mirror_kit', maya, KW.cam.face(maya, side=-25, push=0.0), False)
 add('Z_end', maya, KW.cam.face(maya, side=25, push=0.0), False)
 RF.play_capture(maya, 'yawn', fy)
 RF.play_capture(maya, 'laugh', fl)
