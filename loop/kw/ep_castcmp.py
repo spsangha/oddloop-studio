@@ -7,7 +7,7 @@ import sys, os, json; sys.path.insert(0, os.path.dirname(os.path.abspath(__file_
 import kwkit as KW
 
 SHOT = 0.75
-ep = KW.Episode('ep_castcmp', voice_lines=["Cast comparison."], duration=2 * 5 * SHOT + 0.1)
+ep = KW.Episode('ep_castcmp', voice_lines=["Cast comparison."], duration=2 * 6 * SHOT + 0.1)
 ben = ep.person('Ben', 'civilian', 'eatmore-ben', gender='m', age='young', race='caucasian', hair='short02', tee='teal')
 maya = ep.person('Maya', 'civilian', 'cast-maya', gender='f', age='young', race='hispanic', hair='short02', tee='red')
 ep.dev = True     # never published: no publish checks
@@ -31,6 +31,12 @@ for p in (ben, maya):
         ep.shot(round(t, 3), name, set=set_, cast={p: pose_}, cam=cam_)
         MAP.append(dict(tile=tid, who=p.name, label=label, shot=name, frame=int(round((t + SHOT / 2) * KW.FPS))))
         t += SHOT
+
+for p in (ben, maya):     # S6 after both (S1-S5 frames unchanged): seated on the street bench (KW_REAL body bench check)
+    name = f'{p.name}_S6'
+    ep.shot(round(t, 3), name, set='street', cast={p: KW.pose('sit', at='bench', face='calm')}, cam=KW.cam.wide(p, side=25, push=0.0))
+    MAP.append(dict(tile='S6', who=p.name, label='seated on the street bench', shot=name, frame=int(round((t + SHOT / 2) * KW.FPS))))
+    t += SHOT
 
 if __name__ == '__main__' and '--tiles' in sys.argv:
     print(json.dumps(MAP)); sys.exit(0)

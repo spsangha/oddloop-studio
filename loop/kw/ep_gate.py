@@ -17,7 +17,7 @@ import numpy as np
 out = sys.argv[sys.argv.index('--') + 1] if '--' in sys.argv else 'frames'; os.makedirs(out, exist_ok=True)
 JOBS = [int(x) for x in os.environ.get('ONLY', '1,2,3').split(',') if x.strip()]
 CONTROL = os.environ.get('KW_GATE_CONTROL', '80,358')
-CMP = '9,27,45,63,81,99,117,135,153,171'
+CMP = '9,27,45,63,81,99,117,135,153,171,189,207'
 YAWN = os.environ.get('KW_GATE_YAWN', '11,34,80,165,250,358,518')
 OFF = ('KW_REAL', 'KW_REAL_FACE', 'KW_REAL_BODY', 'KW_REAL_BP3D', 'KW_HG_TEX', 'KW_HG_DRAPE', 'ONLY')
 say = lambda *a: print('Saved-gate ' + ' '.join(str(x) for x in a), flush=True)
