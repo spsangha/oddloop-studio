@@ -16,10 +16,11 @@ def length(a): return math.sqrt(sum(x * x for x in a))
 def ease(x): x = max(0.0, min(1.0, x)); return x * x * (3 - 2 * x)
 TRAY = (0.55, -0.32, 1.02)                         # PapaCafe tray of truffle-pistachio tarts
 HERO = (TRAY[0], TRAY[1] - 0.085, TRAY[2] + 0.012)
-CAL = (-1.3, -0.36, 1.012); ETRAY = (1.55, -0.32, 1.02); MTR = (7.25, -3.05)
-MAPC = (200.0, 0.0, 0.8); MW, MH = 1.6, 2.0; TS = 2.4                  # map table + tart scale on it
+CAL = (-1.3, -0.36, 1.012); ETRAY = (1.9, -0.34, 1.02); MTR = (7.25, -3.05)
+MAPC = (200.0, 0.0, 0.8); MW, MH = 1.6, 2.0; TS = 4.0                  # map table + tart scale on it
 def mpos(px, py): return (MAPC[0] + (px / 1600 - 0.5) * MW, MAPC[1] + (0.5 - py / 2000) * MH, MAPC[2])
-MAPT = {'ssp': mpos(360, 300), 'kt': mpos(1220, 580), 'np': mpos(1180, 1260), 'cb': mpos(700, 1300)}
+MAPT = {'ssp': mpos(360, 230), 'kt': mpos(1220, 510), 'np': mpos(1180, 1190), 'cb': mpos(700, 1230)}
+FLAGO = (0.13, 0.03, 0.17)
 def orbit(T, az, el, d):
     az, el = math.radians(az), math.radians(el)
     return add(T, (d * math.cos(el) * math.cos(az), d * math.cos(el) * math.sin(az), d * math.sin(el)))
@@ -29,17 +30,17 @@ SHOTS = [  # (start frame, spec)
     (0,   tl(up(HERO, 0.008), up(HERO, 0.008), -100, -92, 26, 30, 0.21, 0.165, 70, 70)),     # ECU truffle tart + sticker
     (36,  tl(up(TRAY, 0.02), up(TRAY, 0.02), -58, -80, 46, 42, 0.78, 0.64, 55, 55)),          # the tray
     (82,  tl((0.6, -2.4, 2.0), (0.6, -2.4, 2.0), -116, -108, 38, 37, 24, 22, 32, 32)),       # high diorama of the street
-    (118, ('lin', (0.3, -14.0, 6.2), (0.45, -4.3, 2.7), (0.3, 0.0, 2.9), (0.5, -0.3, 2.8), 30, 32)),  # push-in on PapaCafe
+    (118, ('lin', (0.5, -24.0, 8.0), (0.5, -13.0, 3.6), (0.5, 0.0, 3.0), (0.5, 0.0, 3.3), 22, 22)),  # push-in on PapaCafe
     (158, tl((4.0, -4.6, 2.0), (4.6, -4.6, 2.0), -125, -118, 30, 30, 20, 19, 35, 35)),       # corner + tram
     (192, tl((MTR[0], MTR[1], 2.75), (MTR[0], MTR[1], 2.75), -104, -92, 6, 11, 4.4, 3.7, 40, 40)),  # MTR exit E
-    (228, tl(up(CAL, 0.09), up(CAL, 0.09), -96, -86, 14, 16, 0.62, 0.5, 50, 50)),            # calendar card
-    (266, tl((-2.4, -1.7, 1.0), (-2.4, -1.7, 1.0), -132, -122, 35, 34, 10.5, 9.0, 35, 35)),  # the queue, high
-    (308, ('lin', (2.7, -3.05, 0.95), (2.35, -2.85, 1.05), (-1.5, -1.6, 1.3), (-1.6, -1.6, 1.3), 35, 35)),  # queue, low
-    (350, tl(up(ETRAY, 0.01), up(ETRAY, 0.01), -82, -76, 52, 50, 0.62, 0.55, 50, 50)),       # missed it? empty tray
+    (228, tl(up(CAL, 0.09), up(CAL, 0.09), -96, -86, 14, 16, 0.78, 0.66, 50, 50)),            # calendar card
+    (266, tl((-2.0, -1.7, 1.0), (-2.0, -1.7, 1.0), -76, -68, 33, 32, 10.0, 8.6, 35, 35)),  # the queue, high
+    (308, ('lin', (4.4, -3.5, 1.45), (3.9, -3.3, 1.5), (-1.5, -1.6, 1.45), (-1.6, -1.6, 1.45), 40, 40)),  # queue, low
+    (350, tl(up(ETRAY, 0.01), up(ETRAY, 0.01), -84, -78, 44, 42, 0.95, 0.85, 50, 50)),       # missed it? empty tray
     (372, tl(up(MAPC, -0.1), up(MAPC, -0.1), -90, -90, 62, 65, 3.4, 3.1, 32, 32)),           # map table overview
-    (410, tl(up(MAPT['ssp'], 0.08), up(MAPT['ssp'], 0.08), -98, -90, 38, 40, 0.8, 0.62, 45, 45)),
-    (450, tl(up(MAPT['kt'], 0.08), up(MAPT['kt'], 0.08), -84, -92, 38, 40, 0.8, 0.62, 45, 45)),
-    (484, tl(up(MAPT['np'], 0.08), up(MAPT['np'], 0.08), -98, -90, 38, 40, 0.8, 0.62, 45, 45)),
+    (410, tl(add(MAPT['ssp'], (0.1, 0.02, 0.1)), add(MAPT['ssp'], (0.1, 0.02, 0.1)), -98, -90, 32, 35, 1.7, 1.5, 40, 40)),
+    (450, tl(add(MAPT['kt'], (0.1, 0.02, 0.1)), add(MAPT['kt'], (0.1, 0.02, 0.1)), -84, -92, 32, 35, 1.7, 1.5, 40, 40)),
+    (484, tl(add(MAPT['np'], (0.1, 0.02, 0.1)), add(MAPT['np'], (0.1, 0.02, 0.1)), -98, -90, 32, 35, 1.7, 1.5, 40, 40)),
     (525, tl(up(MAPC, -0.1), up(MAPC, -0.1), -92, -88, 66, 68, 3.2, 3.6, 32, 32)),           # end card plate
 ]
 CUTS = [s_[0] for s_ in SHOTS]
@@ -270,11 +271,11 @@ def topping(c, r_scale=1.0, n_truf=4):
     out = []
     for k in range(n_truf):
         a = random.uniform(0, 6.28); rr = random.uniform(0.0, 0.012) * r_scale
-        o = cyl('truf', (c[0] + rr * math.cos(a), c[1] + rr * math.sin(a), c[2] + (0.0195 + 0.002 * k) * r_scale), 0.0085 * r_scale, 0.0012 * r_scale, M_TRUF,
-                rot=(random.uniform(-0.35, 0.35), random.uniform(-0.35, 0.35), 0), v=20); out.append(o)
+        o = cyl('truf', (c[0] + rr * math.cos(a), c[1] + rr * math.sin(a), c[2] + (0.0186 + 0.0007 * k) * r_scale), 0.0075 * r_scale, 0.0005 * r_scale, M_TRUF,
+                rot=(random.uniform(-0.12, 0.12), random.uniform(-0.12, 0.12), 0), v=24); out.append(o)
     for k in range(9):
         a = random.uniform(0, 6.28); rr = random.uniform(0.004, 0.02) * r_scale
-        bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1, radius=0.0022 * r_scale, location=(c[0] + rr * math.cos(a), c[1] + rr * math.sin(a), c[2] + 0.0205 * r_scale))
+        bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1, radius=0.0017 * r_scale, location=(c[0] + rr * math.cos(a), c[1] + rr * math.sin(a), c[2] + 0.0192 * r_scale))
         o = bpy.context.object; o.scale = (1.3, 0.9, 0.7); o.data.materials.append(M_PIST); out.append(o)
     return out
 bpy.context.view_layer.update()
@@ -286,10 +287,8 @@ box('etray', (ETRAY[0], ETRAY[1], ETRAY[2] - 0.004), (0.30, 0.30, 0.008), M_TRAY
 for k in range(26):
     bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1, radius=random.uniform(0.0015, 0.004), location=(ETRAY[0] + random.uniform(-0.12, 0.12), ETRAY[1] + random.uniform(-0.12, 0.12), ETRAY[2] + 0.001))
     bpy.context.object.data.materials.append(sh)
-for k in range(3):
-    pc_ = (ETRAY[0] + random.uniform(-0.09, 0.09), ETRAY[1] + random.uniform(-0.09, 0.09), ETRAY[2])
-    bpy.ops.mesh.primitive_circle_add(vertices=24, radius=0.034, location=pc_, fill_type='NGON'); o = bpy.context.object
-    o.data.materials.append(mat('grease', (0.62, 0.42, 0.18), 0.15)); o.location[2] += 0.0006
+for sx, sy, w_, h_ in ((0, 0.15, 0.31, 0.012), (0, -0.15, 0.31, 0.012), (0.15, 0, 0.012, 0.31), (-0.15, 0, 0.012, 0.31)):
+    box('erim', (ETRAY[0] + sx, ETRAY[1] + sy, ETRAY[2] + 0.004), (w_, h_, 0.016), M_TRAY)
 # calendar desk card (leans back on the counter)
 cal = plane_img('calendar', (CAL[0], CAL[1], CAL[2] + 0.088), 0.16, 0.178, os.path.join(SIGNS, 'calendar.png'), emit=0.15); cal.rotation_euler[0] = math.radians(76)
 box('cal_foot', (CAL[0], CAL[1] + 0.03, CAL[2] + 0.004), (0.16, 0.06, 0.008), M_SILVER)
@@ -305,17 +304,17 @@ box('mt_top', (MAPC[0], MAPC[1], MAPC[2] - 0.025), (MW + 0.16, MH + 0.16, 0.05),
 for sx in (-1, 1):
     for sy in (-1, 1): box('mt_leg', (MAPC[0] + sx * (MW / 2 - 0.05), MAPC[1] + sy * (MH / 2 - 0.05), 0.39), (0.06, 0.06, 0.78), M_POLE if 'M_POLE' in dir() else M_SILVER)
 bpy.ops.mesh.primitive_plane_add(size=1, location=(MAPC[0], MAPC[1], MAPC[2] + 0.001)); mo = bpy.context.object; mo.scale = (MW, MH, 1)
-mo.data.materials.append(img_mat('map', os.path.join(SIGNS, 'map.png'), 0.12))
+mo.data.materials.append(img_mat('map', os.path.join(SIGNS, 'map.png'), 0.0))
 M_PICK = mat('pick', (0.85, 0.7, 0.45), 0.6)
 for key in ('ssp', 'kt', 'np', 'cb'):
     c = MAPT[key]; s_ = lathe('mshell' + key, [(r * TS, z * TS) for r, z in SHELL], sh, flute=lambda r: 0.045 if r > 0.029 * TS else 0.0); s_.location = c
     c2 = lathe('mcust' + key, [(r * TS, z * TS) for r, z in CUST], cu); c2.location = c
     if key == 'cb': topping(c, TS, 6)
     else:
-        fx, fy = c[0] + 0.075, c[1] + 0.02
-        cyl('pick', (fx, fy, c[2] + 0.11), 0.0035, 0.22, M_PICK, v=8)
-        fl = plane_img('flag_' + key, (fx + 0.065, fy, c[2] + 0.18), 0.13, 0.074, os.path.join(SIGNS, 'flag_' + key + '.png'), emit=0.2); fl.rotation_euler[0] = math.radians(62)
-ml = bpy.data.lights.new('map_key', 'AREA'); ml.energy = 420; ml.size = 2.2; ml.color = (1.0, 0.86, 0.7)
+        fx, fy = c[0] + 0.11, c[1] + 0.03
+        cyl('pick', (fx, fy, c[2] + 0.17), 0.005, 0.34, M_PICK, v=8)
+        fl = plane_img('flag_' + key, (fx + 0.12, fy, c[2] + 0.28), 0.24, 0.137, os.path.join(SIGNS, 'flag_' + key + '.png'), emit=0.2); fl.rotation_euler[0] = math.radians(62)
+ml = bpy.data.lights.new('map_key', 'AREA'); ml.energy = 140; ml.size = 2.2; ml.color = (1.0, 0.86, 0.7)
 mlo = bpy.data.objects.new('map_key', ml); bpy.context.collection.objects.link(mlo); mlo.location = (MAPC[0] - 0.6, MAPC[1] - 1.4, 3.2)
 mlo.rotation_euler = (Vector(MAPC) - mlo.location).to_track_quat('-Z', 'Y').to_euler()
 # steam: soft rising wisps (alpha noise planes) over the hero tart
@@ -332,7 +331,7 @@ def MM(op, a, b_):
     return n.outputs[0]
 vfade = MM('MULTIPLY', MM('SINE', MM('MULTIPLY', gr.outputs['Y'], 3.14159), 0.0), 1.0)
 hfade = MM('SINE', MM('MULTIPLY', gr.outputs['X'], 3.14159), 0.0)
-dens = MM('MULTIPLY', MM('MULTIPLY', MM('MINIMUM', MM('MAXIMUM', MM('MULTIPLY', MM('SUBTRACT', sn.outputs['Fac'], 0.40), 4.0), 0.0), 1.0), MM('MULTIPLY', vfade, hfade)), 0.85)
+dens = MM('MULTIPLY', MM('MULTIPLY', MM('MINIMUM', MM('MAXIMUM', MM('MULTIPLY', MM('SUBTRACT', sn.outputs['Fac'], 0.40), 4.0), 0.0), 1.0), MM('MULTIPLY', vfade, hfade)), 0.45)
 fadeN = N.new('ShaderNodeValue'); fadeN.name = 'steam_fade'; dens = MM('MULTIPLY', dens, fadeN.outputs[0])
 Lk(MM('MINIMUM', dens, 0.8), mx.inputs['Fac']); Lk(tr.outputs[0], mx.inputs[1]); Lk(em.outputs[0], mx.inputs[2]); Lk(mx.outputs[0], out.inputs['Surface'])
 M_STEAM.blend_method = 'BLEND'
