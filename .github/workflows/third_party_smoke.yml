@@ -1,0 +1,98 @@
+name: KW third-party smoke
+on:
+  workflow_dispatch:
+    inputs:
+      molecularnodes:
+        description: Install MolecularNodes and test 1BNA DNA
+        type: boolean
+        default: true
+      flip_fluids:
+        description: Build free FLIP Fluids from pinned source
+        type: boolean
+        default: false
+permissions:
+  contents: read
+env:
+  BLENDER: blender-4.2.3-linux-x64
+jobs:
+  smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      KW_SMOKE_MN: ${{ inputs.molecularnodes }}
+      KW_SMOKE_FLIP: ${{ inputs.flip_fluids }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Isolate Blender user data
+        run: |
+          echo "BLENDER_USER_RESOURCES=$RUNNER_TEMP/kw-blender-user" >> "$GITHUB_ENV"
+          echo "KW_SMOKE_CACHE=$RUNNER_TEMP/kw-opt-tools" >> "$GITHUB_ENV"
+      - uses: actions/cache@v4
+        id: bc
+        with: {path: '${{ env.BLENDER }}', key: '${{ env.BLENDER }}'}
+      - name: Blender
+        if: steps.bc.outputs.cache-hit != 'true'
+        run: |
+          for u in https://download.blender.org/release/Blender4.2/$BLENDER.tar.xz https://mirrors.ocf.berkeley.edu/blender/release/Blender4.2/$BLENDER.tar.xz https://ftp.halifax.rwth-aachen.de/blender/release/Blender4.2/$BLENDER.tar.xz; do
+            curl -fsSL --retry 3 -o b.tar.xz "$u" && break; done
+          tar xf b.tar.xz && rm b.tar.xz
+      - name: Libraries
+        run: |
+          ./"$BLENDER"/blender -b --python-expr "import bpy" >/dev/null 2>&1 || { sudo apt-get install -y -qq --no-install-recommends libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libxkbcommon0 libsm6 || (sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libxkbcommon0 libsm6); }
+          python3 -m venv "$RUNNER_TEMP/kw-smoke-venv"
+          "$RUNNER_TEMP/kw-smoke-venv/bin/pip" install 'Pillow==11.3.0'
+      - uses: actions/cache/restore@v4
+        id: mn_cache
+        if: inputs.molecularnodes
+        with:
+          path: ${{ env.KW_SMOKE_CACHE }}/molecularnodes-4.2.12-linux_x64.zip
+          key: kw-smoke-mn-4.2.12-${{ runner.os }}-${{ runner.arch }}
+      - uses: actions/cache/restore@v4
+        id: flip_cache
+        if: inputs.flip_fluids
+        with:
+          path: ${{ env.KW_SMOKE_CACHE }}/flip-838988ed13ad46114fec2168d7a94723bdfc4d9a
+          key: kw-smoke-flip-838988e-ubuntu24-v1-${{ runner.arch }}
+      - name: Prepare optional tools (log failures and continue)
+        id: optional
+        run: |
+          mkdir -p smoke-out
+          export BLENDER_BIN="$PWD/$BLENDER/blender"
+          if [[ "$KW_SMOKE_MN" == true ]]; then
+            status=0
+            bash third_party/setup_optional.sh molecularnodes >smoke-out/molecularnodes-setup.log 2>&1 || status=$?
+            printf '%s\n' "$status" >smoke-out/molecularnodes-setup.status
+            echo "mn_status=$status" >> "$GITHUB_OUTPUT"
+          fi
+          if [[ "$KW_SMOKE_FLIP" == true ]]; then
+            status=0
+            bash third_party/setup_optional.sh flip-fluids >smoke-out/flip-fluids-setup.log 2>&1 || status=$?
+            printf '%s\n' "$status" >smoke-out/flip-fluids-setup.status
+            echo "flip_status=$status" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/cache/save@v4
+        if: inputs.molecularnodes && steps.mn_cache.outputs.cache-hit != 'true' && steps.optional.outputs.mn_status == '0'
+        with:
+          path: ${{ env.KW_SMOKE_CACHE }}/molecularnodes-4.2.12-linux_x64.zip
+          key: ${{ steps.mn_cache.outputs.cache-primary-key }}
+      - uses: actions/cache/save@v4
+        if: inputs.flip_fluids && steps.flip_cache.outputs.cache-hit != 'true' && steps.optional.outputs.flip_status == '0'
+        with:
+          path: ${{ env.KW_SMOKE_CACHE }}/flip-838988ed13ad46114fec2168d7a94723bdfc4d9a
+          key: ${{ steps.flip_cache.outputs.cache-primary-key }}
+      - name: Render with Blender CPU
+        run: |
+          ./"$BLENDER"/blender -b -t 2 --python-exit-code 1 -P third_party/smoke.py -- "$PWD/smoke-out"
+      - name: Assemble sheet and evaluate report
+        if: always()
+        run: |
+          "$RUNNER_TEMP/kw-smoke-venv/bin/python" third_party/contact_sheet.py smoke-out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: kw-third-party-smoke
+          path: smoke-out/
+          if-no-files-found: error
+          retention-days: 7
