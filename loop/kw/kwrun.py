@@ -1308,6 +1308,8 @@ class Runtime:
         if ph: ph(self, t)
         for ra in self.actors.values():
             if getattr(ra.p, 'hg', None) is not None: ra.p.hg.frame(self, shot)
+        if os.environ.get('KW_SNUG') == '1':      # test/clothfit: method D corrective key for held poses (wardrobe_hg.py)
+            import wardrobe_hg as _WH; _WH.frame(self)
         pos, tgt, up, lens, fs, foc = self.cam_eval(shot, u, si)
         self.set_cam(pos, tgt, up, lens, fs, foc)
         if V11: self._v11_eyes_to_camera()

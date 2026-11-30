@@ -1,1 +1,7 @@
-[["Ben", "cast", "stand", "A", "TSHIRT"], ["Ben", "cast", "stand", "D", "TSHIRT"], ["Ben", "cast", "raise", "A", "TSHIRT"], ["Ben", "cast", "raise", "D", "TSHIRT"], ["Maya", "Tip Top", "sit", "A", "Top"], ["Maya", "Tip Top", "sit", "D", "Top"], ["Maya", "Dress", "sit", "A", "Dress"], ["Maya", "Dress", "sit", "D", "Dress"], ["Maya", "New_Intern", "sit", "A", "Sweater"], ["Maya", "New_Intern", "sit", "D", "Sweater"], ["Maya", "Weekend_Warrior", "stand", "A", "Sweater"], ["Maya", "Weekend_Warrior", "stand", "D", "Sweater"]]
+[["Ben", "cast", "stand", "A", "TSHIRT"], ["Ben", "cast", "stand", "D", "TSHIRT"],
+ ["Ben", "cast", "raise", "A", "TSHIRT"], ["Ben", "cast", "raise", "D", "TSHIRT"],
+ ["Maya", "Weekend_Warrior", "stand", "A", "Sweater"], ["Maya", "Weekend_Warrior", "stand", "D", "Sweater"],
+ ["Ben", "Casual_Weekday", "stand", "D", "TSHIRT", 1.4], ["Ben", "Casual_Weekday", "sit", "D", "TSHIRT", 1.4],
+ ["Howard", "Lab Tech", "stand", "D", "Lab_Coat", 1.4], ["Howard", "Lab Tech", "sit", "D", "Lab_Coat", 1.4],
+ ["Maya", "Smart_Casual", "stand", "D", "Sweater", 1.4], ["Maya", "Smart_Casual", "sit", "D", "Sweater", 1.4],
+ ["Maya", "Kimono", "stand", "D", "Kimono", 1.4], ["Maya", "Kimono", "sit", "D", "Kimono", 1.4]]

@@ -427,6 +427,11 @@ def graft(kr, ra, role):
     _hide_under(p, G)
     _skin_tone(p, G)
     _outfit_color(p, G)
+    if os.environ.get('KW_SNUG') == '1':      # test/clothfit: ready-to-wear HG outfit + method D (wardrobe_hg.py); off by default
+        G.slot = slot
+        import wardrobe_hg as _WH
+        _of = _WH.outfit_for(p.name, role)
+        if _of: _WH.wear(p, _of, G=G, slot=slot)
     if V11:
         import cast_v11; cast_v11.apply(kr, p, G)
     if getattr(kr.ep, 'eyes_fix', False): eyes_fix(kr, p, G)

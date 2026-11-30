@@ -16,7 +16,7 @@ a = sys.argv[sys.argv.index('--') + 1:]
 CHAR, OUTFIT, CSV = a[0], a[1], a[2]; SAVE = a[3] if len(a) > 3 else None
 SLOT = {'Ben': 'm_young_caucasian', 'Maya': 'f_young_hispanic', 'Howard': 'm_old_caucasian'}[CHAR]
 LIB = os.environ.get('KW_HG_LIB', '/tmp/kw-assets/humgen/cast')
-POSES = json.load(open('/tmp/cf/poses.json'))
+POSES = json.load(open(os.environ.get('CF_POSES', '/tmp/cf/poses.json')))
 FR = {1: 'rest', 2: 'stand', 3: 'sit', 4: 'raise'}
 log = lambda *x: print('CF', *x, flush=True)
 
@@ -84,9 +84,16 @@ for fc in rig.animation_data.action.fcurves:
     for kp in fc.keyframe_points: kp.interpolation = 'CONSTANT'
 sc.frame_set(1)
 
+CVS = {}
 vis = SF.visible_mask(body)                       # what today's kit shows (A)
 t_h = time.time(); hidD = SF.hide_covered(body, garments); t_h = time.time() - t_h
 visD = vis & ~hidD                                # what D shows: also skin buried > HEM under a garment
+FIX = os.environ.get('CF_FIX') == '1'
+if FIX:
+    t_o = time.time(); occ = SF.hide_occluded(body, garments, [1, 2, 3, 4], already=hidD | ~vis)
+    log('hide_occluded', int(occ.sum()), 'more body verts under cloth from every side, s', round(time.time() - t_o, 1))
+    hidD = hidD | occ; visD = vis & ~hidD
+    vg = body.vertex_groups['kw_snug_hide']; vg.add([int(i) for i in np.where(hidD)[0]], 1.0, 'REPLACE')
 log('hide_covered', int(hidD.sum()), 'body verts, of them visible before', int((vis & hidD).sum()), 's', round(t_h, 1))
 rows = []
 def row(g, meth, f, r, extra=None):
@@ -108,10 +115,13 @@ for g in garments:
         fl = SF.winding(cco, cP, SF.bvh(bco, bP)); cov = SF.covered(bco, bP, cco, cP, fl)
         rig.data.pose_position = 'POSE'
         log(g.name, 'solidify', [(round(m.thickness, 4), m.offset) for m in g.modifiers if m.type == 'SOLIDIFY'])
+        CVS[g.name] = (cov, fl)
         log(g.name, 'flip', fl, 'covered body verts', len(cov), 'visible of those', int(vis[cov].sum()))
         A = {}; posA = {}
         for f in FR:
             sc.frame_set(f); A[f] = SF.measure(body, g, cov, fl, vis); posA[f] = SF.evaluated(g)[0]; row(g, 'A', f, A[f])
+        if FIX:
+            tc = SF.trim_cuffs(g, rig); log(g.name, 'cuffs trimmed cm', tc)
         curv0 = SF.curvature(cco, E)
         st = SF.snug(body, g, cov=cov)
         rig.data.pose_position = 'REST'; c1, _ = SF.evaluated(g); rig.data.pose_position = 'POSE'
@@ -144,7 +154,8 @@ if SAVE:   # ready-to-wear: the fitted garments (kit fit + KW_Snug rest key, pos
     bpy.data.libraries.write(os.path.join(SAVE, f'{SLOT}__{oname}.blend'), set(garments), compress=True)
     json.dump(dict(slot=SLOT, outfit=oname, garments=[g.name for g in garments],
                    body_masks=[m.vertex_group for m in body.modifiers if m.type == 'MASK' and m.show_render],
-                   kw_snug_hide=[int(i) for i in np.where(hidD)[0]]),
+                   kw_snug_hide=[int(i) for i in np.where(hidD)[0]],
+                   fix=dict(gap=SF.GAP, iso=SF.ISO, pull=SF.PULL, hem_keep=SF.HEM_KEEP, occluded=FIX, cuffs=FIX)),
               open(os.path.join(SAVE, f'{SLOT}__{oname}.json'), 'w'))
 new = not os.path.isfile(CSV)
 keys = ['char', 'outfit', 'garment', 'method', 'pose', 'inside', 'inside_1mm', 'worst_mm', 'inside_vis', 'worst_vis_mm', 'inside_vis_free', 'worst_vis_free_mm', 'body_out_vis_free', 'body_out_vis_free_mm', 'contact_verts', 'body_out', 'body_out_mm', 'body_out_visible',
@@ -156,9 +167,9 @@ with open(CSV, 'a', newline='') as fh:
 if os.environ.get('CF_SHOT'):
     f = int(os.environ['CF_SHOT']); sc.frame_set(f); g = [x for x in garments if os.environ.get('CF_SHOTG', 'SHIRT') in x.name.upper()][0]
     for ff in (1, 2, 2, 3, 2):
-        sc.frame_set(ff); r = SF.measure(body, g, cov, fl, vis); print('CF remeasure', ff, r['inside_vis'], r['worst_vis_mm'], r['poke_vis'], r['poke_vis_mm'])
+        sc.frame_set(ff); r = SF.measure(body, g, CVS[g.name][0], CVS[g.name][1], visD); print('CF remeasure', ff, r['inside_vis'], r['worst_vis_mm'], r['poke_vis'], r['poke_vis_mm'])
     for k in g.data.shape_keys.key_blocks: print('CF key', k.name, round(k.value, 2)) if k.name.startswith('KW') else None
-    pts = r.get('ins_free_at', np.zeros((0, 3)))
+    pts = r.get('poke_vis_at', np.zeros((0, 3)))
     gm = bpy.data.materials.new('blue'); gm.diffuse_color = (0.2, 0.4, 1, 1)
     for x in garments: x.data.materials.clear(); x.data.materials.append(gm)
     print('CF shot pts', len(pts), np.round(pts[:5], 3).tolist(), np.round(r.get('poke_vis_e', [])[:5], 3).tolist())
@@ -171,7 +182,7 @@ if os.environ.get('CF_SHOT'):
     cam = bpy.data.objects.new('cfcam', bpy.data.cameras.new('cfcam')); sc.collection.objects.link(cam); sc.camera = cam
     for i, dv in enumerate([(0, -0.7, 0.1), (0.7, 0, 0.1), (-0.7, 0, 0.1)]):
         cam.location = tuple(c + np.array(dv)); d = Vector(tuple(c)) - cam.location; cam.rotation_euler = d.to_track_quat('-Z', 'Y').to_euler()
-        sc.render.engine = 'BLENDER_WORKBENCH'; sc.display.shading.color_type = 'MATERIAL'; sc.display.shading.show_xray = True; sc.display.shading.xray_alpha = 0.6; sc.render.resolution_x = 360; sc.render.resolution_y = 360
-        sc.render.filepath = f'/tmp/cf/shot_{i}.png'; bpy.ops.render.render(write_still=True)
+        sc.render.engine = 'BLENDER_WORKBENCH'; sc.display.shading.color_type = 'MATERIAL'; sc.display.shading.show_xray = os.environ.get('CF_XRAY') == '1'; sc.display.shading.xray_alpha = 0.6; sc.render.resolution_x = 360; sc.render.resolution_y = 360
+        sc.render.filepath = os.environ.get('CF_SHOTP', '/tmp/cf/shot') + f'_{i}.png'; bpy.ops.render.render(write_still=True)
 if os.environ.get('CF_BLEND'): bpy.ops.wm.save_as_mainfile(filepath=os.environ['CF_BLEND'], compress=True)
 log('done', len(rows), 'rows')

@@ -22,7 +22,9 @@ import bpy
 from mathutils import Vector as V
 from mathutils.bvhtree import BVHTree
 
-GAP = 0.002          # target clearance cloth -> skin (m)
+import os as _os
+GAP = float(_os.environ.get('KW_SNUG_GAP', '0.002'))   # target clearance cloth -> skin (m)
+ISO = int(_os.environ.get('KW_SNUG_ISO', '0'))         # deep (> MAXPUSH) clusters of at most ISO verts are still pushed (smoothed)
 NEAR = 0.04          # only body surface within 4 cm counts as "the body under this cloth vert"
 DECAY = 0.82         # diffusion: share of the push kept per edge ring
 ITERS = 40
@@ -114,7 +116,22 @@ def push_field(cloth_co, cloth_P, E, body_co, body_P, cov, flip, gap=GAP, rounds
     need = np.zeros(n)
     m = ~np.isnan(s) & (s < gap)
     need[m] = gap - s[m]
-    need[need > MAXPUSH] = 0.0
+    deep = need > MAXPUSH
+    if ISO and deep.any():
+        # isolated deep spots (a few verts, not an LBS pinch band) are pushed anyway; the edge fade smooths the bump
+        par = np.arange(n)
+        def fnd(x):
+            while par[x] != x: par[x] = par[par[x]]; x = par[x]
+            return x
+        for a_, b_ in E[deep[E[:, 0]] & deep[E[:, 1]]]:
+            ra, rb = fnd(a_), fnd(b_)
+            if ra != rb: par[ra] = rb
+        di = np.where(deep)[0]; roots = np.array([fnd(i) for i in di]); u, c = np.unique(roots, return_counts=True)
+        small = set(u[c <= ISO].tolist())
+        keep = np.array([r_ in small for r_ in roots])
+        need[di[keep]] = np.minimum(need[di[keep]], 0.04); need[di[~keep]] = 0.0
+    else:
+        need[deep] = 0.0
     deg = np.zeros(n); np.add.at(deg, E[:, 0], 1); np.add.at(deg, E[:, 1], 1); deg[deg == 0] = 1
     a = np.zeros(n)
     for r in range(rounds):
@@ -207,6 +224,96 @@ def hide_covered(body, garments, hem=HEM, group='kw_snug_hide'):
     return hid
 
 
+PULL = int(_os.environ.get('KW_SNUG_PULL', '6'))   # max visible pokes per pose for the local pull (0 = off)
+HEM_KEEP = float(_os.environ.get('KW_SNUG_HEMKEEP', '0.02'))
+
+
+def hide_occluded(body, garments, frames, already=None, cand_dist=0.03, ndir=24, cone=1.2, reach=0.6, hem=None, self_occ=True):
+    """skin that every outward ray (a cone of ndir directions, half-angle `cone` rad) meets a garment - or, with self_occ,
+    another part of the body more than 1 cm away (an arm over the armpit) - in EVERY listed frame is hidden from every
+    camera side -> hidden too. Candidates: visible skin within cand_dist of a garment at rest. Skin within `hem` of an
+    open garment edge must pass a near-hemisphere test (cone 1.5 rad, 3x the rays): grazing views under a hem."""
+    sc = bpy.context.scene; f0 = sc.frame_current; n = len(body.data.vertices)
+    hem = HEM_KEEP if hem is None else hem
+    ok = np.zeros(n, bool); near = np.zeros(n, bool); first = True
+    rng = np.random.default_rng(7)
+    def dirs(k):
+        D = rng.normal(size=(k, 3)); return D / np.linalg.norm(D, axis=1, keepdims=True)
+    D1 = dirs(ndir); D2 = dirs(ndir * 3)
+    for f in frames:
+        sc.frame_set(f); bco, bP = evaluated(body); bn = vnormals(bco, bP)
+        co = []; P = []
+        for g in garments:
+            c, p = evaluated(g); o = sum(len(x) for x in co); co.append(c); P += [tuple(i + o for i in pl) for pl in p]
+        gt = bvh(np.concatenate(co), P); bt = bvh(bco, bP) if self_occ else None
+        if first:
+            cand = [i for i in range(n) if (already is None or not already[i]) and gt.find_nearest(V(bco[i]), cand_dist)[0] is not None]
+            ok[cand] = True; first = False
+            if hem > 0:
+                bd = []
+                for g in garments:
+                    cnt = {}
+                    for pl in g.data.polygons:
+                        vs = list(pl.vertices)
+                        for a, b in zip(vs, vs[1:] + vs[:1]): k = (min(a, b), max(a, b)); cnt[k] = cnt.get(k, 0) + 1
+                    gi = sorted({v for k, c in cnt.items() if c == 1 for v in k}); gc, _ = evaluated(g)
+                    bd += [gc[i] for i in gi]
+                if bd:
+                    from mathutils.kdtree import KDTree
+                    kd = KDTree(len(bd))
+                    for j, c in enumerate(bd): kd.insert(V(c), j)
+                    kd.balance()
+                    for i in np.where(ok)[0]: near[i] = kd.find(V(bco[i]))[2] < hem
+        for i in np.where(ok)[0]:
+            nv = bn[i]; p = V(bco[i] + nv * 0.001); cn = np.cos(1.5 if near[i] else cone)
+            for d in (D2 if near[i] else D1):
+                if np.dot(d, nv) < cn: d = d - np.dot(d, nv) * nv + nv * cn; d = d / np.linalg.norm(d)
+                if gt.ray_cast(p, V(d), reach)[0] is not None: continue
+                if bt is not None:
+                    q = V(bco[i] + nv * 0.003 + d * 0.01); h = bt.ray_cast(q, V(d), reach)
+                    if h[0] is not None: continue
+                ok[i] = False; break
+    sc.frame_set(f0)
+    return ok
+
+
+def trim_cuffs(garment, rig, margin=0.005, start=0.07, name='KW_Cuff'):
+    """sleeves that run past the wrist: squeeze the last `start` m of sleeve so it ends `margin` before the wrist
+    (rest pose, shape key `name`), and move the squeezed verts' hand/finger weights onto the forearm. Returns cm trimmed per side."""
+    import re
+    old = rig.data.pose_position; rig.data.pose_position = 'REST'
+    k = garment.data.shape_keys.key_blocks.get(name) if garment.data.shape_keys else None
+    if k: k.value = 0.0
+    co, _ = evaluated(garment); Mi = np.array(garment.matrix_world.inverted())[:3, :3]; M = np.array(rig.matrix_world)
+    out = {}; D = np.zeros_like(co)
+    for side in ('L', 'R'):
+        fb = rig.data.bones.get(f'forearm.{side}'); hb = rig.data.bones.get(f'hand.{side}')
+        if not fb or not hb: continue
+        W = M[:3, :3] @ np.array(hb.head_local) + M[:3, 3]; Fh = M[:3, :3] @ np.array(fb.head_local) + M[:3, 3]
+        a = W - Fh; L = np.linalg.norm(a); a /= L
+        t = (co - W) @ a; r = np.linalg.norm((co - W) - t[:, None] * a, axis=1)
+        sel = (t > -start) & (t < 0.25) & (r < 0.09) & (t > -L)
+        if not sel.any(): continue
+        tm = t[sel].max()
+        if tm <= -margin: out[side] = 0.0; continue
+        t0 = -start; nt = t0 + (t - t0) * ((-margin - t0) / (tm - t0)); mv = sel & (t > t0)
+        D[mv] += ((nt - t)[mv, None]) * a
+        out[side] = round(100 * (tm + margin), 1)
+        hg = [vg for vg in garment.vertex_groups if re.match(rf'^(hand|palm\.\d+|f_\w+|thumb\.\d+)(\.\d+)?\.{side}$', vg.name)]
+        fg = garment.vertex_groups.get(f'forearm.{side}') or garment.vertex_groups.new(name=f'forearm.{side}')
+        idx = [int(i) for i in np.where(mv)[0]]
+        for vi in idx:
+            v = garment.data.vertices[vi]; w = 0.0
+            for gg in v.groups:
+                if any(gg.group == h.index for h in hg): w += gg.weight
+            if w > 0:
+                for h in hg: h.remove([vi])
+                fg.add([vi], w, 'ADD')
+    rig.data.pose_position = old
+    if np.abs(D).sum() > 0: _key(garment, name, D @ Mi.T, 1.0)
+    return out
+
+
 def _rigs(*objs):
     return list({m.object for o in objs for m in o.modifiers if m.type == 'ARMATURE' and m.object})
 
@@ -222,24 +329,48 @@ def jacobian(garment, eps=0.001):
     return J
 
 
-def pose_pass(body, garment, frames, cov, flip, gap=GAP, its=3, visible=None):
+def pose_delta(body, garment, cov, flip, nm, gap=GAP, its=3, visible=None, pull=PULL, pull_r=0.03, pull_max=0.025):
+    """corrective shape key `nm` for the CURRENT pose (push out of the body, then the local pull). Returns (key, rest-space delta, pushed, pulled)"""
+    tot = np.zeros((len(garment.data.vertices), 3)); k = None
+    for it in range(its):
+        bco, bP = evaluated(body); cco, cP = evaluated(garment)
+        fv = face_vis(bP, visible)
+        D, npush = push_field(cco, cP, edges(garment), bco, bP, cov if visible is None else cov[visible[cov]], flip, gap, fvis=fv)
+        if npush == 0 and it: break
+        J = jacobian(garment)
+        dl = np.linalg.solve(J + np.eye(3) * 1e-9, D[:, :, None])[:, :, 0]
+        dl[~np.isfinite(dl)] = 0; tot += dl
+        k = _key(garment, nm, tot, 1.0)
+        if it == 0: first = npush
+    npull = 0
+    for it in range(4 if pull else 0):   # local pull: a few visible skin verts still poking out through the cloth ->
+        r = measure(body, garment, cov, flip, visible)   # move the cloth around each one out past it, smooth falloff
+        pts = r.get('poke_vis_at'); 
+        if pts is None or not len(pts) or len(pts) > pull: break
+        bco, bP = evaluated(body); bn = vnormals(bco, bP); cco, _ = evaluated(garment)
+        from mathutils.kdtree import KDTree
+        kd = KDTree(len(bco))
+        for j, c in enumerate(bco): kd.insert(V(c), j)
+        kd.balance(); D = np.zeros_like(cco); ct = bvh(cco, evaluated(garment)[1])
+        for p_, e_ in zip(pts, r['poke_vis_e']):
+            loc = ct.find_nearest(V(p_))[0]; dv = np.array(p_) - np.array(loc); dd = np.linalg.norm(dv)
+            nv = dv / dd if dd > 1e-6 else bn[kd.find(V(p_))[1]]   # cloth -> skin: the way the cloth must go
+            amt = min(dd + gap + 0.001 * it, pull_max)
+            d = np.linalg.norm(cco - p_, axis=1); w = np.clip(1 - d / pull_r, 0, 1) ** 2 * (3 - 2 * np.clip(1 - d / pull_r, 0, 1)) / 1.0
+            D = np.where((w[:, None] * amt) > np.abs(D @ nv)[:, None], w[:, None] * amt * nv, D)
+        J = jacobian(garment); dl = np.linalg.solve(J + np.eye(3) * 1e-9, D[:, :, None])[:, :, 0]
+        dl[~np.isfinite(dl)] = 0; tot += dl; k = _key(garment, nm, tot, 1.0); npull += len(pts)
+    return k, tot, first, npull
+
+
+def pose_pass(body, garment, frames, cov, flip, gap=GAP, its=3, visible=None, pull=PULL, pull_r=0.03, pull_max=0.025):
     """per held pose: corrective key KW_Snug_f<frame>, 1 on that frame, 0 on every other listed frame (constant keys)"""
     sc = bpy.context.scene; out = {}; keys = {}
     for f in frames:
         t0 = time.time(); sc.frame_set(f); nm = f'KW_Snug_f{f}'
         for k_ in keys.values(): k_.value = 0.0
-        tot = np.zeros((len(garment.data.vertices), 3)); k = None
-        for it in range(its):
-            bco, bP = evaluated(body); cco, cP = evaluated(garment)
-            fv = face_vis(bP, visible)
-            D, npush = push_field(cco, cP, edges(garment), bco, bP, cov if visible is None else cov[visible[cov]], flip, gap, fvis=fv)
-            if npush == 0 and it: break
-            J = jacobian(garment)
-            dl = np.linalg.solve(J + np.eye(3) * 1e-9, D[:, :, None])[:, :, 0]
-            dl[~np.isfinite(dl)] = 0; tot += dl
-            k = _key(garment, nm, tot, 1.0)
-            if it == 0: first = npush
-        keys[f] = k; out[f] = dict(pushed=first, s=round(time.time() - t0, 1))
+        k, tot, first, npull = pose_delta(body, garment, cov, flip, nm, gap, its, visible, pull, pull_r, pull_max)
+        keys[f] = k; out[f] = dict(pushed=first, pulled=npull, s=round(time.time() - t0, 1))
     # frame keys: the key of frame f is 1 at f only (and 0 on the frames either side of the held-pose block)
     for f, k in keys.items():
         if k is None: continue
