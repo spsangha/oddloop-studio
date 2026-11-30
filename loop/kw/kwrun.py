@@ -42,7 +42,7 @@ FACE_PARTS = ('nose', 'mouth', 'chin', 'forehead', 'eye_l', 'eye_r', 'cheek_l', 
 DRINK_HG = (13.5, 5.5, 0.45)
 HG_SWALLOW_DIP = 1.0             # deg
 HG_DRIFT = (0.7, 0.8, 0.3)       # alive head drift: pitch, turn amplitude (deg), amplitude while a rim/spoon is at the lips (L2)
-CHEW_SEAL, CHEW_SIDE = 0.35, 0.25     # ep08 chew: mouthClose per 7 mm of jaw gap (lips stay sealed), jawLeft at the close
+CHEW_SEAL, CHEW_SIDE = 0.60, 0.25     # ep08 chew: mouthClose per 7 mm of jaw gap (lips stay sealed), jawLeft at the close
 SP_HEAD_FWD, SP_TRUNK_FWD = 10.0, 3.0   # humgen spoon bite: head forward / trunk forward at the spoon (deg, R4 8-12 / 2-4)
 HG_SP_EYE = (-22.0, 0.65, 0.0)    # F4 spoon gaze (rendered check: +x on the HG eye bone looks UP): eye pitch deg at the low point, fraction lost by the lips, yaw toward the hand
 HG_BREATH_SPINE = (-0.40, -0.40, 0.0)   # humgen breath: spine03/02/01 pitch per unit breath (deg; negative = extension, chest rises)

@@ -506,7 +506,7 @@ def _bloat(p, G):
     G.keys = [o.data.shape_keys.key_blocks for o in G.meshes if o.data.shape_keys]
 
 
-TEMPLE = dict(temple=(0.040, 0.020, 0.012, 0.012, 0.0011), masseter=(0.044, 0.030, -0.060, 0.014, 0.0017))   # lateral, back, up from the eye centre (m), sigma, bulge (m)
+TEMPLE = dict(temple=(0.040, 0.020, 0.012, 0.012, 0.0018), masseter=(0.044, 0.030, -0.060, 0.014, 0.0024))   # lateral, back, up from the eye centre (m), sigma, bulge (m)
 
 
 def _temple(p, G):
