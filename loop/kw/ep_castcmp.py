@@ -10,6 +10,7 @@ SHOT = 0.75
 ep = KW.Episode('ep_castcmp', voice_lines=["Cast comparison."], duration=2 * 5 * SHOT + 0.1)
 ben = ep.person('Ben', 'civilian', 'eatmore-ben', gender='m', age='young', race='caucasian', hair='short02', tee='teal')
 maya = ep.person('Maya', 'civilian', 'cast-maya', gender='f', age='young', race='hispanic', hair='short02', tee='red')
+ep.dev = True     # never published: no publish checks
 
 
 def tiles(p):
