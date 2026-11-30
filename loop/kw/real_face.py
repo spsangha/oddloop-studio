@@ -34,10 +34,10 @@ def cap_on(): return on() and os.environ.get('KW_FACECAP', '1') != '0'
 NORMAL_GAIN = {1024: 2.0, 2048: 1.5, 4096: 1.0}           # by the skin normal map's real size (cast v1.0-v1.2 = 1024 packed)
 PORES = {1024: 0.9, 2048: 0.7, 4096: 0.45}                # pore bump strength (true-res maps already carry pores)
 PORE_SCALE, PORE_DIST = 700.0, 0.00035                    # Voronoi cells per metre (~1.4 mm), bump distance (m)
-SEX_PORE = {'m': 1.0, 'f': 0.7}                           # women: finer-looking skin (sheet check on Maya)
+SEX_PORE = {'m': 1.0, 'f': 0.55}                          # women: finer-looking skin (Maya at 0.7 read bumpy on the forehead)
+SEX_ZONE = {'m': (0.72, 1.12, (0.75, 1.25)), 'f': (0.88, 1.08, (0.9, 1.1))}   # (forehead+nose, cheeks, sheen range) roughness x
+ROUGH_FLOOR = 0.26                                        # never glossier than this (Maya's forehead went oily at 0.72 x HG)
 AGE_PORE = {'young': 1.0, 'middle': 1.1, 'old': 1.2}
-TZONE_ROUGH, CHEEK_ROUGH = 0.72, 1.12                     # roughness x: forehead + nose / cheeks
-SHEEN = (0.75, 1.25)                                      # roughness x range from a low-frequency noise (scale 40 / m)
 WET_COAT, WET_COAT_ROUGH, WET_ROUGH_CUT = 0.8, 0.06, 0.6
 LIP_WET = 0.6                                             # lip share of the wet coat
 EYE_LINE = (0.72, 0.97)                                   # shader keeps only the top of the lid-line attribute (sharp line)
@@ -162,7 +162,7 @@ def apply_skin(G, role=None):
     ng = float(os.environ.get('KW_RF_NG', 0) or _tier(NORMAL_GAIN, size))
     pore = _tier(PORES, size) * SEX_PORE.get(sex, 1.0) * AGE_PORE.get(role.get('age', 'young'), 1.0) * float(os.environ.get('KW_RF_PORES', 1.0))
     ins = b.inputs
-    st = dict(b=b, nt=nt, norm=[], v11=[], ng=ng, pore=pore)
+    st = dict(b=b, nt=nt, norm=[], v11=[], ng=ng, pore=pore, zone=SEX_ZONE.get(sex, SEX_ZONE['m']))
 
     def coll(t):
         for nd in t.nodes:
@@ -173,7 +173,9 @@ def apply_skin(G, role=None):
     # cast v1.1 pore bump (Voronoi -> Bump, strength from a mask x PORE) -> muted while on
     for bp in [n for n in N if n.bl_idname == 'ShaderNodeBump' and n.inputs['Strength'].is_linked]:
         src = bp.inputs['Strength'].links[0].from_node
-        if src.bl_idname == 'ShaderNodeMath' and not src.inputs[1].is_linked: st['v11'].append((src, src.inputs[1].default_value))
+        if (src.bl_idname == 'ShaderNodeMath' and not src.inputs[1].is_linked and src.inputs[0].is_linked
+                and src.inputs[0].links[0].from_node.bl_idname == 'ShaderNodeSeparateColor'):
+            st['v11'].append((src, src.inputs[1].default_value))
     attr = lambda nm: (lambda a: (setattr(a, 'attribute_name', nm), setattr(a, 'attribute_type', 'GEOMETRY'), a)[2])(N.new('ShaderNodeAttribute'))
     def math_(op, a=None, b_=None, c=None):
         m = N.new('ShaderNodeMath'); m.operation = op
@@ -203,7 +205,8 @@ def apply_skin(G, role=None):
     NZ = N.new('ShaderNodeTexNoise'); NZ.inputs['Scale'].default_value = 40.0; NZ.inputs['Detail'].default_value = 3.0; Lk.new(VM.outputs[0], NZ.inputs['Vector'])
     RN = N.new('ShaderNodeMapRange'); RN.inputs['From Min'].default_value = 0.35; RN.inputs['From Max'].default_value = 0.65
     RN.inputs['To Min'].default_value = RN.inputs['To Max'].default_value = 1.0; Lk.new(NZ.outputs['Fac'], RN.inputs['Value'])
-    R4 = math_('MULTIPLY', R3.outputs[0], RN.outputs[0]); Lk.new(R4.outputs[0], rin)
+    R4 = math_('MULTIPLY', R3.outputs[0], RN.outputs[0])
+    FL = math_('MAXIMUM', R4.outputs[0], 0.0); Lk.new(FL.outputs[0], rin)
     VO = N.new('ShaderNodeTexVoronoi'); VO.feature = 'SMOOTH_F1'; VO.inputs['Scale'].default_value = PORE_SCALE; VO.inputs['Randomness'].default_value = 1.0
     Lk.new(VM.outputs[0], VO.inputs['Vector'])
     PB = N.new('ShaderNodeBump'); PB.inputs['Distance'].default_value = PORE_DIST; PB.inputs['Strength'].default_value = 0.0
@@ -211,9 +214,9 @@ def apply_skin(G, role=None):
     nin = ins['Normal']
     if nin.is_linked: Lk.new(nin.links[0].from_socket, PB.inputs['Normal'])
     Lk.new(PB.outputs['Normal'], nin)
-    st.update(K=K, ZT=ZT, PB=PB, RN=RN, WX=WX, on=None)
+    st.update(K=K, ZT=ZT, PB=PB, RN=RN, WX=WX, FL=FL, on=None)
     print(f'Saved KWRF skin {G.p.name} mat {mat.name} normal map {size}px sex {sex} age {role.get("age")} gain {ng} pores {pore:.2f} '
-          f'normal nodes {[(n.name, round(v, 2)) for n, v in st["norm"]]} v11 pore nodes {len(st["v11"])}', flush=True)
+          f'zone {st["zone"]} normal nodes {[(n.name, round(v, 2)) for n, v in st["norm"]]} v11 pore nodes {len(st["v11"])}', flush=True)
     return st
 
 
@@ -225,9 +228,11 @@ def set_skin(st, mode):
     for nd, v in st['v11']: nd.inputs[1].default_value = 0.0 if on_ else v
     st['K'].inputs[1].default_value = 1.0 if on_ else 0.0
     ins['Coat Roughness'].default_value, ins['Coat IOR'].default_value = (WET_COAT_ROUGH, 1.33) if on_ else st['coat0']
-    st['ZT'].inputs[1].default_value = (TZONE_ROUGH - CHEEK_ROUGH) if on_ else 0.0; st['ZT'].inputs[2].default_value = CHEEK_ROUGH if on_ else 1.0
+    tzr, chr_, sheen = st['zone']
+    st['ZT'].inputs[1].default_value = (tzr - chr_) if on_ else 0.0; st['ZT'].inputs[2].default_value = chr_ if on_ else 1.0
+    st['FL'].inputs[1].default_value = ROUGH_FLOOR if on_ else 0.0
     st['PB'].inputs['Strength'].default_value = st['pore'] if on_ else 0.0
-    st['RN'].inputs['To Min'].default_value, st['RN'].inputs['To Max'].default_value = SHEEN if on_ else (1.0, 1.0)
+    st['RN'].inputs['To Min'].default_value, st['RN'].inputs['To Max'].default_value = sheen if on_ else (1.0, 1.0)
     em = ins['Emission Color']
     if mode == 'mask' and not em.is_linked: nt.links.new(st['WX'].outputs[0], em); ins['Emission Strength'].default_value = 3.0
     elif mode != 'mask' and em.is_linked and em.links[0].from_node is st['WX']: nt.links.remove(em.links[0]); ins['Emission Strength'].default_value = 0.0
