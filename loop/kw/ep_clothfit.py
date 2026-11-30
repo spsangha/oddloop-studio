@@ -115,6 +115,43 @@ def render(idx):
     cam = bpy.data.objects.new('cfcam', bpy.data.cameras.new('cfcam')); sc.collection.objects.link(cam); sc.camera = cam
     cam.data.lens = 50; cam.location = tuple(aim + dv * dist + np.array([0, 0, 0.05]))
     cam.rotation_euler = (Vector(tuple(aim)) - cam.location).to_track_quat('-Z', 'Y').to_euler()
+    if os.environ.get('CF_HOLE'):   # local diag, off by default: camera rays in CF_HOLE_BOX that see through masked skin
+        from mathutils.bvhtree import BVHTree
+        dg = bpy.context.evaluated_depsgraph_get(); objs = [body] + list(garments); vs = []; fs = []; nb = 0
+        for o in objs:
+            oe = o.evaluated_get(dg); me = oe.to_mesh(); M = oe.matrix_world; o_ = len(vs)
+            vs += [M @ v.co for v in me.vertices]; fs += [tuple(i + o_ for i in pl.vertices) for pl in me.polygons]
+            if o is body: nb = len(fs)
+            oe.to_mesh_clear()
+        T_ = BVHTree.FromPolygons(vs, fs); fr = cam.data.view_frame(scene=sc); Mc = cam.matrix_world; cnt = {}
+        X0, X1, Y0, Y1 = [float(x) for x in os.environ.get('CF_HOLE_BOX', '0.33,0.47,0.38,0.52').split(',')]; N = 40
+        for yi in range(N):
+            for xi in range(N):
+                x = X0 + (X1 - X0) * (xi + .5) / N; y = Y0 + (Y1 - Y0) * (yi + .5) / N
+                pt = Mc @ (fr[3] + (fr[0] - fr[3]) * x + (fr[2] - fr[3]) * y); d_ = (pt - Mc.translation).normalized()
+                h_ = T_.ray_cast(Mc.translation, d_)
+                k = 'none' if h_[0] is None else ('body' if h_[2] < nb else 'cloth') + ('_inside' if h_[1].dot(d_) > 0 else '_out')
+                cnt[k] = cnt.get(k, 0) + 1
+        log('holes box', cnt)
+        if meth == 'D':
+            bco_, bP_ = SF.evaluated(body); co_ = [bco_]; P_ = list(bP_); o_ = len(bco_)
+            for g in garments:
+                c_, p_ = SF.evaluated(g); P_ += [tuple(i + o_ for i in pl) for pl in p_]; co_.append(c_); o_ += len(c_)
+            T2 = SF.bvh(np.concatenate(co_), P_); through = {}; nth = 0
+            vgn = {g.index: g.name for g in body.vertex_groups}; mk = {m.vertex_group: m.invert_vertex_group for m in body.modifiers if m.type == 'MASK'}
+            for yi in range(N):
+                for xi in range(N):
+                    x = X0 + (X1 - X0) * (xi + .5) / N; y = Y0 + (Y1 - Y0) * (yi + .5) / N
+                    pt = Mc @ (fr[3] + (fr[0] - fr[3]) * x + (fr[2] - fr[3]) * y); d_ = (pt - Mc.translation).normalized()
+                    h2 = T2.ray_cast(Mc.translation, d_); h1 = T_.ray_cast(Mc.translation, d_)
+                    if h2[0] is None or h2[2] >= len(bP_): continue
+                    if h1[0] is None or h1[3] > h2[3] + 0.005:
+                        nth += 1
+                        for v in bP_[h2[2]]:
+                            for gg in body.data.vertices[v].groups:
+                                nm_ = vgn[gg.group]
+                                if nm_ in mk and gg.weight > 0.5: through[nm_] = through.get(nm_, 0) + 1
+            log('holes see-through rays', nth, 'of', N * N, 'mask groups of the skin behind', through, 'invert', mk)
     L = bpy.data.objects.new('cfkey', bpy.data.lights.new('cfkey', 'AREA')); sc.collection.objects.link(L)
     L.data.energy = 60; L.data.size = 1.0; L.location = cam.location + Vector((0.4, 0, 0.5)); L.rotation_euler = (Vector(tuple(aim)) - L.location).to_track_quat('-Z', 'Y').to_euler()
     w = sc.world or bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True; w.node_tree.nodes['Background'].inputs[0].default_value = (0.5, 0.5, 0.52, 1); w.node_tree.nodes['Background'].inputs[1].default_value = 0.6

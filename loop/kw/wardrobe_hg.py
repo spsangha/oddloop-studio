@@ -25,6 +25,7 @@ LIB = os.environ.get('KW_HG_LIB', '/tmp/kw-assets/humgen/cast')
 READY = os.environ.get('KW_HG_READY') or os.path.join(os.path.dirname(LIB), 'ready')
 TOL_MM = 1.0
 OPEN_R = float(os.environ.get('KW_SNUG_OPEN_R', '0.12'))   # hidden skin this close to an opening is re-tested per pose
+RE_NDIR = int(os.environ.get('KW_SNUG_RE_NDIR', '96'))   # rays per vert for that re-test
 WORN = []          # [dict(p, G, garments, cov, flip, visible, fix, cache, last)]
 
 
@@ -180,7 +181,7 @@ def frame(kr=None):
             hid = W['hid0'].copy(); nexp = 0
             if W['cand']:     # hidden skin that this pose brings into view from some side: show it again
                 _set_hid(W, W['hid0'])
-                ok = SF.hide_occluded(W['G'].body, W['garments'], [], cand=W['cand'])
+                ok = SF.hide_occluded(W['G'].body, W['garments'], [], cand=W['cand'], ndir=RE_NDIR, cone=1.5, hem=0)   # dense, near-hemisphere: grazing views up a sleeve
                 exp = [i for i in W['cand'] if not ok[i]]; hid[exp] = False; nexp = len(exp)
             _set_hid(W, hid); W['visible'] = W['vis0'] & ~hid
             for g in W['garments']:
