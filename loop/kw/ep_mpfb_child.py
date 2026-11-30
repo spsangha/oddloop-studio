@@ -11,7 +11,6 @@ import re
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-os.environ['KW_CAST'] = 'v1.2'
 
 import bpy
 from mathutils import Matrix, Vector as V
@@ -33,7 +32,7 @@ child = ep.person('MPFB Boy', 'civilian', 'mpfb-child-test', gender='m',
                   age='kid', race='caucasian', hair='short02')
 for i, (name, set_name) in enumerate((
     ('front', 'street'), ('three_quarter', 'street'), ('face', 'room'),
-    ('hand_right', 'room'), ('hand_left', 'room'), ('face_shader', 'room'),
+    ('hand_right', 'street'), ('hand_left', 'street'), ('face_shader', 'room'),
 )):
     cast = {child: KW.pose('stand', at='child_proof_right' if i == 0 else 'stand',
                            face='neutral', blink=False)}
@@ -107,6 +106,34 @@ def make_child(name):
     P.TargetService.bake_targets(h)
     bpy.context.view_layer.update()
     lo, hi = zspan(body_vertices(h))
+    native_stature, native_crown = hi - lo, hi
+    # First still: stock age .235 gave a physically small head. Pick the chin
+    # on the neutral stock body, retain the same mesh vertex for final metrics,
+    # and enlarge the head before the stock rig and proxies are fitted.
+    body_group = h.vertex_groups['body'].index
+    chin_band = hi - .11735 * native_stature
+    originals = [v.co.copy() for v in h.data.vertices]
+    chin_candidates = [v for v in h.data.vertices if abs(v.co.x) < .009
+                       and abs(v.co.z - chin_band) < .005
+                       and any(g.group == body_group and g.weight > .5 for g in v.groups)]
+    chin_vertex = min(chin_candidates, key=lambda v: v.co.y)
+    chin_native = chin_vertex.co.z
+    neck_blend = .065
+    brow_offset = .074
+
+    def reshape(co):
+        x, y, z = co
+        d = z - chin_native
+        q = min(1., max(0., (d + neck_blend) / neck_blend))
+        q = q*q*(3. - 2.*q)
+        d = max(0., d)
+        return V((x * (1. + .25*q), y * (1. + .19*q),
+                  z + .23*d + .47*max(0., d - brow_offset)))
+
+    for v, co in zip(h.data.vertices, originals):
+        v.co = reshape(co)
+    bpy.context.view_layer.update()
+    lo, hi = zspan(body_vertices(h))
     # Uniform scene scale, not a height morph; apply before fitting rig and proxies.
     ratio = 1.33 / (hi - lo)
     for v in h.data.vertices:
@@ -140,7 +167,9 @@ def make_child(name):
     base = h.modifiers.new('Proof subdivision', 'SUBSURF')
     base.levels, base.render_levels = 0, 1
     p = P.Person(name, rig, h, [o for o in bpy.data.objects if o not in before])
-    p.assets, p.macro, p.scale_factor, p.native_stature = assets, macro, ratio, hi - lo
+    p.assets, p.macro, p.scale_factor, p.native_stature = assets, macro, ratio, native_stature
+    p.chin_index = chin_vertex.index
+    p.stock_chin_to_crown = native_crown - chin_native
     p.tongue_asset = str(tongues[0].relative_to(PACK)) if tongues else None
     for side in 'LR':
         t = bpy.data.objects.new(f'child_ik{side}', None)
@@ -158,8 +187,8 @@ def make_child(name):
         keypath = CORE / 'targets/expression/units/caucasian' / f'{target}.target.gz'
         key = P.TargetService.load_target(h, art(CORE, keypath), name='proof_' + channel)
         # Target files use stock target scale; match the applied child scale.
-        for a, b in zip(key.data, key.relative_key.data):
-            a.co = b.co + (a.co - b.co) * ratio
+        for a, b, co in zip(key.data, key.relative_key.data, originals):
+            a.co = b.co + (reshape(co + a.co - b.co) - reshape(co)) * ratio
         p.capture[channel] = key
     return p
 
@@ -261,17 +290,11 @@ def build_hook(rt):
     bpy.context.view_layer.update()
     points = body_vertices(p.body)
     lo, hi = zspan(points)
-    skull = p.bone_world('head').z
-    # In the lower face profile, confine the frontmost search to the jaw band.
-    # Exclude the throat by taking only the front midline.
-    region = [v for v in points if abs(v.x) < .008 and skull - .07 < v.z < skull + .025]
-    if not region:
-        raise ValueError('No chin vertices in landmark region')
-    front = min(v.y for v in region)
-    chin = min(v.z for v in region if v.y < front + .012)
+    chin = (p.body.matrix_world @ p.body.data.vertices[p.chin_index].co).z
     d = {'blender': bpy.app.version_string, 'macro': p.macro,
          'stature_m': hi - lo, 'rest_floor_z_m': lo, 'crown_z_m': hi,
          'chin_profile_estimate_z_m': chin, 'head_length_estimate_m': hi - chin,
+         'chin_vertex_index': p.chin_index, 'stock_chin_to_crown_m': p.stock_chin_to_crown,
          'head_fraction_estimate': (hi - chin) / (hi - lo),
          'native_stature_m': p.native_stature, 'uniform_scale': p.scale_factor,
          'tongue_asset': p.tongue_asset, 'assets': sorted(p.assets),
@@ -281,7 +304,8 @@ def build_hook(rt):
                                   'sha256': sha(Path('mpfb_cache') / f)}
                                for f, (licence, url) in ARCHIVES.items()},
          'render': {'samples': rt.S.cycles.samples, 'pct': rt.S.render.resolution_percentage,
-                    'engine': rt.S.render.engine, 'cast': os.environ.get('KW_CAST')}}
+                    'engine': rt.S.render.engine, 'ben_private_asset_ref': 'v1.2',
+                    'kit_pose_mode': os.environ.get('KW_CAST', 'v1.1')}}
     for rel in ('rigs/standard/rig.default.json', 'rigs/standard/weights.default.json'):
         art(CORE, CORE / rel)
     Path(sys.argv[-3], 'child_audit.json').write_text(json.dumps(d, indent=2) + '\n')
@@ -348,7 +372,7 @@ def frame_hook(rt, _t):
     if name == 'front':
         target, distance = V((0, 0, .91)), 3.22
     elif name == 'three_quarter':
-        target, distance, angle = origin + V((0, 0, .68)), 2.30, 35.
+        target, distance, angle = origin + V((0, 0, .68)), 2.47, 35.
     elif name.startswith('hand'):
         side = 'L' if name.endswith('left') else 'R'
         wrist = p.bone_world(f'wrist.{side}')
@@ -357,7 +381,7 @@ def frame_hook(rt, _t):
         dz = .025
     else:
         eyes = (p.bone_world('eye.L') + p.bone_world('eye.R')) / 2
-        target, distance, angle = eyes + V((0, -.031, -.026)), .53, 8.
+        target, distance, angle = eyes + V((0, -.031, -.021)), .63, 8.
     direction = Matrix.Rotation(math.radians(angle), 3, 'Z') @ direction
     rt.set_cam(target + distance * direction + up * dz, target, up, lens, 8., target)
     rt.CAM.data.dof.use_dof = False
@@ -365,12 +389,14 @@ def frame_hook(rt, _t):
 
 
 def render():
-    assert os.environ.get('ONLY') and os.environ.get('KW_CAST') == 'v1.2'
+    assert os.environ.get('ONLY') and os.environ.get('KW_HEADS') == 'humgen'
     assert getattr(ep, 'dev', False)
-    stock_person, stock_skin, stock_graft = wardrobe_kw.person, sets_kw.skin, heads_hg.graft
+    stock_person, stock_skin, stock_flush, stock_graft = (
+        wardrobe_kw.person, sets_kw.skin, sets_kw.flush, heads_hg.graft)
     wardrobe_kw.person = lambda name, *a, **k: (
         make_child(name) if name == child.name else stock_person(name, *a, **k))
     sets_kw.skin = lambda p, *a, **k: None if p.name == child.name else stock_skin(p, *a, **k)
+    sets_kw.flush = lambda p, *a, **k: None if p.name == child.name else stock_flush(p, *a, **k)
     heads_hg.graft = lambda rt, ra, role: (
         None if ra.a is child else stock_graft(rt, ra, role))
     ep.build_hook, ep.frame_hook = build_hook, frame_hook
@@ -378,7 +404,8 @@ def render():
     try:
         ep.run()
     finally:
-        wardrobe_kw.person, sets_kw.skin, heads_hg.graft = stock_person, stock_skin, stock_graft
+        wardrobe_kw.person, sets_kw.skin, sets_kw.flush, heads_hg.graft = (
+            stock_person, stock_skin, stock_flush, stock_graft)
 
 
 if __name__ == '__main__':
