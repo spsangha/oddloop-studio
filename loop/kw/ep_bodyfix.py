@@ -28,7 +28,7 @@ if MODE is None:      # ---------- parent: two child renders
 
 import kwkit as KW
 SHOT = 0.75
-ep = KW.Episode('ep_bodyfix', voice_lines=["Body test."], duration=5 * SHOT + 0.1)
+ep = KW.Episode('ep_bodyfix', voice_lines=["Body test."], duration=6 * SHOT + 0.1)
 ep.dev = True
 ben = ep.person('Ben', 'civilian', 'eatmore-ben', gender='m', age='young', race='caucasian', hair='short02', tee='teal')
 st = KW.pose('stand', at='stand', face='calm')
@@ -36,7 +36,8 @@ TILES = [('stand_front', 'street', st, KW.cam.wide(ben, side=0, push=0.0)),
          ('stand_3q', 'street', st, KW.cam.wide(ben, side=35, push=0.0)),
          ('sit_front', 'hospital', KW.pose('sit', at='bed_sit', face='calm'), KW.cam.medium(ben, side=0, push=0.0)),
          ('sit_3q', 'hospital', KW.pose('sit', at='bed_sit', face='calm'), KW.cam.medium(ben, side=35, push=0.0)),
-         ('hand_r', 'street', st, KW.cam.part(ben, 'wrist_r', push=0.0, aim_dz=-0.09, dist=0.42, fstop=5.6, front=True, side=-40))]
+         ('hand_r', 'street', st, KW.cam.part(ben, 'wrist_r', push=0.0, aim_dz=-0.10, dist=0.62, fstop=5.6, front=True, side=-40)),
+         ('foot_r', 'street', st, KW.cam.part(ben, 'foot_r', push=0.0))]
 for i, (nm, set_, pose_, cam_) in enumerate(TILES):
     ep.shot(round(i * SHOT, 3), nm, set=set_, cast={ben: pose_}, cam=cam_)
 
@@ -45,116 +46,8 @@ from mathutils import Vector as V, Matrix
 from mathutils.bvhtree import BVHTree
 import heads_hg as HGH, kwrun
 
-MUSCLE = ('muscl', 'chest', 'pec', 'shoulder', 'delt', 'bodybuild', 'athlet', 'bicep', 'arm_size', 'upper_body', 'v_shape')
-# relaxed hand (deg flexion per joint, index..pinky; MCP, PIP, DIP) - standard resting-hand cascade, more curl toward the pinky
-RELAX = {2: (20, 30, 12), 3: (25, 38, 15), 4: (30, 42, 18), 5: (35, 42, 18)}
-THUMB = ((20, 0, 18), (15, 0, 0), (12, 0, 0))    # (x, y, z*side): thumb rotated in toward the index
-TOE_OUT = 8.0                                   # deg per foot, relaxed stance
-
-
-def driven(o):
-    ad = o.data.shape_keys.animation_data if o.data.shape_keys else None
-    return {d.data_path.split('"')[1] for d in ad.drivers if '"' in d.data_path} if ad else set()
-
-
-def diag(G):
-    for o in G.meshes:
-        kb = o.data.shape_keys.key_blocks if o.data.shape_keys else []
-        dv = driven(o)
-        keys = [(k.name, round(k.value, 2)) for k in kb if k.name != 'Basis' and k.name not in dv and abs(k.value) > 0.01]
-        log('diag', o.name, 'mods', [(m.type, m.name, getattr(m, 'vertex_group', ''), getattr(m, 'invert_vertex_group', None)) for m in o.modifiers],
-            'keys', keys[:40], 'nkeys', len(kb), 'driven', len(dv))
-    for o in G.meshes:
-        if any(k in o.name.upper() for k in ('SHOE', 'SNEAKER')):
-            for m in o.data.materials:
-                if m and m.use_nodes:
-                    log('diag shoe mat', m.name, [(n.type, n.name, getattr(getattr(n, 'image', None), 'name', ''),
-                         getattr(getattr(getattr(n, 'image', None), 'colorspace_settings', None), 'name', '')) for n in m.node_tree.nodes][:30])
-                    b = next((n for n in m.node_tree.nodes if n.type == 'BSDF_PRINCIPLED'), None)
-                    if b and b.inputs['Base Color'].links: log('diag shoe base <-', b.inputs['Base Color'].links[0].from_node.name)
-
-
-def fix_build(p, G):
-    tee = next((o for o in G.meshes if 'SHIRT' in o.name.upper()), None)
-    # 1. body build toward average: halve non-driven muscle/chest/shoulder keys (body + same-named keys on the clothes)
-    ch = []
-    for k in (G.body.data.shape_keys.key_blocks if G.body.data.shape_keys else []):
-        if k.name in driven(G.body) or not any(w in k.name.lower() for w in MUSCLE) or k.value < 0.05: continue
-        new = round(k.value * 0.5, 3); ch.append((k.name, round(k.value, 3), new))
-        for o in G.meshes:
-            kb = o.data.shape_keys.key_blocks if o.data.shape_keys else None
-            if kb and k.name in kb: kb[k.name].value = new
-    log('fix build keys', ch)
-    bpy.context.view_layer.update()
-    # 2. tee lies on the body in POSE too: shrinkwrap (outside, 6 mm) weighted by the rest stand-off, cuffs/hem/neck kept
-    if tee is not None:
-        dg = bpy.context.evaluated_depsgraph_get()
-        bw = HGH._verts_world(G.body, dg); tw = HGH._verts_world(tee, dg)
-        bt = BVHTree.FromPolygons([V(x) for x in bw], [list(pl.vertices) for pl in G.body.data.polygons])
-        ec = {}
-        for pl in tee.data.polygons:
-            vs = list(pl.vertices)
-            for a_, b_ in zip(vs, vs[1:] + vs[:1]): e = (min(a_, b_), max(a_, b_)); ec[e] = ec.get(e, 0) + 1
-        bnd = [v for e, c_ in ec.items() if c_ == 1 for v in e]
-        from mathutils.kdtree import KDTree
-        kb_ = KDTree(max(1, len(bnd))); [kb_.insert(V(tw[v]), i) for i, v in enumerate(bnd)]; kb_.balance()
-        vg = tee.vertex_groups.get('kw_bf_wrap') or tee.vertex_groups.new(name='kw_bf_wrap'); n = 0; ds = []
-        for i, c in enumerate(tw):
-            q = bt.find_nearest(V(c))
-            if q[0] is None: continue
-            d = q[3]; ds.append(d)
-            w = min(0.85, max(0.0, (d - 0.008) / 0.02)) * min(1.0, max(0.0, (kb_.find(V(c))[2] - 0.02) / 0.04)) if bnd else 0
-            if w > 0: vg.add([i], w, 'REPLACE'); n += 1
-        m = tee.modifiers.new('kw_bf_wrap', 'SHRINKWRAP'); m.target = G.body; m.wrap_method = 'NEAREST_SURFACEPOINT'
-        m.wrap_mode = 'OUTSIDE_SURFACE'; m.offset = 0.006; m.vertex_group = vg.name
-        idx = next((j for j, mm in enumerate(tee.modifiers) if mm.type in ('SUBSURF', 'MULTIRES', 'SOLIDIFY')), None)
-        if idx is not None:
-            try: tee.modifiers.move(len(tee.modifiers) - 1, idx)
-            except Exception as e: log('fix wrap move failed', repr(e))
-        log('fix tee wrap', tee.name, 'verts weighted', n, 'rest standoff median/p95 mm', round(1000 * float(np.median(ds)), 1),
-            round(1000 * float(np.percentile(ds, 95)), 1), 'mods', [mm.type for mm in tee.modifiers])
-    # 4. neck/collar gap: un-hide 2 rings of masked body verts around the visible region near the neckline
-    sz = max((G.rest_world[f'upper_arm.{s}'][0].z for s in 'LR'))
-    me = G.body.data; bm = bmesh.new(); bm.from_mesh(me); bm.verts.ensure_lookup_table()
-    Mw = G.body.matrix_world
-    for md in [m for m in G.body.modifiers if m.type == 'MASK' and m.vertex_group and m.show_render]:
-        g = G.body.vertex_groups.get(md.vertex_group)
-        if g is None: continue
-        inv = md.invert_vertex_group; gi = g.index
-        def ing(v):
-            for e in me.vertices[v.index].groups:
-                if e.group == gi and e.weight > md.threshold: return True
-            return False
-        hidden = {v.index for v in bm.verts if (ing(v) if inv else not ing(v))}
-        near = [v for v in bm.verts if v.index in hidden and (Mw @ v.co).z > sz - 0.04 and abs((Mw @ v.co).x - Mw.translation.x) < 0.13]
-        ring = set()
-        frontier = {v.index for v in near if any(e.other_vert(v).index not in hidden for e in v.link_edges)}
-        ring |= frontier
-        for _ in range(1):
-            nxt = set()
-            for vi in frontier:
-                for e in bm.verts[vi].link_edges:
-                    o_ = e.other_vert(bm.verts[vi]).index
-                    if o_ in hidden and o_ not in ring and (Mw @ bm.verts[o_].co).z > sz - 0.04: nxt.add(o_)
-            ring |= nxt; frontier = nxt
-        if inv: g.remove(list(ring))
-        else: g.add(list(ring), 1.0, 'REPLACE')
-        log('fix neck mask', md.name, md.vertex_group, 'invert', inv, 'hidden', len(hidden), 'un-hidden at collar', len(ring))
-    bm.free()
-    # 3. shoes: base colour toward plain dark leather (keeps the normal/roughness maps)
-    for o in G.meshes:
-        if not any(k in o.name.upper() for k in ('SHOE', 'SNEAKER')): continue
-        for mt in o.data.materials:
-            if not (mt and mt.use_nodes): continue
-            N, L = mt.node_tree.nodes, mt.node_tree.links
-            b = next((n for n in N if n.type == 'BSDF_PRINCIPLED'), None)
-            if b is None or 'kw_bf_leather' in N: continue
-            mx = N.new('ShaderNodeMix'); mx.name = 'kw_bf_leather'; mx.data_type = 'RGBA'; mx.inputs['Factor'].default_value = 0.7
-            mx.inputs['B'].default_value = (0.075, 0.05, 0.038, 1)
-            if b.inputs['Base Color'].links: L.new(b.inputs['Base Color'].links[0].from_socket, mx.inputs['A'])
-            else: mx.inputs['A'].default_value = b.inputs['Base Color'].default_value
-            L.new(mx.outputs['Result'], b.inputs['Base Color'])
-            log('fix shoe mat', mt.name)
+import bodyfix_lib as BF
+from bodyfix_lib import RELAX, THUMB, TOE_OUT, diag, fix_build
 
 
 _graft = HGH.graft
@@ -180,7 +73,7 @@ def fix_pose(rt, t):
             for j in (1, 2, 3):
                 a = THUMB[j - 1]; p.rot(f'finger1-{j}.{side}', (a[0], a[1] * sg, a[2] * sg))
         bpy.context.view_layer.update()
-        if shot.startswith('stand') or shot == 'hand_r':
+        if not shot.startswith('sit'):
             for side in 'LR':
                 for it in range(2):
                     cur = toe_out(p, side)
@@ -230,6 +123,7 @@ def measure(rt, t):
     for ra in rt.actors.values():
         p = ra.p; G = getattr(p, 'hg', None)
         if G is None: continue
+        BF.masks(G, False); bpy.context.view_layer.update()
         dg = bpy.context.evaluated_depsgraph_get(); Mi = np.array(local(p))
         def loc(w): return w @ Mi[:3, :3].T + Mi[:3, 3]
         B = loc(HGH._verts_world(G.body, dg)); fs = fwd_sign(p)
@@ -266,6 +160,13 @@ def measure(rt, t):
             m['tee_delt_standoff_mm'] = dict(median=round(1000 * float(np.median(d)), 1), p95=round(1000 * float(np.percentile(d, 95)), 1),
                                             max=round(1000 * float(np.max(d)), 1), inside_body=pen, n=len(sel))
             tw_ = float(np.ptp(T[(T[:, 2] > sz - 0.10) & (T[:, 2] < sz - 0.02)][:, 0])); m['tee_over_body_width'] = round(tw_ / float(np.ptp(delt[:, 0])), 3)
+        # finger thickness: middle finger at the PIP (f_middle.02 head), body verts within 1.2 cm of the joint
+        try:
+            jb = G.rig.pose.bones['f_middle.02.R']; j = np.array(local(p) @ (W @ jb.head)); ax_ = np.array(local(p).to_3x3() @ (W.to_3x3() @ (jb.tail - jb.head))).ravel(); ax_ /= np.linalg.norm(ax_)
+            near = B[np.linalg.norm(B - j, axis=1) < 0.012]; r_ = near - j; r_ = r_ - np.outer(r_ @ ax_, ax_)
+            m['middle_finger_width_mm'] = round(2000 * float(np.percentile(np.linalg.norm(r_, axis=1), 90)), 1)
+        except Exception as e: m['middle_finger_width_mm'] = repr(e)[:60]
+        BF.masks(G, True); bpy.context.view_layer.update()
         log('meas', MODE, p.name, json.dumps(m)); log('meas real', json.dumps(REAL))
 
 
