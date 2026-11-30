@@ -12,7 +12,7 @@ import kwkit as KW
 
 D = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'facecap_ben.json')))
 # kit head = (nod + chin down, turn, tilt); capture = (pitch, yaw, roll) deltas.  SIGN set from the calibration stills.
-SIGN = tuple(float(x) for x in os.environ.get('KW_FC_SIGN', '-1,1,1').split(','))
+SIGN = tuple(float(x) for x in os.environ.get('KW_FC_SIGN', '1,1,1').split(','))
 CAL = 0.75
 ep = KW.Episode('ep_facecap', voice_lines=["Face capture test."], duration=4.0 + 5.0 + 4.0 + 4.0 + 6 * CAL + 0.1)
 ep.dev = True
