@@ -42,7 +42,7 @@ ARK = {   # kit expression -> HG ARKit shape keys (weight)
     'eyeswell_l': {'eyeBlink_L': 0.7, 'eyeSquint_L': 0.5}, 'eyeswell_r': {'eyeBlink_R': 0.7, 'eyeSquint_R': 0.5},
     'cheekswell_l': {'cheekPuff': 0.3}, 'cheekswell_r': {'cheekPuff': 0.3}, 'lipswell': {'mouthPucker': 0.3},
     'bloat': {'kw_bloat': 1.0},
-    'chewside': {'jawLeft': 1.0}, 'cheekfull': {'cheekPuff': 1.0},     # ep08 chew: chin to his left on each close, cheek bulge
+    'chewside': {'jaw_L': 1.0}, 'cheekfull': {'cheekPuff': 1.0},     # ep08 chew: chin to his left on each close (HG key jaw_L; jawLeft never existed, 30 Nov fix), cheek bulge
     'x_temple': {'kw_temple': 1.0},        # ladder rung 6: temporalis + masseter bulge as the jaw closes on a chew
     'jaw': {'jawOpen': 1.0}, 'lipsclose': {'mouthClose': 1.0},     # humgen spoon bite (ruling d): jaw open + lips closed on the handle
 }
@@ -253,6 +253,26 @@ def _pt(spec, hg, kr, p, Sim=None):
     return kr.bw(p, n, k == 't')
 
 
+TEX = os.environ.get('KW_HG_TEX', '')     # cast v1.3+: true-resolution HG maps (humgen/tex); unset = packed maps (v1.2 look)
+
+
+def _true_res(objs):
+    """Swap the packed (down-sized) skin/aged/teeth maps of these objects for the full-resolution files in KW_HG_TEX,
+    matched by the original HG file name.  Colour space and alpha mode are copied, so only the pixel count changes."""
+    if not TEX or not os.path.isdir(TEX): return
+    ims = {n.image for o in objs if o.type == 'MESH' for s in o.material_slots if s.material and s.material.node_tree
+           for n in s.material.node_tree.nodes if n.type == 'TEX_IMAGE' and n.image}
+    done = []
+    for im in ims:
+        f = os.path.join(TEX, os.path.basename(im.filepath.replace('\\', '/')))
+        if not os.path.isfile(f) or im.get('kw_true'): continue
+        new = bpy.data.images.load(f, check_existing=True)
+        new.colorspace_settings.name = im.colorspace_settings.name; new.alpha_mode = im.alpha_mode; new['kw_true'] = 1
+        done.append((os.path.basename(f), tuple(im.size), tuple(new.size)))
+        im.user_remap(new)
+    print('humgen true-res maps:', done)
+
+
 def graft(kr, ra, role):
     """Called before kwrun._calibrate. kr: kwrun Runtime (reset/rig_at/bw/wmat), ra: runtime actor. Returns Graft or None."""
     slot = slot_for(role)
@@ -263,6 +283,7 @@ def graft(kr, ra, role):
         dst.objects = list(src.objects)
     objs = [o for o in dst.objects if o is not None]
     for o in objs: coll.objects.link(o)
+    _true_res(objs)
     if role.get('barefoot'):     # ep26: no HG shoes, feet unmasked
         print('humgen barefoot: objs', [o.name for o in objs], 'masks', [(m.name, m.vertex_group) for o in objs if o.type == 'MESH' and o.name.startswith('HG_Body') for m in o.modifiers if m.type == 'MASK'])
         for o in [o for o in objs if o.type == 'MESH' and any(k in o.name.upper() for k in ('SHOE', 'SNEAKER', 'BOOT', 'SOCK'))]:
