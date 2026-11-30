@@ -1121,16 +1121,18 @@ def peas(c, K=None, count=40, plate_r=0.105, heap_r=0.042, heap_h=0.016, **_):
 
 
 # ===================================================================================== non-body kit: tape measure (N1)
-def tape(c, K=None, ext=0.25, blade_z=0.006, color=(0.95, 0.66, 0.02), ticks=40, travel=0.0012, **_):
+def tape(c, K=None, ext=0.25, blade_z=0.006, color=(0.95, 0.66, 0.02), ticks=40, travel=0.0012, case='kw', blade_col=(0.95, 0.75, 0.05), **_):
     """25-ft style tape measure: case (yellow, black rubber sides) standing on z=0, front face at x=+0.0375; the blade comes
     out of the front along +X at height blade_z, `ext` m long, ending in the riveted L hook.
     controls: ext (m of blade out of the case), slide (-1 pushed in .. +1 pulled out; the hook moves by `travel` = its own
-    thickness, 1.2 mm), hook_glow (0..1 rim light on the hook).  points: 'end' (outer face of the hook lip), 'hook_in'
+    thickness, 1.2 mm), hook_glow (0..1 rim light on the hook).  case='ph': the Poly Haven measuring_tape_01 case (CC0,
+    fixed hook + strap removed) replaces our case; blade_z is then forced to its mouth height (13 mm).  points: 'end' (outer face of the hook lip), 'hook_in'
     (inner face of the lip), 'mouth' (blade exit), 'rivet' (front rivet)."""
     pr = Prop('tape', c)
     yel = plastic('kwp_tape_yellow', color, 0.42, 0.6, 0.35); rub = plastic('kwp_tape_rubber', (0.035, 0.035, 0.04), 0.7, 0.5, 0.05)
     st = brushed('kwp_tape_steel', (0.72, 0.73, 0.75), 0.3); blk = L.mat('kwp_tape_ink', (0.01, 0.01, 0.012), 0.5)
-    hk = L.mat('kwp_tape_hook', (0.8, 0.77, 0.7), 0.38, 0.75); bm_ = plastic('kwp_tape_blade', (0.98, 0.84, 0.12), 0.3, 0.2, 0.5)
+    hk = L.mat('kwp_tape_hook', (0.8, 0.77, 0.7), 0.38, 0.75); bm_ = plastic('kwp_tape_blade', blade_col, 0.45, 0.1, 0.12)
+    if case == 'ph': blade_z = PH_MOUTH_Z
     W, H, T = 0.075, 0.07, 0.036
     def side_loft(name, w, h, r, y0, y1, mt):
         o = loft(name, [(rrect(w, h, r), y0), (rrect(w, h, r), y1)], mt, True, True)
@@ -1163,10 +1165,10 @@ def tape(c, K=None, ext=0.25, blade_z=0.006, color=(0.95, 0.66, 0.02), ticks=40,
     # ticks + numbers (cm), fixed to the blade measured from the hook's zero (rest: hook pushed in)
     tk = []; nums = []
     for k in range(1, ticks + 1):
-        ln = 0.011 if k % 10 == 0 else 0.007 if k % 5 == 0 else 0.0045
-        o = pr.add(_box(f'kwp_tape_tick{k}', (0.0006, ln, 0.0002), (0, 0, 0), blk, None)); tk.append((o, k, ln))
+        ln = 0.013 if k % 10 == 0 else 0.009 if k % 5 == 0 else 0.006
+        o = pr.add(_box(f'kwp_tape_tick{k}', (0.0009, ln, 0.0002), (0, 0, 0), blk, None)); tk.append((o, k, ln))
         if k % 5 == 0:
-            n = pr.add(L.text3d(f'kwp_tape_num{k}', str(k), 0.0065, blk, None, 0.02)); n.rotation_euler = (0, 0, 0); nums.append((n, k))
+            n = pr.add(L.text3d(f'kwp_tape_num{k}', str(k), 0.0085, blk, None, 0.03)); n.rotation_euler = (0, 0, 0); nums.append((n, k))
     pr.pts['mouth'] = (X0, 0, blade_z)
     st_ = {'ext': ext, 'slide': -1.0}
     def _s(ext=None, slide=None, hook_glow=None, **_):
@@ -1181,10 +1183,44 @@ def tape(c, K=None, ext=0.25, blade_z=0.006, color=(0.95, 0.66, 0.02), ticks=40,
         for o, k, ln in tk:
             x = zero - k * 0.01; o.location = (x, BW / 2 - ln / 2 - 0.0005, blade_z + 0.0017); _show(o, x > X0 + 0.002)
         for n, k in nums:
-            x = zero - k * 0.01; n.location = (x - 0.0035, -0.001, blade_z + 0.0016); _show(n, x > X0 + 0.004)
+            x = zero - k * 0.01; n.location = (x - 0.0045, -0.0035, blade_z + 0.0015); _show(n, x > X0 + 0.005)
         pr.pts['end'] = (end + d + travel, 0, blade_z); pr.pts['hook_in'] = (end + d, 0, blade_z - 0.004)
         pr.pts['rivet'] = (end - 0.012, 0.006, blade_z + 0.0022)
+    if case == 'ph':
+        for o in [o for o in pr.objs if o.name.split('.')[0] in PH_DROP or o.name.startswith('kwp_tape_grip') or o.name.startswith('kwp_tape_screw')]:
+            pr.objs.remove(o); bpy.data.objects.remove(o, do_unlink=True)
+        ph = _ph_tape_case(); ph.parent = pr.root; ph.rotation_euler = (0, 0, math.radians(90))
+        ph.location = (X0 - PH_MOUTH_Y + 0.003, 0, 0); pr.add(ph)
     pr._set = _s; _s(ext, -1.0); return pr
+
+
+PH_MOUTH_Z = 0.0128                  # PH measuring_tape_01: blade plane height (its rivets sit at z 11-13 mm)
+PH_MOUTH_Y = 0.037                   # PH case front at blade height is ~37 mm from its centre (local -Y; after rz 90 -> +X)
+PH_DROP = ('kwp_tape_case', 'kwp_tape_lock', 'kwp_tape_clip', 'kwp_tape_mouth')
+
+
+def _ph_tape_case():
+    """Poly Haven measuring_tape_01 (CC0) mesh, local coords (front -Y), with its fixed hook + hook rivets and the wrist
+    strap deleted (by loose part bounding box), so our sliding hook + blade can come out of its mouth."""
+    objs = _gltf('measuring_tape_01'); o = next(x for x in objs if x.type == 'MESH')
+    for x in objs:
+        if x is not o: bpy.data.objects.remove(x, do_unlink=True)
+    o.parent = None; o.matrix_world = Matrix.Identity(4)
+    bm = bmesh.new(); bm.from_mesh(o.data); bm.verts.ensure_lookup_table(); seen = set(); kill = []; nh = ns = 0
+    for v0 in bm.verts:
+        if v0.index in seen: continue
+        isl = []; stack = [v0]; seen.add(v0.index)
+        while stack:
+            v = stack.pop(); isl.append(v)
+            for e in v.link_edges:
+                w = e.other_vert(v)
+                if w.index not in seen: seen.add(w.index); stack.append(w)
+        xs = [v.co.x for v in isl]; ys = [v.co.y for v in isl]; zs = [v.co.z for v in isl]
+        hook = max(abs(min(xs)), max(xs)) < 0.0105 and min(ys) > -0.0420 and max(ys) < -0.019 and max(zs) < 0.0155
+        strap = max(abs(min(xs)), max(xs)) < 0.0036 and min(ys) > 0.030
+        if hook or strap: kill += isl; nh += hook; ns += strap
+    bmesh.ops.delete(bm, geom=kill, context='VERTS'); bm.to_mesh(o.data); bm.free(); o.data.update()
+    print(f'[tape_case_ph] removed {nh} hook parts + {ns} strap parts ({len(kill)} verts)'); return o
 
 
 def block(c, K=None, size=(0.3, 0.09, 0.02), wood=(0.55, 0.36, 0.18), **_):
