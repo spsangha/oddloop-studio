@@ -9,6 +9,7 @@ on:
       shards: {description: 'Shards', required: false, default: '18'}
       nf: {description: 'Frame count', required: false, default: '216'}
       dof: {description: 'MINI_DOF fstop multiplier', required: false, default: '1.0'}
+      script: {description: 'Scene script', required: false, default: 'hk/mini/scene.py'}
 env:
   BLENDER: blender-4.2.3-linux-x64
 jobs:
@@ -52,10 +53,10 @@ jobs:
           mkdir -p frames; START=$(date +%s)
           if [ -n "$ONLY_ALL" ]; then
             MINE=$(python3 -c "l='$ONLY_ALL'.split(',');print(','.join(x for i,x in enumerate(l) if i%$NS==$S))")
-            ONLY=$MINE ./$BLENDER/blender -b -P hk/mini/scene.py 2>&1 | grep -E "MINI|Error|Traceback|line [0-9]|fail" | tail -80
+            ONLY=$MINE ./$BLENDER/blender -b -P ${{ github.event.inputs.script }} 2>&1 | grep -E "MINI|Error|Traceback|line [0-9]|fail" | tail -80
           else
             I0=$(( NF * S / NS )); I1=$(( NF * (S + 1) / NS ))
-            ./$BLENDER/blender -b -P hk/mini/scene.py -- frames $I0 $I1 2>&1 | grep -E "MINI|Error|Traceback|line [0-9]|fail" | tail -80
+            ./$BLENDER/blender -b -P ${{ github.event.inputs.script }} -- frames $I0 $I1 2>&1 | grep -E "MINI|Error|Traceback|line [0-9]|fail" | tail -80
           fi
           echo "shard took $(( $(date +%s) - START ))s"; nproc; ls frames | wc -l; test "$(ls frames | wc -l)" -gt 0
       - uses: actions/upload-artifact@v4
