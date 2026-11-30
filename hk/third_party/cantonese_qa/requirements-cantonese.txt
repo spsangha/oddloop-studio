@@ -1,0 +1,5 @@
+# Optional Cantonese & HK Traditional Chinese QA + easing dependencies
+pycantonese>=3.4.0
+opencc-python-reimplemented>=0.1.7
+ToJyutping>=0.2.5
+pytweening>=1.2.0
