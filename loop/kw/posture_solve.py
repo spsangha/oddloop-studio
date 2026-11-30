@@ -91,6 +91,12 @@ class Contact:
         self.G = G; b = G.body
         self.hand = {s: vg_idx(b, lambda n, s=s: n.endswith('.' + s) and n.split('.')[0] in ('hand', 'palm', 'f_index', 'f_middle', 'f_ring', 'f_pinky', 'thumb')) for s in 'LR'}
         self.fore = {s: vg_idx(b, lambda n, s=s: n == f'forearm.{s}') for s in 'LR'}
+        self.upper = {s: vg_idx(b, lambda n, s=s: n == f'upper_arm.{s}', 0.6) for s in 'LR'}
+        self.torso = vg_idx(b, lambda n: n.split('.')[0] in ('spine', 'chest', 'ribs', 'breast', 'torso') or n.startswith('spine'), 0.5)
+        self.foot = {s: vg_idx(b, lambda n, s=s: n.endswith('.' + s) and (n.startswith('foot') or n.startswith('toe') or n.startswith('heel')), 0.3) for s in 'LR'}
+        log('contact groups', {k: (len(v) if not isinstance(v, dict) else {a: len(b_) for a, b_ in v.items()}) for k, v in
+                               (('hand', self.hand), ('fore', self.fore), ('upper', self.upper), ('torso', self.torso), ('foot', self.foot))},
+            'vg sample', [g.name for g in b.vertex_groups][:60])
         self.jeans = piece(G, 'JEANS'); self.tee = piece(G, 'SHIRT')
 
     def measure(self, side, part='hand', against=('jeans',)):
@@ -114,12 +120,48 @@ class Contact:
             gmin = min(gmin, d)
         return gmin, pen
 
+    def arm_torso(self, side, shoulder_z):
+        """min skin distance upper arm (below the armpit) -> torso"""
+        if not len(self.upper[side]) or not len(self.torso): return None
+        masks(self.G, False); upd(); B, _ = ev(self.G.body); masks(self.G, True); upd()
+        U = B[self.upper[side]]; U = U[U[:, 2] < shoulder_z - 0.09]; T = B[self.torso]
+        if not len(U): return None
+        kd = KDTree(len(T)); [kd.insert(T[i], i) for i in range(len(T))]; kd.balance()
+        return min(kd.find(u)[2] for u in U)
+
 
 # ---------- pieces of the solve
-def scale_extremities(p):
+STATURE = 1.882                      # Ben, mesh, kit stand (Saved-meas now)
+HAND_T, FOOT_T = 0.110, 0.154        # ANSUR II 50th pct men, ratio of stature
+
+
+def ext_lengths(p, G, C):
+    """skin hand length (wrist joint -> middle fingertip, along the hand) and foot length (heel -> toe, along the foot)"""
+    masks(G, False); upd(); B, _ = ev(G.body); masks(G, True); upd()
+    out = {}
+    for s in 'LR':
+        w = np.array(hw(p, f'wrist.{s}')); ax = np.array(hw(p, f'finger3-1.{s}')) - w; ax /= np.linalg.norm(ax)
+        out[f'hand_{s}'] = float(((B[C.hand[s]] - w) @ ax).max())
+        a = np.array(hw(p, f'foot.{s}')); t = np.array((hw(p, f'toe2-1.{s}') + hw(p, f'toe3-1.{s}')) / 2); fx = t - a; fx[2] = 0; fx /= np.linalg.norm(fx)
+        pr = (B[C.foot[s]] - a) @ fx; out[f'foot_{s}'] = float(pr.max() - pr.min())
+    return out
+
+
+def scale_extremities(p, G=None, C=None, rep=None):
+    global HAND_K, FOOT_K
+    if G is not None and not hasattr(p, '_bf_K'):
+        for s in 'LR': p.pb(f'wrist.{s}').scale = (1, 1, 1); p.pb(f'foot.{s}').scale = (1, 1, 1)
+        upd(); L0 = ext_lengths(p, G, C)
+        h = (L0['hand_L'] + L0['hand_R']) / 2; ft = (L0['foot_L'] + L0['foot_R']) / 2
+        p._bf_K = (min(1.15, max(1.0, HAND_T * STATURE / h)), min(1.15, max(1.0, FOOT_T * STATURE / ft)))
+        p._bf_L0 = {k: round(v / STATURE, 3) for k, v in L0.items()}
+    if hasattr(p, '_bf_K'): HAND_K, FOOT_K = p._bf_K
     for s in 'LR':
         p.pb(f'wrist.{s}').scale = (HAND_K,) * 3; p.pb(f'foot.{s}').scale = (FOOT_K,) * 3
     upd()
+    if G is not None and rep is not None:
+        L1 = ext_lengths(p, G, C)
+        rep['ext_before'] = p._bf_L0; rep['ext_after'] = {k: round(v / STATURE, 3) for k, v in L1.items()}; rep['hand_k'] = round(HAND_K, 3); rep['foot_k'] = round(FOOT_K, 3)
 
 
 def spine(p, D, f, l, only=None):
@@ -142,10 +184,19 @@ def shoulder_tilt(p, f, l, deg):
         rot_about(p, 'spine02', Matrix.Rotation(math.radians(d), 3, f), hw(p, 'spine02'))
 
 
-def clavicles(p, D, f, l):
+CLAV_MAX_DROP = 6.0
+
+
+def clavicles(p, D, f, l, rep=None):
+    """HOLD/ACCAD clavicle joints sit lower on the shoulder than MakeHuman's (skeleton definitions differ), so the
+    absolute real slope (-32 deg) crushes the deltoid into the ribs (attempt 1). Drop towards it by at most 6 deg."""
     for s in 'LR':
-        a = hw(p, f'clavicle.{s}'); e = lambda s=s: hw(p, f'upperarm01.{s}')
-        aim(p, f'clavicle.{s}', e, a + world_dir(D['clav'], f, l, s) * (e() - a).length, 2)
+        a = hw(p, f'clavicle.{s}'); e = lambda s=s: hw(p, f'upperarm01.{s}'); v = (e() - a).normalized()
+        cur = math.degrees(math.asin(max(-1, min(1, v.z)))); tgt = world_dir(D['clav'], f, l, s)
+        real = math.degrees(math.asin(tgt.z)); new = max(real, cur - CLAV_MAX_DROP)
+        hz = V((v.x, v.y, 0)).normalized(); d = hz * math.cos(math.radians(new)) + UP * math.sin(math.radians(new))
+        aim(p, f'clavicle.{s}', e, a + d * (e() - a).length, 2)
+        if rep is not None: rep[f'clav_elev_deg_{s}'] = [round(cur, 1), round(new, 1), round(real, 1)]
 
 
 def two_bone(p, b1, b2, end, G_, pole):
@@ -186,19 +237,21 @@ def toe_out(p, s, f, l):
 
 
 def ik_off(p):
-    for s, v in getattr(p, 'ik', {}).items():
-        try: v[1].influence = 0.0
-        except Exception: pass
+    """attempt 1 bug: only the elbow IK was zeroed, the wrist IK kept the hands at the kit spot"""
+    for b in p.rig.pose.bones:
+        for c in b.constraints:
+            if c.type == 'IK': c.influence = 0.0; c.mute = True
+    upd()
 
 
 # ---------- whole poses
 def stand(p, G, C, rep):
     R = REAL['stand']; D = R['dirs']; m = R['mean']
-    ik_off(p); scale_extremities(p); f, l = frame_of(p)
+    ik_off(p); scale_extremities(p, G, C, rep); f, l = frame_of(p)
     foot_rot = {s: (A(p) @ p.pb(f'foot.{s}').matrix).to_3x3().normalized() for s in 'LR'}
     ank = {s: hw(p, f'foot.{s}') for s in 'LR'}
     spine(p, D, f, l); shoulder_tilt(p, f, l, m['shoulder_tilt_lat_deg']); spine(p, D, f, l, only=('neckhead',))
-    clavicles(p, D, f, l)
+    clavicles(p, D, f, l, rep)
     # legs: stance width, weight on the right leg (pelvis over it), right knee soft, left freer
     hwid = (hw(p, 'upperleg01.L') - hw(p, 'upperleg01.R')).dot(l); st = m['stance_width_over_hipw'] * hwid
     pel = (hw(p, 'upperleg01.L') + hw(p, 'upperleg01.R')) / 2; shift = m['weight_shift_pct'] / 100 * st
@@ -226,13 +279,16 @@ def stand(p, G, C, rep):
         orient_hand(p, s, (w - lat * 0.08).normalized(), -f)      # palm faces the thigh (index->pinky points back), slight wrist flexion
     for s in 'LR':
         g0, p0 = C.measure(s, 'hand'); rep[f'hand_thigh_gap_before_cm_{s}'] = round(100 * g0, 1) if g0 is not None else None; rep[f'hand_pen_before_{s}'] = p0
-        best = None
-        for alpha in (3, 5, 7, 9, 11, 13, 15, 18, 21, 25):
-            arm(s, alpha); g, pn = C.measure(s, 'hand'); gf, pf = C.measure(s, 'fore', ('jeans', 'tee'))
-            if pn == 0 and pf == 0 and g is not None and g >= 0.003: best = (alpha, g, gf); break
-        if best is None: best = (25, g, gf)
+        best = None; sz = hw(p, f'upperarm01.{s}').z
+        for alpha in (0, 2, 4, 6, 8, 10, 12, 14, 17, 20, 24, 28):
+            arm(s, alpha); g, pn = C.measure(s, 'hand'); gf, pf = C.measure(s, 'fore', ('jeans', 'tee')); ga = C.arm_torso(s, sz)
+            if pn == 0 and pf == 0 and g is not None and g >= 0.003 and (ga is None or ga >= 0.012): best = (alpha, g, gf, ga); break
+        if best is None: best = (28, g, gf, ga)
         rep[f'arm_abduct_used_deg_{s}'] = best[0]; rep[f'hand_thigh_gap_after_cm_{s}'] = round(100 * best[1], 1)
         rep[f'forearm_clear_cm_{s}'] = round(100 * best[2], 1) if best[2] is not None else None
+        rep[f'upperarm_torso_skin_cm_{s}'] = round(100 * best[3], 1) if best[3] is not None else None
+        E_, W_ = hw(p, f'lowerarm01.{s}'), hw(p, f'wrist.{s}'); S_ = hw(p, f'upperarm01.{s}')
+        rep[f'elbow_flex_got_deg_{s}'] = round(math.degrees((E_ - S_).angle(W_ - E_)), 1)
     ground(p, G, rep)
 
 
@@ -245,9 +301,9 @@ def ground(p, G, rep, target=-0.003):
 
 def sit(p, G, C, rep, floor_z=0.0):
     R = REAL['sit']; D = R['dirs']; m = R['mean']
-    ik_off(p); scale_extremities(p); f, l = frame_of(p)
+    ik_off(p); scale_extremities(p, G, C, rep); f, l = frame_of(p)
     foot_rot = {s: (A(p) @ p.pb(f'foot.{s}').matrix).to_3x3().normalized() for s in 'LR'}
-    spine(p, D, f, l); clavicles(p, D, f, l)
+    spine(p, D, f, l); clavicles(p, D, f, l, rep)
     # feet flat under the knees (shin ~5 deg, kit knee kept), foot rotation restored
     for s in 'LR':
         K = hw(p, f'lowerleg01.{s}'); Af = lambda s=s: hw(p, f'foot.{s}'); Lg = (Af() - K).length

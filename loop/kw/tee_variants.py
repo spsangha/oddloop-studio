@@ -102,7 +102,9 @@ def stock_top(G, teal=(0.62, 1.0, 0.84)):
     for m in T.data.materials:
         if m and m.use_nodes:
             for n in m.node_tree.nodes:
-                if n.type == 'GROUP' and 'Main Color_C0' in n.inputs: n.inputs['Main Color_C0'].default_value = (*teal, 1.0)
+                if n.type == 'GROUP':
+                    for i_ in n.inputs:
+                        if i_.type == 'RGBA' and 'color' in i_.name.lower() and not i_.is_linked: i_.default_value = (*teal, 1.0); log('stock top colour', n.name, i_.name)
     # Ben's body: hide under the new top with the same mask groups the Howard body uses
     hm = [m.vertex_group for m in HB.modifiers if m.type == 'MASK' and m.vertex_group]
     for g in hm:

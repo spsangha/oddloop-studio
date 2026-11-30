@@ -197,6 +197,11 @@ _upd = kwrun.Runtime.update
 def update(self, t):
     r = _upd(self, t)
     bpy.context.view_layer.update()
+    if FIXED:
+        for ra in self.actors.values():           # re-ground after hg.frame (attempt 1: shoe ended 14 mm under the floor)
+            G = getattr(ra.p, 'hg', None)
+            if G is None or self.ep.shot_at(t).name.startswith('sit'): continue
+            r2 = {}; PS.ground(ra.p, G, r2); PS.done(ra.p); bpy.context.view_layer.update(); log('reground', ra.p.name, json.dumps(r2))
     try: measure(self, t)
     except Exception as e: log('meas failed', repr(e))
     return r
