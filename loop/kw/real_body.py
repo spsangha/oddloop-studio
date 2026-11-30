@@ -317,7 +317,7 @@ def reground(p, G, rep=None):
 SEAT_WORDS = ('bench', 'chair', 'seat', 'stool', 'sofa', 'couch')
 
 
-def find_seat(xy, face=None, r=1.2):
+def find_seat(xy, face=None, r=1.2, hint=None):
     """the real kit seat object near xy: top z (upward faces 0.25-0.75 m), seat depth range along 'face' (person forward)"""
     best = None
     for o in bpy.data.objects:
@@ -335,7 +335,11 @@ def find_seat(xy, face=None, r=1.2):
     if not cz: return dict(obj=o.name, top=None)
     cz = np.array(cz); ar = np.array(ar); bins = np.round(cz / 0.01).astype(int); acc = {}
     for b_, a_ in zip(bins, ar): acc[b_] = acc.get(b_, 0.0) + a_
-    zb = max(acc, key=acc.get) * 0.01                       # the biggest flat area = the seat (not rails / armrests)
+    # the biggest flat area at a real sitting height (0.33-0.56 m; near 'hint' if the kit knows it) = the seat,
+    # not the arm / side-panel tops (run 2: the bench side tops at 0.651 won on area)
+    lo, hi = (hint - 0.06, hint + 0.06) if hint else (0.33, 0.56)
+    pick = {b_: a_ for b_, a_ in acc.items() if lo <= b_ * 0.01 <= hi} or acc
+    zb = max(pick, key=pick.get) * 0.01
     sel = np.abs(cz - zb) < 0.012; top = float(np.percentile(cz[sel], 90)); cs = np.array(cs)[sel]
     out = dict(obj=o.name, top=round(top, 4), xy=tuple(round(float(x), 3) for x in cs[:, :2].mean(0)))
     if face is not None:
@@ -596,7 +600,7 @@ class Move:
             PS.set_world_rot(p, f'foot.{s}', Rc.to_quaternion().slerp(Lr.to_quaternion(), w).to_matrix())
             if w >= 1: rep[f'foot_err_cm_{s}'] = round(100 * (hw(p, f'foot.{s}') - st['lock'][(s, a0)][0]).length, 2)
         # 5. hands: resting on the thighs while the source rests them there, otherwise the delta arm + cloth clearance
-        resting = set()
+        resting = set(); p._rb_resting = resting
         for s in 'LR':
             w, a0 = RM.wt(self.c.rest[s], hi, self.ramp)
             if w > 0 and 'palms' in self.locks:
@@ -641,6 +645,12 @@ def post_clear(p, G, rep, busy=()):
 
 
 # ---------------------------------------------------------------- kit install
+def _seat_hint(st):
+    try:
+        import kwkit as KW; return KW.SEAT_H.get(st)
+    except Exception: return None
+
+
 def pose_base(rt, ra, t):
     shot = rt.ep.shot_at(t)
     for a, ps in shot.cast.items():
@@ -671,7 +681,7 @@ def install(ep, auto=False, who=None, moves=None, seats=None):
                     rb = setup(p, G, ra); f, l = PS.frame_of(p); hp = (hw(p, 'upperleg01.L') + hw(p, 'upperleg01.R')) / 2
                     key = (shot.set, getattr(pose_, 'at', None))
                     if seats is not None and key in seats: sz = seats[key]
-                    else: sz = find_seat((hp.x, hp.y), face=(f.x, f.y), r=0.9)
+                    else: sz = find_seat((hp.x, hp.y), face=(f.x, f.y), r=0.9, hint=_seat_hint(shot.set))
                     rep['seat'] = {k: v for k, v in (sz or {}).items() if k in ('obj', 'top')}
                     sit_real(p, G, ra, seat=sz, rep=rep, busy=bz); p._rb_kind = 'sit'
                 else: p._rb_kind = None
@@ -688,11 +698,18 @@ def install(ep, auto=False, who=None, moves=None, seats=None):
             r = _upd(self, t); upd()
             for ra in self.actors.values():         # the HG frame pass moves the shoes a little: soles back on the floor
                 p = ra.p; G = getattr(p, 'hg', None)
-                if G is None or getattr(p, '_rb_kind', None) != 'stand': continue
-                r2 = {}; reground(p, G, r2); mark(p); upd(); r2['knee_deg'] = [round(knee_deg(p, s), 1) for s in 'LR']
-                try: post_clear(p, G, r2, getattr(p, '_rb_busy', ()))
+                kind = getattr(p, '_rb_kind', None)
+                if G is None or kind not in ('stand', 'sit', 'move'): continue
+                busy = tuple(getattr(p, '_rb_busy', ())); r2 = {}
+                # the kit's hand-shape pass re-curls the fingers after pose_hook: relaxed fingers back on the free hands
+                rest_s = set('LR') if kind == 'sit' else set(getattr(p, '_rb_resting', ())) if kind == 'move' else set()
+                for s in 'LR':
+                    if s not in busy: relax_fingers(p, busy=tuple(x for x in 'LR' if x != s), rest=s in rest_s)
+                if kind == 'stand': reground(p, G, r2); mark(p); upd(); r2['knee_deg'] = [round(knee_deg(p, s), 1) for s in 'LR']
+                try: post_clear(p, G, r2, busy + tuple(rest_s))          # resting palms keep their thigh contact
                 except Exception as e: r2['post_failed'] = repr(e)
-                log('reground', p.name, json.dumps(r2))
+                if kind == 'move': mark(p)
+                log('reground', p.name, kind, json.dumps(r2))
             return r
         kwrun.Runtime.update = update; kwrun.Runtime._rb_wrapped = True
     return True

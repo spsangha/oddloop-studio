@@ -47,12 +47,14 @@ def pose_hook(rt, t):
         if getattr(ra.p, 'hg', None) is None: continue
         if 'mv' not in ST:
             f, l = PS.frame_of(ra.p)
-            seat = RB.find_seat(KW.SPOTS['street']['bench'][1], face=(0, -1), r=1.0); log('seat', json.dumps(seat, default=str))
+            seat = RB.find_seat(KW.SPOTS['street']['bench'][1], face=(0, -1), r=1.0, hint=KW.SEAT_H['street']); log('seat', json.dumps(seat, default=str))
             ST['mv'] = RB.Move(CLIP, H0, H1, seat=seat, face=(0, -1), start_shift=(0.0, 0.32))
         tt = max(0.0, t - LEAD); rep = RB.play_move(rt, ra, ST['mv'], tt)
+        ra.p._rb_kind = 'move'; ra.p._rb_busy = ()
         if rep is not None:
             rep['seat_obj'] = (ST['mv'].seat or {}).get('obj')
             hz = (PS.hw(ra.p, 'upperleg01.L') + PS.hw(ra.p, 'upperleg01.R')) / 2; rep['hip_xyz'] = [round(x, 3) for x in hz]
         log('frame', int(round(t * 24)), json.dumps(rep))
 ep.pose_hook = pose_hook
+RB.install(ep, who=('-',))        # no still poses; only the after-kit-pass finger relax + fingertip clearance on the move
 ep.run()
