@@ -93,7 +93,7 @@ jobs:
           if [ -n "$ONLY_ALL" ]; then
             S=${{ matrix.shard }}; MINE=$(python3 -c "l='$ONLY_ALL'.split(',');print(','.join(x for i,x in enumerate(l) if i%$SHARDS==$S))")
             mkdir -p frames; if [ -z "$MINE" ]; then echo "no stills for shard $S"; exit 0; fi
-            echo "stills $MINE"; ONLY=$MINE ./$BLENDER/blender -b -P $EP -- frames 0 1 2>&1 | grep -E "Saved|Error|Traceback|line [0-9]" | tail -60
+            echo "stills $MINE"; ONLY=$MINE ./$BLENDER/blender -b -P $EP -- frames 0 1 2>&1 | grep -E "Saved|Error|Traceback|line [0-9]|humgen .*(stature|true-res|drape)" | tail -60
             ls frames; exit 0
           fi
           ./$BLENDER/blender -b -P $EP -- --cues cues.json > cues.log 2>&1 || true
@@ -102,7 +102,7 @@ jobs:
           R0=0; RANGE='${{ github.event.inputs.range }}'; if [ -n "$RANGE" ]; then R0=${RANGE%-*}; N=$(( ${RANGE#*-} - R0 )); fi
           S=${{ matrix.shard }}; I0=$(( R0 + N * S / SHARDS )); I1=$(( R0 + N * (S + 1) / SHARDS ))
           echo "frames $I0..$I1 of $N"; START=$(date +%s); mkdir -p frames
-          ./$BLENDER/blender -b -P $EP -- frames $I0 $I1 2>&1 | grep -E "Saved|Error|Traceback|line [0-9]" | tail -60
+          ./$BLENDER/blender -b -P $EP -- frames $I0 $I1 2>&1 | grep -E "Saved|Error|Traceback|line [0-9]|humgen .*(stature|true-res|drape)" | tail -60
           echo "took $(( $(date +%s) - START ))s"; ls frames | wc -l
           test "$(ls frames | wc -l)" -eq "$(( I1 - I0 ))"
       - uses: actions/upload-artifact@v4
