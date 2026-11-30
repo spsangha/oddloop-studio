@@ -35,7 +35,8 @@ NORMAL_GAIN = {1024: 2.0, 2048: 1.5, 4096: 1.0}           # by the skin normal m
 PORES = {1024: 0.9, 2048: 0.7, 4096: 0.45}                # pore bump strength (true-res maps already carry pores)
 PORE_SCALE, PORE_DIST = 700.0, 0.00035                    # Voronoi cells per metre (~1.4 mm), bump distance (m)
 SEX_PORE = {'m': 1.0, 'f': 0.55}                          # women: finer-looking skin (Maya at 0.7 read bumpy on the forehead)
-SEX_ZONE = {'m': (0.72, 1.12, (0.75, 1.25)), 'f': (0.88, 1.08, (0.9, 1.1))}   # (forehead+nose, cheeks, sheen range) roughness x
+SEX_ZONE = {'m': (0.72, 1.12, (0.75, 1.25)), 'f': (1.0, 1.1, (0.9, 1.1))}   # (forehead+nose, cheeks, sheen range) roughness x
+SEX_NG = {'m': 1.0, 'f': 0.62}                            # x NORMAL_GAIN (Maya's forehead rippled at x2.0)
 ROUGH_FLOOR = 0.26                                        # never glossier than this (Maya's forehead went oily at 0.72 x HG)
 AGE_PORE = {'young': 1.0, 'middle': 1.1, 'old': 1.2}
 WET_COAT, WET_COAT_ROUGH, WET_ROUGH_CUT = 0.8, 0.06, 0.6
@@ -159,7 +160,7 @@ def apply_skin(G, role=None):
     masks(G)
     size, sex = _maps(mat)
     sex = {'male': 'm', 'female': 'f'}.get(role.get('gender'), role.get('gender')) or sex or 'm'
-    ng = float(os.environ.get('KW_RF_NG', 0) or _tier(NORMAL_GAIN, size))
+    ng = float(os.environ.get('KW_RF_NG', 0) or max(1.0, _tier(NORMAL_GAIN, size) * SEX_NG.get(sex, 1.0)))
     pore = _tier(PORES, size) * SEX_PORE.get(sex, 1.0) * AGE_PORE.get(role.get('age', 'young'), 1.0) * float(os.environ.get('KW_RF_PORES', 1.0))
     ins = b.inputs
     st = dict(b=b, nt=nt, norm=[], v11=[], ng=ng, pore=pore, zone=SEX_ZONE.get(sex, SEX_ZONE['m']))
