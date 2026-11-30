@@ -34,7 +34,7 @@ fle = lambda i: int(round((ep.line(i) + ep.vo_dur[i]) * FPS))
 f_last = fle(6); FN = max(f_last + 30, 680); NF = FN + 1; ep.duration = round(NF / FPS, 4)
 CTA0 = FN - 40
 FL = fw(3, 'fine.')                                   # consequence: Ben flinches when he looks back from the screen
-CUTS = [(0, 'POV'), (22, 'MED0'), (55, 'CLOSE'), (fl(1) - 4, 'MFACE'), (fl(2) - 4, 'TWO'), (fl(3) - 4, 'SCR'), (FL - 2, 'FLINCH'),
+CUTS = [(0, 'POV'), (23, 'MED0'), (55, 'CLOSE'), (fl(1) - 4, 'MFACE'), (fl(2) - 4, 'TWO'), (fl(3) - 4, 'SCR'), (FL - 2, 'FLINCH'),
         (fl(4) - 4, 'SCR'), (fl(5) - 4, 'SCR'), (fl(6) - 4, 'MFACE7'), (fw(6, 'person') - 3, 'BFACE'), (FN - 9, 'POV')]
 def shot_of(f):
     cur = CUTS[0]
@@ -298,7 +298,7 @@ labels = [KW.fx.label('EVERY FACE', at=-1.0, pos=(0.5, Y), dur=1.0 + (wd(0, 'dem
           KW.fx.label('EVERY FACE', at=(FN - 9) * F, pos=(0.5, Y), dur=2.0, **YL)]
 labels[-1].o['nopop'] = True
 ep.sound(0.0, 'thud', 0.6)
-for f_ in (22, 55, wd(1, 'Ears,'), FL, wd(5, 'cyst'), wd(6, 'prosopometamorphopsia,')): ep.sound(f_ * F, 'thud', 0.45)
+for f_ in (26, 55, wd(1, 'Ears,'), FL, wd(5, 'cyst'), wd(6, 'prosopometamorphopsia,')): ep.sound(f_ * F, 'thud', 0.45)
 ep.mouth_fix = True; ep.eyes_fix = True; ep.relight_after_pose = True
 ep.shot(0.0, 'face', set='hospital', cast={ben: PB, maya: PM}, fx=labels, cam=KW.cam.face(ben))
 ep.run()
