@@ -1,0 +1,2 @@
+HOLD E1.bvh (sit on a chair, stand up): HOLD dataset, RAI Institute and Boston Dynamics, CC BY 4.0,
+https://github.com/rai-opensource/hold (data/bvh/100_percent_scale/E1.bvh), gzip-wrapped, unedited. Test branch only.
