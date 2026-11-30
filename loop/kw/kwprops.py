@@ -1247,7 +1247,7 @@ def _pbr(name, folder, scale, tint=None, fallback=(0.3, 0.3, 0.3)):
     except Exception as e: print('pbr fallback', folder, e); return L.mat(name, fallback, 0.8)
 
 
-def road_section(c, K=None, length=0.5, depth=0.2, **_):
+def road_section(c, K=None, length=0.5, depth=0.2, toy=False, **_):
     """flooded-road cut-away diorama (x 0..length, y +-depth/2, z up from 0): mud (Poly Haven brown_mud_02, CC0) under an
     asphalt slab (Poly Haven asphalt_02, CC0) with a washed-out cavity in the middle; floodwater over the top.
     controls: collapse (0 flat .. 1 the middle slab has dropped into the hole), water (0 dry .. 1 surface 3 cm over the road),
@@ -1273,7 +1273,17 @@ def road_section(c, K=None, length=0.5, depth=0.2, **_):
     water = pr.add(_box('kwp_rs_water', (Lx - 0.002, D - 0.002, 1.0), (Lx / 2, 0, 0.5), wm, None))
     cav = pr.add(_box('kwp_rs_cavity', (h1 - h0 - 0.002, D - 0.002, ZR - 0.04), ((h0 + h1) / 2, 0, (0.04 + ZR) / 2), wm, None))
     pr.pts['top'] = (Lx / 2, 0, ZR + TS); pr.pts['hole'] = (Lx / 2, 0, (0.04 + ZR) / 2)
-    st_ = dict(collapse=0.0, water=1.0, murk=1.0, flow=0.0)
+    car = None
+    if toy:   # toy car on the left slab (1:48-ish): lift raises/tilts it off the road, drift carries it downstream (+x)
+        car = bpy.data.objects.new('kwp_rs_toy', None); c.objects.link(car); car.parent = pr.root; car.location = (0.10, 0, ZR + TS)
+        paint = L.mat('kwp_rs_paint', (0.55, 0.05, 0.04), 0.25, coat=0.8); glass = L.mat('kwp_rs_glass', (0.05, 0.07, 0.09), 0.08, coat=1.0)
+        tyre = L.mat('kwp_rs_tyre', (0.03, 0.03, 0.03), 0.7)
+        parts = [_box('kwp_rs_toybody', (0.092, 0.044, 0.016), (0, 0, 0.0115), paint, None, 0.003),
+                 _box('kwp_rs_toycab', (0.050, 0.040, 0.015), (-0.004, 0, 0.026), glass, None, 0.004)]
+        for i, (x, y) in enumerate(((0.028, 0.021), (0.028, -0.021), (-0.028, 0.021), (-0.028, -0.021))):
+            parts.append(_box(f'kwp_rs_toywh{i}', (0.016, 0.007, 0.016), (x, y, 0.008), tyre, None, 0.003))
+        for o in parts: o.parent = car; pr.add(o)
+    st_ = dict(collapse=0.0, water=1.0, murk=1.0, flow=0.0, lift=0.0, drift=0.0)
     def _s(**kw):
         for k, v in kw.items():
             if k in st_ and v is not None: st_[k] = v
@@ -1285,6 +1295,10 @@ def road_section(c, K=None, length=0.5, depth=0.2, **_):
         b.inputs['Base Color'].default_value = (0.30 - 0.12 * (1 - m_), 0.24 - 0.06 * (1 - m_), 0.14, 1)
         b.inputs['Alpha'].default_value = 0.55 + 0.45 * m_
         mp.inputs['Location'].default_value = (-st_['flow'], 0, 0)
+        if car is not None:
+            lf, dr = st_['lift'], st_['drift']
+            car.location = (0.10 + 0.30 * dr, 0.03 * dr, ZR + TS + 0.022 * lf)
+            car.rotation_euler = (math.radians(9 * lf), math.radians(-6 * lf), math.radians(35 * dr))
     pr._set = _s; _s(); return pr
 
 
