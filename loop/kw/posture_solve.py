@@ -124,7 +124,7 @@ class Contact:
         """min skin distance upper arm (below the armpit) -> torso"""
         if not len(self.upper[side]) or not len(self.torso): return None
         masks(self.G, False); upd(); B, _ = ev(self.G.body); masks(self.G, True); upd()
-        U = B[self.upper[side]]; U = U[U[:, 2] < shoulder_z - 0.09]; T = B[self.torso]
+        U = B[self.upper[side]]; U = U[U[:, 2] < shoulder_z - 0.12]; T = B[self.torso]
         if not len(U): return None
         kd = KDTree(len(T)); [kd.insert(T[i], i) for i in range(len(T))]; kd.balance()
         return min(kd.find(u)[2] for u in U)
@@ -137,7 +137,12 @@ HAND_T, FOOT_T = 0.110, 0.154        # ANSUR II 50th pct men, ratio of stature
 
 def ext_lengths(p, G, C):
     """skin hand length (wrist joint -> middle fingertip, along the hand) and foot length (heel -> toe, along the foot)"""
-    masks(G, False); upd(); B, _ = ev(G.body); masks(G, True); upd()
+    fb = [b for b in p.rig.pose.bones if b.name.startswith('finger') or b.name.startswith('metacarpal')]
+    keep = {b.name: b.matrix_basis.copy() for b in fb}
+    for b in fb: b.matrix_basis = Matrix.Identity(4)          # straight fingers for the length (attempt 2: relaxed curl shortened it)
+    masks(G, False); upd(); B, _ = ev(G.body); masks(G, True)
+    for b in fb: b.matrix_basis = keep[b.name]
+    upd()
     out = {}
     for s in 'LR':
         w = np.array(hw(p, f'wrist.{s}')); ax = np.array(hw(p, f'finger3-1.{s}')) - w; ax /= np.linalg.norm(ax)
@@ -153,8 +158,13 @@ def scale_extremities(p, G=None, C=None, rep=None):
         for s in 'LR': p.pb(f'wrist.{s}').scale = (1, 1, 1); p.pb(f'foot.{s}').scale = (1, 1, 1)
         upd(); L0 = ext_lengths(p, G, C)
         h = (L0['hand_L'] + L0['hand_R']) / 2; ft = (L0['foot_L'] + L0['foot_R']) / 2
-        p._bf_K = (min(1.15, max(1.0, HAND_T * STATURE / h)), min(1.15, max(1.0, FOOT_T * STATURE / ft)))
+        p._bf_K = (min(1.2, max(1.0, HAND_T * STATURE / h)), min(1.2, max(1.0, FOOT_T * STATURE / ft)))
         p._bf_L0 = {k: round(v / STATURE, 3) for k, v in L0.items()}
+        for s in 'LR': p.pb(f'wrist.{s}').scale = (p._bf_K[0],) * 3; p.pb(f'foot.{s}').scale = (p._bf_K[1],) * 3
+        upd(); L1 = ext_lengths(p, G, C)                          # second step: heel/wrist skin weighted to unscaled bones
+        h1 = (L1['hand_L'] + L1['hand_R']) / 2; f1 = (L1['foot_L'] + L1['foot_R']) / 2
+        p._bf_K = (p._bf_K[0] if p._bf_K[0] == 1.0 else min(1.2, p._bf_K[0] * HAND_T * STATURE / h1),
+                   p._bf_K[1] if p._bf_K[1] == 1.0 else min(1.2, p._bf_K[1] * FOOT_T * STATURE / f1))
     if hasattr(p, '_bf_K'): HAND_K, FOOT_K = p._bf_K
     for s in 'LR':
         p.pb(f'wrist.{s}').scale = (HAND_K,) * 3; p.pb(f'foot.{s}').scale = (FOOT_K,) * 3
@@ -282,7 +292,7 @@ def stand(p, G, C, rep):
         best = None; sz = hw(p, f'upperarm01.{s}').z
         for alpha in (0, 2, 4, 6, 8, 10, 12, 14, 17, 20, 24, 28):
             arm(s, alpha); g, pn = C.measure(s, 'hand'); gf, pf = C.measure(s, 'fore', ('jeans', 'tee')); ga = C.arm_torso(s, sz)
-            if pn == 0 and pf == 0 and g is not None and g >= 0.003 and (ga is None or ga >= 0.012): best = (alpha, g, gf, ga); break
+            if pn == 0 and pf == 0 and g is not None and g >= 0.003 and (ga is None or ga >= 0.002): best = (alpha, g, gf, ga); break
         if best is None: best = (28, g, gf, ga)
         rep[f'arm_abduct_used_deg_{s}'] = best[0]; rep[f'hand_thigh_gap_after_cm_{s}'] = round(100 * best[1], 1)
         rep[f'forearm_clear_cm_{s}'] = round(100 * best[2], 1) if best[2] is not None else None
@@ -324,13 +334,13 @@ def sit(p, G, C, rep, floor_z=0.0):
             if len(near): top = float(near[:, 2].max())
         along = (K - H); along.z = min(along.z, 0); along.normalize()
         lift = 0.012
-        for it in range(4):
+        for it in range(10):
             palm = V((T.x, T.y, top + lift)); wr = palm - along * 0.05 * HAND_K
             two_bone(p, f'upperarm01.{s}', f'lowerarm01.{s}', f'wrist.{s}', wr, -f * 0.7 - UP * 0.5 + out * 0.25)
             orient_hand(p, s, (along - UP * 0.1).normalized(), out)
             g, pn = C.measure(s, 'hand')
             if pn == 0 and g is not None and g < 0.03: break
-            lift += 0.006 if pn else -0.004
+            lift += (0.008 if pn > 10 else 0.004) if pn else -0.004
         rep[f'palm_thigh_gap_after_cm_{s}'] = round(100 * g, 1) if g is not None else None; rep[f'palm_pen_after_{s}'] = pn
 
 
