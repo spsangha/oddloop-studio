@@ -1,0 +1,312 @@
+{
+ "stand": {
+  "mean": {
+   "stance_width_over_hipw": 1.3,
+   "weight_shift_pct": 6.7,
+   "pelvis_tilt_lat_deg": 0.6,
+   "shoulder_tilt_lat_deg": 3.4,
+   "knee_flex_deg": 11.0,
+   "lumbar_sag_deg": -17.8,
+   "thoracic_sag_deg": 8.7,
+   "s_curve_deg": 26.5,
+   "trunk_sag_deg": -0.7,
+   "head_fwd_deg": 12.9,
+   "ribcage_over_pelvis_cm": -0.6,
+   "arm_abduct_deg": 17.0,
+   "arm_flex_deg": -5.2,
+   "elbow_flex_deg": 26.9,
+   "wrist_out_of_hip_cm": 17.7,
+   "shin_fwd_deg": 9.4
+  },
+  "sd": {
+   "stance_width_over_hipw": 0.2,
+   "weight_shift_pct": 4.8,
+   "pelvis_tilt_lat_deg": 0.3,
+   "shoulder_tilt_lat_deg": 0.8,
+   "knee_flex_deg": 1.0,
+   "lumbar_sag_deg": 3.6,
+   "thoracic_sag_deg": 1.1,
+   "s_curve_deg": 3.4,
+   "trunk_sag_deg": 2.1,
+   "head_fwd_deg": 11.6,
+   "ribcage_over_pelvis_cm": 2.1,
+   "arm_abduct_deg": 6.2,
+   "arm_flex_deg": 5.3,
+   "elbow_flex_deg": 10.8,
+   "wrist_out_of_hip_cm": 4.2,
+   "shin_fwd_deg": 1.5
+  },
+  "subjects": [
+   "HOLD (1 performer, takes pooled)",
+   "ACCAD Male1 A1_Stand",
+   "ACCAD Male2 A1_Stand"
+  ],
+  "dirs": {
+   "lumbar": [
+    -0.3064,
+    0.0181,
+    0.9517
+   ],
+   "thoracic": [
+    0.1507,
+    0.0026,
+    0.9886
+   ],
+   "neckhead": [
+    0.2242,
+    0.0174,
+    0.9744
+   ],
+   "clav_L": [
+    0.1932,
+    0.8669,
+    -0.4596
+   ],
+   "clav_R": [
+    0.1296,
+    0.7959,
+    -0.5914
+   ],
+   "upperarm_L": [
+    -0.0614,
+    0.2942,
+    -0.9538
+   ],
+   "upperarm_R": [
+    -0.1065,
+    0.2855,
+    -0.9524
+   ],
+   "forearm_L": [
+    0.2741,
+    0.0429,
+    -0.9607
+   ],
+   "forearm_R": [
+    0.3129,
+    0.0423,
+    -0.9489
+   ],
+   "thigh_L": [
+    0.0284,
+    0.0476,
+    -0.9985
+   ],
+   "thigh_R": [
+    0.021,
+    0.0195,
+    -0.9996
+   ],
+   "shin_L": [
+    -0.1664,
+    0.0354,
+    -0.9854
+   ],
+   "shin_R": [
+    -0.1602,
+    0.003,
+    -0.9871
+   ],
+   "foot_L": [
+    0.9297,
+    0.1046,
+    -0.3531
+   ],
+   "foot_R": [
+    0.9179,
+    0.1167,
+    -0.3793
+   ],
+   "clav": [
+    0.1619,
+    0.8341,
+    -0.5272
+   ],
+   "upperarm": [
+    -0.084,
+    0.2899,
+    -0.9534
+   ],
+   "forearm": [
+    0.2936,
+    0.0426,
+    -0.955
+   ],
+   "thigh": [
+    0.0247,
+    0.0336,
+    -0.9991
+   ],
+   "shin": [
+    -0.1633,
+    0.0192,
+    -0.9864
+   ],
+   "foot": [
+    0.9239,
+    0.1107,
+    -0.3662
+   ]
+  }
+ },
+ "sit": {
+  "mean": {
+   "stance_width_over_hipw": 1.5,
+   "weight_shift_pct": 4.0,
+   "pelvis_tilt_lat_deg": 0.5,
+   "shoulder_tilt_lat_deg": 4.5,
+   "knee_flex_deg": 118.3,
+   "lumbar_sag_deg": -18.1,
+   "thoracic_sag_deg": 13.4,
+   "s_curve_deg": 31.5,
+   "trunk_sag_deg": -4.4,
+   "head_fwd_deg": 0.0,
+   "ribcage_over_pelvis_cm": -6.4,
+   "arm_abduct_deg": 30.8,
+   "arm_flex_deg": 1.6,
+   "elbow_flex_deg": 94.0,
+   "wrist_out_of_hip_cm": 18.9,
+   "shin_fwd_deg": 26.5
+  },
+  "sd": {
+   "stance_width_over_hipw": 0.0,
+   "weight_shift_pct": 0.0,
+   "pelvis_tilt_lat_deg": 0.0,
+   "shoulder_tilt_lat_deg": 0.0,
+   "knee_flex_deg": 0.0,
+   "lumbar_sag_deg": 0.0,
+   "thoracic_sag_deg": 0.0,
+   "s_curve_deg": 0.0,
+   "trunk_sag_deg": 0.0,
+   "head_fwd_deg": 0.0,
+   "ribcage_over_pelvis_cm": 0.0,
+   "arm_abduct_deg": 0.0,
+   "arm_flex_deg": 0.0,
+   "elbow_flex_deg": 0.0,
+   "wrist_out_of_hip_cm": 0.0,
+   "shin_fwd_deg": 0.0
+  },
+  "subjects": [
+   "HOLD (1 performer, takes pooled)"
+  ],
+  "dirs": {
+   "lumbar": [
+    -0.3111,
+    0.016,
+    0.9502
+   ],
+   "thoracic": [
+    0.2314,
+    -0.0297,
+    0.9724
+   ],
+   "neckhead": [
+    0.0004,
+    -0.0216,
+    0.9998
+   ],
+   "clav_L": [
+    0.3127,
+    0.8389,
+    -0.4455
+   ],
+   "clav_R": [
+    0.3183,
+    0.7562,
+    -0.5717
+   ],
+   "upperarm_L": [
+    0.0571,
+    0.4914,
+    -0.8691
+   ],
+   "upperarm_R": [
+    -0.0103,
+    0.5305,
+    -0.8476
+   ],
+   "forearm_L": [
+    0.934,
+    -0.3287,
+    -0.1397
+   ],
+   "forearm_R": [
+    0.9439,
+    -0.3279,
+    -0.0393
+   ],
+   "thigh_L": [
+    0.9639,
+    0.2664,
+    -0.0031
+   ],
+   "thigh_R": [
+    0.9707,
+    0.2399,
+    0.0158
+   ],
+   "shin_L": [
+    -0.442,
+    -0.2096,
+    -0.8722
+   ],
+   "shin_R": [
+    -0.4355,
+    -0.1337,
+    -0.8902
+   ],
+   "foot_L": [
+    0.9738,
+    0.0423,
+    -0.2236
+   ],
+   "foot_R": [
+    0.9434,
+    0.2379,
+    -0.231
+   ],
+   "clav": [
+    0.3164,
+    0.7998,
+    -0.5101
+   ],
+   "upperarm": [
+    0.0234,
+    0.5114,
+    -0.859
+   ],
+   "forearm": [
+    0.9402,
+    -0.3287,
+    -0.0896
+   ],
+   "thigh": [
+    0.9674,
+    0.2532,
+    0.0064
+   ],
+   "shin": [
+    -0.4391,
+    -0.1718,
+    -0.8819
+   ],
+   "foot": [
+    0.9633,
+    0.1408,
+    -0.2284
+   ]
+  }
+ },
+ "used": {
+  "HOLD E1 stand": 1,
+  "HOLD E1 sit": 12,
+  "HOLD E2 stand": 9,
+  "HOLD E2 sit": 15,
+  "HOLD N1 stand": 5,
+  "HOLD K1 stand": 11,
+  "HOLD M1 stand": 12,
+  "HOLD L1 stand": 6,
+  "ACCAD Male1 A1_Stand stand": 40,
+  "ACCAD Male2 A1_Stand stand": 29
+ }
+}

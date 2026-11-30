@@ -1,0 +1,5 @@
+HOLD E1.bvh (sit on a chair, stand up): HOLD dataset, RAI Institute and Boston Dynamics, CC BY 4.0,
+https://github.com/rai-opensource/hold (data/bvh/100_percent_scale/E1.bvh), gzip-wrapped, unedited. Test branch only.
+posture_real.json: averages of still standing / seated frames measured from HOLD (E1, E2, N1, K1, M1, L1; RAI Institute and
+Boston Dynamics, CC BY 4.0) and ACCAD Open Motion Project Male1_A1_Stand, Male2_A1_Stand (ACCAD, The Ohio State University,
+CC BY 3.0). Joint-angle summaries only. Test branch only.
