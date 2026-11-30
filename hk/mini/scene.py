@@ -33,7 +33,7 @@ def cam(f):
     az = math.radians(-88); el = math.radians(31); d0 = 0.42
     dv0 = (math.cos(el) * math.cos(az), math.cos(el) * math.sin(az), math.sin(el))
     T1 = (3.0, -3.6, 2.4); P1 = (9.3, -20.9, 17.9); d1 = length(sub(P1, T1)); dv1 = norm(sub(P1, T1))
-    d = d0 * (d1 / d0) ** v; w = ease(v) ** 1.5
+    d = d0 * (d1 / d0) ** v; w = ease(v) ** 3
     T = lerp(HERO, T1, w); dv = norm(lerp(dv0, dv1, ease(v)))
     return add(T, mul(dv, d)), T, 70 - 38 * ease(v)
 def fstop(f, P, T, lens):
@@ -343,7 +343,7 @@ so = bpy.data.objects.new('sun', sun); bpy.context.collection.objects.link(so); 
 for lx in (-1.8, 0.0, 1.8):
     ld = bpy.data.lights.new('shopl', 'AREA'); ld.energy = 90; ld.size = 1.2; ld.color = (1.0, 0.74, 0.48)
     lo = bpy.data.objects.new('shopl', ld); bpy.context.collection.objects.link(lo); lo.location = (lx, 0.6, 3.9)
-kd = bpy.data.lights.new('key_tart', 'AREA'); kd.energy = 14; kd.size = 0.3; kd.color = (1.0, 0.88, 0.72)
+kd = bpy.data.lights.new('key_tart', 'AREA'); kd.energy = 2.2; kd.size = 0.3; kd.color = (1.0, 0.88, 0.72)
 ko = bpy.data.objects.new('key_tart', kd); bpy.context.collection.objects.link(ko); ko.location = (HERO[0] + 0.05, HERO[1] + 0.32, HERO[2] + 0.36)
 ko.rotation_euler = (Vector(HERO) - ko.location).to_track_quat('-Z', 'Y').to_euler()
 
