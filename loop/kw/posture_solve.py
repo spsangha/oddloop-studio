@@ -260,7 +260,9 @@ def stand(p, G, C, rep):
     ik_off(p); scale_extremities(p, G, C, rep); f, l = frame_of(p)
     foot_rot = {s: (A(p) @ p.pb(f'foot.{s}').matrix).to_3x3().normalized() for s in 'LR'}
     ank = {s: hw(p, f'foot.{s}') for s in 'LR'}
+    head_rot = (A(p) @ p.pb('head').matrix).to_3x3().normalized()
     spine(p, D, f, l); shoulder_tilt(p, f, l, m['shoulder_tilt_lat_deg']); spine(p, D, f, l, only=('neckhead',))
+    set_world_rot(p, 'head', head_rot)                       # chin level: the kit's head/eye-line kept, the neck carries the forward head
     clavicles(p, D, f, l, rep)
     # legs: stance width, weight on the right leg (pelvis over it), right knee soft, left freer
     hwid = (hw(p, 'upperleg01.L') - hw(p, 'upperleg01.R')).dot(l); st = m['stance_width_over_hipw'] * hwid
@@ -290,9 +292,9 @@ def stand(p, G, C, rep):
     for s in 'LR':
         g0, p0 = C.measure(s, 'hand'); rep[f'hand_thigh_gap_before_cm_{s}'] = round(100 * g0, 1) if g0 is not None else None; rep[f'hand_pen_before_{s}'] = p0
         best = None; sz = hw(p, f'upperarm01.{s}').z
-        for alpha in (0, 2, 4, 6, 8, 10, 12, 14, 17, 20, 24, 28):
+        for alpha in range(0, 29):
             arm(s, alpha); g, pn = C.measure(s, 'hand'); gf, pf = C.measure(s, 'fore', ('jeans', 'tee')); ga = C.arm_torso(s, sz)
-            if pn == 0 and pf == 0 and g is not None and g >= 0.003 and (ga is None or ga >= 0.002): best = (alpha, g, gf, ga); break
+            if pn == 0 and pf == 0 and g is not None and g >= 0.002 and (ga is None or ga >= 0.0): best = (alpha, g, gf, ga); break
         if best is None: best = (28, g, gf, ga)
         rep[f'arm_abduct_used_deg_{s}'] = best[0]; rep[f'hand_thigh_gap_after_cm_{s}'] = round(100 * best[1], 1)
         rep[f'forearm_clear_cm_{s}'] = round(100 * best[2], 1) if best[2] is not None else None
@@ -313,7 +315,9 @@ def sit(p, G, C, rep, floor_z=0.0):
     R = REAL['sit']; D = R['dirs']; m = R['mean']
     ik_off(p); scale_extremities(p, G, C, rep); f, l = frame_of(p)
     foot_rot = {s: (A(p) @ p.pb(f'foot.{s}').matrix).to_3x3().normalized() for s in 'LR'}
+    head_rot = (A(p) @ p.pb('head').matrix).to_3x3().normalized()
     spine(p, D, f, l); clavicles(p, D, f, l, rep)
+    set_world_rot(p, 'head', head_rot)                       # attempt 3: chin tipped up after the trunk leaned back
     # feet flat under the knees (shin ~5 deg, kit knee kept), foot rotation restored
     for s in 'LR':
         K = hw(p, f'lowerleg01.{s}'); Af = lambda s=s: hw(p, f'foot.{s}'); Lg = (Af() - K).length
