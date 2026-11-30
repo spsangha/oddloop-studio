@@ -1292,7 +1292,7 @@ def road_section(c, K=None, length=0.5, depth=0.2, toy=False, **_):
         water.scale = (1, 1, h); water.location = (Lx / 2, 0, zb + h / 2)
         _show(water, st_['water'] > 0.01); _show(cav, st_['water'] > 0.01)
         m_ = st_['murk']; b.inputs['Transmission Weight'].default_value = 0.92 * (1 - m_)
-        b.inputs['Base Color'].default_value = (0.30 - 0.12 * (1 - m_), 0.24 - 0.06 * (1 - m_), 0.14, 1)
+        b.inputs['Base Color'].default_value = (0.17 + 0.01 * (1 - m_), 0.12 + 0.06 * (1 - m_), 0.065 + 0.08 * (1 - m_), 1)
         b.inputs['Alpha'].default_value = 0.55 + 0.45 * m_
         mp.inputs['Location'].default_value = (-st_['flow'], 0, 0)
         if car is not None:
