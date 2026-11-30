@@ -45,7 +45,7 @@ shot(0.0, 'hook_rattle', [tape(wiggle(0.0, 5)), board(), lab('LOOSE?', 0.1, 0.85
 shot(0.8, 'tape_wide', [tape(wiggle(0.1, 4, 0.25)), board()], WIDE0, WIDE1)
 shot(1.55, 'slots_top', [tape(wiggle(0.0, 5, 0.2)), board()], TOP0, TOP1, fs=11.0)
 # ---- 2: people think it's broken / tighten the rivets ----------------------------------------------------------------------
-t_sq = W(1, 'squeeze') - 0.15
+t_sq = W(1, 'wiggle') - 0.05
 shot(L(1) - 0.1, 'case_broken', [tape(wiggle(0.6, 3, 0.3)), board(), lab('BROKEN?', 0.1, t_sq - L(1) - 0.1)], CASE0, CASE1)
 shot(t_sq, 'rivet_close', [tape(), board(), lab('NOPE', 0.5, 1.0, color='red')], TOP1, TOP0, fs=11.0)
 # ---- 3 (re-hook ~9 s): hook it over the board end and pull ------------------------------------------------------------------
@@ -73,7 +73,7 @@ shot(t_z, 'same_zero', [tape(slide=-1.0, ext=E0 + TR), wall(), lab('SAME ZERO', 
 shot(t_z + 1.3, 'tape_wall', [tape(slide=-1.0, ext=E0 + TR), wall()], WIDE0, WIDE1)
 # ---- 7: payoff - hammer it tight and it's off; leave it alone; loop ----------------------------------------------------------
 t_off = W(6, 'off') - 0.3; t_lv = W(6, 'leave') - 0.2
-shot(L(6) - 0.1, 'tight_top', [tape(), board(), lab('TIGHT', 0.1, t_off - L(6) - 0.15, color='red')], TOP0, TOP1, fs=11.0)
+shot(L(6) - 0.1, 'tight_top', [tape(), board(), lab('BENT', 0.1, t_off - L(6) - 0.15, color='red')], TOP0, TOP1, fs=11.0)
 shot(t_off, 'off_side', [tape(), board(), lab('OFF', 0.05, t_lv - t_off - 0.1, color='red')], SIDE1, SIDE0)
 ep.shot(t_lv, 'loop_hook', set='studio', fx=[bench(), tape(wiggle(0.4, 6, 0.25)), board(), lab('LEAVE IT', 0.05, 1.2)], cam=KW.cam.loop())
 ep.waive = {"HOOK inside the body": "lead 30 Nov ALL TYPES rule: non-body HOW Short, macro of the hook stands in",
