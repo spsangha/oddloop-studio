@@ -471,6 +471,7 @@ def set_frame(f):
         wk['legs'][0].rotation_euler = (sw, 0, 0); wk['legs'][1].rotation_euler = (-sw, 0, 0)
         wk['arms'][0].rotation_euler = (-sw * 0.8, 0, 0); wk['arms'][1].rotation_euler = (sw * 0.8, 0, 0)
         if length(sub(tuple(r.location), P)) < 2.0: r.scale = (1e-4,) * 3      # never block the lens
+        if shot_i(f) == 8 and x_ > -0.8: r.scale = (1e-4,) * 3                  # low queue shot: keep the foreground clear
     return P
 
 def main():
