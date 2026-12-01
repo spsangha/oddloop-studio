@@ -21,7 +21,7 @@ LIE = Matrix(((0, 0, -1), (1, 0, 0), (0, -1, 0))).to_4x4()   # rig X->(0,1,0), Y
 SIT = {'upperleg01': (-85, 0, 0), 'lowerleg01': (88, 0, 0)}  # same as ep_sneeze (sets are built around it)
 RACE_TAN = {'caucasian': 0.45, 'asian': 0.3, 'african': 0.1, 'mixed': 0.25, 'hispanic': 0.25}
 SHAPES = {   # finger angles. curl: fingers 3-5 (0..1); idx: index curl; thumb: 0..1 ; spread not used
-    'relaxed': dict(idx=0.25, curl=0.32, thumb=0.25), 'open': dict(idx=0.04, curl=0.05, thumb=0.05), 'fist': dict(idx=1.0, curl=1.0, thumb=0.9),
+    'relaxed': dict(idx=0.25, curl=0.32, thumb=0.25), 'lap': dict(idx=0.16, curl=0.2, thumb=0.12), 'open': dict(idx=0.04, curl=0.05, thumb=0.05), 'fist': dict(idx=1.0, curl=1.0, thumb=0.9),
     'point': dict(idx=0.0, curl=1.0, thumb=0.7), 'press2': dict(idx=0.12, mid=0.12, curl=0.95, thumb=0.5), 'hold': dict(idx=0.55, curl=0.6, thumb=0.6),
     'cup': dict(idx=0.28, curl=0.3, thumb=0.15), 'claw': dict(idx=0.45, curl=0.5, thumb=0.35), 'pinch': 'PINCH',
     'inspect': dict(idx=0.08, mid=0.42, curl=0.58, thumb=0.3)}   # ep10: a finger held up to look at (index nearly straight, others loosely curled)
@@ -53,6 +53,8 @@ HG_SP_EYE = (-22.0, 0.65, 0.0)    # F4 spoon gaze (rendered check: +x on the HG 
 HG_BREATH_SPINE = (-0.40, -0.40, 0.0)   # humgen breath: spine03/02/01 pitch per unit breath (deg; negative = extension, chest rises)
 HG_DART = 0.8                    # idle eye dart amplitude (deg, R5 <= 1); one every HG_DART_F frames
 HG_DART_F = 14
+LAP_ALONG, LAP_UP, LAP_OUT = 0.55, 0.125, 0.0   # KW_REAL seated rest hand on its own thigh (along hip->knee, up to the back of the hand, out)
+LAP_N = -1.0   # HG hands: the calibrated palm normal points out of the back of the hand -> flip it so the palm faces the thigh
 HG_FINGER_OFF = (0.0, 2.5, 5.0, 8.0)   # resting hand: index..pinky extra curl (deg, L6 not parallel)     # humgen drink: head nod back, neck back (deg; total ~12, addendum I R1), lid lowering
 
 
@@ -710,6 +712,11 @@ class Runtime:
             return D, 'palm', 'relaxed', orient(-out, -Up), pole
         if kind == 'lap':
             a_, b_ = self.bw(p, f'upperleg01.{side}'), self.bw(p, f'lowerleg01.{side}'); D = a_.lerp(b_, 0.6) + Up * 0.085 - out * 0.01
+            if os.environ.get('KW_REAL') and getattr(p, 'hg', None) is not None:
+                # KW_REAL seated rest: each palm flat on the middle of its own thigh (hands never meet in the lap),
+                # fingers together with a soft curl along the thigh, wrist straight
+                D = a_.lerp(b_, LAP_ALONG) + Up * float(os.environ.get('KW_LAPUP', LAP_UP)) + out * float(os.environ.get('KW_LAPOUT', LAP_OUT))
+                return D, 'palm', 'lap', orient(-Up * float(os.environ.get('KW_LAPN', LAP_N)), (b_ - a_) - Up * 0.25 * (b_ - a_).length), sh + out * 0.4 - Up * 0.5 + Fp * 0.05
             return D, 'palm', 'relaxed', orient(-Up, (b_ - a_)), sh + out * 0.4 - Up * 0.5 + Fp * 0.05
         if kind == 'wheel':
             car = self.set_obj.get('car'); wc = car.wheel.matrix_world.translation.copy() if car is not None else V((0, -0.52, 1.0))
@@ -894,6 +901,8 @@ class Runtime:
             for ra, side, D, tip, shape, Rw, pole, shapes, h in jobs:
                 tl = ra.hand[side][shape][tip]; cur = self.wmat(ra.p, f'wrist.{side}') @ tl
                 print(f'HANDDBG {ra.a.name} {side} {shape}/{tip} goal {tuple(round(x, 3) for x in D)} err {(D - cur).length:.3f}')
+                M3_ = self.wmat(ra.p, f'wrist.{side}').to_3x3(); i_ = ra.hand[side]
+                print(f"HANDDBG2 {ra.a.name} {side} palm-normal {tuple(round(x, 2) for x in (M3_ @ i_['pnorm']).normalized())} want {tuple(round(x, 2) for x in (Rw.to_3x3() @ i_['pnorm']).normalized())} fingers {tuple(round(x, 2) for x in (M3_ @ i_['fdir']).normalized())} want {tuple(round(x, 2) for x in (Rw.to_3x3() @ i_['fdir']).normalized())}")
 
     def _blend_shapes(self, p, side, shapes):
         vals = {}
