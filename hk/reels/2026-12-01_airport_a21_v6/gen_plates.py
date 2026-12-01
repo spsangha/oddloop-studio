@@ -500,6 +500,11 @@ def sc_end(p, t):
     """behind the end card: Tsim Sha Tsui waterfront at dusk, the A21 rolling along the harbour"""
     p.wash([(0, 0), (W, 0), (W, 1000), (0, 1000)], (0.98, 0.70, 0.50), 0.6); hatch(p, 0, 1000, (1, 1, 1), 0.3, 40, 3)
     p.wash([(0, 0), (W, 0), (W, 380), (0, 380)], (0.45, 0.45, 0.70), 0.45)
+    p.circ(975, 120, 58, INK, 3, fill=(1.0, 0.93, 0.72, 0.95))                       # rising moon
+    for k in range(14):                                              # first stars
+        sx, sy = 40 + (k * 151) % 1000, 30 + (k * 67) % 190
+        p.line([(sx - 9, sy), (sx + 9, sy)], (1, 1, 1), 3, 0.8, j=0.3); p.line([(sx, sy - 9), (sx, sy + 9)], (1, 1, 1), 3, 0.8, j=0.3)
+    clouds(p, t, 300, 0.55)
     city(p, 1000, t, 40 + t * 30, 1.0, 560, (0.42, 0.42, 0.60))
     road(p, 1010, t, 400)
     sea(p, 1028, H, t, 0.65, (0.30, 0.45, 0.62))

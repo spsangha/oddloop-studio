@@ -12,21 +12,21 @@ import build as B
 def scene_summary(self, fr, t, sc):
     self.scene_plate(fr, t, sc)                                  # the drawn waterfront keeps moving behind the card
     cr = fr.cr; u = t - sc['t0']; k = B.ease(u / 0.4); C = B.C
-    x0, w, y0, y1 = 50, 980, 250, 1410; y = y0 + (1 - k) * 60; h = y1 - y0
+    x0, w, y0, y1 = 70, 830, 240, 1400; y = y0; h = y1 - y0
     cr.set_source_rgba(0.04, 0.12, 0.16, 0.18 * k); B.rrect(cr, x0, y + 14, w, h, 40); cr.fill()
     cr.set_source_rgba(*B.rgb(C['card'], 0.97 * k)); B.rrect(cr, x0, y, w, h, 40); cr.fill()
     cr.set_source_rgba(*B.rgb(C['gold'], k)); B.rrect(cr, x0, y, 18, h, 9); cr.fill()
-    fr.put(B.fit_img(sc['title_en'], 'black', 66, C['ink'], 600), x0 + 50, y + 40, k, tag='sum_title')
-    fr.put(B.fit_img(sc['title_zh'], 'zh', 54, C['teal'], 320), x0 + w - 40, y + 46, k, anchor='rt', tag='sum_title_zh')
+    fr.put(B.fit_img(sc['title_en'], 'black', 58, C['ink'], 470), x0 + 46, y + 40, k, tag='sum_title')
+    fr.put(B.fit_img(sc['title_zh'], 'zh', 46, C['teal'], 250), x0 + w - 30, y + 46, k, anchor='rt', tag='sum_title_zh')
     rows = sc['rows']; top = y + 160; rh = (h - 160 - 70) / len(rows)
     for i, r in enumerate(rows):
         ry = top + i * rh; kk = B.ease((u - 0.15 - i * 0.12) / 0.35)
         cr.set_source_rgba(*B.rgb(C['ink'], 0.12 * kk)); cr.rectangle(x0 + 50, ry - 6, w - 90, 3); cr.fill()
-        vi = B.fit_img(r['value'], 'black', 84, C['ink'], 360) if r.get('value') else None
-        lw = w - 100 - (vi.width + 20 if vi else 0)
-        fr.put(B.fit_img(r['en'], 'xb', 52, C['ink'], lw), x0 + 50, ry + 14, kk, tag='sum_row')
-        fr.put(B.fit_img(r['zh'], 'zh', 46, C['teal'], lw), x0 + 50, ry + 86, kk, tag='sum_row_zh')
-        if vi: fr.put(vi, x0 + w - 40, ry + rh / 2, kk, anchor='rm', tag='sum_val')
+        vi = B.fit_img(r['value'], 'black', 74, C['ink'], 300) if r.get('value') else None
+        lw = w - 86 - (vi.width + 20 if vi else 0)
+        fr.put(B.fit_img(r['en'], 'xb', 46, C['ink'], lw), x0 + 46, ry + 14, kk, tag='sum_row')
+        fr.put(B.fit_img(r['zh'], 'zh', 42, C['teal'], lw), x0 + 46, ry + 86, kk, tag='sum_row_zh')
+        if vi: fr.put(vi, x0 + w - 30, ry + rh / 2, kk, anchor='rm', tag='sum_val')
     if sc.get('foot'): fr.put(B.fit_img(sc['foot'], 'semi', 30, C['mute'], w - 100), x0 + 50, y + h - 56, k, tag='sum_foot')
 
 
