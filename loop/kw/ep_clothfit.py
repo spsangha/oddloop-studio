@@ -76,7 +76,7 @@ def build(char, outfit, pose):
 def _state(body, garments, on):
     for g in garments:
         kb = g.data.shape_keys.key_blocks if g.data.shape_keys else {}
-        for kn in ('KW_Snug', 'KW_Cuff'):
+        for kn in ('KW_Snug', 'KW_Cuff', 'KW_Layer'):
             if kn in kb: kb[kn].value = 1.0 if on else 0.0
         if 'KW_Snug_held' in kb and not on: kb['KW_Snug_held'].value = 0.0
     m = body.modifiers.get('kw_snug_hide')

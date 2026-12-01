@@ -467,3 +467,165 @@ def visible_mask(body):
                 if gg.group == g.index and gg.weight > 0: ing[v.index] = True
         keep &= ~ing if m.invert_vertex_group else ing
     return keep
+
+
+# ---------------------------------------------------------------- layers: garment against garment
+LGAP = float(_os.environ.get('KW_SNUG_LGAP', '0.001'))     # clearance outer cloth (its inner shell) -> cloth under it (m)
+LITS = int(_os.environ.get('KW_SNUG_LITS', '4'))         # push rounds per garment (each re-measured)
+LMAX = float(_os.environ.get('KW_SNUG_LMAX', '0.03'))      # deepest cloth-in-cloth that is still pushed (deeper = left alone)
+_RANK = (('PANTS', 0), ('JEANS', 0), ('SHORTS', 0), ('SKIRT', 0), ('CHINOS', 0), ('TROUSER', 0),
+         ('PARKA', 3), ('COAT', 3), ('JACKET', 3), ('BLAZER', 3), ('KIMONO', 3), ('HAT', 9),
+         ('SWEATER', 2), ('FLANNEL', 2), ('HOODIE', 2), ('CARDIGAN', 2),
+         ('SHIRT', 1), ('TOP', 1), ('BLOUSE', 1), ('DRESS', 1))
+
+
+def rank(g):
+    n = g.name.upper()
+    for k, r in _RANK:
+        if k in n: return r
+    return 1
+
+
+def thick_in(g):
+    """how far the garment's Solidify shell reaches INSIDE its mesh surface (m), in world scale"""
+    t = 0.0
+    for m in g.modifiers:
+        if m.type == 'SOLIDIFY' and m.show_render:
+            s = float(np.mean(g.matrix_world.to_scale())); o_ = m.offset * (1 if m.thickness >= 0 else -1) * g.get('kw_flip', 1.0)
+            t = max(t, abs(m.thickness) * s * (1 - o_) / 2)
+    return t
+
+
+def _oriented(co, P, fl): return P if fl > 0 else [tuple(reversed(p)) for p in P]
+
+
+def layer_order(garments, body=None):
+    """inside-out: trousers, top, sweater, coat (name), but a pair whose rest geometry says the opposite (a shirt tucked
+    into the trousers) keeps the geometric order. Returns the list, innermost first."""
+    gs = sorted(garments, key=rank)
+    if len(gs) < 2: return gs
+    data = {}
+    bt = bvh(*evaluated(body)) if body is not None else None
+    for g in gs:
+        c, P = evaluated(g); fl = winding(c, P, bt) if bt is not None else 1.0
+        data[g.name] = (c, _oriented(c, P, fl), bvh(c, _oriented(c, P, fl)))
+    def outside(a, b):   # share of a's verts near b that lie outside b
+        c = data[a.name][0][::max(1, len(data[a.name][0]) // 1500)]; s, _, _ = signed(c, data[b.name][2], near=0.02)
+        s = s[~np.isnan(s)]; return (float((s > 0).mean()), len(s)) if len(s) else (0.5, 0)
+    for _ in range(len(gs)):
+        sw = False
+        for i in range(len(gs) - 1):
+            a, b = gs[i], gs[i + 1]; ab, n1 = outside(a, b); ba, n2 = outside(b, a)
+            if n1 + n2 > 60 and ab - ba > 0.5: gs[i], gs[i + 1] = b, a; sw = True   # a clearly lies over b
+        if not sw: break
+    return gs
+
+
+def layer_field(outer, inners, gap=None, its=1):
+    """world displacement pushing `outer` out over the garments in `inners` (current evaluated pose), smoothed over the
+    outer's edge graph like the body push (folds move as a whole). Only visible parts of the inner cloth count."""
+    global MAXPUSH, ISO
+    if not inners: return None, 0
+    oc, oP = evaluated(outer)
+    co = []; P = []; vis = []
+    for g in inners:
+        c, p = evaluated(g); o = sum(len(x) for x in co); co.append(c); P += [tuple(i + o for i in pl) for pl in p]; vis.append(visible_mask(g))
+    ico = np.concatenate(co); vis = np.concatenate(vis)
+    fls = [g.get('kw_flip', 1.0) for g in inners]   # outward winding of each inner (set by wardrobe_hg.wear)
+    P3 = []; o = 0
+    for g, c, f_ in zip(inners, co, fls):
+        _, p = evaluated(g); P3 += [tuple(i + o for i in (pl if f_ > 0 else tuple(reversed(pl)))) for pl in p]; o += len(c)
+    ofl = outer.get('kw_flip', 1.0)
+    cov = covered(ico, P3, oc, oP, ofl)
+    gap = (thick_in(outer) + LGAP) if gap is None else gap
+    m0, i0 = MAXPUSH, ISO; MAXPUSH = LMAX; ISO = 0
+    try: D, n = push_field(oc, oP, edges(outer), ico, P3, cov[vis[cov]] if len(cov) else cov, ofl, gap, fvis=face_vis(P3, vis))
+    finally: MAXPUSH, ISO = m0, i0
+    return D, n
+
+
+def layer_pass(garments, order=None, name='KW_Layer', key_delta=None, its=LITS):
+    """push every garment out over the ones beneath it (current pose). key_delta=None: rest key `name` (world->local);
+    key_delta=dict: add the rest-space deltas to it (pose corrective, via the Jacobian) and return it."""
+    order = order or garments; out = {} if key_delta is None else key_delta; st = {}
+    for j in range(1, len(order)):
+        g = order[j]; tot = np.zeros((len(g.data.vertices), 3)) if key_delta is None else out.get(g.name, np.zeros((len(g.data.vertices), 3))).copy()
+        npush = 0
+        for it in range(its):
+            D, n = layer_field(g, order[:j])
+            if D is None or n == 0: break
+            npush = max(npush, n)
+            if _os.environ.get('KW_SNUG_LDBG'): print('LAYERDBG', g.name, 'it', it, 'pushed', n, 'max mm', round(1000 * float(np.linalg.norm(D, axis=1).max()), 1), flush=True)
+            if key_delta is None:
+                Mi = np.array(g.matrix_world.inverted())[:3, :3]; dl = D @ Mi.T
+            else:
+                J = jacobian(g); dl = np.linalg.solve(J + np.eye(3) * 1e-9, D[:, :, None])[:, :, 0]; dl[~np.isfinite(dl)] = 0
+            tot += dl; _key(g, name, tot, 1.0)
+        if npush or key_delta is not None: out[g.name] = tot
+        st[g.name] = npush
+    return out, st
+
+
+def measure_layers(order, tol=0.0):
+    """cloth against cloth, current pose, visible parts only: for each garment over the ones beneath it, the worst outer
+    cloth inside an inner one (mm) and the worst inner cloth showing through the outer (mm). -> dict per outer garment."""
+    res = {}
+    for j in range(1, len(order)):
+        g = order[j]; oc, oP = evaluated(g); ofl = g.get('kw_flip', 1.0); ovis = visible_mask(g); worst = (0.0, None); poke = (0.0, None)
+        for h in order[:j]:
+            ic, iP = evaluated(h); ifl = h.get('kw_flip', 1.0); ivis = visible_mask(h)
+            it = bvh(ic, _oriented(ic, iP, ifl))
+            s, q, _ = signed(oc, it, near=0.02); fi = LAST_FI.copy()
+            fv = face_vis(iP, ivis); ok = ~np.isnan(s) & (s < -tol) & ovis & (fi >= 0) & fv[np.maximum(fi, 0)]
+            # covered inner verts: does the outer's outer side lie under them? (inner cloth through the outer)
+            cov = covered(ic, _oriented(ic, iP, ifl), oc, oP, ofl)
+            if ok.any():
+                w = float(-s[ok].min())
+                if w > worst[0]: worst = (w, h.name)
+            if len(cov):
+                cov = cov[ivis[cov]]; ot = bvh(oc, _oriented(oc, oP, ofl)); inr = vnormals(ic, _oriented(ic, iP, ifl)); e = 0.0
+                for bi in cov:
+                    loc, no, fi_, d = ot.ray_cast(V(ic[bi]), V(-inr[bi]), 0.03)
+                    if loc is not None and no.dot(V(inr[bi])) > 0 and ovis[list(oP[fi_])].all(): e = max(e, d)
+                if e > poke[0]: poke = (e, h.name)
+        res[g.name] = dict(in_mm=round(1000 * worst[0], 1), in_of=worst[1], through_mm=round(1000 * poke[0], 1), through_of=poke[1])
+    return res
+
+
+def layer_hide(order, tol=0.001, reach=0.03):
+    """after the layer push, inner cloth still showing through an outer garment by more than tol, with that outer garment
+    lying right under it (a ray from the inner vert inward meets the outer's outer side within reach): hide those inner
+    verts for this pose (the camera then sees the outer garment there, never a hole). -> {garment name: bool mask}"""
+    hide = {g.name: np.zeros(len(g.data.vertices), bool) for g in order}
+    for j in range(1, len(order)):
+        g = order[j]; oc, oP = evaluated(g); ofl = g.get('kw_flip', 1.0); ot = bvh(oc, _oriented(oc, oP, ofl)); ovis = visible_mask(g)
+        for h in order[:j]:
+            ic, iP = evaluated(h); ifl = h.get('kw_flip', 1.0); Pi = _oriented(ic, iP, ifl); inr = vnormals(ic, Pi)
+            under = np.zeros(len(ic), bool); hit = np.zeros(len(ic), bool); dep = np.zeros(len(ic))
+            cv = np.zeros(len(ic), bool); cv[covered(ic, Pi, oc, oP, ofl)] = True     # under this garment at all (as measured)
+            for i in np.where(cv)[0]:
+                loc, no, fi_, d = ot.ray_cast(V(ic[i] + inr[i] * 1e-4), V(-inr[i]), reach)
+                if loc is None or not ovis[list(oP[fi_])].all(): continue
+                hit[i] = True
+                if no.dot(V(inr[i])) > 0: under[i] = True; dep[i] = d
+            pk = under & (dep > tol)
+            # outer cloth inside the inner one: the inner face over it is what shows -> its verts too (if the outer is under them)
+            it = bvh(ic, Pi); s, _, _ = signed(oc, it, near=0.02); fi = LAST_FI.copy()
+            for w in np.where(~np.isnan(s) & (s < -tol) & ovis & (fi >= 0))[0]:
+                for v in Pi[fi[w]]:
+                    if not hit[v] and not cv[v]:    # the outer sank inside: is it right under this inner vert?
+                        loc, no, fi_, d = ot.ray_cast(V(ic[v] + inr[v] * 1e-4), V(-inr[v]), reach)
+                        hit[v] = loc is not None and ovis[list(oP[fi_])].all()
+                    if hit[v]: pk[v] = True
+            hide[h.name] |= pk
+    return hide
+
+
+def set_hide(g, mask, group='kw_layer_hide'):
+    vg = g.vertex_groups.get(group) or g.vertex_groups.new(name=group)
+    vg.remove(list(range(len(g.data.vertices))))
+    if mask is not None and mask.any(): vg.add([int(i) for i in np.where(mask)[0]], 1.0, 'REPLACE')
+    m = g.modifiers.get(group)
+    if m is None:
+        m = g.modifiers.new(group, 'MASK'); m.vertex_group = group; m.invert_vertex_group = True; g.modifiers.move(g.modifiers.find(group), 0)
+    m.show_viewport = m.show_render = mask is not None and bool(mask.any())

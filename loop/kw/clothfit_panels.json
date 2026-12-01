@@ -4,4 +4,5 @@
  ["Ben", "Casual_Weekday", "stand", "D", "TSHIRT", 1.4], ["Ben", "Casual_Weekday", "sit", "D", "TSHIRT", 1.4],
  ["Howard", "Lab Tech", "stand", "D", "Lab_Coat", 1.4], ["Howard", "Lab Tech", "sit", "D", "Lab_Coat", 1.4],
  ["Maya", "Smart_Casual", "stand", "D", "Sweater", 1.4], ["Maya", "Smart_Casual", "sit", "D", "Sweater", 1.4],
- ["Maya", "Kimono", "stand", "D", "Kimono", 1.4], ["Maya", "Kimono", "sit", "D", "Kimono", 1.4]]
+ ["Maya", "Kimono", "stand", "D", "Kimono", 1.4], ["Maya", "Kimono", "sit", "D", "Kimono", 1.4],
+ ["Maya", "Stylish_Casual", "stand", "D", "Flannel", 1.4], ["Ben", "Lab Tech", "sit", "D", "Lab_Coat", 1.4]]
