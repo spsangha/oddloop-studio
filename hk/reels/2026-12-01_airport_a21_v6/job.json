@@ -95,15 +95,15 @@
  "plate": {
   "file": "plates/%04d.png",
   "made_by": "HK Unlocked, drawn in Python (pycairo); coastline OSM",
-  "frames": 600,
+  "frames": 633,
   "keys": [
    [
     0,
     0
    ],
    [
-    20.0,
-    600
+    21.1,
+    633
    ]
   ],
   "tags": [],
@@ -116,7 +116,7 @@
    "kind": "plate"
   },
   {
-   "from": 20.0,
+   "from": 21.1,
    "kind": "summary",
    "title_en": "Airport to TST by bus",
    "title_zh": "機場去尖沙咀",

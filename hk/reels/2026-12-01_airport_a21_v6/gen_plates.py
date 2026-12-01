@@ -238,7 +238,7 @@ def dotted(p, P, L, prog, col=RED, w=8, gap=24):
 def sc_hook(p, t):
     """frame 0: the whole frame is drawn: sky + plane on top, train nose in the right column, the A21 across the bottom"""
     p.wash([(0, 0), (W, 0), (W, 900), (0, 940)], SKY, 0.55)
-    p.cr.set_source_rgba(*WASH_R, 0.55); p.cr.arc(860, 230, 120 + 6 * math.sin(t * 3), 0, 2 * math.pi); p.cr.fill()
+    p.cr.set_source_rgba(*WASH_R, 0.55); p.cr.arc(180, 120, 90 + 6 * math.sin(t * 3), 0, 2 * math.pi); p.cr.fill()
     clouds(p, t + 3, 170)
     plane(p, 330 + t * 210, 210 - t * 60, 0.95, -0.26)
     hills(p, 1010, WASH_G, 0.55, 70, 0.4, off=t * 120)
@@ -246,7 +246,7 @@ def sc_hook(p, t):
     bx = 30 - 40 * (1 - ease(t / 0.4)); bus(p, bx, 1395, 0.80, t)
     train(p, 940, 840, 0.62, t, crossed=(t - 0.75) / 0.7)
     if t > 0.85:
-        q = back((t - 0.85) / 0.35); tag(p, 945, 395, 'HK$105', 62, RED, 0.12, min(1, q * 1.5), sc=0.6 + 0.4 * q)
+        q = back((t - 0.85) / 0.35); tag(p, 870, 262, 'HK$105', 62, RED, 0.06, min(1, q * 1.5), sc=0.6 + 0.4 * q)
 
 
 def sc_ride(p, t):
