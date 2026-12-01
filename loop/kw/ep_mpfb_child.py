@@ -1,6 +1,7 @@
-"""Branch-only cast proof. Dispatch render_kw.yml with only=9,27,45,63,81,99.
+"""Branch-only cast proof. Stills: only=9,27,45,63,81,99,117.
 
 Writes stills and a machine-readable audit, never a character file or a Short.
+For fixed v1.3 Ben, use the local private cast and the ff4f96b kit overlay.
 """
 import hashlib
 import json
@@ -11,18 +12,23 @@ import re
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+if os.environ.get('CHILD_KW_REAL_DIR'):
+    sys.path.insert(0, os.environ['CHILD_KW_REAL_DIR'])
 
 import bpy
 from mathutils import Matrix, Vector as V
 import kwkit as KW
 import kwrun
 import person as P
+import mpfb_child_shape
+import mpfb_child_look
+import mpfb_child_pose
 import wardrobe_kw
 import heads_hg
 import sets_kw
 
 
-ep = KW.Episode('ep_mpfb_child', voice_lines=['MPFB cast comparison.'], duration=4.60)
+ep = KW.Episode('ep_mpfb_child', voice_lines=['MPFB cast comparison.'], duration=5.38)
 ep.dev = True
 KW.SPOTS['street']['child_proof_right'] = ('stand', (.37, 0.), 0., 0.)
 KW.SPOTS['street']['child_proof_left'] = ('stand', (-.37, 0.), 0., 0.)
@@ -31,10 +37,13 @@ ben = ep.person('Ben', 'civilian', 'eatmore-ben', gender='m', age='young',
 child = ep.person('MPFB Boy', 'civilian', 'mpfb-child-test', gender='m',
                   age='kid', race='caucasian', hair='short02')
 for i, (name, set_name) in enumerate((
-    ('front', 'street'), ('three_quarter', 'street'), ('face', 'room'),
-    ('hand_right', 'street'), ('hand_left', 'street'), ('face_shader', 'room'),
+    ('front', 'street'), ('bench', 'street'), ('face', 'room'),
+    ('hand_right', 'street'), ('hand_left', 'street'), ('smile', 'room'),
+    ('surprise', 'room'),
 )):
-    cast = {child: KW.pose('stand', at='child_proof_right' if i == 0 else 'stand',
+    base = 'sit' if name == 'bench' else 'stand'
+    spot = 'child_proof_right' if i == 0 else ('bench' if base == 'sit' else 'stand')
+    cast = {child: KW.pose(base, at=spot,
                            face='neutral', blink=False)}
     if i == 0:
         cast[ben] = KW.pose('stand', at='child_proof_left', face='calm', blink=False)
@@ -56,6 +65,10 @@ FACE_MAP = {
     'jawOpen': 'mouth-open',
     'mouthPucker': 'mouth-pursing',
     'mouthSmile_bilateral_approximation': 'mouth-corner-puller',
+    'eyeWideLeft': 'eye-left-opened-up',
+    'eyeWideRight': 'eye-right-opened-up',
+    'browInnerUpLeft': 'eyebrows-left-inner-up',
+    'browInnerUpRight': 'eyebrows-right-inner-up',
 }
 
 
@@ -96,48 +109,22 @@ def require_asset(relative):
     return str(p)
 
 
-def make_child(name):
+def make_child(name, upgrade_look=True):
     before = set(bpy.data.objects)
     macro = P.TargetService.get_default_macro_info_dict()
-    macro.update(gender=1., age=.235, weight=.44, muscle=.26,
+    macro.update(gender=1., age=.190, weight=.46, muscle=.23,
                  race={'african': 0., 'asian': 0., 'caucasian': 1.})
     h = P.HumanService.create_human(macro_detail_dict=macro)
     h.name = name
     P.TargetService.bake_targets(h)
     bpy.context.view_layer.update()
-    lo, hi = zspan(body_vertices(h))
-    native_stature, native_crown = hi - lo, hi
-    # First still: stock age .235 gave a physically small head. Pick the chin
-    # on the neutral stock body, retain the same mesh vertex for final metrics,
-    # and enlarge the head before the stock rig and proxies are fitted.
     body_group = h.vertex_groups['body'].index
-    chin_band = hi - .11735 * native_stature
-    originals = [v.co.copy() for v in h.data.vertices]
-    chin_candidates = [v for v in h.data.vertices if abs(v.co.x) < .009
-                       and abs(v.co.z - chin_band) < .005
-                       and any(g.group == body_group and g.weight > .5 for g in v.groups)]
-    chin_vertex = min(chin_candidates, key=lambda v: v.co.y)
-    chin_native = chin_vertex.co.z
-    neck_blend = .065
-    brow_offset = .074
-
-    def reshape(co):
-        x, y, z = co
-        d = z - chin_native
-        q = min(1., max(0., (d + neck_blend) / neck_blend))
-        q = q*q*(3. - 2.*q)
-        d = max(0., d)
-        return V((x * (1. + .25*q), y * (1. + .19*q),
-                  z + .23*d + .47*max(0., d - brow_offset)))
-
-    for v, co in zip(h.data.vertices, originals):
-        v.co = reshape(co)
-    bpy.context.view_layer.update()
-    lo, hi = zspan(body_vertices(h))
-    # Uniform scene scale, not a height morph; apply before fitting rig and proxies.
-    ratio = 1.33 / (hi - lo)
-    for v in h.data.vertices:
-        v.co *= ratio
+    ids = {v.index for v in h.data.vertices
+           if any(g.group == body_group and g.weight > .5 for g in v.groups)}
+    shaping = mpfb_child_shape.apply(h, P.TargetService, lambda t:
+                                    art(CORE, CORE / 'targets' / (t + '.target.gz')), ids)
+    originals = shaping.pop('rest_positions_before_sculpt')
+    reshape = shaping.pop('reshape')
     bpy.context.view_layer.update()
     skin = 'skins/young_caucasian_male/young_caucasian_male.mhmat'
     P.HumanService.set_character_skin(require_asset(skin), h, skin_type='ENHANCED_SSS')
@@ -167,9 +154,8 @@ def make_child(name):
     base = h.modifiers.new('Proof subdivision', 'SUBSURF')
     base.levels, base.render_levels = 0, 1
     p = P.Person(name, rig, h, [o for o in bpy.data.objects if o not in before])
-    p.assets, p.macro, p.scale_factor, p.native_stature = assets, macro, ratio, native_stature
-    p.chin_index = chin_vertex.index
-    p.stock_chin_to_crown = native_crown - chin_native
+    p.assets, p.macro, p.shaping = assets, macro, shaping
+    p.chin_index = shaping['chin_index']
     p.tongue_asset = str(tongues[0].relative_to(PACK)) if tongues else None
     for side in 'LR':
         t = bpy.data.objects.new(f'child_ik{side}', None)
@@ -188,8 +174,9 @@ def make_child(name):
         key = P.TargetService.load_target(h, art(CORE, keypath), name='proof_' + channel)
         # Target files use stock target scale; match the applied child scale.
         for a, b, co in zip(key.data, key.relative_key.data, originals):
-            a.co = b.co + (reshape(co + a.co - b.co) - reshape(co)) * ratio
+            a.co = b.co + reshape(co + a.co - b.co) - reshape(co)
         p.capture[channel] = key
+    p.upgrade = mpfb_child_look.apply(p) if upgrade_look else {}
     return p
 
 
@@ -284,27 +271,43 @@ def controls(p):
 
 def build_hook(rt):
     p = rt.actors[child].p
-    assert getattr(rt.actors[ben].p, 'hg', None) is not None, 'Ben must be the actual v1.2 cast'
+    assert getattr(rt.actors[ben].p, 'hg', None) is not None, 'Ben must use the private Human Generator cast'
     rt.reset(p)
     rt.rig_at(p, (0, 0, 0), 0)
     bpy.context.view_layer.update()
     points = body_vertices(p.body)
     lo, hi = zspan(points)
     chin = (p.body.matrix_world @ p.body.data.vertices[p.chin_index].co).z
+    eye = (p.bone_world('eye.L') + p.bone_world('eye.R')) / 2
+    segments = {}
+    for side in 'LR':
+        path = [p.bone_world(f'{b}.{side}') for b in
+                ('upperarm01', 'lowerarm01', 'wrist')]
+        segments[side] = {
+            'arm_m': (path[0] - path[1]).length + (path[1] - path[2]).length,
+            'leg_m': (p.bone_world(f'upperleg01.{side}') - p.bone_world(f'lowerleg01.{side}')).length
+                   + (p.bone_world(f'lowerleg01.{side}') - p.bone_world(f'foot.{side}')).length,
+            'hand_m': (path[2] - p.bone_world(f'finger3-3.{side}', tail=True)).length,
+            'foot_m': (p.bone_world(f'foot.{side}') - p.bone_world(f'toe2-3.{side}', tail=True)).length,
+        }
     d = {'blender': bpy.app.version_string, 'macro': p.macro,
          'stature_m': hi - lo, 'rest_floor_z_m': lo, 'crown_z_m': hi,
          'chin_profile_estimate_z_m': chin, 'head_length_estimate_m': hi - chin,
-         'chin_vertex_index': p.chin_index, 'stock_chin_to_crown_m': p.stock_chin_to_crown,
+         'chin_vertex_index': p.chin_index, 'shape_stages': p.shaping,
          'head_fraction_estimate': (hi - chin) / (hi - lo),
-         'native_stature_m': p.native_stature, 'uniform_scale': p.scale_factor,
+         'eye_fraction_above_chin': (eye.z - chin) / (hi - chin),
+         'shoulder_joint_width_m': (p.bone_world('upperarm01.L') - p.bone_world('upperarm01.R')).length,
+         'joint_segment_lengths': segments, 'look': p.upgrade,
          'tongue_asset': p.tongue_asset, 'assets': sorted(p.assets),
          'controls': controls(p), 'triangle_counts': tri_counts(p),
          'texture_dimensions_px': image_audit(p), 'art_files_sha256': ART,
          'archive_downloads': {f: {'licence': licence, 'url': url,
                                   'sha256': sha(Path('mpfb_cache') / f)}
-                               for f, (licence, url) in ARCHIVES.items()},
+                               for f, (licence, url) in ARCHIVES.items()
+                               if (Path('mpfb_cache') / f).is_file()},
          'render': {'samples': rt.S.cycles.samples, 'pct': rt.S.render.resolution_percentage,
-                    'engine': rt.S.render.engine, 'ben_private_asset_ref': 'v1.2',
+                    'engine': rt.S.render.engine,
+                    'ben_private_asset_ref': os.environ.get('CHILD_BEN_REF', 'v1.2'),
                     'kit_pose_mode': os.environ.get('KW_CAST', 'v1.1')}}
     for rel in ('rigs/standard/rig.default.json', 'rigs/standard/weights.default.json'):
         art(CORE, CORE / rel)
@@ -312,54 +315,21 @@ def build_hook(rt):
     print('Saved child_audit.json', flush=True)
 
 
-def shader_trial(rt, p, enabled):
-    if not hasattr(p, 'trial_lights'):
-        p.trial_lights, p.trial_sockets = [], []
-        for mat in {s.material for s in p.body.material_slots if s.material and s.material.node_tree}:
-            nt = mat.node_tree
-            for g in list(nt.nodes):
-                if g.type != 'GROUP' or 'Pore strength' not in g.inputs:
-                    continue
-                for label, val in (('Pore strength', .44), ('Clearcoat', .07)):
-                    if label in g.inputs:
-                        s = g.inputs[label]
-                        p.trial_sockets.append((s, s.default_value, val))
-                if 'Roughness' in g.inputs and not g.inputs['Roughness'].is_linked:
-                    s = g.inputs['Roughness']
-                    base = s.default_value
-                    tex = nt.nodes.new('ShaderNodeTexNoise')
-                    tex.inputs['Scale'].default_value = 14
-                    mix = nt.nodes.new('ShaderNodeMapRange')
-                    mix.inputs['To Min'].default_value = .36
-                    mix.inputs['To Max'].default_value = .54
-                    nt.links.new(tex.outputs['Fac'], mix.inputs['Value'])
-                    p.trial_sockets.append((s, base, mix.outputs['Result']))
-        eye = p.assets['high-poly']
-        receivers = bpy.data.collections.new('child_eye_only_receivers')
-        receivers.objects.link(eye)
-        for name, shape, sx, sy, power, off in (
-            ('cornea catchlight', 'DISK', .065, .065, 1.0, (-.14, -.35, .12)),
-            ('lower eye glint proxy', 'RECTANGLE', .080, .012, .32, (.12, -.27, -.085)),
-        ):
-            ld = bpy.data.lights.new(name, 'AREA')
-            ld.shape, ld.size, ld.size_y, ld.energy = shape, sx, sy, power
-            ob = bpy.data.objects.new(name, ld)
-            rt.S.collection.objects.link(ob)
-            ob.light_linking.receiver_collection = receivers
-            p.trial_lights.append((ob, V(off)))
-    for sock, base, trial in p.trial_sockets:
-        if isinstance(trial, (float, int)):
-            sock.default_value = trial if enabled else base
-        elif enabled and not sock.is_linked:
-            sock.node.id_data.links.new(trial, sock)
-        elif not enabled and sock.is_linked:
-            for link in list(sock.links):
-                sock.node.id_data.links.remove(link)
-    center = (p.bone_world('eye.L') + p.bone_world('eye.R')) / 2
-    for ob, off in p.trial_lights:
-        ob.hide_render = not enabled
-        ob.location = center + off
-        ob.rotation_euler = (-off).to_track_quat('-Z', 'Y').to_euler()
+def add_eye_lights(rt, p):
+    p.trial_lights = []
+    eye = p.assets['high-poly']
+    receivers = bpy.data.collections.new('child_eye_only_receivers')
+    receivers.objects.link(eye)
+    for name, shape, sx, sy, power, off in (
+        ('cornea catchlight', 'DISK', .065, .065, 1.8, (-.14, -.35, .12)),
+        ('lower eye glint', 'RECTANGLE', .080, .012, .27, (.12, -.27, -.085)),
+    ):
+        ld = bpy.data.lights.new(name, 'AREA')
+        ld.shape, ld.size, ld.size_y, ld.energy = shape, sx, sy, power
+        ob = bpy.data.objects.new(name, ld)
+        rt.S.collection.objects.link(ob)
+        ob.light_linking.receiver_collection = receivers
+        p.trial_lights.append((ob, V(off)))
 
 
 def frame_hook(rt, _t):
@@ -371,8 +341,8 @@ def frame_hook(rt, _t):
     lens, angle, dz = 55., 0., 0.
     if name == 'front':
         target, distance = V((0, 0, .91)), 3.22
-    elif name == 'three_quarter':
-        target, distance, angle = origin + V((0, 0, .68)), 2.47, 35.
+    elif name == 'bench':
+        target, distance, angle = origin + V((0, -.18, .64)), 2.66, 27.
     elif name.startswith('hand'):
         side = 'L' if name.endswith('left') else 'R'
         wrist = p.bone_world(f'wrist.{side}')
@@ -385,7 +355,61 @@ def frame_hook(rt, _t):
     direction = Matrix.Rotation(math.radians(angle), 3, 'Z') @ direction
     rt.set_cam(target + distance * direction + up * dz, target, up, lens, 8., target)
     rt.CAM.data.dof.use_dof = False
-    shader_trial(rt, p, name == 'face_shader')
+    if not hasattr(p, 'trial_lights'):
+        # Reflection links only to the ocular mesh; not a second face key.
+        add_eye_lights(rt, p)
+    eyes = (p.bone_world('eye.L') + p.bone_world('eye.R')) / 2
+    for o, off in p.trial_lights:
+        o.hide_render = name not in ('face', 'smile', 'surprise')
+        o.location = eyes + off
+        o.rotation_euler = (-off).to_track_quat('-Z', 'Y').to_euler()
+
+
+def pose_hook(rt, t):
+    p = rt.actors[child].p
+    shot = ep.shot_at(t)
+    seat = None
+    bench = bpy.data.objects.get('painted_wooden_bench')
+    if bench is not None:
+        # The existing street layout shows the rear of this asset from -Y.
+        # Face the seat toward the child only in the seated proof shot.
+        if not hasattr(p, 'bench_matrix'):
+            p.bench_matrix = bench.matrix_world.copy()
+            p.bench_centre = sum((p.bench_matrix @ V(v) for v in bench.bound_box), V()) / 8
+        pivot = Matrix.Translation(p.bench_centre)
+        bench.matrix_world = (pivot @ Matrix.Rotation(math.pi, 4, 'Z') @ pivot.inverted()
+                              @ p.bench_matrix if shot.name == 'bench' else p.bench_matrix)
+        bpy.context.view_layer.update()
+    if shot.name == 'bench':
+        try:
+            import real_body
+            origin = p.rig.matrix_world.translation
+            # The imported mesh has horizontal boards at ~.21 (shelf) and
+            # ~.65 m (seat); the generic street preset is for a .46 m seat.
+            seat = real_body.find_seat((origin.x, origin.y), face=(0., -1.), hint=.65)
+        except ImportError:
+            pass
+    p.pose_audit = mpfb_child_pose.settle(p, rt.actors[child], shot.name == 'bench', seat)
+    mpfb_child_pose.expressions(p, shot.name)
+
+
+def audit_pose(rt, frame):
+    p = rt.actors[child].p
+    out = dict(p.pose_audit)
+    try:
+        import numpy as np
+        from snugfit_kw import clip_check, visible_mask
+        visible = visible_mask(p.body)
+        covered_group = p.body.vertex_groups.get('Delete.male_casualsuit04')
+        covered = np.array([v.index for v in p.body.data.vertices if
+                            any(g.group == covered_group.index and g.weight > .5 for g in v.groups)])
+        raw = clip_check(p.body, p.assets['male_casualsuit04'], frame, frame,
+                         cov=covered, visible=visible)
+        out['clip_check'] = {k: raw[k] for k in
+                             ('worst_mm', 'inside', 'vis_worst_mm', 'vis_inside', 'poke_mm', 'poke')}
+    except Exception as e:
+        out['clip_error'] = str(e)
+    return out
 
 
 def render():
@@ -399,10 +423,28 @@ def render():
     sets_kw.flush = lambda p, *a, **k: None if p.name == child.name else stock_flush(p, *a, **k)
     heads_hg.graft = lambda rt, ra, role: (
         None if ra.a is child else stock_graft(rt, ra, role))
-    ep.build_hook, ep.frame_hook = build_hook, frame_hook
+    ep.build_hook, ep.frame_hook, ep.pose_hook = build_hook, frame_hook, pose_hook
+    if os.environ.get('KW_REAL'):
+        import real_face
+        import real_body
+        os.environ['KW_REAL_FACE'] = '1'
+        os.environ['KW_FACECAP'] = '0'
+        assert real_face.install(ep)
+        real_body.install(ep, who={'Ben'})
     os.environ['KW_RES'] = '1160x1160'
     try:
-        ep.run()
+        out = Path(sys.argv[-3])
+        out.mkdir(parents=True, exist_ok=True)
+        rt = kwrun.Runtime(ep)
+        rt.build()
+        poses = {}
+        for f in map(int, os.environ['ONLY'].split(',')):
+            rt.S.frame_set(f)
+            rt.update(f / KW.FPS)
+            poses[str(f)] = audit_pose(rt, f)
+            rt.S.render.filepath = str(out / f'f{f:04d}.png')
+            bpy.ops.render.render(write_still=True)
+        (out / 'pose_audit.json').write_text(json.dumps(poses, indent=2) + '\n')
     finally:
         wardrobe_kw.person, sets_kw.skin, sets_kw.flush, heads_hg.graft = (
             stock_person, stock_skin, stock_flush, stock_graft)
