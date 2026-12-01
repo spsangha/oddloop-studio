@@ -9,14 +9,14 @@ from multiprocessing import Pool
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 W, H, FPS = 1080, 1920, 30
-N = 633                                                     # 0 .. 21.1 s, the summary card takes over at 21.1
+N = 753                                                     # 0 .. 25.1 s; the end card (reel_render.py) sits over the last scene from 22.75
 INK = (0.13, 0.20, 0.42); PEN = (0.12, 0.12, 0.17); RED = (0.80, 0.20, 0.16); GOLD = (0.97, 0.76, 0.18)
 WASH_T = (0.36, 0.66, 0.66); WASH_W = (0.96, 0.78, 0.52); WASH_R = (0.92, 0.55, 0.48); WASH_G = (0.62, 0.78, 0.55)
 SKY = (0.55, 0.76, 0.90); BUSY = (0.99, 0.84, 0.25); BUSR = (0.86, 0.30, 0.18); TRAIN = (0.55, 0.66, 0.72); GREY = (0.35, 0.35, 0.40)
 FONT = 'Patrick Hand'
 # scene starts (VO word times, words.json)
-T_RIDE, T_PRICE, T_MAP, T_MK, T_YMT, T_JOR, T_TST = 2.55, 6.0, 7.25, 7.99, 8.83, 9.42, 10.21
-T_TIX, T_HALF, T_173, T_CARD, T_TAP2, T_SLOW, T_END = 11.3, 13.85, 15.0, 16.35, 18.5, 19.6, 21.1
+T_RIDE, T_PRICE, T_MAP, T_MK, T_YMT, T_JOR, T_TST = 2.8, 6.0, 7.25, 7.99, 8.83, 9.42, 10.21
+T_TIX, T_HALF, T_173, T_CARD, T_TAP2, T_SLOW, T_END = 11.3, 13.85, 15.0, 16.35, 18.5, 19.6, 22.75
 
 
 def ease(u): u = max(0.0, min(1.0, u)); return u * u * (3 - 2 * u)
@@ -192,7 +192,6 @@ class View:
 def coast_layer(v):
     if v.cache is None:
         S = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); cr = cairo.Context(S); p = Pen(cr, 1)
-        cr.rectangle(0, 250, W, 990); cr.clip()                 # art stays above y 1240 (captions below)
         lon0, lat0, lon1, lat1 = v.bb; m = 0.02
         for ch in CO['chains']:
             if not any(lon0 - m <= q[0] <= lon1 + m and lat0 - m <= q[1] <= lat1 + m for q in ch['pts'][::5] + ch['pts'][-1:]): continue
@@ -208,7 +207,7 @@ def coast_layer(v):
     return v.cache
 
 
-VM = View(113.90, 22.215, 114.205, 22.455, 30, 290, 1050)
+VM = View(113.905, 22.046, 114.205, 22.5416, 0, 0, 1080)       # full 1080x1920
 # A21 towards the city, along the gazetted roads (LegCo route schedule): GTC, Airport Rd, North Lantau Hwy, Lantau Link,
 # Cheung Tsing Hwy/Tunnel, Tsing Kwai Hwy, Sham Mong Rd, Tai Kok Tsui, Nathan Road to Tsim Sha Tsui (shown approximately)
 ROUTE_LL = [(113.9366, 22.3155), (113.9425, 22.3105), (113.9475, 22.3020), (113.9560, 22.2960), (113.9750, 22.2985), (113.9950, 22.3060),
@@ -234,15 +233,71 @@ def dotted(p, P, L, prog, col=RED, w=8, gap=24):
         a, b = along(P, L, s), along(P, L, min(tot, s + gap * 0.6)); p.line([a, b], col, w, j=0.4); s += gap
 
 
+# ---- full-frame texture helpers (every band of the frame carries line work: no flat paper anywhere) ----
+def hatch(p, y0, y1, col=INK, a=0.18, sp=46, w=2.6, slope=0.55, x0=0, x1=W):
+    """light diagonal pencil hatching over a band"""
+    cr = p.cr; cr.save(); cr.rectangle(x0, y0, x1 - x0, y1 - y0); cr.clip()
+    hgt = y1 - y0; k = -int(hgt * slope / sp) - 2
+    while k * sp < (x1 - x0) + sp:
+        xa = x0 + k * sp; p.line([(xa, y1), (xa + hgt * slope, y0)], col, w, a, j=1.2); k += 1
+    cr.restore()
+
+
+def sea(p, y0, y1, t, a=0.55, col=WASH_T):
+    p.wash([(0, y0), (W, y0), (W, y1), (0, y1)], col, a)
+    k = 0
+    for y in range(int(y0) + 22, int(y1), 44):
+        waves(p, -20 + (k % 2) * 30, W + 20, y, t, amp=6 + (k % 3) * 2, col=INK, w=2.6, a=0.45, ph=k * 1.7); k += 1
+
+
+def waves(p, x0, x1, y, t, amp=10, col=INK, w=3, a=0.8, ph=0.0):
+    pts = [(x, y + math.sin(x * 0.045 + t * 3 + ph) * amp) for x in range(int(x0), int(x1), 12)]
+    p.line(pts, col, w, a, j=0.8)
+
+
+def pavement(p, y0, y1, t, scroll=0.0):
+    p.wash([(0, y0), (W, y0), (W, y1), (0, y1)], (0.80, 0.76, 0.70), 0.75)
+    for k, y in enumerate(range(int(y0) + 40, int(y1), 70)):
+        p.line([(0, y), (W, y)], PEN, 2.4, 0.45, j=0.8)
+        off = (scroll + k * 45) % 120
+        for x in range(-120, W + 120, 120): p.line([(x + off, y - 70), (x + off, y)], PEN, 2.0, 0.35, j=0.6)
+
+
+def grass(p, y0, y1, t):
+    p.wash([(0, y0), (W, y0), (W, y1), (0, y1)], WASH_G, 0.65)
+    for k in range(int((y1 - y0) / 34) * 14):
+        x = (nz(k, 1) + 1) * W / 2; y = y0 + 10 + (nz(k, 2) + 1) / 2 * (y1 - y0 - 20)
+        p.line([(x, y), (x + 6 + nz(k, 3) * 4, y - 22 - nz(k, 4) * 6)], (0.25, 0.45, 0.25), 2.6, 0.6, j=0.3)
+
+
+def city(p, ybase, t, scroll=0.0, a=1.0, hmax=420, col=(0.55, 0.60, 0.72)):
+    """a row of sketched towers with window grids, scrolling left"""
+    x = -(scroll % 150) - 150; k = int(scroll // 150)
+    while x < W + 150:
+        hgt = hmax * (0.45 + 0.55 * (nz(k, 7) + 1) / 2); bw = 110 + 30 * nz(k, 8)
+        P = [(x, ybase), (x, ybase - hgt), (x + bw, ybase - hgt), (x + bw, ybase)]
+        p.wash(P, col, 0.9 * a); p.line(P, PEN, 3, a, j=0.8)
+        for wy in range(int(ybase - hgt + 24), int(ybase - 20), 40):
+            p.line([(x + 14, wy), (x + bw - 14, wy)], (1, 1, 0.85), 5, 0.55 * a, j=0.4)
+        x += 150; k += 1
+
+
+def sky(p, y1, t, a=0.55):
+    p.wash([(0, 0), (W, 0), (W, y1), (0, y1)], SKY, a); hatch(p, 0, y1, (1, 1, 1), 0.35, 40, 3)
+
+
 # ---- scenes ----
 def sc_hook(p, t):
     """frame 0: the whole frame is drawn: sky + plane on top, train nose in the right column, the A21 across the bottom"""
-    p.wash([(0, 0), (W, 0), (W, 900), (0, 940)], SKY, 0.55)
+    sky(p, 1010, t)
     p.cr.set_source_rgba(*WASH_R, 0.55); p.cr.arc(180, 120, 90 + 6 * math.sin(t * 3), 0, 2 * math.pi); p.cr.fill()
     clouds(p, t + 3, 170)
     plane(p, 330 + t * 210, 210 - t * 60, 0.95, -0.26)
     hills(p, 1010, WASH_G, 0.55, 70, 0.4, off=t * 120)
+    p.wash([(0, 1000), (W, 1000), (W, 1395), (0, 1395)], (0.86, 0.84, 0.80), 0.6); hatch(p, 1000, 1395, PEN, 0.12, 52)
     road(p, 1395, t, 1100)
+    pavement(p, 1413, 1640, t, t * 1100)
+    grass(p, 1640, 1920, t)
     bx = 30 - 40 * (1 - ease(t / 0.4)); bus(p, bx, 1395, 0.80, t)
     train(p, 940, 840, 0.62, t, crossed=(t - 0.75) / 0.7)
     if t > 0.85:
@@ -250,96 +305,140 @@ def sc_hook(p, t):
 
 
 def sc_ride(p, t):
-    u = ease((t - T_RIDE) / 0.6)
-    p.wash([(0, 250), (W, 250), (W, 1240), (0, 1240)], SKY, 0.45 * (1 - u) + 0.32)
-    clouds(p, t + 3, 330, 0.85)
     off = (t - T_RIDE) * 260
+    sky(p, 845, t, 0.5)
+    clouds(p, t + 3, 120, 0.85); clouds(p, t + 9, 330, 0.85)
     hills(p, 840, WASH_G, 0.5, 90, 1.3, off=off * 0.4)
-    p.wash([(0, 845), (W, 845), (W, 960), (0, 960)], WASH_T, 0.55)                 # sea under the bridge
+    sea(p, 845, 1000, t, 0.55)
     bx0 = 900 - (off % 1600)
     bridge(p, bx0, bx0 + 820, 860, t)
     bridge(p, bx0 + 1600, bx0 + 2420, 860, t)
+    p.wash([(0, 1000), (W, 1000), (W, 1215), (0, 1215)], (0.86, 0.84, 0.80), 0.6); hatch(p, 1000, 1215, PEN, 0.12, 52)
     road(p, 1215, t, 1100)
-    by = 1395 + (1215 - 1395) * u; s = 0.80 + (0.72 - 0.80) * u
-    bus(p, 30 + (130 - 30) * u, by, s, t)
+    for x in range(-int(off * 4) % 90 - 90, W + 90, 90): p.line([(x, 1233), (x, 1290)], PEN, 4, 0.8, j=0.4)   # sea-wall railing
+    p.line([(0, 1262), (W, 1262)], PEN, 5, 0.8, j=0.6)
+    sea(p, 1292, 1920, t, 0.6)
+    p.wash([(150, 1300), (850, 1300), (800, 1420), (200, 1420)], BUSY, 0.22)                    # the bus's reflection
+    bus(p, 130, 1215, 0.72, t)
     p.text('Tsing Ma Bridge', 300, 600, 48, INK, ease((t - 3.4) / 0.4) * (1 - ease((t - 5.8) / 0.3)), anchor='c')
-    if t > T_PRICE - 0.2:                                         # the price lands on the sky
+    if t > T_PRICE - 0.2:
         q = back((t - T_PRICE + 0.2) / 0.4)
         tag(p, 560, 520, 'HK$34.6', 120, GOLD, -0.06, min(1, q * 1.4), txtcol=PEN, sc=0.5 + 0.5 * q)
         q2 = ease((t - T_PRICE - 0.4) / 0.4)
         if q2 > 0:
-            p.text('train  HK$105', 560, 660, 56, GREY, q2, anchor='c')
-            p.line([(395, 642), (725, 642)], RED, 8, q2, j=1)
+            p.wash([(330, 600), (790, 600), (790, 685), (330, 685)], (1, 1, 1), 0.85 * q2)
+            p.text('train  HK$105', 560, 662, 60, PEN, q2, anchor='c', bold=True)
+            p.line([(355, 642), (765, 642)], RED, 9, q2, j=1)
+
+
+def compass(p, x, y, r):
+    p.circ(x, y, r, PEN, 3, fill=(1, 0.98, 0.93, 0.9))
+    p.wash([(x, y - r * 0.9), (x + r * 0.22, y), (x - r * 0.22, y)], RED, 0.95); p.wash([(x, y + r * 0.9), (x + r * 0.22, y), (x - r * 0.22, y)], INK, 0.6)
+    p.text('N', x, y - r - 14, 44, PEN, anchor='c', bold=True)
 
 
 def sc_map(p, t):
-    p.wash([(0, 250), (W, 250), (W, 1240), (0, 1240)], WASH_T, 0.20)
+    p.wash([(0, 0), (W, 0), (W, H), (0, H)], WASH_T, 0.22)
+    for k in range(260):                                             # little sea marks all over the sheet
+        x = (nz(k, 11) + 1) / 2 * W; y = (nz(k, 12) + 1) / 2 * H
+        p.line([(x, y), (x + 12, y - 5), (x + 24, y)], INK, 2.2, 0.35, j=0.2)
     p.cr.set_source_surface(coast_layer(VM), 0, 0); p.cr.paint()
     pr = ease((t - T_MAP) / (T_MK - T_MAP + 0.1)) * 0.93 + 0.07 * ease((t - T_MK) / (T_TST - T_MK))
-    dotted(p, ROUTE, RL, pr)
+    dotted(p, ROUTE, RL, pr, w=10)
     hx, hy = along(ROUTE, RL, RL[-1] * pr)
     ax, ay = ROUTE[0]
-    p.circ(ax, ay, 16, PEN, 3, fill=(*GOLD, 1.0)); plane(p, ax - 10, ay - 60, 0.35, -0.3)
-    p.text('Airport', ax - 20, ay + 62, 46, PEN, anchor='l', bold=True)
-    tmx, tmy = VM.xy(114.075, 22.353); p.text('Tsing Ma Bridge', tmx - 10, tmy + 70, 38, INK, ease((t - 7.6) / 0.3), anchor='c')
-    box(p, hx - 34, hy - 26, 68, 46, 10, BUSY, 1.0, lw=3, j=0.4); p.text('A21', hx, hy + 8, 28, PEN, anchor='c', bold=True)
-    # Nathan Road inset: four stops in a row, top of the frame (over the New Territories)
+    p.circ(ax, ay, 18, PEN, 3, fill=(*GOLD, 1.0)); plane(p, ax - 10, ay - 70, 0.45, -0.3)
+    p.wash([(ax - 40, ay + 22), (ax + 150, ay + 22), (ax + 150, ay + 86), (ax - 40, ay + 86)], (1, 1, 1), 0.8)
+    p.text('Airport', ax - 26, ay + 72, 54, PEN, anchor='l', bold=True)
+    tmx, tmy = VM.xy(114.075, 22.353); q = ease((t - 7.6) / 0.3)
+    p.wash([(tmx - 150, tmy + 76), (tmx + 150, tmy + 76), (tmx + 150, tmy + 128), (tmx - 150, tmy + 128)], (1, 1, 1), 0.75 * q)
+    p.text('Tsing Ma Bridge', tmx, tmy + 116, 44, INK, q, anchor='c', bold=True)
+    box(p, hx - 40, hy - 30, 80, 54, 12, BUSY, 1.0, lw=3, j=0.4); p.text('A21', hx, hy + 10, 34, PEN, anchor='c', bold=True)
+    compass(p, 930, 1560, 70)
     q = ease((t - T_MK + 0.3) / 0.35)
-    if q > 0:
+    if q > 0:                                                        # Nathan Road stop bar, inside the map at the top
         kx, ky = VM.xy(114.171, 22.309)
-        X0, Y0, X1, Y1 = 50, 300, 1050, 560
-        p.line([(kx, ky), (X0 + 40, Y1)], PEN, 2.5, 0.7 * q, j=0.6); p.line([(kx, ky), (X1 - 40, Y1)], PEN, 2.5, 0.7 * q, j=0.6)
-        p.circ(kx, ky, 26, PEN, 3, a=q)
-        box(p, X0, Y0, X1 - X0, Y1 - Y0, 18, (1, 0.98, 0.93), 0.97 * q, lw=4)
-        p.text('Nathan Road', X0 + 30, Y0 + 62, 48, RED, q, bold=True)
-        p.line([(X0 + 70, Y0 + 160), (X1 - 70, Y0 + 160)], PEN, 8, q, j=0.5)
+        X0, Y0, X1, Y1 = 40, 290, 1040, 590
+        p.line([(kx, ky), (X0 + 60, Y1)], PEN, 2.5, 0.7 * q, j=0.6); p.line([(kx, ky), (X1 - 60, Y1)], PEN, 2.5, 0.7 * q, j=0.6)
+        p.circ(kx, ky, 30, PEN, 3, a=q)
+        box(p, X0, Y0, X1 - X0, Y1 - Y0, 20, (1, 0.98, 0.93), 0.97 * q, lw=4)
+        p.text('Nathan Road', X0 + 34, Y0 + 70, 58, RED, q, bold=True)
+        p.line([(X0 + 100, Y0 + 170), (X1 - 100, Y0 + 170)], PEN, 9, q, j=0.5)
         for k, (nm, ts) in enumerate((('Mong Kok', T_MK), ('Yau Ma Tei', T_YMT), ('Jordan', T_JOR), ('TST', T_TST))):
-            sx = X0 + 90 + k * (X1 - X0 - 180) / 3; qq = back((t - ts + 0.05) / 0.3)
-            if qq <= 0: p.circ(sx, Y0 + 160, 14, PEN, 3, fill=(1, 1, 1, q), a=q); continue
-            p.circ(sx, Y0 + 160, 14 + 8 * min(1, qq), PEN, 3, fill=(*RED, q), a=q)
-            p.text(nm, sx, Y0 + 225, 44 if k else 42, PEN, q * min(1, qq * 1.5), anchor='c', bold=True)
-    p.text('Coastline: © OpenStreetMap contributors', 1040, 1225, 28, (0.35, 0.35, 0.4), 0.85, anchor='r')
+            sx = X0 + 120 + k * (X1 - X0 - 240) / 3; qq = back((t - ts + 0.05) / 0.3)
+            if qq <= 0: p.circ(sx, Y0 + 170, 16, PEN, 3, fill=(1, 1, 1, q), a=q); continue
+            p.circ(sx, Y0 + 170, 16 + 9 * min(1, qq), PEN, 3, fill=(*RED, q), a=q)
+            p.text(nm, sx, Y0 + 250, 50, PEN, q * min(1, qq * 1.5), anchor='c', bold=True)
+    p.wash([(560, 1196), (1050, 1196), (1050, 1236), (560, 1236)], (1, 1, 1), 0.7)
+    p.text('Coastline: © OpenStreetMap contributors', 1040, 1226, 28, (0.30, 0.30, 0.35), 0.95, anchor='r')
+
+
+def wood(p, y0, y1):
+    p.wash([(0, y0), (W, y0), (W, y1), (0, y1)], (0.80, 0.60, 0.40), 0.75)
+    for k, y in enumerate(range(int(y0) + 12, int(y1), 28)):
+        pts = [(x, y + 7 * math.sin(x * 0.006 + k * 1.3) + 3 * math.sin(x * 0.03 + k)) for x in range(-20, W + 30, 30)]
+        p.line(pts, (0.45, 0.28, 0.15), 2.4, 0.35 + 0.25 * ((k * 7) % 3) / 2, j=0.6)
+    for k in range(5):
+        cx, cy = (nz(k, 21) + 1) / 2 * W, y0 + (nz(k, 22) + 1) / 2 * (y1 - y0)
+        p.line(arc_pts(cx, cy, 40, 14, 0, 2 * math.pi), (0.45, 0.28, 0.15), 3, 0.5, j=0.5)
+
+
+def arc_pts(cx, cy, rx, ry, a0, a1, n=24): return [(cx + rx * math.cos(a0 + (a1 - a0) * k / n), cy + ry * math.sin(a0 + (a1 - a0) * k / n)) for k in range(n + 1)]
 
 
 def ticket(p, cx, cy, w, h, rot, head, price, sub, col, a=1.0, tear=0.0):
-    """paper ticket; tear 0..1 splits it along the middle: right half rotates away and falls"""
+    """paper ticket; tear 0..1 splits it along the middle: the right half flies off to the right"""
     cr = p.cr; cr.save(); cr.translate(cx, cy); cr.rotate(rot)
-    zig = [(0, -h / 2 + k * h / 14 + 0.0) for k in range(15)]
-    zig = [(8 * (1 if k % 2 else -1), y) for k, (_, y) in enumerate(zig)]
+    zig = [(8 * (1 if k % 2 else -1), -h / 2 + k * h / 14) for k in range(15)]
     left = [(-w / 2, -h / 2)] + [(z[0] * min(1, tear * 4), z[1]) for z in zig] + [(-w / 2, h / 2)]
     right = [(w / 2, -h / 2)] + [(z[0] * min(1, tear * 4), z[1]) for z in zig] + [(w / 2, h / 2)]
-    p.wash(left, col, 0.95 * a); p.line(left + left[:1], PEN, 4, a, j=0.6)
+    cr.save(); cr.translate(10, 14); p.wash(left + right[::-1], (0, 0, 0), 0.12 * a * (1 - ease(tear))); cr.restore()
+    p.wash(left, col, 0.97 * a); p.line(left + left[:1], PEN, 4, a, j=0.6)
     cr.save(); d = ease(tear) if tear > 0 else 0
-    cr.translate(d * 240, d * d * 300); cr.rotate(d * 0.6)
-    p.wash(right, col, 0.95 * a * (1 - 0.6 * d)); p.line(right + right[:1], PEN, 4, a * (1 - 0.6 * d), j=0.6)
+    cr.translate(d * 760, d * d * 160); cr.rotate(d * 0.5)
+    p.wash(right, col, 0.97 * a); p.line(right + right[:1], PEN, 4, a, j=0.6)
     cr.restore()
-    for k in range(6): p.circ(-w / 2 + 40, -h / 2 + 40 + k * (h - 80) / 5, 7, PEN, 0, fill=(1, 1, 1, 0.9 * a))
-    p.text(head, -w / 2 + 80, -h / 2 + 70, 44, PEN, a, bold=True)
-    if tear < 0.5: p.text(price, w / 2 - 50, h / 2 - 50, 88, PEN, a * (1 - ease(tear * 2)), anchor='r', bold=True)
-    p.text(sub, -w / 2 + 80, -h / 2 + 122, 36, GREY, a)
+    for k in range(6): p.circ(-w / 2 + 44, -h / 2 + 50 + k * (h - 100) / 5, 8, PEN, 0, fill=(0.80, 0.60, 0.40, 0.9 * a))
+    p.text(head, -w / 2 + 90, -h / 2 + 84, 58, PEN, a, bold=True)
+    p.text(sub, -w / 2 + 90, -h / 2 + 146, 44, GREY, a)
+    if tear < 0.5: p.text(price, w / 2 - 50, h / 2 - 56, 112, PEN, a * (1 - ease(tear * 2)), anchor='r', bold=True)
     cr.restore()
+
+
+def passport(p, x, y, rot):
+    cr = p.cr; cr.save(); cr.translate(x, y); cr.rotate(rot)
+    box(p, -170, -230, 340, 460, 18, (0.16, 0.22, 0.40), 1.0, lw=4)
+    p.circ(0, -40, 70, GOLD, 4); p.text('PASSPORT', 0, 140, 44, GOLD, anchor='c', bold=True)
+    cr.restore()
+
+
+def cup(p, x, y):
+    p.circ(x, y, 120, PEN, 4, fill=(1, 1, 1, 1)); p.circ(x, y, 92, PEN, 3, fill=(0.45, 0.28, 0.15, 1))
+    p.line(arc_pts(x + 132, y, 34, 44, -1.4, 1.4), PEN, 10, j=0.3)
 
 
 def sc_tickets(p, t):
-    p.wash([(0, 250), (W, 250), (W, 1240), (0, 1240)], WASH_W, 0.42)
+    wood(p, 0, H)
+    passport(p, 210, 1640, -0.18); cup(p, 860, 1660)
     q1 = back((t - T_TIX) / 0.4); q2 = back((t - T_TIX - 1.0) / 0.4)
-    ticket(p, 540, 450 + 40 * (1 - min(1, q1)), 860, 300, -0.03, 'OUT  Airport > TST', 'HK$34.6', 'Citybus A21, adult', (1.0, 0.95, 0.80), min(1, q1 * 1.5))
+    ticket(p, 540, 500 + 40 * (1 - min(1, q1)), 1000, 400, -0.03, 'OUT  Airport > TST', 'HK$34.6', 'Citybus A21, adult', (1.0, 0.95, 0.80), min(1, q1 * 1.5))
     if q2 > 0:
         tear = ease((t - T_HALF) / 0.9)
-        ticket(p, 540, 820 + 40 * (1 - min(1, q2)), 860, 300, 0.03, 'BACK  same day', 'HK$34.6', 'Octopus or e-payment', (0.86, 0.94, 0.92), min(1, q2 * 1.5), tear)
+        ticket(p, 540, 960 + 40 * (1 - min(1, q2)), 1000, 400, 0.03, 'BACK  same day', 'HK$34.6', 'Octopus or e-payment', (0.86, 0.94, 0.92), min(1, q2 * 1.5), tear)
         if t > T_HALF + 0.2:
-            for k in range(6):                                         # paper bits
+            for k in range(8):
                 u = (t - T_HALF - 0.2) * 1.3 - k * 0.05
-                if 0 < u < 1: p.circ(560 + nz(k, 1) * 80 + u * 120 * nz(k, 2), 820 + u * u * 420, 5, PEN, 0, fill=(1, 1, 1, 1 - u))
+                if 0 < u < 1: p.circ(560 + nz(k, 1) * 80 + u * 220, 960 + u * u * 200, 6, PEN, 0, fill=(1, 1, 1, 1 - u))
         if t > T_HALF + 0.3:
             qq = back((t - T_HALF - 0.3) / 0.4)
-            p.text('HALF', 700, 860, 84, RED, min(1, qq), anchor='c', bold=True, rot=-0.1)
+            p.text('HALF', 330, 1060, 100, RED, min(1, qq), anchor='c', bold=True, rot=-0.1)
         if t > T_173 - 0.15:
             qq = back((t - T_173 + 0.15) / 0.4)
-            tag(p, 470, 1080, 'HK$17.3', 110, GOLD, -0.05, min(1, qq * 1.4), txtcol=PEN, sc=0.5 + 0.5 * qq)
-        if t > T_173 + 0.6:                                            # running tally
+            tag(p, 770, 1000, 'HK$17.3', 120, GOLD, -0.05, min(1, qq * 1.4), txtcol=PEN, sc=0.5 + 0.5 * qq)
+        if t > T_173 + 0.6:
             qq = ease((t - T_173 - 0.6) / 0.4)
-            p.text('bus there + back  HK$51.9', 540, 1205, 46, PEN, qq, anchor='c', bold=True)
+            box(p, 560, 1100, 460, 110, 16, (1, 1, 1), 0.92 * qq, lw=3, j=0.4)
+            p.text('there + back HK$51.9', 790, 1172, 50, PEN, qq, anchor='c', bold=True)
 
 
 def octopus(p, x, y, s, rot, a=1.0):
@@ -350,47 +449,76 @@ def octopus(p, x, y, s, rot, a=1.0):
     cr.restore()
 
 
+def bus_inside(p, t):
+    """inside the A21: windows with the city passing at the top, floor with tread dots below"""
+    p.wash([(0, 0), (W, 0), (W, 700), (0, 700)], SKY, 0.6); hatch(p, 0, 700, (1, 1, 1), 0.35, 40, 3)
+    city(p, 700, t, t * 320, 1.0, 520)
+    for x in (0, 360, 720, 1080):                                    # window pillars
+        p.wash([(x - 30, 0), (x + 30, 0), (x + 30, 720), (x - 30, 720)], (0.92, 0.84, 0.45), 1.0); p.line([(x - 30, 0), (x - 30, 720)], PEN, 3); p.line([(x + 30, 0), (x + 30, 720)], PEN, 3)
+    p.wash([(0, 700), (W, 700), (W, 760), (0, 760)], (0.92, 0.84, 0.45), 1.0); p.line([(0, 760), (W, 760)], PEN, 4)
+    p.wash([(0, 760), (W, 760), (W, H), (0, H)], (0.62, 0.64, 0.68), 0.75)
+    for y in range(790, H, 46):
+        for x in range(((y // 46) % 2) * 23, W, 46): p.circ(x, y, 4, PEN, 0, fill=(0.35, 0.36, 0.40, 0.8))
+    for x in (60, 1020): p.line([(x, 0), (x, H)], (0.95, 0.78, 0.15), 18, 1.0, j=0.6); p.line([(x - 9, 0), (x - 9, H)], PEN, 2.5, 0.8, j=0.6)
+
+
 def sc_card(p, t):
-    p.wash([(0, 250), (W, 250), (W, 1240), (0, 1240)], (0.70, 0.80, 0.95), 0.40)
     if t < T_SLOW:
-        # two readers: OUT (left) and BACK (right); the same card taps both
-        for k, (rx, lab, tt) in enumerate(((300, 'OUT', T_CARD + 0.7), (780, 'BACK', T_TAP2))):
-            box(p, rx - 150, 760, 300, 380, 30, (0.25, 0.27, 0.30), 0.95, lw=4)
-            box(p, rx - 110, 800, 220, 150, 16, (0.55, 0.85, 0.55) if t > tt + 0.2 else (0.75, 0.78, 0.80), 1.0, lw=3, j=0.4)
-            p.text(lab, rx, 1110, 56, (1, 1, 1), anchor='c', bold=True)
+        bus_inside(p, t)
+        q = ease((t - T_CARD - 0.6) / 0.4)
+        box(p, 130, 300, 820, 120, 24, (1, 1, 1), 0.95 * max(q, 0.001), lw=4 if q > 0.05 else 0)
+        p.text('same card both ways', 540, 384, 74, RED, q, anchor='c', bold=True)
+        for k, (rx, lab, tt) in enumerate(((290, 'OUT', T_CARD + 0.7), (790, 'BACK', T_TAP2))):
+            box(p, rx - 180, 780, 360, 440, 34, (0.25, 0.27, 0.30), 0.97, lw=4)
+            box(p, rx - 135, 830, 270, 180, 18, (0.55, 0.85, 0.55) if t > tt + 0.2 else (0.75, 0.78, 0.80), 1.0, lw=3, j=0.4)
+            p.text(lab, rx, 1180, 70, (1, 1, 1), anchor='c', bold=True)
             if t > tt + 0.2:
-                g = ease((t - tt - 0.2) / 0.3); p.line([(rx - 50, 880), (rx - 10, 920), (rx + 60, 830)], (0.1, 0.45, 0.15), 14, g, j=0.4)
-        if t < T_TAP2 - 0.7:                                           # card swoops to reader 1
-            u = ease((t - T_CARD) / 0.6); cx, cy = 300 + 260 * (1 - u), 520 + 300 * u
+                g = ease((t - tt - 0.2) / 0.3); p.line([(rx - 60, 925), (rx - 12, 975), (rx + 72, 865)], (0.1, 0.45, 0.15), 16, g, j=0.4)
+            p.wash([(rx - 30, 1220), (rx + 30, 1220), (rx + 30, H), (rx - 30, H)], (0.25, 0.27, 0.30), 0.95)   # reader pole
+        if t < T_TAP2 - 0.7:
+            u = ease((t - T_CARD) / 0.6); cx, cy = 290 + 300 * (1 - u), 560 + 340 * u
         else:
-            u = ease((t - T_TAP2 + 0.7) / 0.8); cx, cy = 300 + 480 * u, 820 - 220 * math.sin(math.pi * u)
-        octopus(p, cx, cy, 0.9, -0.15 + 0.15 * u)
-        q = ease((t - T_CARD - 1.0) / 0.4)
-        p.text('same card both ways', 540, 420, 64, RED, q, anchor='c', bold=True)
+            u = ease((t - T_TAP2 + 0.7) / 0.8); cx, cy = 290 + 500 * u, 900 - 260 * math.sin(math.pi * u)
+        octopus(p, cx, cy, 1.05, -0.15 + 0.15 * u)
     else:
-        # slower: two progress bars, the train shoots ahead, the bus crawls
         u = (t - T_SLOW); q = ease(u / 0.3)
-        p.text('slower than the train', 540, 420, 64, RED, q, anchor='c', bold=True)
-        for k, (lab, sp, col, yy) in enumerate((('train', 1.6, TRAIN, 620), ('bus', 0.42, BUSY, 900))):
-            box(p, 120, yy, 840, 120, 20, (1, 1, 1), 0.9 * q, lw=4)
+        sky(p, 1240, t, 0.5); clouds(p, t, 150, 0.9)
+        hills(p, 1240, WASH_G, 0.45, 110, 2.1, off=u * 60)
+        box(p, 130, 300, 820, 120, 24, (1, 1, 1), 0.95 * max(q, 0.001), lw=4 if q > 0.05 else 0)
+        p.text('slower than the train', 540, 384, 74, RED, q, anchor='c', bold=True)
+        for k, (lab, sp, col, yy) in enumerate((('train', 1.6, TRAIN, 560), ('bus', 0.42, BUSY, 860))):
+            box(p, 90, yy, 900, 190, 26, (1, 1, 1), 0.92 * q, lw=4)
             f = min(1, u * sp)
-            if f > 0.02: box(p, 126, yy + 6, 828 * f, 108, 16, col, q, lw=0, j=0)
-            p.text(lab, 150, yy + 84, 60, PEN, q, bold=True)
-        if t > 20.1:
-            bus(p, 130 + 828 * min(1, u * 0.42) - 300, 1200, 0.30, t, sign=False)
+            if f > 0.02: box(p, 98, yy + 8, 884 * f, 174, 20, col, q, lw=0, j=0)
+            p.text(lab, 130, yy + 126, 84, PEN, q, bold=True)
+        road(p, 1240, t, 300)
+        grass(p, 1258, H, t)
+        bus(p, 90 + 900 * min(1, u * 0.42) - 360, 1240, 0.36, t, sign=False)
+
+
+def sc_end(p, t):
+    """behind the end card: Tsim Sha Tsui waterfront at dusk, the A21 rolling along the harbour"""
+    p.wash([(0, 0), (W, 0), (W, 1000), (0, 1000)], (0.98, 0.70, 0.50), 0.6); hatch(p, 0, 1000, (1, 1, 1), 0.3, 40, 3)
+    p.wash([(0, 0), (W, 0), (W, 380), (0, 380)], (0.45, 0.45, 0.70), 0.45)
+    city(p, 1000, t, 40 + t * 30, 1.0, 560, (0.42, 0.42, 0.60))
+    road(p, 1010, t, 400)
+    sea(p, 1028, H, t, 0.65, (0.30, 0.45, 0.62))
+    for k in range(10):                                              # city lights on the water
+        x = 60 + k * 105; p.line([(x, 1060), (x, 1500 + 120 * nz(k, 9))], GOLD, 6, 0.35, j=2)
+    bus(p, -200 + (t - T_END) * 260, 1010, 0.30, t, sign=False)
 
 
 def frame(f, out):
     t = f / FPS; S = cairo.ImageSurface(cairo.FORMAT_RGB24, W, H); cr = cairo.Context(S); p = Pen(cr, f)
     pat = cairo.SurfacePattern(paper_surf()); pat.set_extend(cairo.EXTEND_REPEAT); cr.set_source(pat); cr.paint()
-    if t >= T_RIDE: cr.rectangle(0, 0, W, 1240); cr.clip()      # art stays above the captions
     if t < T_RIDE: sc_hook(p, t)
     elif t < T_MAP: sc_ride(p, t)
     elif t < T_TIX: sc_map(p, t)
     elif t < T_CARD: sc_tickets(p, t)
-    else: sc_card(p, t)
-    if out.endswith('.png'): S.write_to_png(out)
-    else: S.write_to_png(f'{out}/{f:04d}.png')
+    elif t < T_END: sc_card(p, t)
+    else: sc_end(p, t)
+    a = np.ndarray((H, W, 4), np.uint8, S.get_data())[:, :, [2, 1, 0]]
+    Image.fromarray(a).save(out if out.endswith('.jpg') else f'{out}/{f:04d}.jpg', quality=90)
 
 
 def job(a): frame(*a)
@@ -398,7 +526,7 @@ def job(a): frame(*a)
 
 if __name__ == '__main__':
     out = sys.argv[1]
-    if out.endswith('.png'): frame(int(sys.argv[2]), out); sys.exit()
+    if out.endswith('.jpg'): frame(int(sys.argv[2]), out); sys.exit()
     os.makedirs(out, exist_ok=True)
     fs = [int(x) for x in sys.argv[2].split(',')] if len(sys.argv) > 2 else range(N)
     with Pool(4) as P: P.map(job, [(f, out) for f in fs], chunksize=8)

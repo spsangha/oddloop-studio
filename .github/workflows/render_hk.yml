@@ -30,7 +30,8 @@ jobs:
           J=${{ github.event.inputs.job }}
           [ "$J" = job.json ] || cp "$D/$J" "$D/job.json"
           test -f "$D/words.json" && test -f "$D/vo.wav"
-          cd hk/_template_v6 && python3 build.py ../reels/${{ github.event.inputs.folder }} render
+          if [ -f "$D/reel_render.py" ]; then python3 "$D/reel_render.py" "$D"; else (cd hk/_template_v6 && python3 build.py ../reels/${{ github.event.inputs.folder }} render); fi
+          cd hk/_template_v6
           ls -la ../reels/${{ github.event.inputs.folder }}
       - uses: actions/upload-artifact@v4
         with:
