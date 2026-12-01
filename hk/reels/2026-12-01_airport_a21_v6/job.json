@@ -1,0 +1,148 @@
+{
+ "format": "map",
+ "look": "map_day",
+ "voice": {
+  "voice": "en-US-AvaNeural",
+  "rate": "+4%",
+  "gaps": {
+   "default": 0.15
+  }
+ },
+ "captions_from": 3.0,
+ "music": null,
+ "foley": true,
+ "proof_at": 1.2,
+ "slug": "airport_a21",
+ "date": "2026-12-01",
+ "category": "transport",
+ "out": "HKUnlocked_airport_a21_v6.mp4",
+ "route_guide": true,
+ "format_row": 0,
+ "opener_pattern": "\"Forget X… Y\" (Forget the HK$105 airport train → A21 HK$34.6); frame 0 = the drawn A21 double-decker full-width with the crossed-out train",
+ "no_photo_reason": "no free-licence footage of the A21 or the Airport Express; the bus, train, tickets and the route are drawn in code (pycairo), route on the OSM coastline",
+ "lines": [
+  {
+   "text": "Forget the HK$105 airport train.",
+   "say": "Forget the hundred-and-five-dollar airport train.",
+   "zh": "機場快綫去九龍要HK$105"
+  },
+  {
+   "text": "Citybus A21 gets you to Tsim Sha Tsui for HK$34.6.",
+   "say": "Citybus A21 gets you to Tsim Sha Tsui for thirty-four dollars sixty.",
+   "zh": "城巴A21直達尖沙咀，HK$34.6"
+  },
+  {
+   "text": "It stops in Mong Kok, Yau Ma Tei, Jordan and Tsim Sha Tsui.",
+   "zh": "途經旺角、油麻地、佐敦、尖沙咀"
+  },
+  {
+   "text": "Back the same day? Your return ride is half price, HK$17.3.",
+   "say": "Back the same day? Your return ride is half price, seventeen dollars thirty.",
+   "zh": "即日來回，回程半價HK$17.3"
+  },
+  {
+   "text": "Catch: use the same Octopus both ways. It's slower than the train.",
+   "zh": "要用同一張八達通；車程比鐵路慢"
+  },
+  {
+   "text": "Save this for your next landing.",
+   "zh": "收藏，下次落機用"
+  }
+ ],
+ "tail": 1.75,
+ "credits": [
+  "Animation drawn in code by HK Unlocked",
+  "Paper texture: ambientCG Paper001 (CC0)",
+  "Coastline © OpenStreetMap contributors (ODbL)",
+  "Synthetic spoken narration (Microsoft Azure neural voice Ava via edge-tts)"
+ ],
+ "headline": {
+  "en": "Airport to TST\n{HK$34.6}",
+  "zh": "{HK$34.6} 機場直達尖沙咀",
+  "until": 2.6,
+  "max_w": 760
+ },
+ "pill": {
+  "from": 0.9,
+  "until": 3.3,
+  "en": "Bus A21",
+  "zh": "城巴A21 · HK$34.6"
+ },
+ "caveat": {
+  "at": 1.2,
+  "text": "Slower than the train",
+  "zh": "車程比鐵路慢",
+  "tag": "caveat",
+  "until": 2.7
+ },
+ "topic": {
+  "place": "Hong Kong Airport to Tsim Sha Tsui (Citybus A21 vs Airport Express)",
+  "angle": "A21 HK$34.6 direct to Mong Kok/Yau Ma Tei/Jordan/TST instead of the HK$105 Airport Express to Kowloon; same-day return half price HK$17.3 with the same Octopus",
+  "category": "transport",
+  "tags": [
+   "airport bus",
+   "a21",
+   "airport express",
+   "citybus",
+   "tsim sha tsui"
+  ]
+ },
+ "improve": {
+  "fixes": "2026-11-30 Pacific storybook contact sheet: the 0-3 s hook cards covered the book and the art used only the middle third with empty paper above and below; here frame 0 uses the whole frame: sky and plane above the headline, the train nose in the right column, the A21's roof above and wheels below the cards",
+  "new": "ticket tear: the return ticket tears in half on screen to show the half fare, and two fare stubs fall onto a running tally",
+  "from": "route guide (format_row 0): one transport hack, airport to TST"
+ },
+ "plate": {
+  "file": "plates/%04d.png",
+  "made_by": "HK Unlocked, drawn in Python (pycairo); coastline OSM",
+  "frames": 600,
+  "keys": [
+   [
+    0,
+    0
+   ],
+   [
+    20.0,
+    600
+   ]
+  ],
+  "tags": [],
+  "sizzle": [],
+  "clapper": []
+ },
+ "scenes": [
+  {
+   "from": 0,
+   "kind": "plate"
+  },
+  {
+   "from": 20.0,
+   "kind": "summary",
+   "title_en": "Airport to TST by bus",
+   "title_zh": "機場去尖沙咀",
+   "rows": [
+    {
+     "en": "Citybus A21, adult",
+     "zh": "城巴A21 成人",
+     "value": "HK$34.6"
+    },
+    {
+     "en": "Same-day return leg",
+     "zh": "即日回程半價",
+     "value": "HK$17.3"
+    },
+    {
+     "en": "Airport Express to Kowloon",
+     "zh": "機場快綫 往九龍站",
+     "value": "HK$105"
+    },
+    {
+     "en": "Mong Kok · Yau Ma Tei · Jordan · TST",
+     "zh": "旺角 油麻地 佐敦 尖沙咀",
+     "value": "A21"
+    }
+   ],
+   "foot": "Checked 1 Dec 2026 · Citybus · MTR · HKSAR Gov · coast: OSM"
+  }
+ ]
+}
