@@ -114,6 +114,12 @@ class Runtime:
         self._lights_world_camera()
         import kwfx
         self.FX = kwfx.Builder(self); self.FX.build_all()
+        dz_ = self.set_dz.get('hospital', 0.0)
+        m_ = sys.modules.get('__main__')
+        if dz_ and m_ is not None and isinstance(getattr(m_, 'SCR_C', None), tuple):
+            # KW_REAL body lowered the exam bed: the episode's wall screen (SCR_C, built in its build_hook and aimed at by
+            # its X-ray cameras) drops with it, so the patient's face stays under the screen in every hospital episode
+            m_.SCR_C = (m_.SCR_C[0], m_.SCR_C[1], m_.SCR_C[2] + dz_); print('Saved-set hospital screen lowered with the bed', round(dz_, 3), flush=True)
         bh = getattr(ep, 'build_hook', None)        # ep10: episode-owned parts (fingertip, cut-away) built once after the props
         if bh: bh(self)
         self._canon()

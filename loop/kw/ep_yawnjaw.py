@@ -223,9 +223,6 @@ def build(rt):
     c = bpy.data.collections.get('kw_ep16') or bpy.data.collections.new('kw_ep16')
     if c.name not in bpy.context.scene.collection.children: bpy.context.scene.collection.children.link(c)
     import kwlook as Q_; Q_.LOOP_T = FN / FPS
-    global SCR_C                 # KW_REAL body lowers the exam bed (kwrun set_dz): the screen mount drops with it, so
-    dz = getattr(rt, 'set_dz', {}).get('hospital', 0.0)       # the X-ray shots keep Ben's face under the screen
-    if dz: SCR_C = (SCR_C[0], SCR_C[1], SCR_C[2] + dz); print('ep16 screen lowered with the bed', round(dz, 3), flush=True)
     build_screen(c); body_keys(rt.actors[ben].p.hg); build_drool(c)
 ep.build_hook = build
 
