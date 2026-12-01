@@ -266,6 +266,14 @@ def frame_hook(rt, t):
         P = lip_world(rt) + V((0, -0.0008, 0.0)); Lg = 0.008 + 0.055 * rv + 0.004 * math.sin(f * 0.21)
         ob.location = P; ob.rotation_euler = (0, 0, 0); ob.scale = (1, 1, Lg)
         dr.location = P + V((0, 0, -Lg)); dr.scale = (1, 1, 1.25)
+    import kwreal
+    if kwreal.on('body'):        # p1 (lead 1 Dec): the doctor's open hand floats in the pain close-up -> he is out of that shot
+        hide_ = sh == 'PAIN'
+        pd_ = rt.actors[doc].p; G_ = getattr(pd_, 'hg', None)
+        obs_ = set(pd_.rig.children_recursive) | (set(G_.meshes) | set(G_.rig.children_recursive) if G_ is not None else set())
+        for o_ in obs_:
+            if '_kw16_h' not in o_: o_['_kw16_h'] = bool(o_.hide_render)
+            o_.hide_render = True if hide_ else bool(o_['_kw16_h'])
     sh_ = rt.ep.shot_at(t); rt.FX.update(sh_, t - sh_.t, t)
 ep.frame_hook = frame_hook
 
