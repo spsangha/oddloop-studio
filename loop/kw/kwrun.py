@@ -3,6 +3,11 @@ import bpy, os, sys, math, random, json, time, zlib
 from mathutils import Vector, Matrix, Euler, Quaternion
 from mathutils.bvhtree import BVHTree
 import kwkit as KW
+
+
+def _real_body_on():
+    try: import kwreal; return kwreal.on('body')
+    except ImportError: return False
 V11 = os.environ.get('KW_CAST', 'v1.1') == 'v1.1'
 BURGER_HALF = 0.051           # m wrist out from the midline for grip_burger
 LAUGH_BACK, LAUGH_BOUNCE = 4.0, 1.4      # deg head back, deg clavicle lift per bounce (~3.5 mm at the shoulder)
@@ -227,7 +232,7 @@ class Runtime:
         for s in ep.shots:
             for a, ps in s.cast.items():
                 for _, q in ps.keys: used.add(ep.spot_of(s, q)[0])
-        self.used_sets = used; self.colls = {}; self.ref = {}; self.set_obj = {}
+        self.used_sets = used; self.colls = {}; self.ref = {}; self.set_obj = {}; self.set_dz = {}
         for st in ('car', 'hospital', 'room', 'street', 'studio'):
             if st not in used: continue
             ref = None
@@ -241,6 +246,17 @@ class Runtime:
             self.reset(p); [p.rot(f'{b}.{s_}', v) for b, v in SIT.items() for s_ in 'LR']
             seat0 = {'car': (0, 0), 'hospital': (0, 0), 'room': (0, 0), 'street': KW.SPOTS['street']['bench'][1], 'studio': KW.SPOTS['studio']['centre_sit'][1]}[st]
             z0 = KW.SEAT_H[st] + 0.075 - ref.sit_pelvis if st in KW.SEAT_H else 0.0
+            if st == 'hospital' and _real_body_on():
+                # KW_REAL body: standing people keep their soles on the floor, so the stand_near lift (doctor on an unseen
+                # 20+ cm step) is gone. Lower the exam bed instead: the patient's seated head sits `extra` below the
+                # shortest bedside stander's head, as the kit framed it; bed top kept >= 0.6 m. Seat, lie surface and
+                # stand_near spots below all read this offset, so every hospital contact and framing follows.
+                hs = [self.actors[a].stand_head - spec_[3] for s_ in ep.shots for a, ps in s_.cast.items() for _, q in ps.keys
+                      for sst_, sp_, spec_ in [ep.spot_of(s_, q)] if sst_ == st and spec_[0] == 'stand_near']
+                if hs:
+                    z0 = min(0.0, max(min(hs) - ref.sit_head, 0.6 + 0.075 - ref.sit_pelvis))
+                    print('Saved-set hospital bed lowered', round(-z0, 3), 'm, top', round(ref.sit_pelvis + z0 - 0.075, 3), flush=True)
+            self.set_dz[st] = z0 if st == 'hospital' else 0.0
             self.rig_at(p, (seat0[0], seat0[1], z0), 0); bpy.context.view_layer.update()
             obj = None
             try:
@@ -262,8 +278,8 @@ class Runtime:
                 except Exception as e: import traceback; traceback.print_exc(); print('car_drive failed', repr(e))
             self.reset(p); self.rig_at(p, (0, 0, 0), 0)
         bpy.context.view_layer.update()
-        self.hz_hosp = self.ref['hospital'].sit_head if 'hospital' in self.ref else None
-        self.seat_pelvis = {st: r.sit_pelvis for st, r in self.ref.items()}
+        self.hz_hosp = self.ref['hospital'].sit_head + self.set_dz.get('hospital', 0.0) if 'hospital' in self.ref else None
+        self.seat_pelvis = {st: r.sit_pelvis + self.set_dz.get(st, 0.0) for st, r in self.ref.items()}
 
     def spot_matrix(self, ra, shot, q):
         st, sp, (kind, xy, rz, extra) = self.ep.spot_of(shot, q)
@@ -273,12 +289,12 @@ class Runtime:
             z -= getattr(ra, 'hg_seat_drop', 0.0)     # humgen only: its seat-to-pelvis depth differs from the 7.5 cm kit rule
             return Matrix.Translation(V((xy[0], xy[1], z))) @ Matrix.Rotation(math.radians(rz), 4, 'Z'), st
         if kind == 'stand_near':
-            ref = self.ref.get(st); hz = ref.sit_head if ref else ra.stand_head
+            ref = self.ref.get(st); hz = ref.sit_head + self.set_dz.get(st, 0.0) if ref else ra.stand_head
             z = hz + extra - ra.stand_head
             return Matrix.Translation(V((xy[0], xy[1], z))) @ Matrix.Rotation(math.radians(rz), 4, 'Z'), st
         if kind == 'lie':
             surf = 0.0
-            if st == 'hospital': ref = self.ref.get('hospital'); surf = (ref.sit_pelvis - 0.075 + 0.012) if ref else 0.6
+            if st == 'hospital': ref = self.ref.get('hospital'); surf = (ref.sit_pelvis + self.set_dz.get(st, 0.0) - 0.075 + 0.012) if ref else 0.6
             R = Matrix.Rotation(math.radians(rz), 4, 'Z') @ LIE; hip = R @ (ra.lie_hip)   # lie_hip measured with LIE at origin
             loc = V((xy[0], xy[1], surf - ra.lie_minz + 0.004)) - V((ra.lie_hip.x, ra.lie_hip.y, 0))
             if rz: loc = V((xy[0], xy[1], surf - ra.lie_minz + 0.004)) - (Matrix.Rotation(math.radians(rz), 3, 'Z') @ V((ra.lie_hip.x, ra.lie_hip.y, 0)))
@@ -807,7 +823,7 @@ class Runtime:
         D = far.lerp(near, 0.5)
         return D, bR
 
-    def solve_hands(self, shot, u, t, canonical=False):
+    def solve_hands(self, shot, u, t, canonical=False, touch_only=False):
         jobs = []; self._hshot = shot          # read by the humgen can arm (one elbow pole per shot)
         for (ra, qa, qb, w) in self._cur:
             for side in 'LR':
@@ -833,6 +849,8 @@ class Runtime:
                     # Secondary elbow arc only; authored hand contacts remain pinned.
                     pole += ra.p.rig.matrix_world.to_3x3() @ V((sg * (0.018 * breath + 0.036 * settle), -0.026 * shift, 0.026 * settle))
                 jobs.append((ra, side, D, tip, shape, Rw, pole, shapes, h))
+        if touch_only:                 # contact re-solve after a pose_hook moved bodies: authored hand jobs only (touch / prop)
+            jobs = [j for j in jobs if j[8] is not None]
         if not jobs: return
         for ra, side, D, tip, shape, Rw, pole, shapes, h in jobs:
             p = ra.p; tl = ra.hand[side][shape][tip]
@@ -865,7 +883,7 @@ class Runtime:
                     ra._tgt[side] = ra._tgt[side] + err; ra.ik[side][0].location = ra._tgt[side]; moved = True
             if not moved: break
             bpy.context.view_layer.update()
-        self._hand_jobs = jobs
+        if not touch_only: self._hand_jobs = jobs
         if os.environ.get('KW_DEBUG'):
             for ra, side, D, tip, shape, Rw, pole, shapes, h in jobs:
                 tl = ra.hand[side][shape][tip]; cur = self.wmat(ra.p, f'wrist.{side}') @ tl
@@ -1306,6 +1324,11 @@ class Runtime:
         self.FX.update(shot, u, t)
         ph = getattr(ep, 'pose_hook', None)         # ep10: after the kit pose + props, before the HG frame pass
         if ph: ph(self, t)
+        if ph and getattr(ep, 'resolve_contacts', False):
+            # KW_REAL body (real_body sets the flag): the hook re-posed bodies after the kit solved the hands, so every
+            # contact goal (hand on another character's jaw / nose / hand, prop in hand) is solved again from the bones
+            # where they are now - contacts follow the bodies whatever their height or posture
+            bpy.context.view_layer.update(); self.solve_hands(shot, u, t, touch_only=True)
         for ra in self.actors.values():
             if getattr(ra.p, 'hg', None) is not None: ra.p.hg.frame(self, shot)
         pos, tgt, up, lens, fs, foc = self.cam_eval(shot, u, si)
@@ -1313,6 +1336,11 @@ class Runtime:
         if V11: self._v11_eyes_to_camera()
         fh = getattr(ep, 'frame_hook', None)        # ep10: last word on the frame (eye targets, own camera, part states)
         if fh: fh(self, t)
+        if os.environ.get('KW_DUMP'):
+            for ra in self.actors.values():
+                try: print('KWDUMP', ra.p.name, 'rig', tuple(round(x,3) for x in ra.p.rig.location), 'rot', tuple(round(x,3) for x in ra.p.rig.rotation_euler), *[(b_, tuple(round(x,3) for x in self.bw(ra.p, b_))) for b_ in ('root','pelvis.L','spine05','head','wrist.R','wrist.L') if b_ in ra.p.rig.pose.bones], flush=True)
+                except Exception as ex_: print('KWDUMP', ex_)
+            print('KWDUMP cam', tuple(round(x,3) for x in pos), tuple(round(x,3) for x in tgt), lens, flush=True)
         if V11 and os.environ.get('KW_V11_DBG'):      # what the camera sees at each HG person's lips (hand in front of the mouth?)
             dg_ = bpy.context.evaluated_depsgraph_get(); cp_ = V(pos)
             for ra in self.actors.values():

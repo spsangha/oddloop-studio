@@ -728,7 +728,7 @@ def install(ep, auto=False, who=None, moves=None, seats=None):
                 elif base == 'stand':
                     stand_real(p, G, ra, rep=rep, busy=bz); p._rb_kind = 'stand'
                 elif base == 'sit':
-                    rb = setup(p, G, ra); f, l = PS.frame_of(p); hp = (hw(p, 'upperleg01.L') + hw(p, 'upperleg01.R')) / 2
+                    f, l = PS.frame_of(p); hp = (hw(p, 'upperleg01.L') + hw(p, 'upperleg01.R')) / 2
                     key = (shot.set, getattr(pose_, 'at', None))
                     if seats is not None and key in seats: sz = seats[key]
                     else: sz = find_seat((hp.x, hp.y), face=(f.x, f.y), r=0.9, hint=_seat_hint(shot.set))
@@ -747,7 +747,7 @@ def install(ep, auto=False, who=None, moves=None, seats=None):
                 import traceback; log('failed', p.name, base, repr(e), traceback.format_exc()[-700:].replace('\n', ' | '))
             mark(p); REP[(p.name, shot.name)] = rep
             log('pose', p.name, shot.name, round(t, 3), json.dumps(rep))
-    ep.pose_hook = hook
+    ep.pose_hook = hook; ep.resolve_contacts = True     # kwrun: contact hand jobs re-solved after this hook
 
     import kwrun
     if not getattr(kwrun.Runtime, '_rb_wrapped', False):
