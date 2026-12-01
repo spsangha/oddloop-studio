@@ -128,8 +128,10 @@ def wear(p, outfit, G=None, slot=None):
     for g in gs:
         cco, cP = SF.evaluated(g); fl = SF.winding(cco, cP, bt); cov[g.name] = (SF.covered(bco, bP, cco, cP, fl), fl); g['kw_flip'] = fl
     order = list(gs); lst = {}
-    if LAYER and len(gs) > 1:   # garment over garment: inside-out order, each pushed out over the ones beneath (rest key KW_Layer)
-        order = SF.layer_order(gs, body); _, lst = SF.layer_pass(gs, order)
+    if len(gs) > 1: order = SF.layer_order(gs, body)     # inside-out (also measured by clip_check when the pass is off)
+    lpose = {k: bool(v) for k, v in meta.get('layer', {}).items()}    # per pose class: layer pass on/off (the better one measured)
+    if LAYER and len(gs) > 1 and any(lpose.get(k, True) for k in POSES):   # garment over garment: each pushed out over the ones beneath (rest key KW_Layer)
+        _, lst = SF.layer_pass(gs, order)
     rig.data.pose_position = old; SF.upd()
     # hidden skin near a garment opening (sleeve, hem, collar) may come into view in a pose (arm raised: looking up
     # the sleeve) -> re-tested per held pose in frame(); measured at rest, within OPEN_R of an open edge
@@ -147,7 +149,8 @@ def wear(p, outfit, G=None, slot=None):
         kd = KDTree(len(pts)); [kd.insert(Vector(x), j) for j, x in enumerate(pts)]; kd.balance()
         cand = [int(i) for i in np.where(hid)[0] if kd.find(Vector(bco[i]))[2] < OPEN_R]
     fix = meta.get('fix', {})
-    W = dict(p=p, G=G, garments=gs, cov=cov, vis0=vis, hid0=hid, cand=cand, hid=hid, visible=vis & ~hid, gap=fix.get('gap', SF.GAP), iso=fix.get('iso', SF.ISO), pull=fix.get('pull', SF.PULL), cache={}, last=None, outfit=outfit, order=order)
+    W = dict(p=p, G=G, garments=gs, cov=cov, vis0=vis, hid0=hid, cand=cand, hid=hid, visible=vis & ~hid, gap=fix.get('gap', SF.GAP), iso=fix.get('iso', SF.ISO), pull=fix.get('pull', SF.PULL), cache={}, last=None, outfit=outfit, order=order,
+             lpose=lpose, cleared={'stand': meta.get('standing_ok', True), 'raise': meta.get('standing_ok', True), 'sit': meta.get('seated_ok', True)}, warned=set())
     WORN.append(W); G.snug = W
     log(p.name, slot, outfit, 'worn:', [g.name for g in gs], 'materials', sum(1 for g in gs for x in g.data.materials if x),
         'hidden skin', int(hid.sum()), 'layers', [g.name for g in order] if len(order) > 1 else '-', lst, 's', round(time.time() - t0, 1))
@@ -187,6 +190,31 @@ def _set_hid(W, hid):
     vg.remove(list(range(len(body.data.vertices)))); vg.add([int(i) for i in np.where(hid)[0]], 1.0, 'REPLACE'); W['hid'] = hid.copy()
 
 
+POSES = ('rest', 'stand', 'sit', 'raise')
+
+
+def pose_class(rig):
+    """rest | sit (thighs bent forward over 45 degrees) | raise (an upper arm above horizontal) | stand"""
+    from mathutils import Vector
+    if rig.data.pose_position == 'REST' or all(pb.matrix_basis.is_identity for pb in rig.pose.bones): return 'rest'
+    M = rig.matrix_world.to_3x3(); up = (M @ Vector((0, 0, 1))).normalized()
+
+    def d(n):
+        pb = rig.pose.bones.get(n)
+        return None if pb is None else (M @ (pb.tail - pb.head)).normalized()
+    th = [x for x in (d('thigh.L'), d('thigh.R')) if x is not None]
+    if th and sum(-x.dot(up) for x in th) / len(th) < 0.7071: return 'sit'
+    if any(x is not None and x.dot(up) > 0.0 for x in (d('upper_arm.L'), d('upper_arm.R'))): return 'raise'
+    return 'stand'
+
+
+def _set_layer(W, on):
+    """rest layer key KW_Layer on/off for this pose (the outfit json says which is better per pose class)"""
+    for g in W['garments']:
+        kb = g.data.shape_keys.key_blocks if g.data.shape_keys else {}
+        if 'KW_Layer' in kb: kb['KW_Layer'].value = 1.0 if on else 0.0
+
+
 def frame(kr=None):
     """after the pose of the current frame: held pose -> its corrective key (cached), moving -> key 0"""
     if not ON or not WORN: return
@@ -197,8 +225,12 @@ def frame(kr=None):
         except ReferenceError: WORN.remove(W); continue     # actor deleted (a new scene build)
         sg = _sig(W['G'].rig); held = W['last'] is None or (len(sg) == len(W['last']) and np.abs(sg - W['last']).max() < 1e-4)
         W['last'] = sg
-        if not held: _set_held(W, None); _set_lhide(W, None); continue
-        key = sg.tobytes()
+        if not held: _set_held(W, None); _set_lhide(W, None); _set_layer(W, LAYER); continue
+        key = sg.tobytes(); pc = pose_class(W['G'].rig); lay = LAYER and len(W['order']) > 1 and W['lpose'].get(pc, True)
+        if not W['cleared'].get(pc, True) and pc not in W['warned']:
+            W['warned'].add(pc); log('WARNING', W['p'].name, W['outfit'], 'is not cleared for', 'seated' if pc == 'sit' else 'standing',
+                                     'poses (clip_check failed there in the wardrobe test): frame the shot to avoid it or pick another outfit')
+        _set_layer(W, lay)
         if key not in W['cache']:
             t0 = time.time(); _set_held(W, None); _set_lhide(W, None); SF.upd(); d = {}; iso0 = SF.ISO; SF.ISO = W['iso']   # the outfit's own tuning
             hid = W['hid0'].copy(); nexp = 0
@@ -212,7 +244,7 @@ def frame(kr=None):
                 k, tot, _, npull = SF.pose_delta(W['G'].body, g, c, fl, 'KW_Snug_held', gap=W['gap'], visible=W['visible'], pull=W['pull'])
                 if k is not None: d[g.name] = tot.copy(); k.value = 0.0
             SF.ISO = iso0
-            if LAYER and len(W['order']) > 1:     # then each garment out over the ones beneath it, in this pose
+            if lay:     # then each garment out over the ones beneath it, in this pose
                 _set_held(W, d); SF.upd(); d, _ = SF.layer_pass(W['garments'], W['order'], name='KW_Snug_held', key_delta=d)
                 _set_held(W, d); SF.upd(); lh = SF.layer_hide(W['order'])      # what still shows through: hide it (outer cloth right under it)
                 W['lhide'] = lh
@@ -242,7 +274,7 @@ def clip_check(actor, garment=None, frame_start=1, frame_end=1, kr=None, fps=Non
             raw = max(raw, r['worst_vis_mm'])
             if r.get('worst_vis_free_mm', 0.0) > worst[0]: worst = (r['worst_vis_free_mm'], f, g.name)
             if r.get('poke_vis_free_mm', 0.0) > poke[0]: poke = (r['poke_vis_free_mm'], f, g.name)
-        if LAYER and len(W['order']) > 1 and garment is None:   # cloth against cloth, visible parts only
+        if len(W['order']) > 1 and garment is None:   # cloth against cloth, visible parts only (pass on or off)
             for gn, r in SF.measure_layers(W['order']).items():
                 v = max(r['in_mm'], r['through_mm'])
                 if v > lay[0]: lay = (v, f, f"{r['through_of'] if r['through_mm'] >= r['in_mm'] else r['in_of']} vs {gn}")
