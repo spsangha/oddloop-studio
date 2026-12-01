@@ -17,6 +17,13 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y -qq --no-install-recommends ffmpeg fonts-noto-cjk python3-cairo python3-numpy python3-pil python3-opencv
           sudo mkdir -p /usr/local/share/fonts/asi-document && sudo cp hk/fonts/*.ttf /usr/local/share/fonts/asi-document/
+      - name: Code-drawn plates (only when the reel has gen_plates.py and no plates/)
+        run: |
+          D=hk/reels/${{ github.event.inputs.folder }}
+          if [ -f "$D/gen_plates.py" ] && [ ! -d "$D/plates" ]; then
+            fc-cache -f >/dev/null
+            cd "$D" && python3 gen_plates.py plates && ls plates | wc -l
+          fi
       - name: Render
         run: |
           D=hk/reels/${{ github.event.inputs.folder }}
