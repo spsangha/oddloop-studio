@@ -135,7 +135,10 @@ def skin_mask(G):
     inside = np.zeros(n, bool)
     for i in np.nonzero(box)[0]:      # inside the mouth = the face is in front of it (a forward ray hits the body again)
         o_ = V(co[i]) + V((0, -0.0015, 0)); hit = bvh.ray_cast(o_, V((0, -1, 0)), 0.08)
-        inside[i] = hit[0] is not None
+        if hit[0] is None: continue
+        # ...and the cheeks close it on both sides: the skin under the jaw has the chin in front of it too, but open air
+        # to the sides (3 under-jaw verts were darkened to MOUTH_IN = the dark 'jaw slit' in throat close-ups)
+        inside[i] = all(bvh.ray_cast(V(co[i]) + V((s_ * 0.0015, 0, 0)), V((s_, 0, 0)), 0.06)[0] is not None for s_ in (-1, 1))
     inner = np.clip(dep / 0.012, 0, 1) * inside
     me = body.data
     at = me.color_attributes.get('kw11_skin') or me.color_attributes.new('kw11_skin', 'FLOAT_COLOR', 'POINT')
