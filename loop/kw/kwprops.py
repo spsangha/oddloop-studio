@@ -13,7 +13,7 @@ import kwlib as L
 
 KINDS = ('tray', 'burger', 'fries', 'salmon', 'wedges', 'salad', 'cup', 'penlight', 'tweezers', 'probe', 'magnifier',
          'paperclip', 'pea', 'ball', 'bulb', 'bench', 'sweet_potato', 'beans', 'ketchup', 'fork', 'bar',
-         'kidney_dish', 'sprout', 'lens_arm', 'xray_screen', 'scope', 'peas', 'tape', 'block', 'tape_case_ph', 'road_section')
+         'kidney_dish', 'sprout', 'lens_arm', 'xray_screen', 'scope', 'peas', 'tape', 'block', 'tape_case_ph', 'road_section', 'pen', 'airway')
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 
@@ -1301,6 +1301,132 @@ def road_section(c, K=None, length=0.5, depth=0.2, toy=False, **_):
             car.location = (0.10 + 0.30 * dr, 0.03 * dr, ZR + TS + 0.022 * lf)
             car.rotation_euler = (math.radians(9 * lf), math.radians(-6 * lf), math.radians(35 * dr))
     pr._set = _s; _s(); return pr
+
+
+# ===================================================================================== pen cap hole (n03)
+def _lathe(name, prof, mt, seg=40, a0=0.0, a1=360.0, closed=True):
+    """revolve a closed (r, z) profile about z.  a0..a1 deg (partial = cut-away, open ends)"""
+    full = abs(a1 - a0) >= 359.9; ns = seg if full else seg + 1; n = len(prof); vs = []; fs = []
+    for i in range(ns):
+        a = math.radians(a0 + (a1 - a0) * i / seg)
+        for r, z in prof: vs.append((r * math.cos(a), r * math.sin(a), z))
+    for i in range(seg):
+        i2 = (i + 1) % ns if full else i + 1
+        for j in range(n if closed else n - 1):
+            j2 = (j + 1) % n; fs.append((i * n + j, i2 * n + j, i2 * n + j2, i * n + j2))
+    if not full and closed: fs.append(tuple(range(n))); fs.append(tuple(reversed(range((ns - 1) * n, ns * n))))
+    o = _mesh(name, vs, fs, mt); bm = bmesh.new(); bm.from_mesh(o.data); bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bm.to_mesh(o.data); bm.free()
+    return o
+
+
+CAP_L, CAP_RO, CAP_RI, CAP_RH = 0.052, 0.0047, 0.0039, 0.0008
+
+
+def _cap_mesh(name, mt, solid=False, glow_mt=None):
+    """BIC-style cap along +z (open end at z=0, top at CAP_L) with a hole of radius CAP_RH through the top (solid: none)"""
+    rh = 0.00005 if solid else CAP_RH; L_ = CAP_L
+    prof = [(CAP_RI, 0.0), (CAP_RO, 0.0), (CAP_RO, L_ - 0.004), (CAP_RO - 0.0012, L_ - 0.0004), (CAP_RO - 0.0022, L_),
+            (rh + 0.0004, L_), (rh, L_ - 0.0004), (rh, L_ - 0.0022), (CAP_RI, L_ - 0.0022)]
+    o = _lathe(name, prof, mt, 48)
+    m = o.modifiers.new('ws', 'WEIGHTED_NORMAL') if hasattr(o.modifiers, 'new') else None
+    return o
+
+
+def pen(c, K=None, color=(0.012, 0.07, 0.5), **_):
+    """BIC-Cristal-like ballpoint lying on z=0 along +X (tip toward +X, cap on).  controls: cap (0 on .. 1 pulled 6 cm
+    along +X and lifted), solid (0 holed cap .. 1 solid cap shown), glow (0..1 rim light on the hole).  points: 'hole'
+    (centre of the cap hole), 'tip' (ball), 'cap_open' (cap mouth)."""
+    pr = Prop('pen', c); blue = plastic('kwp_pen_blue', color, 0.35, 0.4, 0.3)
+    clear = L.mat('kwp_pen_clear', (0.92, 0.94, 0.96), 0.06, trans=1.0); L.bsdf(clear).inputs['IOR'].default_value = 1.49
+    ink = L.mat('kwp_pen_ink', (0.03, 0.06, 0.45), 0.3, alpha=1.0); wht = plastic('kwp_pen_white', (0.93, 0.92, 0.88), 0.35, 0.3, 0.2)
+    brass = L.mat('kwp_pen_brass', (0.85, 0.7, 0.35), 0.25, 0.9); glowm = L.mat('kwp_pen_glow', (1.0, 0.85, 0.2), 0.4, emit=(1.0, 0.8, 0.15), es=0.0)
+    R = 0.0042; BL = 0.125
+    ax = bpy.data.objects.new('kwp_pen_axis', None); c.objects.link(ax); ax.parent = pr.root
+    ax.location = (0, 0, R * 1.02); ax.rotation_euler = (0, math.radians(90), 0)     # local +z -> world +X
+    def put(o): o.parent = ax; pr.objs.append(o) if o not in pr.objs else None; return o
+    hexp = [(R * math.cos(math.radians(30 + 60 * k)), R * math.sin(math.radians(30 + 60 * k))) for k in range(6)]
+    bar = loft('kwp_pen_barrel', [(hexp, 0.0), (hexp, BL)], clear, True, True); bar.data.polygons.foreach_set('use_smooth', [False] * len(bar.data.polygons)); pr.add(bar); put(bar)
+    put(pr.add(L.cyl('kwp_pen_ink', 0.0013, BL - 0.006, (0, 0, BL / 2), ink, None, verts=16)))
+    put(pr.add(L.cyl('kwp_pen_plug', R * 0.8, 0.008, (0, 0, -0.003), blue, None, verts=24)))
+    tipo = _lathe('kwp_pen_tip', [(0.0, BL), (R * 0.86, BL), (R * 0.5, BL + 0.012), (0.0009, BL + 0.017), (0.0, BL + 0.017)], wht, 32, closed=False); pr.add(tipo); put(tipo)
+    put(pr.add(L.prim('uv_sphere', 'kwp_pen_ball', brass, None, radius=0.0006, location=(0, 0, BL + 0.0175))))
+    put(pr.add(L.cyl('kwp_pen_vent', 0.0006, 0.002, (R * 0.87, 0, BL * 0.55), L.mat('kwp_pen_venthole', (0.02, 0.02, 0.02), 0.6), None, rot=(0, 90, 0), verts=12)))
+    capr = bpy.data.objects.new('kwp_pen_caproot', None); c.objects.link(capr); capr.parent = ax
+    cz0 = BL + 0.019 - CAP_L + 0.002
+    caps = {}
+    for k, sol in (('hole', False), ('solid', True)):
+        o = _cap_mesh(f'kwp_pen_cap_{k}', blue, sol); pr.add(o); o.parent = capr; caps[k] = o
+        clip = _box(f'kwp_pen_clip_{k}', (0.0016, 0.0035, 0.03), (CAP_RO + 0.0008, 0, CAP_L - 0.019), blue, None, 0.0006); pr.add(clip); clip.parent = o
+    ring = L.prim('torus', 'kwp_pen_holering', glowm, None, major_radius=CAP_RH + 0.00035, minor_radius=0.00018, location=(0, 0, CAP_L + 0.00005)); pr.add(ring); ring.parent = capr
+    st = {'cap': 0.0, 'solid': 0.0, 'glow': 0.0}
+    def _s(cap=None, solid=None, glow=None, **_):
+        for k_, v_ in (('cap', cap), ('solid', solid), ('glow', glow)):
+            if v_ is not None: st[k_] = v_
+        u = max(0.0, min(1.0, st['cap'])); capr.location = (-0.004 * math.sin(math.pi * u), 0, cz0 + 0.06 * u)   # lifts off the table mid-pull
+        sl = st['solid'] > 0.5; _show(caps['hole'], not sl); _show(caps['solid'], sl)
+        for k_ in ('hole', 'solid'):
+            for ch in caps[k_].children: _show(ch, (k_ == 'solid') == sl)
+        glowm.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value = 6.0 * st['glow']; _show(ring, st['glow'] > 0.01 and not sl)
+        top = cz0 + 0.06 * u + CAP_L
+        pr.pts['hole'] = (top + R * 1.02 * 0, 0, R * 1.02); pr.pts['hole'] = (top, 0, R * 1.02); pr.pts['tip'] = (BL + 0.0175, 0, R * 1.02)
+        pr.pts['cap_open'] = (cz0 + 0.06 * u, 0, R * 1.02)
+    pr._set = _s; _s(0.0, 0.0, 0.0); return pr
+
+
+AW_SCALE = 2.5     # the windpipe is a 2.5x teaching model (cap scaled with it)
+
+
+def airway(c, K=None, H=0.09, **_):
+    """cut-away windpipe model on a small stand (centre on x=y=0, standing on z=0): the back 200 deg of a pink tube with
+    cartilage rings, open at the front (+X) so the inside shows.  A pen cap (hole up) can drop in and lodge; air dots stream up.
+    controls: drop (0 cap 6 cm above the top .. 1 lodged at 55 % height), solid (0 holed .. 1 solid cap), air (0..1 dots
+    shown), flow (dot phase; key it rising), block (0..1 the dots under a solid cap turn red).  points: 'cap', 'top'."""
+    pr = Prop('airway', c); RI = CAP_RO + 0.0004; RO = RI + 0.0022; Z0 = 0.02
+    wall = L.mat('kwp_aw_wall', (0.78, 0.36, 0.38), 0.45, sss=0.3); ringm = L.mat('kwp_aw_ring', (0.93, 0.82, 0.78), 0.4, sss=0.2)
+    glass = L.mat('kwp_aw_glass', (0.95, 0.97, 1.0), 0.05, trans=1.0); base = plastic('kwp_aw_base', (0.12, 0.12, 0.13), 0.5, 0.4, 0.1)
+    blue = plastic('kwp_aw_capblue', (0.012, 0.07, 0.5), 0.35, 0.4, 0.3)
+    pr.add(L.cyl('kwp_aw_base', 0.03, 0.012, (0, 0, 0.006), base, None, verts=40)); pr.add(L.cyl('kwp_aw_post', 0.004, Z0, (0, 0.0, Z0 / 2), base, None, verts=16))
+    pr.add(_lathe('kwp_aw_wall', [(RI, Z0), (RO, Z0), (RO, Z0 + H), (RI, Z0 + H)], wall, 40, 70, 290))      # back (+y side hidden: opening faces -y)
+    for k in range(int(H / 0.009)):
+        z = Z0 + 0.006 + k * 0.009
+        pr.add(_lathe(f'kwp_aw_ring{k}', [(RO, z), (RO + 0.0009, z + 0.0012), (RO + 0.0009, z + 0.0036), (RO, z + 0.0048)], ringm, 40, 80, 280))
+    cap = {}
+    capr = bpy.data.objects.new('kwp_aw_caproot', None); c.objects.link(capr); capr.parent = pr.root
+    for k, sol in (('hole', False), ('solid', True)):
+        o = _cap_mesh(f'kwp_aw_cap_{k}', blue, sol); pr.add(o); o.parent = capr; cap[k] = o
+    zl = Z0 + 0.55 * H - CAP_L / 2
+    dotm = L.mat('kwp_aw_dot', (0.75, 0.92, 1.0), 0.3, emit=(0.6, 0.85, 1.0), es=3.0)
+    redm = L.mat('kwp_aw_dotred', (1.0, 0.15, 0.1), 0.3, emit=(1.0, 0.12, 0.08), es=3.0)
+    N = 70; dots = []
+    for k in range(N):
+        o = L.prim('uv_sphere', f'kwp_aw_dot{k}', dotm, None, radius=0.0008, segments=10, ring_count=6); pr.add(o); dots.append(o)
+    rnd = random.Random(7); par = [(rnd.random(), rnd.uniform(0, 2 * math.pi), math.sqrt(rnd.random())) for _ in range(N)]
+    st = {'drop': 0.0, 'solid': 0.0, 'air': 0.0, 'flow': 0.0, 'block': 0.0}
+    def _s(**kw):
+        for k_, v_ in kw.items():
+            if k_ in st and v_ is not None: st[k_] = v_
+        d = max(0.0, min(1.0, st['drop'])); cz = zl + (1 - d) * (H * 0.45 + 0.06 + CAP_L / 2)
+        capr.location = (0, 0, cz); capr.rotation_euler = (math.radians(25 * (1 - d)), 0, 0)
+        sl = st['solid'] > 0.5; _show(cap['hole'], not sl); _show(cap['solid'], sl); lodged = d > 0.98
+        for (ph, ang, rr), o in zip(par, dots):
+            z = Z0 + 0.003 + ((ph + st['flow']) % 1.0) * (H - 0.006); r = rr * (RI - 0.0012); hide = st['air'] < 0.05; red = False
+            if lodged:
+                if z > cz - 0.001 and z < cz + CAP_L + 0.001:
+                    if sl: hide = True
+                    else: r = rr * CAP_RH * 0.7            # squeezed through the hole
+                if sl and z >= cz + CAP_L: hide = True         # nothing above a solid cap
+                if sl and z < cz:
+                    z = cz - 0.0015 - (z - Z0) * 0.12 * (1 - 0.5 * ((ph * 7) % 1)); red = st['block'] > 0.5   # piled up under it
+            o.location = (r * math.cos(ang), r * math.sin(ang), z); _show(o, not hide)
+            o.material_slots[0].material = redm if red else dotm
+        pr.pts['cap'] = (0, 0, cz + CAP_L); pr.pts['top'] = (0, 0, Z0 + H)
+    sc = bpy.data.objects.new('kwp_aw_scale', None); c.objects.link(sc); sc.parent = pr.root; sc.scale = (AW_SCALE,) * 3
+    for o in pr.objs:
+        if o.parent is pr.root: o.parent = sc
+    capr.parent = sc
+    pr._set = _s; _s()
+    pr.point = lambda n: pr.root.matrix_world @ (V(pr.pts.get(n, (0, 0, 0))) * AW_SCALE)
+    return pr
 
 
 def make(kind, c, K=None, **params):
