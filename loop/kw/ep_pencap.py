@@ -74,7 +74,9 @@ t_it = W(6, 'hole') - 0.3
 t_rl = L(6) + 0.5 * (t_it - L(6))
 shot(L(6) - 0.1, 'rule_pen', [pen(glow=0.0), lab('ISO 11540', 0.1, t_it - L(6) - 0.15, color='white')], PENW0, PENW1)
 shot(t_rl, 'rule_cap', [pen(glow=0.0), lab('ISO 11540', -1, t_it - t_rl, color='white')], C((HX + 0.08, -0.06, TZ + 0.05), (HX - 0.01, 0, TZ + R), 70), C((HX + 0.065, -0.045, TZ + 0.04), (HX, 0, TZ + R), 70))
-ep.shot(t_it, 'loop_hole', set='studio', fx=[bench(), pen([(0.2, {'glow': 1.0})]), lab('THIS HOLE', 0.05, 1.2)], cam=KW.cam.loop())
+D_it = ep.duration - t_it                         # loop: glow + label clear before the last frame so it matches frame 0
+ep.shot(t_it, 'loop_hole', set='studio', fx=[bench(), pen([(0.08, {'glow': 1.0}), (max(0.25, D_it - 0.45), {'glow': 1.0}), (max(0.4, D_it - 0.12), {'glow': 0.0})]),
+                                              lab('THIS HOLE', 0.0, max(0.3, D_it - 0.5))], cam=KW.cam.loop())
 ep.waive = {"HOOK inside the body": "lead 30 Nov ALL TYPES rule: non-body HOW Short, macro of the hole stands in",
             "HOOK frame-0 shot shows a person": "no person on screen (NO-PEOPLE Short)"}
 ep.run()
