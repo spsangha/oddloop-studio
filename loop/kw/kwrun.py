@@ -54,6 +54,7 @@ HG_BREATH_SPINE = (-0.40, -0.40, 0.0)   # humgen breath: spine03/02/01 pitch per
 HG_DART = 0.8                    # idle eye dart amplitude (deg, R5 <= 1); one every HG_DART_F frames
 HG_DART_F = 14
 LAP_ALONG, LAP_UP, LAP_OUT = 0.55, 0.125, 0.0   # KW_REAL seated rest hand on its own thigh (along hip->knee, up to the back of the hand, out)
+EYE_YAW, EYE_UP, EYE_DOWN = 24.0, 18.0, 28.0   # KW_REAL HG gaze limits vs the head (deg): past ~30 deg sideways the eyeball's orange back shows
 LAP_N = -1.0   # HG hands: the calibrated palm normal points out of the back of the hand -> flip it so the palm faces the thigh
 HG_FINGER_OFF = (0.0, 2.5, 5.0, 8.0)   # resting hand: index..pinky extra curl (deg, L6 not parallel)     # humgen drink: head nod back, neck back (deg; total ~12, addendum I R1), lid lowering
 
@@ -1176,6 +1177,32 @@ class Runtime:
             e.matrix_world = Matrix.Translation(tp_)
         bpy.context.view_layer.update()
 
+    def _eye_clamp(self):
+        """KW_REAL: the HG eyeball turned far to the side shows its orange back (yawn p1 17.1-17.9 s) -> keep every HG gaze
+        inside an ellipse around the head's forward axis (EYE_YAW sideways, EYE_UP / EYE_DOWN) by moving the eye target"""
+        bpy.context.view_layer.update(); moved = False
+        for ra in self.actors.values():
+            g_ = getattr(ra.p, 'hg', None); p = ra.p
+            if g_ is None or 'head' not in p.rig.pose.bones: continue
+            H = self.wmat(p, 'head').to_3x3().normalized(); B = p.rig.data.bones['head'].matrix_local.to_3x3().inverted()
+            Rr = p.rig.matrix_world.to_3x3().normalized()
+            fw = (H @ (B @ (Rr.inverted() @ (Rr @ V((0, -1, 0)))))).normalized(); upv = (H @ (B @ V((0, 0, 1)))).normalized()
+            upv = (upv - fw * upv.dot(fw)).normalized(); rt = fw.cross(upv)
+            for s_ in 'LR':
+                e = bpy.data.objects.get(f'{p.name}_hg_eyetgt.{s_}'); pb_ = g_.rig.pose.bones.get(f'eyeball.{s_}')
+                if e is None or pb_ is None: continue
+                E0 = g_.rig.matrix_world @ pb_.head; d = e.matrix_world.translation - E0; L_ = d.length
+                if L_ < 1e-4: continue
+                yw = math.atan2(d.dot(rt), d.dot(fw)); pt = math.atan2(d.dot(upv), math.hypot(d.dot(rt), d.dot(fw)))
+                ym = math.radians(EYE_YAW); pm = math.radians(EYE_UP if pt > 0 else EYE_DOWN)
+                r = math.hypot(yw / ym, pt / pm)
+                if os.environ.get('KW_DEBUG'): print(f'EYEDBG {p.name} {s_} yaw {math.degrees(yw):.1f} pitch {math.degrees(pt):.1f} r {r:.2f}')
+                if r <= 1.0: continue
+                yw, pt = yw / r, pt / r
+                dd = (fw * math.cos(yw) + rt * math.sin(yw)) * math.cos(pt) + upv * math.sin(pt)
+                e.matrix_world = Matrix.Translation(E0 + dd * max(L_, 0.3)); moved = True
+        if moved: bpy.context.view_layer.update()
+
     def set_cam(self, pos, tgt, up, lens, fstop, foc):
         if os.environ.get('KW_CAMPRINT'): print('CAMPRINT', bpy.context.scene.frame_current, tuple(round(x, 4) for x in pos), tuple(round(x, 4) for x in tgt), round(lens, 2), flush=True)
         cd = self.CAM.data; R = L.aim(V(tgt) - V(pos), up)
@@ -1351,6 +1378,7 @@ class Runtime:
         if V11: self._v11_eyes_to_camera()
         fh = getattr(ep, 'frame_hook', None)        # ep10: last word on the frame (eye targets, own camera, part states)
         if fh: fh(self, t)
+        if os.environ.get('KW_REAL'): self._eye_clamp()
         if os.environ.get('KW_DUMP'):
             for ra in self.actors.values():
                 try: print('KWDUMP', ra.p.name, 'rig', tuple(round(x,3) for x in ra.p.rig.location), 'rot', tuple(round(x,3) for x in ra.p.rig.rotation_euler), *[(b_, tuple(round(x,3) for x in self.bw(ra.p, b_))) for b_ in ('root','pelvis.L','spine05','head','wrist.R','wrist.L') if b_ in ra.p.rig.pose.bones], flush=True)
