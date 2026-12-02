@@ -13,7 +13,7 @@ import kwlib as L
 
 KINDS = ('tray', 'burger', 'fries', 'salmon', 'wedges', 'salad', 'cup', 'penlight', 'tweezers', 'probe', 'magnifier',
          'paperclip', 'pea', 'ball', 'bulb', 'bench', 'sweet_potato', 'beans', 'ketchup', 'fork', 'bar',
-         'kidney_dish', 'sprout', 'lens_arm', 'xray_screen', 'scope', 'peas', 'tape', 'block', 'tape_case_ph', 'road_section', 'pen', 'airway')
+         'kidney_dish', 'sprout', 'lens_arm', 'xray_screen', 'scope', 'peas', 'tape', 'block', 'tape_case_ph', 'road_section', 'pen', 'airway', 'padlock')
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 
@@ -1427,6 +1427,121 @@ def airway(c, K=None, H=0.09, **_):
     pr._set = _s; _s()
     pr.point = lambda n: pr.root.matrix_world @ (V(pr.pts.get(n, (0, 0, 0))) * AW_SCALE)
     return pr
+
+
+# ===================================================================================== padlock drain hole (n04)
+PL_W, PL_D, PL_H, PL_ZB = 0.050, 0.022, 0.040, 0.050      # brass body (x wide, y deep, z tall), body bottom height on the stand
+
+
+def padlock(c, K=None, **_):
+    """brass padlock hanging on a steel rod between two posts (centre x=y=0, stand on z=0; keyhole on the front -y face,
+    drain hole on the bottom at x=+12 mm).  controls: cut (0 whole .. 1 front half gone: cavity, plug, pins, springs, drain
+    channel), water (0..1 pool height inside), freeze (0..1 water -> ice, grows 9 % + cracks), drain (0..1 pool empties),
+    drip (phase; key rising: drops fall from the hole while drain is between 0.02 and 0.98 or drips=1), drips (0..1 force
+    drops), rain (phase; key rising), wet (0..1 rain shown), rust (0..1 pins/springs/plug go rusty), oil (0 nozzle 6 cm
+    below .. 1 at the hole, amber drops in the channel), open (0..1 body drops 9 mm off the shackle), glow (0..1 ring at the hole), sealed (1 = no drain hole, the 'what if').
+    points: 'hole', 'key', 'body', 'top'."""
+    pr = Prop('padlock', c); W, D, H, ZB = PL_W, PL_D, PL_H, PL_ZB; ZT = ZB + H; WL = 0.004
+    brass = L.mat('kwp_pl_brass', (0.5, 0.27, 0.04), 0.4, 0.15); L.bumpy(brass, 300.0, 0.05)
+    brass2 = L.mat('kwp_pl_brass2', (0.5, 0.3, 0.07), 0.45, 0.7)
+    steel = L.mat('kwp_pl_steel', (0.74, 0.75, 0.77), 0.22, 1.0); dark = L.mat('kwp_pl_dark', (0.012, 0.01, 0.008), 0.7)
+    cav = L.mat('kwp_pl_cav', (0.03, 0.022, 0.015), 0.7)
+    pinm = L.mat('kwp_pl_pin', (0.8, 0.8, 0.82), 0.25, 1.0); sprm = L.mat('kwp_pl_spring', (0.7, 0.71, 0.74), 0.3, 1.0)
+    waterm = L.mat('kwp_pl_water', (0.004, 0.05, 0.45), 0.6, emit=(0.0, 0.06, 0.6), es=0.25)
+    icem = L.mat('kwp_pl_ice', (0.8, 0.92, 1.0), 0.3, emit=(0.55, 0.8, 1.0), es=0.35)
+    dropm = L.mat('kwp_pl_drop', (0.2, 0.55, 1.0), 0.05, emit=(0.2, 0.55, 1.0), es=2.5)
+    oilm = L.mat('kwp_pl_oil', (0.95, 0.62, 0.1), 0.1, emit=(1.0, 0.6, 0.1), es=2.5); can = plastic('kwp_pl_can', (0.3, 0.008, 0.006), 0.4, 0.3, 0.2)
+    glowm = L.mat('kwp_pl_glow', (1.0, 0.85, 0.2), 0.4, emit=(1.0, 0.8, 0.15), es=0.0); woodm = L.mat('kwp_pl_wood', (0.30, 0.18, 0.09), 0.6)
+    def A(o, par=None): pr.add(o); o.parent = par or pr.root; return o
+    # stand: base, two posts, rod
+    RZ = ZT + 0.018 + 0.015 - 0.0035 - 0.004
+    A(_box('kwp_pl_base', (0.15, 0.05, 0.008), (0, 0.006, 0.004), woodm, None, 0.002))
+    for sx in (-1, 1): A(L.cyl(f'kwp_pl_post{sx}', 0.005, RZ + 0.006, (sx * 0.065, 0.006, (RZ + 0.006) / 2), woodm, None, verts=20))
+    A(L.cyl('kwp_pl_rod', 0.004, 0.14, (0, 0.0, RZ), steel, None, rot=(0, 90, 0), verts=24))
+    # body: whole / back half (cut)
+    whole = A(_box('kwp_pl_body', (W, D, H), (0, 0, ZB + H / 2), brass, None, 0.003))
+    back = A(_box('kwp_pl_back', (W, D / 2, H), (0, D / 4, ZB + H / 2), brass, None, 0.0015))
+    keyf = [A(_box('kwp_pl_keyslot', (0.0016, 0.0008, 0.007), (0, -D / 2 - 0.0007, ZB + 0.011), dark)),
+            A(L.cyl('kwp_pl_keyring', 0.0045, 0.0008, (0, -D / 2 - 0.0002, ZB + 0.012), brass2, None, rot=(90, 0, 0), verts=32))]
+    HX = 0.012
+    hole = A(L.cyl('kwp_pl_drainhole', 0.0012, 0.0006, (HX, 0, ZB - 0.0001), dark, None, verts=24))
+    ring = A(L.prim('torus', 'kwp_pl_holering', glowm, None, major_radius=0.0017, minor_radius=0.00028, location=(HX, 0, ZB - 0.0003)))
+    # cut-away inside (on the y=0 face of the back half)
+    cx0, cx1, cz0, cz1 = -W / 2 + WL, W / 2 - WL, ZB + WL, ZT - WL
+    inner = [A(_box('kwp_pl_cavity', (cx1 - cx0, 0.0004, cz1 - cz0), ((cx0 + cx1) / 2, -0.0001, (cz0 + cz1) / 2), cav)),
+             A(_box('kwp_pl_chan', (0.0024, 0.0005, WL + 0.0004), (HX, -0.0002, ZB + WL / 2), dark)),
+             A(L.cyl('kwp_pl_plug', 0.0062, 0.0012, (0, -0.0007, ZB + 0.012), brass2, None, rot=(90, 0, 0), verts=40)),
+             A(_box('kwp_pl_plugslot', (0.0016, 0.0005, 0.008), (0, -0.0014, ZB + 0.011), dark))]
+    pins = []; zp0 = ZB + 0.0185
+    for k in range(4):
+        x = -0.009 + 0.006 * k
+        pins.append(A(L.cyl(f'kwp_pl_pin{k}', 0.0012, 0.008, (x, -0.0012, zp0 + 0.004), pinm, None, verts=16)))
+        pts = [(x + 0.0011 * math.cos(a * 0.6), -0.0012 + 0.0011 * math.sin(a * 0.6), zp0 + 0.008 + (cz1 - zp0 - 0.008) * a / 40.0) for a in range(41)]
+        sp = L.tube(f'kwp_pl_spr{k}', pts, 0.00025, sprm, c, res=2); pins.append(A(sp))
+    inner += pins
+    water = A(_box('kwp_pl_water', (cx1 - cx0 - 0.0004, 0.004, 1.0), ((cx0 + cx1) / 2, -0.0022, cz0), waterm))
+    cracks = [A(_box(f'kwp_pl_crack{k}', (0.0005, 0.0004, 0.011), (x_, -0.0045, ZB + 0.012), dark, None, 0.0, (0, 0, 0))) for k, x_ in enumerate((-0.014, 0.002, 0.015))]
+    for k, o in enumerate(cracks): o.rotation_euler = (0, math.radians((-25, 18, -12)[k]), 0)
+    # shackle
+    shk = bpy.data.objects.new('kwp_pl_shackle', None); c.objects.link(shk); shk.parent = pr.root
+    SR = 0.015; ZL = ZT + 0.018
+    spts = [(-SR, 0, ZT - 0.006), (-SR, 0, ZL)] + [(-SR * math.cos(math.radians(a)), 0, ZL + SR * math.sin(math.radians(a))) for a in range(15, 180, 15)] + [(SR, 0, ZL), (SR, 0, ZT - 0.006)]
+    so = L.tube('kwp_pl_shk', spts, 0.0035, steel, c, res=4); A(so, shk)
+    # oil can nozzle
+    oilr = bpy.data.objects.new('kwp_pl_oilroot', None); c.objects.link(oilr); oilr.parent = pr.root
+    A(L.prim('cone', 'kwp_pl_nozzle', steel, None, radius1=0.0028, radius2=0.0006, depth=0.03, location=(HX, 0, -0.015)), oilr)
+    A(L.cyl('kwp_pl_can', 0.012, 0.018, (HX, 0, -0.039), can, None, verts=32), oilr)
+    # drops
+    rnd = random.Random(11)
+    rain = [A(L.prim('uv_sphere', f'kwp_pl_rain{k}', dropm, None, radius=0.0014, segments=10, ring_count=6)) for k in range(36)]
+    rpar = [(rnd.random(), rnd.uniform(-0.03, 0.03), rnd.uniform(-0.013, 0.0)) for _ in rain]
+    drips = [A(L.prim('uv_sphere', f'kwp_pl_drip{k}', dropm, None, radius=0.0012, segments=10, ring_count=6)) for k in range(6)]
+    oild = [A(L.prim('uv_sphere', f'kwp_pl_oild{k}', oilm, None, radius=0.0009, segments=10, ring_count=6)) for k in range(5)]
+    for o in rain + drips: o.scale = (0.8, 0.8, 1.5)
+    bodyr = bpy.data.objects.new('kwp_pl_bodyroot', None); c.objects.link(bodyr); bodyr.parent = pr.root
+    stand = {o.name for o in pr.objs if o.name.startswith(('kwp_pl_base', 'kwp_pl_post', 'kwp_pl_rod'))}
+    for o in pr.objs:
+        if o.parent is pr.root and o.name not in stand and o not in rain + drips + oild: o.parent = bodyr
+    st = dict(cut=0.0, water=0.0, freeze=0.0, drain=0.0, drip=0.0, drips=0.0, rain=0.0, wet=0.0, rust=0.0, oil=0.0, open=0.0, glow=0.0, sealed=0.0)
+    def mix(a, b, t): return tuple(x + (y - x) * t for x, y in zip(a, b))
+    def _s(**kw):
+        for k_, v_ in kw.items():
+            if k_ in st and v_ is not None: st[k_] = v_
+        cut = st['cut'] > 0.5; _show(whole, not cut); _show(back, cut)
+        for o in keyf: _show(o, not cut)
+        for o in inner: _show(o, cut)
+        sea = st['sealed'] > 0.5; _show(hole, not sea); _show(inner[1], cut and not sea)
+        fz = max(0.0, min(1.0, st['freeze'])); lvl = 0.022 * max(0.0, min(1.0, st['water'])) * (1 - max(0.0, min(1.0, st['drain'])))
+        lvl *= 1 + 0.09 * fz
+        _show(water, cut and lvl > 0.0004); water.scale = (1, 1, max(lvl, 1e-4)); water.location.z = cz0 + max(lvl, 1e-4) / 2
+        water.material_slots[0].material = icem if fz > 0.5 else waterm
+        for o in cracks: _show(o, cut and fz > 0.85)
+        ru = max(0.0, min(1.0, st['rust']))
+        for m_, c0 in ((pinm, (0.8, 0.8, 0.82)), (sprm, (0.7, 0.71, 0.74)), (brass2, (0.5, 0.3, 0.07))):
+            b_ = L.bsdf(m_); b_.inputs['Base Color'].default_value = (*mix(c0, (0.36, 0.13, 0.04), ru), 1)
+            b_.inputs['Metallic'].default_value = 1.0 - 0.8 * ru; b_.inputs['Roughness'].default_value = 0.25 + 0.6 * ru
+        op = max(0.0, min(1.0, st['open'])); bodyr.location = (0, 0, -0.009 * op)     # the shackle hangs on the rod: the body drops off it
+        L.bsdf(glowm).inputs['Emission Strength'].default_value = 6.0 * st['glow']; _show(ring, st['glow'] > 0.01 and not sea)
+        oi = max(0.0, min(1.0, st['oil'])); oilr.location = (0, 0, ZB - 0.0005 - 0.06 * (1 - oi)); _show(oilr, oi > 0.01)
+        for k, o in enumerate(oild):
+            ph = (st['drip'] * 1.3 + k / len(oild)) % 1.0
+            o.location = (HX, -0.0016 if cut else 0.0, ZB + 0.0006 + ph * (WL + 0.003)); _show(o, oi > 0.9 and cut)
+        # rain: falls over the body; with the cut, drops over the shackle legs / keyhole run on down inside to the pool
+        for (ph, x, y), o in zip(rpar, rain):
+            u = (ph + st['rain']) % 1.0; z = ZT + 0.09 - u * 0.09; vis = st['wet'] > 0.05; yy = y
+            inside = cut and abs(abs(x) - SR) < 0.006
+            if z < ZT + 0.0012:
+                if inside:
+                    z = ZT - (ZT + 0.0012 - z) * 1.4; yy = -0.0026
+                    if z < cz0 + lvl + 0.001: vis = False
+                else: vis = False
+            if not cut and abs(x) > W / 2 + 0.002: vis = vis and z > ZB - 0.03
+            o.location = (x, yy, z); _show(o, vis)
+        dr = max(0.0, min(1.0, st['drain'])); flowing = (0.02 < dr < 0.98 and st['water'] > 0.05) or st['drips'] > 0.5
+        for k, o in enumerate(drips):
+            u = (st['drip'] + k / len(drips)) % 1.0; o.location = (HX, 0, ZB - 0.0015 - u * u * 0.045); _show(o, flowing)
+        pr.pts['hole'] = (HX, 0, ZB); pr.pts['key'] = (0, -D / 2, ZB + 0.012); pr.pts['body'] = (0, 0, ZB + H / 2); pr.pts['top'] = (0, 0, RZ)
+    pr._set = _s; _s(); return pr
 
 
 def make(kind, c, K=None, **params):
