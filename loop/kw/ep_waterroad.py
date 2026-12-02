@@ -83,9 +83,10 @@ dio(W(5, 'sweep') - 0.25, 'dio_sweep', [(0.0, {'water': 1.0, 'murk': 1.0, 'lift'
     [lab('SUVS TOO', 0.1, 1.2, color='red')], ((RX + 0.25, -0.56, TZ + 0.36), (RX + 0.25, 0.0, TZ + 0.10), 38.0), ((RX + 0.28, -0.52, TZ + 0.33), (RX + 0.28, 0.0, TZ + 0.10), 38.0), toy=True)
 ep.shot(W(5, 'trucks') - 0.1, 'face_sweep', set='car', cast={ben: drive('fear')}, cam=KW.cam.face(ben, side=20, push=0.1, shake=0.2))
 # ---- 7: payoff - he never went in: reverses out, relief; loop -----------------------------------------------------------------
-ep.shot(t_turn, 'reverse', set='car', cast={ben: drive('focus', head=(0, 0, 60))}, fx=[lab('TURN BACK', 0.15, 1.3, y=0.70, color='white')],
+ep.shot(t_turn, 'reverse', set='car', cast={ben: drive('focus', head=(0, 0, 35))}, fx=[lab('TURN BACK', 0.15, 1.3, y=0.42, color='white')],
         cam=KW.cam.medium(ben, side=66, height=0.06, push=0.1))
 ep.shot(W(6, 'find') - 0.3, 'loop_drive', set='car', cast={ben: drive('relief', chew(0.3, 2.0))}, cam=KW.cam.loop())
+ep.label_dk = lambda f: 0.78 if 556 <= f < 603 else None   # 2 Dec: TURN BACK rides in front of Ben's near arm (it hid the B)
 ep.waive = {"HOOK inside the body": "lead 30 Nov ALL TYPES rule: non-body SURVIVAL Short, the flooded road ahead stands in"}
 
 
