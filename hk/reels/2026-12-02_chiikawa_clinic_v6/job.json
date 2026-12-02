@@ -1,0 +1,154 @@
+{
+ "format": "map",
+ "look": "map_day",
+ "voice": {
+  "voice": "en-US-AvaNeural",
+  "rate": "+4%",
+  "gaps": {
+   "default": 0.15
+  }
+ },
+ "captions_from": 3.0,
+ "music": null,
+ "foley": true,
+ "proof_at": 1.2,
+ "slug": "chiikawa_clinic",
+ "date": "2026-12-02",
+ "category": "opening",
+ "out": "HKUnlocked_chiikawa_clinic_v6.mp4",
+ "route_guide": false,
+ "format_row": 0,
+ "opener_pattern": "\"X just opened\" news opener (Secret NYC style): \"Chiikawa just opened a clinic in Mong Kok.\" with FREE + book-first in the headline; frame 0 = the drawn clinic shopfront full-frame with an ECG line already beating",
+ "no_photo_reason": "no free-licence photo of the Clinic zone (shop and characters are copyrighted; never photos or logos); the shopfront, shelves, MTR exit and booking cards are drawn in code (pycairo) with generic plush shapes, not the characters",
+ "lines": [
+  {
+   "text": "Chiikawa just opened a clinic in Mong Kok.",
+   "say": "Chee-kawa just opened a clinic in Mong Kok.",
+   "zh": "Chiikawa診所登陸旺角"
+  },
+  {
+   "text": "Entry is free, but you book a free Klook slot.",
+   "zh": "免費入場，但要先在Klook免費預約"
+  },
+  {
+   "text": "Take Exit D at Mong Kok East, two minutes to Level 2.",
+   "zh": "旺角東站D出口，步行約兩分鐘到2樓"
+  },
+  {
+   "text": "Inside: doctor and nurse decor, photo corners, over 100 new items.",
+   "say": "Inside: doctor and nurse decor, photo corners, over a hundred new items.",
+   "zh": "醫生護士造型佈置、打卡位、逾百款新品"
+  },
+  {
+   "text": "Be there within 15 minutes of your slot, or you lose it.",
+   "say": "Be there within fifteen minutes of your slot, or you lose it.",
+   "zh": "遲到超過15分鐘，名額即作廢"
+  },
+  {
+   "text": "No slot? Walk-in is planned from December 11.",
+   "say": "No slot? Walk-in is planned from December eleventh.",
+   "zh": "冇預約？12月11日起預計可自由進場"
+  }
+ ],
+ "tail": 2.4,
+ "credits": [
+  "Animation drawn in code by HK Unlocked",
+  "Paper texture: ambientCG Paper001 (CC0)",
+  "Synthetic spoken narration (Microsoft Azure neural voice Ava via edge-tts)"
+ ],
+ "headline": {
+  "en": "Chiikawa Clinic\n{FREE}, book first",
+  "zh": "{免費}入場 要先預約",
+  "until": 2.45,
+  "max_w": 760
+ },
+ "pill": {
+  "from": 0.9,
+  "until": 2.45,
+  "en": "Free Klook slot",
+  "zh": "Klook免費預約"
+ },
+ "caveat": {
+  "at": 1.2,
+  "text": "15 min late = slot lost",
+  "zh": "遲到15分鐘作廢",
+  "tag": "caveat",
+  "until": 2.45
+ },
+ "topic": {
+  "place": "Chiikawa Clinic zone, CHIIKAWA SHOP in HONG KONG 2/F, MOKO Mong Kok",
+  "angle": "first Chiikawa Clinic in HK: free entry with a free Klook slot (max 2 per booking, 15-min late rule), Mong Kok East Exit D, walk-in hours planned from 11 Dec, until 12 Jan",
+  "category": "opening",
+  "tags": [
+   "chiikawa",
+   "chiikawa clinic",
+   "moko",
+   "mong kok east",
+   "character pop-up"
+  ]
+ },
+ "improve": {
+  "fixes": "2026-12-01 airport A21 contact sheet: 3-7 s held one wide bridge shot for four seconds with only a small price tag changing, and the map stop labels were small; here the camera changes shot every 1.5-2 s (shopfront, exit sign, booking card, shelves, clock) and every label is at least 44 px",
+  "new": "ECG heartbeat transition: a drawn heart-monitor line beats across the bottom of every scene and its spike draws the next card in (clinic theme), instead of cuts or page turns",
+  "from": "peer study 30 Nov (Chiikawa Clinic Mong Kok top on two pages) + Secret NYC 'just opened' opener"
+ },
+ "plate": {
+  "file": "plates/%04d.jpg",
+  "made_by": "HK Unlocked, drawn in Python (pycairo)",
+  "frames": 690,
+  "keys": [
+   [
+    0,
+    0
+   ],
+   [
+    23.0,
+    690
+   ]
+  ],
+  "tags": [],
+  "sizzle": [],
+  "clapper": []
+ },
+ "scenes": [
+  {
+   "from": 0,
+   "kind": "plate"
+  },
+  {
+   "from": "end-2.4",
+   "kind": "summary",
+   "title_en": "Chiikawa Clinic",
+   "title_zh": "旺角MOKO 2樓",
+   "rows": [
+    {
+     "en": "Entry with a Klook slot",
+     "zh": "Klook預約入場",
+     "value": "Free"
+    },
+    {
+     "en": "Per booking",
+     "zh": "每次預約",
+     "value": "2 max"
+    },
+    {
+     "en": "Late more than 15 min",
+     "zh": "遲到超過15分鐘",
+     "value": "Lost"
+    },
+    {
+     "en": "Mong Kok East Exit D · Level 2",
+     "zh": "旺角東站D出口 · 2樓236舖",
+     "value": "2 min"
+    },
+    {
+     "en": "Open daily until 12 Jan 2027",
+     "zh": "營業至2027年1月12日",
+     "value": ""
+    }
+   ],
+   "foot": "Checked 2 Dec 2026 · Klook · SHKP MOKO · MTR · am730 · HK01"
+  }
+ ],
+ "render_with": "reel_render.py (template build.py + a full-height end card; template unchanged)"
+}
