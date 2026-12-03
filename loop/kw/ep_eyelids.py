@@ -44,14 +44,14 @@ ep.blinks = {'Maya': []}     # the first full blink comes when the lids are back
 
 # ---- HOOK 0-3 s: her upper lids flip inside out -> x-ray of the eyes -> eye close --------------------------------------------
 ep.shot(0.0, 'flip_face', set='room', cast={maya: desk('worry')}, fx=[lab('INSIDE OUT', 0.45, 1.6, color='red')],
-        cam=KW.cam.face(maya, side=-15, push=0.14))
+        cam=KW.cam.face(maya, side=-15, push=0.14, follow=0.0))   # 3 Dec: no live follow -> the loop cam lands exactly on frame 0
 ep.shot(1.1, 'xray_eyes', set='xray', xray=maya, organs=['eyes', 'skull'], cast={maya: xr()},
         fx=[KW.fx.glow(maya, 'eyes', at=0.1, dur=0.7, color='red')], cam=KW.cam.xray(maya, 'eyes', view='front', dist=0.38, push=0.15))
 ep.shot(2.0, 'flip_close', set='room', cast={maya: desk('worry')}, cam=KW.cam.face(maya, side=-20, lens=135, push=0.12))
 # ---- 2: six weeks of watery, gritty eyes ---------------------------------------------------------------------------------
 ep.shot(L(1) - 0.1, 'rub', set='room', cast={maya: desk('worry', act=KW.act.sniff(at=0.8))},
         fx=[lab('6 WEEKS', 0.2, 1.5)], cam=KW.cam.face(maya, side=20, push=0.1))
-ep.shot(L(1) + 1.85, 'watery', set='room', cast={maya: desk('worry', act=KW.act.sniff(at=0.4))}, fx=[lab('WATERY', 0.1, 1.2)],
+ep.shot(L(1) + 1.85, 'watery', set='room', cast={maya: desk('worry', act=KW.act.sniff(at=0.4))},   # 3 Dec: no label on a 135 close-up (it blurred over the eye)
         cam=KW.cam.face(maya, side=25, lens=135, push=0.12))
 # ---- 3: worst on waking; snoring, tired --------------------------------------------------------------------------------------
 ep.shot(L(2) - 0.1, 'wake', set='room', cast={maya: desk('neutral').then(0.9, face='worry')}, fx=[lab('WORST ON WAKING', 0.9, 1.0, size=0.65)],
@@ -73,9 +73,9 @@ ep.shot(L(4) + 1.81, 'xray_lungs', set='xray', xray=maya, organs=['airway', 'lun
 ep.shot(L(5) - 0.1, 'xray_lid', set='xray', xray=maya, organs=['eyes', 'skull', 'vessels'], cast={maya: xr()},
         fx=[KW.fx.glow(maya, 'eyes', at=0.1, dur=1.0, color='red'), lab('LOW OXYGEN', 0.2, 1.4, color='red')],
         cam=KW.cam.xray(maya, 'eyes', view='34', dist=0.42, push=0.15))
-ep.shot(L(5) + 1.85, 'fibers', set='room', cast={maya: desk('worry')}, fx=[lab('STRETCHY FIBERS', 0.1, 1.4, size=0.8)],
+ep.shot(L(5) + 1.85, 'fibers', set='room', cast={maya: desk('worry')},   # 3 Dec: label moved to fibers_face (blurred over the eye at 135)
         cam=KW.cam.face(maya, side=25, lens=135, push=0.12))
-ep.shot(L(5) + 3.35, 'fibers_face', set='room', cast={maya: desk('worry')}, cam=KW.cam.face(maya, side=-10, push=0.1))
+ep.shot(L(5) + 3.35, 'fibers_face', set='room', cast={maya: desk('worry')}, fx=[lab('STRETCHY FIBERS', 0.05, 0.9, size=0.8)], cam=KW.cam.face(maya, side=-10, push=0.1))
 # ---- 7: two weeks of night breathing machine, drops and patches -> she can close her eyes ------------------------------------
 ep.shot(L(6) - 0.1, 'calendar', set='graphic', world='room', fx=[KW.fx.calendar(weeks=2, at=0.05, dur=0.7)], cam=KW.cam.prop())
 ep.shot(L(6) + 1.2, 'night', set='room', cast={maya: desk('relief')}, fx=[lab('BREATHING MACHINE', 0.05, 0.9, size=0.7), lab('DROPS + PATCHES', 1.0, 0.85, size=0.7)],
