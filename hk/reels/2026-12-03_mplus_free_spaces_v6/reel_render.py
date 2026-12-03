@@ -11,6 +11,14 @@ import os, sys, math
 D = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(__file__))
 for cand in (os.path.join(D, '..', '..', '_template_v6'), os.path.join(D, '..', '_template_v6'), '/tmp/oddloop-studio/hk/_template_v6'):
     if os.path.exists(os.path.join(cand, 'build.py')): sys.path.insert(0, os.path.abspath(cand)); break
+try:
+    import fontTools  # noqa: F401  (the sketch look's Patrick Hand cmap check needs it; the CI runner lacks it)
+except ImportError:
+    import subprocess, site, importlib
+    if subprocess.run(['sudo', '-n', 'apt-get', 'install', '-y', '-qq', 'python3-fonttools']).returncode != 0:
+        subprocess.run([sys.executable, '-m', 'pip', 'install', '-q', '--user', '--break-system-packages', 'fonttools'], check=True)
+        sys.path.append(site.getusersitepackages())
+    importlib.invalidate_caches()
 import build as B
 import looks as L
 import cairo
