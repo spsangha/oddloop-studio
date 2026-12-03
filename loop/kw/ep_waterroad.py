@@ -86,7 +86,7 @@ ep.shot(W(5, 'trucks') - 0.1, 'face_sweep', set='car', cast={ben: drive('fear')}
 ep.shot(t_turn, 'reverse', set='car', cast={ben: drive('focus', head=(0, 0, 35))}, fx=[lab('TURN BACK', 0.15, 1.3, y=0.42, color='white')],
         cam=KW.cam.medium(ben, side=66, height=0.06, push=0.1))
 ep.shot(W(6, 'find') - 0.3, 'loop_drive', set='car', cast={ben: drive('relief', chew(0.3, 2.0))}, cam=KW.cam.loop())
-ep.label_dk = lambda f: 0.78 if 556 <= f < 603 else None   # 2 Dec: TURN BACK rides in front of Ben's near arm (it hid the B)
+ep.label_dk = lambda f: 0.55 if 331 <= f < 373 else (0.66 if 556 <= f < 603 else None)   # 3 Dec: NO STEER and TURN BACK ride in front of Ben (his head hid NO STEER, his shoulder the B of TURN BACK)
 ep.waive = {"HOOK inside the body": "lead 30 Nov ALL TYPES rule: non-body SURVIVAL Short, the flooded road ahead stands in"}
 
 
