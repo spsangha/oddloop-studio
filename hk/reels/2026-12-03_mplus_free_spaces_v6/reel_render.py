@@ -236,7 +236,7 @@ def section_labels(self, fr, t, alpha=1.0):
             fr.put(label_img(self, f[1], f[2], lit, i), 170, yc - (66 if i == 0 else 70 if i == 5 else 46), alpha, tag='floor_label')
         if lit:
             u = (t - a) / 0.18; sc_ = 1.0 + 0.8 * max(0.0, 1 - u)
-            fr.put(stamp_img('FREE', (30, 120, 70), 50, -8), 780 if i != 3 else 800, yc - (20 if i == 0 else 0), alpha * min(1, u + 0.2), anchor='mm', tag='free_stamp', scale=1.0 + 0.25 * max(0.0, 1 - u))
+            fr.put(stamp_img('FREE', (30, 120, 70), 50, -8), 780 if i != 3 else 800, yc - (8 if i == 0 else 0), alpha * min(1, u + 0.2), anchor='mm', tag='free_stamp', scale=1.0 + 0.25 * max(0.0, 1 - u))
     if t >= tm['b1']:
         u = (t - tm['b1']) / 0.18
         fr.put(stamp_img('FREE', (30, 120, 70), 50, -8), 780, 970, alpha * min(1, u + 0.2), anchor='mm', tag='free_stamp', scale=1.0 + 0.25 * max(0.0, 1 - u))
