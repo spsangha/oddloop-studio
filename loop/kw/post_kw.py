@@ -142,6 +142,9 @@ if __name__ == '__main__':
     fdir, cjp, music, out = sys.argv[1:5]
     cj = json.load(open(cjp)); fps = cj['fps']; n = int(round(cj['duration'] * fps))
     lines, words = tts(cj); caps = groups(words, cj.get('cap_lead0', False))
+    if cj.get('cap_loop') and caps:   # loop bridge: the frame-0 caption also sits on the last cap_loop seconds (only where no caption is up)
+        t0 = cj['duration'] - cj['cap_loop']
+        if all(b <= t0 for a, b, _ in caps): caps.append((t0, cj['duration'] + 1.0, caps[0][2]))
     json.dump(dict(words=words, caps=caps), open(out + '.captions.json', 'w'), indent=0)
     idx = {int(os.path.basename(f)[1:5]): f for f in glob.glob(os.path.join(fdir, 'f*.png'))}
     miss = [i for i in range(n) if i not in idx]

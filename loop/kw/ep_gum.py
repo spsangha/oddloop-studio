@@ -88,7 +88,8 @@ ep.shot(TF - 0.1, 'fine', set='room', cast={ben: desk('easy', act=KW.act.nod(at=
             KW.fx.label('SWALLOWED?', at=E(6) - TF + 0.3, pos=(0.5, 0.30), dur=LOOPT - E(6) - 0.4, **YL),
             KW.fx.label('COMMENT BELOW', at=E(6) - TF + 0.4, pos=(0.5, 0.235), dur=LOOPT - E(6) - 0.5, color='white', size=0.5)],
         cam=KW.cam.face(ben, side=10))
-ep.shot(LOOPT, 'loop', set='room', cast={ben: desk('neutral', act=KW.act.chew(at=0.0, until=0.4, rate=1.8))},
+ep.shot(LOOPT, 'loop', set='room', cast={ben: desk('neutral')},   # 3 Dec: no chew -> mouth closed like frame 0
         fx=[lab('GUM', 0.0, 1.0)], cam=KW.cam.loop())
+ep.cap_loop = 0.25   # 3 Dec: frame-0 caption bridges the loop (gap 7.2)
 ep.mouth_fix = True; ep.eyes_fix = True; ep.relight_after_pose = True
 ep.run()
