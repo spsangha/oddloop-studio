@@ -1,0 +1,245 @@
+{
+ "slug": "mplus_free_spaces",
+ "date": "2026-12-03",
+ "format": "map",
+ "look": "sketch",
+ "category": "free",
+ "out": "HKUnlocked_mplus_free_spaces_v6.mp4",
+ "format_row": 8,
+ "opener_pattern": "X gets all the hype, but Y…",
+ "voice": {
+  "voice": "en-US-AvaNeural",
+  "rate": "+4%",
+  "gaps": {
+   "default": 0.3
+  }
+ },
+ "lines": [
+  {
+   "text": "Galleries cost HK$190, but these spots are free.",
+   "say": "Galleries cost a hundred and ninety dollars, but these spots are free.",
+   "zh": "展館要HK$190，呢啲地方免費"
+  },
+  {
+   "text": "The Roof Garden faces Victoria Harbour.",
+   "zh": "天台花園面向維港"
+  },
+  {
+   "text": "The Mediatheque is free to enter, with on-demand films.",
+   "say": "The Mee-dee-uh-tek is free to enter, with on-demand films.",
+   "zh": "多媒體中心免費入場，可點播影片"
+  },
+  {
+   "text": "The Grand Stair, Found Space, B1 and B2 need no ticket.",
+   "say": "The Grand Stair, Found Space, B 1 and B 2 need no ticket.",
+   "zh": "大台階、潛空間、B1、B2毋須門票"
+  },
+  {
+   "text": "Open ten to six, Fridays till ten, closed Mondays.",
+   "zh": "星期一休館，星期五至22:00"
+  },
+  {
+   "text": "This Friday, December 4, it shuts at six.",
+   "say": "This Friday, December fourth, it shuts at six.",
+   "zh": "12月4日（五）提早18:00閉館"
+  },
+  {
+   "text": "Kowloon Station Exit E4, then walk ten to fifteen minutes.",
+   "say": "Kowloon Station exit E 4, then walk ten to fifteen minutes.",
+   "zh": "九龍站E4出口，步行約10至15分鐘"
+  }
+ ],
+ "captions_from": "L2",
+ "tail": 2.4,
+ "music": null,
+ "foley": true,
+ "headline": {
+  "en": "Galleries cost HK$190. These: {HK$0}",
+  "zh": "展館要HK$190，呢啲{免費}",
+  "until": 2.5,
+  "max_w": 710
+ },
+ "price": {
+  "price": "HK$0"
+ },
+ "proof_at": 1.2,
+ "caveat": {
+  "at": 1.2,
+  "text": "Grand Stair closes for ticketed events"
+ },
+ "photos": [
+  {
+   "file": "mplus_mk2010.jpg",
+   "title": "File:M+, West Kowloon (Hong Kong).jpg",
+   "author": "Mk2010",
+   "licence": "CC BY 4.0",
+   "url": "https://commons.wikimedia.org/wiki/File:M%2B,_West_Kowloon_(Hong_Kong).jpg",
+   "platform": "Wikimedia Commons",
+   "crop": [
+    0,
+    0,
+    3402,
+    2238
+   ],
+   "label_en": "M+, West Kowloon",
+   "label_zh": "西九M+",
+   "near": [
+    [
+     [
+      0,
+      0.28
+     ],
+     [
+      0.36,
+      0.02
+     ],
+     [
+      0.7,
+      0.12
+     ],
+     [
+      0.79,
+      0.7
+     ],
+     [
+      0.86,
+      0.99
+     ],
+     [
+      0,
+      0.99
+     ]
+    ]
+   ],
+   "quiet": [
+    [
+     [
+      0.42,
+      0
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      1,
+      0.72
+     ],
+     [
+      0.82,
+      0.72
+     ],
+     [
+      0.72,
+      0.12
+     ]
+    ],
+    [
+     [
+      0.46,
+      0.72
+     ],
+     [
+      0.58,
+      0.72
+     ],
+     [
+      0.58,
+      0.9
+     ],
+     [
+      0.46,
+      0.9
+     ]
+    ]
+   ]
+  }
+ ],
+ "sketch": {
+  "subject": [
+   0.0,
+   0.03,
+   0.8,
+   0.98
+  ],
+  "bloom_from": [
+   [
+    0.4,
+    0.55
+   ],
+   [
+    0.75,
+    0.2
+   ]
+  ]
+ },
+ "scenes": [
+  {
+   "from": 0,
+   "kind": "section"
+  },
+  {
+   "from": "end-2.4",
+   "kind": "summary",
+   "title_en": "M+ for HK$0",
+   "title_zh": "M+ 免費空間",
+   "rows": [
+    {
+     "en": "Roof Garden · Mediatheque",
+     "zh": "天台花園 · 多媒體中心",
+     "value": "FREE"
+    },
+    {
+     "en": "Grand Stair · Found Space · B1/B2",
+     "zh": "大台階 · 潛空間 · B1 · B2",
+     "value": "FREE"
+    },
+    {
+     "en": "Galleries ticket",
+     "zh": "展館正價門票",
+     "value": "HK$190"
+    },
+    {
+     "en": "Open Tue–Sun",
+     "zh": "星期一休館 · 星期五至22:00",
+     "value": "10–6"
+    },
+    {
+     "en": "This Fri, 4 Dec",
+     "zh": "12月4日（五）18:00閉館",
+     "value": "till 6pm",
+     "col": "red"
+    },
+    {
+     "en": "Kowloon Exit E4",
+     "zh": "九龍站E4出口 · 博物館道38號",
+     "value": "10–15 min"
+    }
+   ],
+   "foot": "Checked 3 Dec 2026 · mplus.org.hk"
+  }
+ ],
+ "credits": [
+  "Sketch from photo by Mk2010, CC BY 4.0, Wikimedia Commons",
+  "Sketch, cut-away and cards drawn in code by HK Unlocked",
+  "Synthetic spoken narration (Microsoft Azure neural voice Ava via edge-tts)"
+ ],
+ "topic": {
+  "place": "M+ West Kowloon",
+  "angle": "free spaces without a ticket (Roof Garden, Mediatheque, Grand Stair, Found Space, B1, B2) vs HK$190 galleries; closed Mondays, Fri 4 Dec closes 18:00",
+  "category": "free",
+  "tags": [
+   "mplus",
+   "m+",
+   "westk",
+   "west kowloon",
+   "museum",
+   "free"
+  ]
+ },
+ "improve": {
+  "fixes": "2026-12-02 Chiikawa contact sheet: the 18-20 s English caption shrank to about 22 px to fit one line and the 6-7 s walker's legs sat behind the caption; here every caption chunk over 34 characters is split in two at full size and every moving figure stays above y 1150",
+  "new": "Cut-away building section: the M+ podium drawn floor by floor (L3 roof garden to B2 Found Space, Airport Express tunnel below) with a lift car riding to each free floor as it is named, the floor washing gold and a FREE stamp landing; the paid L2 galleries stay hatched with a HK$190 tag",
+  "from": "official M+ museum map floor list (mplus.org.hk Plan Your Visit) + architectural section drawings"
+ }
+}
