@@ -50,7 +50,7 @@ def times(self):
     l = [self.T(f'L{i}') for i in range(1, 8)]
     tm = dict(roof=wt(self, 'Roof', l[1]), med=wt(self, 'Mediatheque', l[2]), stair=wt(self, 'Grand', l[3]),
               found=wt(self, 'Found', l[3]), b1=wt(self, 'B1', l[3]), b2=wt(self, 'B2', l[3]),
-              hours=l[4], fri=wt(self, 'Friday', l[5]), exit=l[6], end=self.T('end-2.4'))
+              hours=l[4], fri=wt(self, 'December', l[5]), exit=l[6], end=self.T('end-2.4'))
     _cache['tm'] = tm; return tm
 
 
@@ -236,10 +236,10 @@ def section_labels(self, fr, t, alpha=1.0):
             fr.put(label_img(self, f[1], f[2], lit, i), 170, yc - (66 if i == 0 else 70 if i == 5 else 46), alpha, tag='floor_label')
         if lit:
             u = (t - a) / 0.18; sc_ = 1.0 + 0.8 * max(0.0, 1 - u)
-            fr.put(stamp_img('FREE', (30, 120, 70), 50, -8), 780 if i != 3 else 800, yc - (20 if i == 0 else 0), alpha * min(1, u + 0.2), anchor='mm', tag='free_stamp', scale=sc_)
+            fr.put(stamp_img('FREE', (30, 120, 70), 50, -8), 780 if i != 3 else 800, yc - (20 if i == 0 else 0), alpha * min(1, u + 0.2), anchor='mm', tag='free_stamp', scale=1.0 + 0.25 * max(0.0, 1 - u))
     if t >= tm['b1']:
         u = (t - tm['b1']) / 0.18
-        fr.put(stamp_img('FREE', (30, 120, 70), 50, -8), 780, 970, alpha * min(1, u + 0.2), anchor='mm', tag='free_stamp', scale=1.0 + 0.8 * max(0.0, 1 - u))
+        fr.put(stamp_img('FREE', (30, 120, 70), 50, -8), 780, 970, alpha * min(1, u + 0.2), anchor='mm', tag='free_stamp', scale=1.0 + 0.25 * max(0.0, 1 - u))
         fr.put(label_img(self, 'B1', 'B1層', True, 4), 170, 924, alpha, tag='floor_label')
 
 
@@ -276,9 +276,9 @@ def hours_card(self, fr, t, k):
         ry += 122 if i < 3 else 110
     if t >= tm['fri']:
         u = (t - tm['fri']) / 0.18
-        fr.put(stamp_img('4 DEC: 18:00', SK['red'], 46, -6), x0 + w - 190, yy + 548, k * min(1, u + 0.2), anchor='mm', tag='fri_stamp', scale=1.0 + 0.8 * max(0.0, 1 - u))
+        fr.put(stamp_img('4 DEC: 18:00', SK['red'], 46, -6), x0 + w - 215, yy + 548, k * min(1, u + 0.2), anchor='mm', tag='fri_stamp', scale=1.0 + 0.25 * max(0.0, 1 - u))
         if t >= tm['fri'] + 0.5:
-            fr.put(B.fit_img('12月4日 18:00閉館', 'zh', 40, SK['red'], 330), x0 + w - 190, yy + 622, k * ease((t - tm['fri'] - 0.5) / 0.3), anchor='mm', tag='fri_zh')
+            fr.put(B.fit_img('12月4日 18:00閉館', 'zh', 40, SK['red'], 330), x0 + w - 215, yy + 622, k * ease((t - tm['fri'] - 0.5) / 0.3), anchor='mm', tag='fri_zh')
 
 
 def exit_card(self, fr, t, k):

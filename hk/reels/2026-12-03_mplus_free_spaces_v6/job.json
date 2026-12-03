@@ -11,7 +11,7 @@
   "voice": "en-US-AvaNeural",
   "rate": "+4%",
   "gaps": {
-   "default": 0.3
+   "default": 0.18
   }
  },
  "lines": [
@@ -25,9 +25,9 @@
    "zh": "天台花園面向維港"
   },
   {
-   "text": "The Mediatheque is free to enter, with on-demand films.",
-   "say": "The Mee-dee-uh-tek is free to enter, with on-demand films.",
-   "zh": "多媒體中心免費入場，可點播影片"
+   "text": "The Mediatheque shows free on-demand films.",
+   "say": "The Mee-dee-uh-tek shows free on-demand films.",
+   "zh": "多媒體中心免費點播影片"
   },
   {
    "text": "The Grand Stair, Found Space, B1 and B2 need no ticket.",
@@ -35,13 +35,13 @@
    "zh": "大台階、潛空間、B1、B2毋須門票"
   },
   {
-   "text": "Open ten to six, Fridays till ten, closed Mondays.",
-   "zh": "星期一休館，星期五至22:00"
+   "text": "Open ten to six, closed Mondays.",
+   "zh": "10:00–18:00，星期一休館"
   },
   {
-   "text": "This Friday, December 4, it shuts at six.",
-   "say": "This Friday, December fourth, it shuts at six.",
-   "zh": "12月4日（五）提早18:00閉館"
+   "text": "Fridays run till ten, but not December 4.",
+   "say": "Fridays run till ten, but not December fourth.",
+   "zh": "星期五至22:00，12月4日除外"
   },
   {
    "text": "Kowloon Station Exit E4, then walk ten to fifteen minutes.",
