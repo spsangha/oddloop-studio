@@ -104,9 +104,11 @@ EXTRA_EXPR = {   # extra shape keys loaded on every person (MakeHuman CC0 target
     'cheekswell_r': [('cheek/r-cheek-volume-incr', 1.0), ('cheek/r-cheek-bones-incr', 0.5)],
     'lipswell': [('mouth/mouth-lowerlip-volume-incr', 1.0), ('mouth/mouth-upperlip-volume-incr', 1.0)],
     'bloat': [('stomach/stomach-pregnant-incr', 1.0)],
+    'airswell_l': [('cheek/l-cheek-volume-incr', 1.0)], 'airswell_r': [('cheek/r-cheek-volume-incr', 1.0)],
+    'airneck': [('cheek/l-cheek-volume-incr', 0.3), ('cheek/r-cheek-volume-incr', 0.3)],
 }
 SWELL = {'neck': 'neckswell', 'eye_l': 'eyeswell_l', 'eye_r': 'eyeswell_r', 'cheek_l': 'cheekswell_l', 'cheek_r': 'cheekswell_r',
-         'lips': 'lipswell', 'belly': 'bloat'}
+         'lips': 'lipswell', 'belly': 'bloat', 'air_l': 'airswell_l', 'air_r': 'airswell_r', 'air_neck': 'airneck'}   # air_*: real-head air swelling (heads_hg._airswell)
 # body parts a hand can reach (of the same person or of another person); measured on the real mesh by ray casts
 PARTS = ('nose', 'mouth', 'chin', 'forehead', 'head_top', 'eye_l', 'eye_r', 'cheek_l', 'cheek_r', 'ear_l', 'ear_r', 'neck_l', 'neck_r',
          'throat', 'chest', 'chest_l', 'chest_r', 'belly', 'shoulder_l', 'shoulder_r', 'wrist_l', 'wrist_r', 'back', 'knee_l', 'knee_r')

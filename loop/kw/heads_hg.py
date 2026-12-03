@@ -42,6 +42,7 @@ ARK = {   # kit expression -> HG ARKit shape keys (weight)
     'eyeswell_l': {'eyeBlink_L': 0.7, 'eyeSquint_L': 0.5}, 'eyeswell_r': {'eyeBlink_R': 0.7, 'eyeSquint_R': 0.5},
     'cheekswell_l': {'cheekPuff': 0.3}, 'cheekswell_r': {'cheekPuff': 0.3}, 'lipswell': {'mouthPucker': 0.3},
     'bloat': {'kw_bloat': 1.0},
+    'airswell_l': {'kw_air_l': 1.0, 'cheekPuff': 0.12}, 'airswell_r': {'kw_air_r': 1.0, 'cheekPuff': 0.12}, 'airneck': {'kw_air_neck': 1.0},   # NEW1 dental air
     'chewside': {'jaw_L': 1.0}, 'cheekfull': {'cheekPuff': 1.0},     # ep08 chew: chin to his left on each close (HG key jaw_L; jawLeft never existed, 30 Nov fix), cheek bulge
     'x_temple': {'kw_temple': 1.0},        # ladder rung 6: temporalis + masseter bulge as the jaw closes on a chew
     'jaw': {'jawOpen': 1.0}, 'lipsclose': {'mouthClose': 1.0},     # humgen spoon bite (ruling d): jaw open + lips closed on the handle
@@ -423,6 +424,8 @@ def graft(kr, ra, role):
     _bloat(p, G)
     try: _temple(p, G)
     except Exception as e: print('humgen temple skipped', p.name, repr(e))
+    try: _airswell(p, G)
+    except Exception as e: print('humgen airswell skipped', p.name, repr(e))
     _fit(p, G)
     _hide_under(p, G)
     _skin_tone(p, G)
@@ -586,6 +589,41 @@ def _temple(p, G):
     print(f'humgen temple {p.name}: {moved} verts, max {1000 * np.linalg.norm(disp, axis=1).max():.2f} mm')
 
 
+# air under the skin (NEW1 dental air): (lateral, back, up from the eye centre (m), sigma, bulge (m)); -y is forward
+AIRSWELL = dict(kw_air_l=[(0.012, -0.005, -0.045, 0.026, 0.0150), (0.030, 0.020, -0.075, 0.024, 0.0130), (0.010, -0.010, -0.010, 0.014, 0.0055)],
+                kw_air_neck=[(0.010, 0.040, -0.125, 0.028, 0.0140), (-0.012, 0.015, -0.105, 0.024, 0.0100)])
+
+
+def _airswell(p, G):
+    """NEW1: shape keys kw_air_l / kw_air_r (cheek + jaw angle + under the eye, one side) and kw_air_neck (both sides of the
+    upper neck, front of the throat lightly) on the HG body: gaussian bulges along the skin normal, like _temple."""
+    body = next((o for o in G.meshes if o.name.startswith('HG_Body')), None); rig = getattr(G, 'rig', None)
+    if body is None or rig is None: print('humgen airswell: no body/rig'); return
+    bpy.context.view_layer.update()
+    eb = {n: rig.matrix_world @ rig.pose.bones[n].head for n in ('eyeball.L', 'eyeball.R') if n in rig.pose.bones}
+    if len(eb) < 2: print('humgen airswell: no eye bones'); return
+    mid = (eb['eyeball.L'] + eb['eyeball.R']) / 2
+    if body.data.shape_keys is None: body.shape_key_add(name='Basis', from_mix=False)
+    ks = body.data.shape_keys.key_blocks
+    Mw = body.matrix_world; Mi3 = np.array(Mw.to_3x3().inverted()); W3 = np.array(Mw.to_3x3()); n = len(body.data.vertices)
+    co = np.empty(n * 3); ks[0].data.foreach_get('co', co); co = co.reshape(-1, 3); cw = co @ W3.T + np.array(Mw.translation)
+    nr = np.empty(n * 3); body.data.vertices.foreach_get('normal', nr); nw = nr.reshape(-1, 3) @ W3.T; nw /= np.maximum(1e-9, np.linalg.norm(nw, axis=1))[:, None]
+    # 'left' = the person's left = the eyeball.L side
+    for key, sides in (('kw_air_l', ('eyeball.L',)), ('kw_air_r', ('eyeball.R',)), ('kw_air_neck', ('eyeball.L', 'eyeball.R'))):
+        src = AIRSWELL['kw_air_l' if key != 'kw_air_neck' else 'kw_air_neck']; disp = np.zeros((n, 3))
+        for nm in sides:
+            e = eb[nm]; lat = 1.0 if e.x > mid.x else -1.0
+            for (lx, by, uz, sg, amp) in src:
+                a = np.array((e.x + lat * lx, e.y + by, e.z + uz))
+                d2 = ((cw - a) ** 2).sum(1); w = np.exp(-d2 / (2 * sg * sg))
+                if key != 'kw_air_neck': w = w * np.clip(((cw[:, 0] - mid.x) * lat - 0.012) / 0.01, 0, 1)   # off the lips / nose midline
+                disp += nw * (amp * w)[:, None]
+        nk = ks.get(key) or body.shape_key_add(name=key, from_mix=False); nk.slider_max = 1.5
+        nk.data.foreach_set('co', (co + disp @ Mi3.T).ravel())
+        print(f'humgen airswell {p.name} {key}: max {1000 * np.linalg.norm(disp, axis=1).max():.1f} mm')
+    G.keys = [o.data.shape_keys.key_blocks for o in G.meshes if o.data.shape_keys]
+
+
 def _mix_world(o):
     """rest-pose mixed shape (all key values) in world space"""
     kb = o.data.shape_keys.key_blocks if o.data.shape_keys else None; n = len(o.data.vertices)
@@ -594,7 +632,7 @@ def _mix_world(o):
     else:
         kb[0].data.foreach_get('co', co); co = co.reshape(-1, 3); out = co.copy(); a = np.empty(n * 3); b = np.empty(n * 3)
         for k in kb[1:]:
-            if k.mute or abs(k.value) < 1e-4 or k.name in ('kw_bloat', 'kw_temple'): continue
+            if k.mute or abs(k.value) < 1e-4 or k.name in ('kw_bloat', 'kw_temple', 'kw_air_l', 'kw_air_r', 'kw_air_neck'): continue
             k.data.foreach_get('co', a); k.relative_key.data.foreach_get('co', b); out += k.value * (a - b).reshape(-1, 3)
         co = out
     W = np.array(o.matrix_world); return co @ W[:3, :3].T + W[:3, 3]
