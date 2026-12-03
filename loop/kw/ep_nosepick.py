@@ -22,7 +22,7 @@ def lab(t, at, dur=1.2, y=0.80, **k): return KW.fx.label(t, at=at, pos=(0.5, y),
 ep.sound(0.0, 'thud', 0.9)
 # ---- HOOK 0-3 s: finger in the nose (person) -> inside: the lining rips (cutaway) -> the hole (close-up) -----------------
 ep.shot(0.0, 'face_pick', set='room', cast={maya: pick(act=KW.act.wince(at=0.55))},
-        fx=[lab('PICK', -1.0, 1.9)], cam=KW.cam.face(maya, push=0.14, side=16, dist=0.62))
+        fx=[lab('PICK', -1.0, 1.9)], cam=KW.cam.face(maya, push=0.14, side=16, dist=0.62, follow=0.0))   # 3 Dec: no live follow -> the loop cam lands on frame 0 (gap 17.2)
 ep.shot(1.0, 'macro_rip', set='macro', macro=lining, fx=[KW.fx.tear(at=0.25), KW.fx.leak(at=0.5, rate=0.9, kind='blood')],
         cam=KW.cam.macro(lining, view='hole', push=0.3, hits=[0.25]))
 ep.shot(2.0, 'xray_hole', set='xray', xray=maya, organs=['airway', 'sinus', 'skull'], cast={maya: xr(face='pain')},
