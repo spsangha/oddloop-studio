@@ -15,7 +15,7 @@ maya = ep.person('Maya', 'civilian', 'cast-maya', gender='f', age='young', race=
 doc = ep.person('Howard', 'scientist', 'eatmore-sci', gender='m', age='old', race='caucasian', hair='short02', clipboard=True)
 lining = ep.macro('sinus')
 L = ep.line; W = ep.word
-pick = lambda face='focus', **k: KW.pose('sit', at='desk', right=KW.hand.touch(maya, 'nose', shape='point', rub=0.6), face=face, **k)
+pick = lambda face='focus', **k: KW.pose('sit', at='desk', right=KW.hand.touch(maya, 'nose', shape='point', rub=0.25), face=face, **k)
 xr = lambda **k: KW.pose('sit', at='room.desk', **k)
 YL = dict(color='yellow')
 def lab(t, at, dur=1.2, y=0.80, **k): return KW.fx.label(t, at=at, pos=(0.5, y), dur=dur, **(k or YL))
@@ -41,7 +41,7 @@ ep.shot(L(2) - 0.1, 'macro_scrape', set='macro', macro=lining, fx=[KW.fx.tear(at
 ep.shot(L(2) + 1.8, 'face_bleed', set='room', cast={maya: KW.pose('sit', at='desk', face='worry', flush=0.45, act=KW.act.sniff(at=0.2))},
         fx=[lab('BLEEDS', 0.05, 1.0, color='red')], cam=KW.cam.face(maya, side=-18, push=0.12))
 ep.shot(L(2) + 3.0, 'pick_again', set='room', cast={maya: pick(face='focus', flush=0.45)},
-        fx=[lab('AGAIN', 0.05, 0.9)], cam=KW.cam.medium(maya, side=-26, push=0.1))
+        fx=[lab('AGAIN', 0.05, 0.9)], cam=KW.cam.face(maya, side=-15, push=0.1))
 # ---- 4 (~9 s re-hook): 43 years, the wall wears through --------------------------------------------------------------
 ep.shot(L(3) - 0.1, 'xray_years', set='xray', xray=maya, organs=['airway', 'sinus', 'skull'], cast={maya: xr(face='focus')},
         fx=[KW.fx.counter(0, 43, 'YEARS', at=0.1, dur=1.2, pos=(0.5, 0.80))],
@@ -59,13 +59,13 @@ ep.shot(L(4) + 2.0, 'xray_eye', set='xray', xray=maya, organs=['sinus', 'skull',
 # ---- 6: the scan ----------------------------------------------------------------------------------------------------
 ep.shot(L(5) - 0.1, 'hos_exam', set='hospital',
         cast={maya: KW.pose('sit', at='bed_sit', face='worry', look=doc),
-              doc: KW.pose('stand', at='bedside_l', left='clipboard', right=KW.hand.point(maya.part('nose')), face='focus', look=maya)},
+              doc: KW.pose('stand', at='bedside_r', left='clipboard', face='focus', look=maya)},   # 3 Dec: no pointing finger at her nose (read as touching)
         cam=KW.cam.two_shot(maya, doc, side=-10, push=0.08))
 ep.shot(L(5) + 1.3, 'scan', set='graphic', world='hospital', fx=[KW.fx.scan('head', heal=False, title='CT: SINUS CAVITY'), lab('NEAR BRAIN', 0.5, 1.3, y=0.86, color='red')],
         cam=KW.cam.prop(push=0.2))
 ep.shot(L(5) + 2.7, 'hos_doc', set='hospital',
         cast={maya: KW.pose('sit', at='bed_sit', face='shock', look=doc),
-              doc: KW.pose('stand', at='bedside_l', left='clipboard', right='write', face='focus', look=maya)},
+              doc: KW.pose('stand', at='bedside_r', left='clipboard', right='write', face='focus', look=maya)},
         cam=KW.cam.two_shot(maya, doc, side=12, push=0.08))
 # ---- 7: payoff + loop -----------------------------------------------------------------------------------------------
 ep.shot(L(6) - 0.1, 'hos_face', set='hospital', cast={maya: KW.pose('sit', at='bed_sit', face='worry', look=doc)},
