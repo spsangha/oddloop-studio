@@ -47,7 +47,7 @@ ep.shot(L(1) + 1.9, 'jet', set='hospital', cast={maya: chair('spoon', {}, left='
 ep.shot(L(1) + 3.55, 'jet_close', set='hospital', cast={maya: chair('spoon', {}, left='lap', right='lap')},
         cam=KW.cam.part(maya, 'mouth', dist=0.32, side=-30, push=0.12))
 # ---- 3: tearing jaw pain (first swelling) --------------------------------------------------------------------------------
-ep.shot(L(2) - 0.1, 'jaw_pain', set='hospital', cast={maya: chair('pain', {}, left=KW.hand.clutch('cheek_l'), act=KW.act.wince(at=0.3)).then(0.5, swell={'air_l': 0.52})},
+ep.shot(L(2) - 0.1, 'jaw_pain', set='hospital', cast={maya: chair('pain', {}, left=KW.hand.touch(maya, 'cheek_l', shape='press2')).then(0.5, swell={'air_l': 0.52})},
         fx=[lab('TEARING PAIN', 0.3, 1.5, color='red')], cam=KW.cam.face(maya, side=-18, push=0.15))
 # ---- 4: face, neck and chest swell; tight chest ------------------------------------------------------------------------
 ep.shot(L(2) + 1.66, 'jaw_clutch', set='hospital', cast={maya: chair('pain', {'air_l': 0.52}, left=KW.hand.clutch('cheek_l')).then(0.3, swell={'air_l': 0.78})},
@@ -67,7 +67,7 @@ ep.shot(L(4) + 1.6, 'xray_path', set='xray', xray=maya, organs=ORG, cast={maya: 
 # ---- 6: hospital: heart racing, crackling skin ---------------------------------------------------------------------------
 ep.shot(L(5) - 0.1, 'er_heart', set='hospital', cast={maya: chair('worry', S1, left='lap', right='lap', act=KW.act.breathe_hard(at=0.0))},
         fx=[lab('PULSE 130', 0.2, 1.4, color='red')], cam=KW.cam.medium(maya, side=18, push=0.1))
-ep.shot(L(5) + 1.7, 'crackle', set='hospital', cast={maya: chair('worry', S1, left=KW.hand.touch(maya, 'neck_l', shape='press2', pulses=(0.2, 0.6, 1.0)))},
+ep.shot(L(5) + 1.7, 'crackle', set='hospital', cast={maya: chair('worry', S1)},
         fx=[KW.fx.crackle(maya.part('neck_l'), times=(0.25, 0.65, 1.05)), lab('CRACKLE', 0.2, 1.1)], cam=KW.cam.part(maya, 'neck_l', dist=0.45, side=-30, push=0.1))
 # ---- 7: the scan: air under the skin and deep in the chest (ends on the diagnosis) --------------------------------------
 ep.shot(L(6) - 0.1, 'xray_scan', set='xray', xray=maya, organs=ORG, cast={maya: xr('worry')},
