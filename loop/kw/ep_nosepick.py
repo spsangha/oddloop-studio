@@ -76,9 +76,12 @@ ep.shot(L(6) + 1.6, 'cta', set='room', cast={maya: KW.pose('sit', at='desk', fac
         cam=KW.cam.medium(maya, side=10, push=0.06))
 ep.shot(L(6) + 3.1, 'room_loop', set='room', cast={maya: pick(face='focus')}, fx=[lab('PICK', 0.0, 2.0)], cam=KW.cam.loop())
 ep.pick_angled = True     # 4 Dec lead: picking finger comes up from in front of the mouth, joined to the hand (was a stub at the nose)
+def _fd(c):        # real focus depth: a focus object (part / face cams) wins over the stale focus_distance
+    fo = c.data.dof.focus_object
+    return -(c.matrix_world.inverted() @ fo.matrix_world.translation).z if fo else c.data.dof.focus_distance
 def _ldk(f):     # 4 Dec lead: PICK / CRUSTS soft -> room labels ride just in front of the focus plane
     import bpy; c = bpy.context.scene.camera
     if c is None or ep.shot_at(f / 24.0).set != 'room': return None
-    return max(0.08, c.data.dof.focus_distance - 0.03)
+    return max(0.08, _fd(c) - 0.03)
 ep.label_dk = _ldk
 ep.run()

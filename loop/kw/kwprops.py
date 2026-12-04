@@ -978,15 +978,74 @@ def _xray_pixels(Wp=1024, Hp=658, spot=(0.33, 0.36), spot_r=0.029):
     return img, asp
 
 
-def xray_screen(c, K=None, width=0.45, spot=(0.33, 0.36), **_):
+FOOT_ROD = ((0.432, 0.33), (0.487, 0.565))      # film (u, v) of the rod's proximal and distal ends (granuloma at the distal end)
+def _foot_pixels(Wp=1024, Hp=658, rod=FOOT_ROD):
+    """foot X-ray (top view, toes up) drawn by us: R = grey film, G = rod parameter (0.02 proximal .. 1 distal), B = ring
+    angle parameter round the rod's distal end.  NEW3 umbrella rod (Cureus 2025, PMC12489519)."""
+    import numpy as np
+    asp = Wp / Hp; u = (np.arange(Wp) + 0.5) / Wp; v = (np.arange(Hp) + 0.5) / Hp; U, Vv = np.meshgrid(u, v)
+    rng = np.random.default_rng(7); P = np.stack([(U - 0.5) * asp, Vv], -1)
+    def seg(a, b, r, soft=0.5):
+        a = np.array([(a[0] - 0.5) * asp, a[1]]); b = np.array([(b[0] - 0.5) * asp, b[1]]); ab = b - a
+        t = np.clip(((P - a) @ ab) / (ab @ ab), 0, 1); d = np.linalg.norm(P - (a + t[..., None] * ab), axis=-1)
+        return np.clip((r - d) / (r * soft), 0, 1)
+    def ell(cx, cy, rx, ry, soft=0.15):
+        q = (((U - cx) * asp) / rx) ** 2 + ((Vv - cy) / ry) ** 2; return np.clip((1.0 - q) / soft, 0, 1)
+    def sm(a, n=3):
+        k = np.ones(n) / n
+        a = np.apply_along_axis(lambda m: np.convolve(m, k, 'same'), 0, a); return np.apply_along_axis(lambda m: np.convolve(m, k, 'same'), 1, a)
+    g = np.full((Hp, Wp), 0.02)
+    # soft tissue: heel -> forefoot -> toes
+    tis = np.maximum.reduce([ell(0.50, 0.12, 0.15, 0.15, 0.4), seg((0.495, 0.13), (0.50, 0.62), 0.16, 0.45), seg((0.40, 0.66), (0.61, 0.62), 0.12, 0.45),
+                             seg((0.395, 0.66), (0.388, 0.93), 0.06, 0.5), seg((0.455, 0.70), (0.455, 0.91), 0.045, 0.5), seg((0.512, 0.70), (0.518, 0.89), 0.043, 0.5),
+                             seg((0.562, 0.68), (0.576, 0.86), 0.041, 0.5), seg((0.605, 0.65), (0.624, 0.82), 0.04, 0.5)])
+    g = g + 0.16 * tis
+    B = np.zeros_like(g)
+    B = np.maximum(B, ell(0.50, 0.11, 0.11, 0.11, 0.35))                    # calcaneus
+    B = np.maximum(B, ell(0.485, 0.235, 0.10, 0.065, 0.4))                  # talus
+    B = np.maximum(B, ell(0.455, 0.315, 0.075, 0.035, 0.45))                # navicular
+    B = np.maximum(B, ell(0.555, 0.32, 0.065, 0.055, 0.45))                 # cuboid
+    for cx in (0.418, 0.462, 0.503): B = np.maximum(B, ell(cx, 0.375, 0.036, 0.04, 0.5))    # cuneiforms
+    mts = [((0.418, 0.42), (0.398, 0.645), 0.042), ((0.462, 0.43), (0.455, 0.69), 0.028), ((0.503, 0.43), (0.512, 0.68), 0.027),
+           ((0.543, 0.41), (0.562, 0.66), 0.026), ((0.580, 0.38), (0.606, 0.63), 0.027)]
+    for a, b, r in mts:                                                     # metatarsals (shaft + head)
+        B = np.maximum(B, seg(a, b, r, 0.7)); B = np.maximum(B, ell(b[0], b[1], r * 1.2, 0.03, 0.5)); B = np.maximum(B, ell(a[0], a[1], r * 1.25, 0.028, 0.5))
+    toes = [((0.396, 0.675), (0.391, 0.80), (0.388, 0.90), 0.036), ((0.455, 0.715), (0.455, 0.80), (0.455, 0.875), 0.021),
+            ((0.513, 0.705), (0.515, 0.785), (0.518, 0.855), 0.020), ((0.564, 0.685), (0.570, 0.76), (0.576, 0.825), 0.019),
+            ((0.609, 0.655), (0.617, 0.725), (0.624, 0.785), 0.018)]
+    for a, b, c_, r in toes:                                                # phalanges with small joint gaps
+        B = np.maximum(B, seg(a, (a[0] + 0.92 * (b[0] - a[0]), a[1] + 0.92 * (b[1] - a[1])), r, 0.6))
+        B = np.maximum(B, seg((b[0] + 0.1 * (c_[0] - b[0]), b[1] + 0.1 * (c_[1] - b[1])), c_, r * 0.9, 0.6))
+    nz = sm(rng.normal(0, 1, (Hp, Wp)), 7) * 0.5
+    g = g + B * (0.40 + 0.05 * nz) + 0.22 * np.clip(B * (1 - B) * 4, 0, 1)   # denser cortex at the edges
+    for k in range(6):                                                      # small calcifications along the track
+        f = 0.15 + 0.13 * k + rng.uniform(-0.04, 0.04); cx = rod[0][0] + f * (rod[1][0] - rod[0][0]) + rng.uniform(-0.012, 0.012)
+        cy = rod[0][1] + f * (rod[1][1] - rod[0][1]) + rng.uniform(-0.01, 0.01); g = g + 0.25 * ell(cx, cy, 0.004, 0.006, 0.5)
+    g = sm(g, 3) + rng.normal(0, 0.006, (Hp, Wp))
+    # rod parameter along the line (drawn by the shader so it can glow / be cut short)
+    a = np.array([(rod[0][0] - 0.5) * asp, rod[0][1]]); b = np.array([(rod[1][0] - 0.5) * asp, rod[1][1]]); ab = b - a
+    t = np.clip(((P - a) @ ab) / (ab @ ab), 0, 1); d = np.linalg.norm(P - (a + t[..., None] * ab), axis=-1)
+    G = np.where(d < 0.0062, np.maximum(0.02, t), 0.0)
+    ex, ey = rod[1]; dsp = np.sqrt(((U - ex) * asp) ** 2 + (Vv - ey) ** 2)
+    g = g + 0.10 * np.clip(1 - dsp / 0.035, 0, 1)                           # granuloma haze at the distal end
+    ra = np.where(np.abs(dsp - 0.05) < 0.0042, (np.arctan2((U - ex) * asp, Vv - ey) % (2 * np.pi)) / (2 * np.pi) + 0.002, 0.0)
+    A = np.where(d < 0.03, t, 1.0)          # alpha = position along the rod in a wide band (the break test; no edge blending)
+    img = np.stack([np.clip(g, 0, 1), G, ra, A], -1).astype(np.float32)
+    return img, asp
+
+
+def xray_screen(c, K=None, width=0.45, spot=(0.33, 0.36), film='chest', **_):
     """the ep02 CT monitor body (gfx_kw.ScanMonitor) on its stand, standing on z=0, with OUR chest X-ray on its screen and
     no text: controls power (backlight 0..1), ring (yellow ring drawn 0..1 round the spot), path (dotted mouth->lung path
     0..1), pulse (spot scale, 1 = normal).  Point 'spot' = the spot on the screen (world, for labels / looks)."""
     import gfx_kw as G
     pr = Prop('xray_screen', c); mon = G.ScanMonitor(V((0, 0, 0)), c, width=width); mon.root.parent = pr.root; mon.root.location = (0, 0, 0.681 * width)
     for o in list(mon._ui_objs) + [mon._marker]: o.hide_render = True; o.hide_viewport = True
-    Wp, Hp = 1024, 658; img, asp = _xray_pixels(Wp, Hp, spot)
+    Wp, Hp = 1024, 658
+    if film == 'foot': spot = FOOT_ROD[1]; img, asp = _foot_pixels(Wp, Hp)      # film='foot': 'path' = rod length shown (metal white), 'glow' = rust glow
+    else: img, asp = _xray_pixels(Wp, Hp, spot)
     im = bpy.data.images.new('kwp_xray', Wp, Hp, float_buffer=True, alpha=True); im.colorspace_settings.name = 'Non-Color'; im.pixels.foreach_set(img.ravel())
+    if film == 'foot': im.alpha_mode = 'CHANNEL_PACKED'
     try: im.pack()
     except Exception: pass
     m = bpy.data.materials.new('kwp_xray_screen'); m.use_nodes = True; nt = m.node_tree; N = nt.nodes; Lk = nt.links.new; N.clear()
@@ -996,7 +1055,7 @@ def xray_screen(c, K=None, width=0.45, spot=(0.33, 0.36), **_):
     tx = N.new('ShaderNodeTexImage'); tx.image = im; tx.interpolation = 'Linear'; tx.extension = 'EXTEND'; Lk(uv.outputs[0], tx.inputs['Vector'])
     rgb = N.new('ShaderNodeSeparateColor'); Lk(tx.outputs['Color'], rgb.inputs[0])
     vals = {}
-    for nm_, dv in (('power', 0.0), ('ring', 0.0), ('path', 0.0), ('pulse', 1.0)):
+    for nm_, dv in (('power', 0.0), ('ring', 0.0), ('path', 0.0), ('pulse', 1.0), ('glow', 0.0)):
         vn = N.new('ShaderNodeValue'); vn.outputs[0].default_value = dv; vn.label = nm_; vals[nm_] = vn
     def M(op, a, b=None):
         q = N.new('ShaderNodeMath'); q.operation = op
@@ -1011,21 +1070,35 @@ def xray_screen(c, K=None, width=0.45, spot=(0.33, 0.36), **_):
     mr = N.new('ShaderNodeMapRange'); mr.interpolation_type = 'SMOOTHSTEP'; Lk(dist, mr.inputs['Value']); Lk(M('MULTIPLY', rr, 0.55), mr.inputs['From Min']); Lk(rr, mr.inputs['From Max'])
     spotm = M('SUBTRACT', 1.0, mr.outputs['Result'])
     grey = M('MULTIPLY', rgb.outputs['Red'], M('SUBTRACT', 1.0, M('MULTIPLY', spotm, 0.85)))
+    if film == 'foot': grey = rgb.outputs['Red']          # no dark spot on the foot film ('pulse' is the rod break there)
     pon = M('MULTIPLY', M('GREATER_THAN', rgb.outputs['Green'], 0.001), M('LESS_THAN', rgb.outputs['Green'], M('ADD', vals['path'].outputs[0], 0.0001)))
     pon = M('MULTIPLY', pon, M('GREATER_THAN', vals['path'].outputs[0], 0.001))
     ron = M('MULTIPLY', M('GREATER_THAN', rgb.outputs['Blue'], 0.001), M('LESS_THAN', rgb.outputs['Blue'], M('ADD', vals['ring'].outputs[0], 0.0001)))
     ron = M('MULTIPLY', ron, M('GREATER_THAN', vals['ring'].outputs[0], 0.001))
-    yel = M('MAXIMUM', pon, ron)
     gc = N.new('ShaderNodeCombineColor'); Lk(M('MULTIPLY', grey, 0.92), gc.inputs['Red']); Lk(M('MULTIPLY', grey, 0.97), gc.inputs['Green']); Lk(grey, gc.inputs['Blue'])
-    mx = N.new('ShaderNodeMix'); mx.data_type = 'RGBA'; Lk(yel, mx.inputs['Factor']); Lk(gc.outputs[0], mx.inputs[6]); mx.inputs[7].default_value = (1.0, 0.72, 0.02, 1)
-    Lk(mx.outputs[2], em.inputs['Color']); Lk(M('MULTIPLY', vals['power'].outputs[0], 1.6), em.inputs['Strength'])
+    if film == 'foot':          # the rod: bright metal white, turning rust-orange with 'glow'; the ring stays yellow
+        pon = M('MULTIPLY', M('GREATER_THAN', rgb.outputs['Green'], 0.001), M('LESS_THAN', tx.outputs['Alpha'], M('ADD', vals['path'].outputs[0], 0.0001)))
+        pon = M('MULTIPLY', pon, M('GREATER_THAN', vals['path'].outputs[0], 0.001))
+        gap = M('LESS_THAN', M('ABSOLUTE', M('SUBTRACT', tx.outputs['Alpha'], 0.46)), M('MULTIPLY', vals['pulse'].outputs[0], 0.06))
+        pon = M('MULTIPLY', pon, M('SUBTRACT', 1.0, gap))       # 'pulse' = the break where the rod snapped in two (0 = whole)
+        mr_ = N.new('ShaderNodeMix'); mr_.data_type = 'RGBA'; Lk(vals['glow'].outputs[0], mr_.inputs['Factor']); mr_.inputs[6].default_value = (1.0, 1.0, 1.0, 1); mr_.inputs[7].default_value = (1.0, 0.42, 0.08, 1)
+        m1 = N.new('ShaderNodeMix'); m1.data_type = 'RGBA'; Lk(pon, m1.inputs['Factor']); Lk(gc.outputs[0], m1.inputs[6]); Lk(mr_.outputs[2], m1.inputs[7])
+        mx = N.new('ShaderNodeMix'); mx.data_type = 'RGBA'; Lk(ron, mx.inputs['Factor']); Lk(m1.outputs[2], mx.inputs[6]); mx.inputs[7].default_value = (1.0, 0.72, 0.02, 1)
+        st_ = M('MULTIPLY', vals['power'].outputs[0], M('ADD', 1.6, M('MULTIPLY', pon, M('ADD', 1.2, M('MULTIPLY', vals['glow'].outputs[0], 2.0)))))
+    else:
+        yel = M('MAXIMUM', pon, ron)
+        mx = N.new('ShaderNodeMix'); mx.data_type = 'RGBA'; Lk(yel, mx.inputs['Factor']); Lk(gc.outputs[0], mx.inputs[6]); mx.inputs[7].default_value = (1.0, 0.72, 0.02, 1)
+        st_ = M('MULTIPLY', vals['power'].outputs[0], 1.6)
+    Lk(mx.outputs[2], em.inputs['Color']); Lk(st_, em.inputs['Strength'])
     Lk(em.outputs[0], out.inputs[0])
     mon.screen.data.materials.clear(); mon.screen.data.materials.append(m)
     pr.objs += [o for o in mon.root.children_recursive]
     sw, sh = mon._screen_dims
     pr.pts['spot'] = (0 + (spot[0] - 0.5) * sw, -0.091 * width - 0.003, 0.681 * width + mon._sz + (spot[1] - 0.5) * sh)
     pr.pts['top_mid'] = (0, -0.091 * width - 0.003, 0.681 * width + mon._sz + 0.5 * sh)
-    def _s(power=0.0, ring=0.0, path=0.0, pulse=1.0, **_):
+    if film == 'foot': pr.pts['rod_mid'] = (0 + ((FOOT_ROD[0][0] + FOOT_ROD[1][0]) / 2 - 0.5) * sw, -0.091 * width - 0.003, 0.681 * width + mon._sz + ((FOOT_ROD[0][1] + FOOT_ROD[1][1]) / 2 - 0.5) * sh)
+    def _s(power=0.0, ring=0.0, path=0.0, pulse=1.0, glow=0.0, **_):
+        vals['glow'].outputs[0].default_value = glow
         vals['power'].outputs[0].default_value = power; vals['ring'].outputs[0].default_value = ring
         vals['path'].outputs[0].default_value = path; vals['pulse'].outputs[0].default_value = pulse
     pr._set = _s; _s(); return pr

@@ -121,7 +121,7 @@ ITEMS = ('tray', 'burger', 'fries', 'salmon', 'wedges', 'salad', 'cup', 'penligh
          'kidney_dish', 'sprout', 'lens_arm', 'xray_screen', 'scope', 'peas', 'tape', 'block', 'tape_case_ph', 'road_section', 'pen', 'airway', 'padlock')      # table-top props (kwprops) placed with fx.item
 ITEM_CONTROLS = {'burger': ('eaten', 'gone'), 'fries': ('eaten', 'gone'), 'salmon': ('eaten', 'gone'), 'sweet_potato': ('gone',), 'beans': ('gone',), 'bar': ('fill', 'alpha', 'br'), 'tray': ('dx', 'dy'), 'wedges': ('eaten',), 'salad': ('eaten',),
                  'penlight': ('on',), 'pea': ('sprout',), 'ball': ('squash',),
-                 'lens_arm': ('slide',), 'xray_screen': ('power', 'ring', 'path', 'pulse'), 'scope': ('lift',), 'tape': ('ext', 'slide', 'hook_glow'), 'road_section': ('collapse', 'water', 'murk', 'flow', 'lift', 'drift'), 'pen': ('cap', 'solid', 'glow'), 'airway': ('drop', 'solid', 'air', 'flow', 'block'),
+                 'lens_arm': ('slide',), 'xray_screen': ('power', 'ring', 'path', 'pulse', 'glow'), 'scope': ('lift',), 'tape': ('ext', 'slide', 'hook_glow'), 'road_section': ('collapse', 'water', 'murk', 'flow', 'lift', 'drift'), 'pen': ('cap', 'solid', 'glow'), 'airway': ('drop', 'solid', 'air', 'flow', 'block'),
                  'padlock': ('cut', 'water', 'freeze', 'drain', 'drip', 'drips', 'rain', 'wet', 'rust', 'oil', 'open', 'glow', 'sealed')}
 PROPS = ('tissue', 'cup', 'apple', 'pill', 'phone', 'pen', 'spoon', 'bottle', 'can', 'earbud', 'swab', 'pepper', 'slushie')
 ORGANS = ('airway', 'lungs', 'esophagus', 'stomach', 'heart', 'brain', 'intestines', 'sinus', 'eyes', 'skull', 'vessels', 'kidneys', 'bladder', 'liver')

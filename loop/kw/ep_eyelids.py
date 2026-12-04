@@ -85,10 +85,13 @@ ep.shot(T_HEAL, 'heal', set='room', cast={maya: desk('worry').then(0.8, face='re
 LOOPT = ep.duration - 0.9
 ep.shot(LOOPT, 'loop', set='room', cast={maya: desk('relief').then(0.4, face='worry')}, cam=KW.cam.loop())
 ep.cap_loop = 0.25
+def _fd(c):        # real focus depth: a focus object (part / face cams) wins over the stale focus_distance
+    fo = c.data.dof.focus_object
+    return -(c.matrix_world.inverted() @ fo.matrix_world.translation).z if fo else c.data.dof.focus_distance
 def _ldk(f):     # 4 Dec lead: room-shot labels ride just in front of the focus plane (sharp); x-ray shots unchanged
     import bpy; c = bpy.context.scene.camera
     if c is None or ep.shot_at(f / 24.0).set != 'room': return None
-    return max(0.08, c.data.dof.focus_distance - 0.03)
+    return max(0.08, _fd(c) - 0.03)
 ep.label_dk = _ldk
 ep.mouth_fix = True; ep.eyes_fix = True; ep.relight_after_pose = True
 ep.run()

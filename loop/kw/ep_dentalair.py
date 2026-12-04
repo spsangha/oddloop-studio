@@ -80,10 +80,13 @@ ep.shot(L(6) + 1.9, 'chest_air', set='xray', xray=maya, organs=ORG, cast={maya: 
 LOOPT = ep.duration - 0.8
 ep.shot(LOOPT, 'loop', set='hospital', cast={maya: chair('worry', S1).then(0.3, swell=S0)}, fx=[lab('AIR', 0.0, 1.0)], cam=KW.cam.loop())
 ep.cap_loop = 0.25
+def _fd(c):        # real focus depth: a focus object (part / face cams) wins over the stale focus_distance
+    fo = c.data.dof.focus_object
+    return -(c.matrix_world.inverted() @ fo.matrix_world.translation).z if fo else c.data.dof.focus_distance
 def _ldk(f):     # 4 Dec lead: every label rides just in front of the focus plane (sharp, like face demon)
     import bpy; c = bpy.context.scene.camera
     if c is None or ep.shot_at(f / 24.0).set != 'hospital': return None     # x-ray shots unchanged
-    return max(0.08, c.data.dof.focus_distance - 0.03)
+    return max(0.08, _fd(c) - 0.03)
 ep.label_dk = _ldk
 ep.mouth_fix = True; ep.eyes_fix = True; ep.relight_after_pose = True
 ep.run()
