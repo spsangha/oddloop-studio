@@ -1,0 +1,428 @@
+{
+ "slug": "one_dim_sum",
+ "date": "2026-12-04",
+ "format": "map",
+ "look": "map_day",
+ "route_guide": true,
+ "format_row": 0,
+ "opener_pattern": "Planning ... ? X should be top of your list",
+ "out": "HKUnlocked_one_dim_sum_v6.mp4",
+ "voice": {
+  "voice": "en-US-AvaNeural",
+  "rate": "+4%",
+  "gaps": {
+   "default": 0.18
+  }
+ },
+ "lines": [
+  {
+   "text": "Planning a cheap Friday dim sum night?",
+   "zh": "星期五想平價飲茶？"
+  },
+  {
+   "text": "One Dim Sum, Prince Edward: six plates for four, about HK$50 each.",
+   "say": "One Dim Sum, Prince Edward: six plates for four, about fifty Hong Kong dollars each.",
+   "zh": "太子一點心：四人六款點心，每人約HK$50"
+  },
+  {
+   "text": "Take Exit A and walk along Playing Field Road.",
+   "zh": "太子站A出口，沿運動場道走"
+  },
+  {
+   "text": "Tung Choi Street corner, about two minutes on foot.",
+   "zh": "就在通菜街街角，步行約兩分鐘"
+  },
+  {
+   "text": "The catch: long queues. Come after 8 p.m.; it's open till 11.",
+   "say": "The catch: long queues. Come after eight p.m. It's open till eleven.",
+   "zh": "要排長龍：晚上8點後去，營業至11點"
+  },
+  {
+   "text": "Har gow or siu mai first?",
+   "say": "Har gow, or siu mai first?",
+   "zh": "你會先叫蝦餃定燒賣？"
+  }
+ ],
+ "headline": {
+  "en": "Dim sum for four:\nabout {HK$50} each",
+  "zh": "四人飲茶 每人約{HK$50}",
+  "until": 2.45,
+  "width": 830,
+  "size_en": 80,
+  "size_zh": 68
+ },
+ "proof_at": 1.2,
+ "caveat": {
+  "at": 1.2,
+  "text": "Expect a queue · open till 11pm"
+ },
+ "captions_from": 3.0,
+ "tail": 2.4,
+ "map": {
+  "area": "hkcore2",
+  "view": [
+   114.1655,
+   22.3228,
+   114.1725,
+   22.3282
+  ],
+  "mpp": 0.15,
+  "route": [
+   {
+    "mode": "walk",
+    "pts": [
+     [
+      114.1683454,
+      22.3250576
+     ],
+     [
+      114.1683185,
+      22.3250692
+     ],
+     [
+      114.1683179,
+      22.3251021
+     ],
+     [
+      114.1683441,
+      22.3251306
+     ],
+     [
+      114.1684156,
+      22.325143
+     ],
+     [
+      114.1684078,
+      22.3251795
+     ],
+     [
+      114.168439,
+      22.3251848
+     ],
+     [
+      114.1684825,
+      22.3252181
+     ],
+     [
+      114.1687678,
+      22.3252788
+     ],
+     [
+      114.168755,
+      22.3253372
+     ],
+     [
+      114.1687468,
+      22.3253814
+     ],
+     [
+      114.1688368,
+      22.3253988
+     ],
+     [
+      114.1688443,
+      22.3253634
+     ],
+     [
+      114.1690422,
+      22.3253996
+     ],
+     [
+      114.1690542,
+      22.3254018
+     ],
+     [
+      114.1692319,
+      22.3254343
+     ],
+     [
+      114.1692011,
+      22.3254914
+     ]
+    ]
+   }
+  ],
+  "camera": [
+   [
+    0,
+    114.16878,
+    22.32538,
+    0.21
+   ],
+   [
+    1.0,
+    114.16878,
+    22.32538,
+    0.2
+   ],
+   [
+    1.4,
+    114.16888,
+    22.32534,
+    0.18
+   ],
+   [
+    2.4,
+    114.16888,
+    22.32534,
+    0.17
+   ],
+   [
+    "L3",
+    114.16854540000001,
+    22.3250776,
+    0.15
+   ],
+   [
+    "L3+1.4",
+    114.16878,
+    22.32528,
+    0.15
+   ],
+   [
+    "L4",
+    114.16898,
+    22.325309999999998,
+    0.15
+   ],
+   [
+    "L4+1.6",
+    114.16910109999999,
+    22.3255114,
+    0.14
+   ],
+   [
+    "L5",
+    114.16910109999999,
+    22.3255114,
+    0.14
+   ],
+   [
+    "end",
+    114.16910109999999,
+    22.3255114,
+    0.14
+   ]
+  ],
+  "progress": [
+   [
+    0,
+    0.15
+   ],
+   [
+    2.6,
+    0.55
+   ],
+   [
+    "L3-0.01",
+    0.55
+   ],
+   [
+    "L3",
+    0.0
+   ],
+   [
+    "L4",
+    0.5
+   ],
+   [
+    "L4+1.8",
+    1.0
+   ],
+   [
+    "end",
+    1.0
+   ]
+  ],
+  "pins": [
+   {
+    "at": [
+     114.1683454,
+     22.3250576
+    ],
+    "col": "teal",
+    "from": 0
+   },
+   {
+    "at": [
+     114.1692011,
+     22.3254914
+    ],
+    "col": "coral",
+    "from": 0
+   }
+  ],
+  "labels": [
+   {
+    "en": "Prince Edward Exit A",
+    "zh": "太子站A出口",
+    "at": [
+     114.1683454,
+     22.3250576
+    ],
+    "off": [
+     60,
+     70
+    ],
+    "anchor": "mt",
+    "size": 46,
+    "from": "L3",
+    "until": "L3+1.4"
+   },
+   {
+    "en": "Playing Field Road",
+    "zh": "運動場道",
+    "at": [
+     114.16878,
+     22.32528
+    ],
+    "off": [
+     0,
+     80
+    ],
+    "anchor": "mt",
+    "size": 46,
+    "from": "L3+1.4",
+    "until": "L4+1.0"
+   },
+   {
+    "en": "One Dim Sum",
+    "zh": "一點心 · 通菜街209A",
+    "at": [
+     114.1692011,
+     22.3254914
+    ],
+    "off": [
+     -40,
+     -90
+    ],
+    "anchor": "mb",
+    "size": 48,
+    "from": "L4+1.0",
+    "until": "L5"
+   }
+  ],
+  "price_pin": {
+   "seg": 0,
+   "at": 0.55,
+   "from": 1.2,
+   "until": 2.6,
+   "price": "≈HK$50 each",
+   "en": "6 plates + tea, 4 people",
+   "en2": "Expect a queue · open till 11pm",
+   "zh": "要排隊 · 營業至晚上11點",
+   "off": [
+    -330,
+    150
+   ],
+   "anchor": "lt",
+   "width": 620,
+   "size": 70,
+   "row": 44
+  }
+ },
+ "scenes": [
+  {
+   "from": 0,
+   "kind": "map"
+  },
+  {
+   "from": 2.6,
+   "kind": "ticksheet"
+  },
+  {
+   "from": "L3",
+   "kind": "map"
+  },
+  {
+   "from": "L5",
+   "kind": "shopfront"
+  },
+  {
+   "from": "L6",
+   "kind": "summary",
+   "cam": [
+    114.1688011,
+    22.3254414,
+    0.17
+   ],
+   "title_en": "One Dim Sum",
+   "title_zh": "太子 一點心",
+   "rows": [
+    {
+     "en": "Per head",
+     "zh": "四人六款點心連茶",
+     "value": "≈HK$49"
+    },
+    {
+     "en": "Prince Edward Exit A",
+     "zh": "太子站A出口 → 通菜街209A",
+     "value": "2 min"
+    },
+    {
+     "en": "Queue? Go after 8pm",
+     "zh": "要排隊 · 營業至晚上11點"
+    },
+    {
+     "en": "Har gow · Siu mai",
+     "zh": "薄皮鮮蝦餃 · 蟹黃蒸燒賣",
+     "value": "HK$40·34"
+    }
+   ],
+   "foot": "Checked 4 Dec 2026 · OpenRice + 2026 guides · prices may change · route: OSM"
+  }
+ ],
+ "labels": [
+  {
+   "en": "1  Exit A",
+   "zh": "① 太子站A出口",
+   "from": "L3",
+   "until": "L3+1.3",
+   "y": 290,
+   "accent": "teal"
+  },
+  {
+   "en": "2  Playing Field Road",
+   "zh": "② 沿運動場道",
+   "from": "L3+1.4",
+   "until": "L4+0.9",
+   "y": 290,
+   "accent": "teal"
+  },
+  {
+   "en": "3  Tung Choi St corner · 2 min",
+   "zh": "③ 通菜街街角 · 約2分鐘",
+   "from": "L4+1.0",
+   "until": "L5-0.1",
+   "y": 290,
+   "accent": "gold"
+  }
+ ],
+ "music": null,
+ "foley": true,
+ "credits": [
+  "Map data © OpenStreetMap contributors (ODbL), openstreetmap.org/copyright; vector tiles via OpenFreeMap / OpenMapTiles",
+  "Map, food and shopfront drawn in code by HK Unlocked",
+  "Synthetic spoken narration (Microsoft Azure neural voice Ava via edge-tts)"
+ ],
+ "no_photo_reason": "food and shopfront are drawn in code (owner: no real photos); map_day route guide",
+ "topic": {
+  "place": "One Dim Sum (一點心), Tung Choi Street, Prince Edward",
+  "angle": "Friday group dim sum: six plates plus tea for four about HK$50 each, Prince Edward Exit A two-minute walk, queue so come after 8 pm, open till 11",
+  "category": "eats",
+  "tags": [
+   "one dim sum",
+   "prince edward",
+   "tung choi street",
+   "playing field road",
+   "dim sum night"
+  ]
+ },
+ "improve": {
+  "fixes": "2026-12-03 M+: the gate failed twice (first render 28.3 s long, a FREE stamp past the top of the safe area) and the 0-3 s caveat glyphs were only ~36 px; here the voice length is checked before rendering, every pill, stamp and label is placed inside x 70-900 / y 230-1400 and checked on stills, caption chunks over 34 characters split at full size, moving figures stay above y 1150, and the caveat line on the price pin is 44 px",
+  "new": "Tick-sheet bill split: the drawn paper dim sum order sheet gets a pencil tick per dish with its price, a bamboo steamer lands on the stack for each tick, then the total HK$197 splits into four HK$49 shares as four pairs of chopsticks drop in",
+  "from": "the paper tick-box order sheets of Hong Kong dim sum shops (One Dim Sum's own pencil order sheet, 2026 guides)"
+ },
+ "cap_en": 46,
+ "cap_zh": 46
+}
