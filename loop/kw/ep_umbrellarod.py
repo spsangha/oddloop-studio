@@ -97,7 +97,7 @@ def _ldk(f):     # every label just in front of the focus plane (lead 4 Dec labe
     import bpy; c = bpy.context.scene.camera
     if c is None: return None
     if ep.shot_at(f / 24.0).set == 'studio': return max(0.06, _fd(c) - 0.006)   # film close-ups: on the film plane
-    return max(0.08, _fd(c) - 0.03)
+    d = _fd(c); return max(0.08, d - min(0.03, 0.04 * d))   # close-ups: 3 cm is outside the DOF at 0.3 m
 ep.label_dk = _ldk
 ep.waive = {"HOOK inside the body": "true case: the foot X-ray with the glowing rod is the event (frame 0)",
             "HOOK frame-0 shot shows a person": "frame 0 = the X-ray of her foot; her face follows at 1.25 s"}

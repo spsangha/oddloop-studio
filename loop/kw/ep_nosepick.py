@@ -82,6 +82,7 @@ def _fd(c):        # real focus depth: a focus object (part / face cams) wins ov
 def _ldk(f):     # 4 Dec lead: PICK / CRUSTS soft -> room labels ride just in front of the focus plane
     import bpy; c = bpy.context.scene.camera
     if c is None or ep.shot_at(f / 24.0).set != 'room': return None
-    return max(0.08, _fd(c) - 0.03)
+    d = _fd(c)
+    return max(0.08, d - min(0.03, 0.04 * d))   # close-ups: 3 cm is outside the DOF at 0.3 m
 ep.label_dk = _ldk
 ep.run()
