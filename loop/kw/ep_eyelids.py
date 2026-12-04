@@ -56,7 +56,7 @@ ep.shot(L(1) + 1.85, 'watery', set='room', cast={maya: desk('worry', act=KW.act.
 # ---- 3: worst on waking; snoring, tired --------------------------------------------------------------------------------------
 ep.shot(L(2) - 0.1, 'wake', set='room', cast={maya: desk('neutral').then(0.9, face='worry')}, fx=[lab('WORST ON WAKING', 0.9, 1.0, size=0.65)],
         cam=KW.cam.face(maya, side=-25, push=0.1))
-ep.shot(L(2) + 1.77, 'tired', set='room', cast={maya: desk('neutral', act=KW.act.yawn(at=0.2))}, fx=[lab('SNORING', 0.1, 0.8, size=1.3, color='yellow'), lab('TIRED', 1.0, 0.9, size=1.3, color='yellow')],   # 4 Dec lead: SNORING was tiny in the medium shot
+ep.shot(L(2) + 1.77, 'tired', set='room', cast={maya: desk('neutral', act=KW.act.yawn(at=0.2))}, fx=[lab('SNORING', 0.1, 0.8, size=0.9, color='yellow'), lab('TIRED', 1.0, 0.9, size=1.0, color='yellow')],   # 4 Dec: 1.3 overflowed the frame as the label grows; 0.9/1.0 fits
         cam=KW.cam.medium(maya, side=-12, push=0.1))
 # ---- 4: so limp that a gentle lift curls them more ------------------------------------------------------------------------
 ep.shot(L(3) - 0.1, 'lift', set='room', cast={maya: desk('worry')}, fx=[lab('LIMP', 0.3, 1.3, color='red')],   # 4 Dec lead: CURLS MORE (red on the shirt under the caption) dropped
@@ -78,7 +78,7 @@ ep.shot(L(5) + 1.85, 'fibers', set='room', cast={maya: desk('worry')},   # 3 Dec
 ep.shot(L(5) + 3.35, 'fibers_face', set='room', cast={maya: desk('worry')}, fx=[lab('STRETCHY FIBERS', 0.05, 0.9, size=0.8)], cam=KW.cam.face(maya, side=-10, push=0.1))
 # ---- 7: two weeks of night breathing machine, drops and patches -> she can close her eyes ------------------------------------
 ep.shot(L(6) - 0.1, 'calendar', set='graphic', world='room', fx=[KW.fx.calendar(weeks=2, at=0.05, dur=0.7)], cam=KW.cam.prop())
-ep.shot(L(6) + 1.2, 'night', set='room', cast={maya: desk('relief')}, fx=[lab('BREATHING MACHINE', 0.05, 0.9, size=0.7), lab('DROPS + PATCHES', 1.0, 0.85, size=0.7)],
+ep.shot(L(6) + 1.2, 'night', set='room', cast={maya: desk('relief')}, fx=[lab('BREATHING MACHINE', 0.05, 0.9, size=0.5), lab('DROPS + PATCHES', 1.0, 0.85, size=0.55)],
         cam=KW.cam.face(maya, side=20, push=0.08))
 ep.shot(T_HEAL, 'heal', set='room', cast={maya: desk('worry').then(0.8, face='relief').then(1.0, face='sleep').then(1.75, face='relief')}, fx=[lab('CLOSED', 1.25, 0.6)],
         cam=KW.cam.face(maya, side=-18, push=0.1))
