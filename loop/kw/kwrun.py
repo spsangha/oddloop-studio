@@ -794,6 +794,8 @@ class Runtime:
             if shape == 'point' and h.part == 'nose' and own and getattr(ra, 'nostril', None):   # nose picking: index tip up into the same-side nostril
                 Mh = self.wmat(ra.p, 'head'); ns = Mh @ ra.nostril[side]
                 D = ns - Up * (0.004 + 0.006 * (0.5 + 0.5 * math.sin(t * 9)) * (h.rub or 0)) + Fp * 0.002
+                if getattr(self.ep, 'pick_angled', False):   # 4 Dec lead (ep23): the finger rises in from below-outside, knuckles and wrist visible (straight up it read as a stub detached from the hand)
+                    return D, 'index', 'point', orient(-Fp * 0.5 - out * 0.3 - Up * 0.6, Up * 0.6 - Fp * 0.75 - out * 0.15), sh + Fp * 0.6 - Up * 0.3 + out * 0.25
                 return D, 'index', 'point', orient(-Fp * 0.8 - out * 0.5, Up), sh + out * 0.42 - Up * 0.6 + Fp * 0.12
             if shape in ('press2', 'point'):
                 tip = 'pads' if shape == 'press2' else 'index'; D = pt + nr * (0.009 - 0.012 * pls)
