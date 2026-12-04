@@ -24,8 +24,8 @@ DISHES = [('薄皮鮮蝦餃', 'Har gow (shrimp)', 40), ('蟹黃蒸燒賣', 'Crab
           ('酸甜炸雲吞', 'Fried wonton', 24), ('豉汁蒸排骨', 'Black bean spare ribs', 26), ('菜乾咸骨粥', 'Pork bone congee', 25)]
 TEA = 24                                    # HK$6 tea x 4 people
 TOTAL = sum(d[2] for d in DISHES) + TEA     # 197
-SX0, SX1, SY0 = 84, 800, 236                # order sheet
-RY0, RH = 352, 104                          # first dish row, row height
+SX0, SX1, SY0 = 84, 800, 282                # order sheet
+RY0, RH = 398, 100                          # first dish row, row height
 TICK0, TICK_DT = 0.35, 0.42                 # first tick (s into the scene), spacing
 
 
@@ -88,7 +88,7 @@ def scene_ticksheet(self, fr, t, sc):
     cr.set_source_rgba(1, 1, 1, 0.25); cr.arc(180, 1590, 26, 0, 2 * math.pi); cr.fill()
     steam(cr, 210, 1520, t, 0.35)
     # the sheet
-    y1 = 1200; cr.set_source_rgba(0, 0, 0, 0.28); B.rrect(cr, SX0 + 10, SY0 + 16, SX1 - SX0, y1 - SY0, 18); cr.fill()
+    y1 = 1214; cr.set_source_rgba(0, 0, 0, 0.28); B.rrect(cr, SX0 + 10, SY0 + 16, SX1 - SX0, y1 - SY0, 18); cr.fill()
     cr.set_source_rgba(*rgb(PAPER)); B.rrect(cr, SX0, SY0, SX1 - SX0, y1 - SY0, 18); cr.fill()
     cr.set_source_rgba(*rgb(C['teal'])); B.rrect(cr, SX0, SY0, SX1 - SX0, 100, 18); cr.fill(); cr.rectangle(SX0, SY0 + 60, SX1 - SX0, 40); cr.fill()
     fr.put(B.fit_img('Order sheet', 'black', 50, (255, 255, 255), 380), SX0 + 30, SY0 + 22, 1.0, tag='sheet_title')
@@ -113,7 +113,7 @@ def scene_ticksheet(self, fr, t, sc):
     # total band: HK$197 then the split
     su = u - (TICK0 + 7 * TICK_DT + 0.15)
     if su > 0:
-        kk = back(min(1.0, su / 0.35)); by = 1098
+        kk = back(min(1.0, su / 0.35)); by = 1108
         cr.set_source_rgba(*rgb(C['gold'])); B.rrect(cr, SX0 + 20, by, SX1 - SX0 - 40, 92, 22); cr.fill()
         txt = f'HK${TOTAL} ÷ 4 ≈ HK$49 each' if su > 0.55 else f'Total HK${TOTAL}'
         fr.put(B.fit_img(txt, 'black', 56, C['ink'], SX1 - SX0 - 80), (SX0 + SX1) / 2, by + 46, 1.0, anchor='mm', tag='sheet_total', scale=0.9 + 0.1 * kk)
