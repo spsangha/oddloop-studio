@@ -56,10 +56,10 @@ ep.shot(L(1) + 1.85, 'watery', set='room', cast={maya: desk('worry', act=KW.act.
 # ---- 3: worst on waking; snoring, tired --------------------------------------------------------------------------------------
 ep.shot(L(2) - 0.1, 'wake', set='room', cast={maya: desk('neutral').then(0.9, face='worry')}, fx=[lab('WORST ON WAKING', 0.9, 1.0, size=0.65)],
         cam=KW.cam.face(maya, side=-25, push=0.1))
-ep.shot(L(2) + 1.77, 'tired', set='room', cast={maya: desk('neutral', act=KW.act.yawn(at=0.2))}, fx=[lab('SNORING', 0.1, 0.8), lab('TIRED', 1.0, 0.9)],
+ep.shot(L(2) + 1.77, 'tired', set='room', cast={maya: desk('neutral', act=KW.act.yawn(at=0.2))}, fx=[lab('SNORING', 0.1, 0.8, size=1.3, color='yellow'), lab('TIRED', 1.0, 0.9, size=1.3, color='yellow')],   # 4 Dec lead: SNORING was tiny in the medium shot
         cam=KW.cam.medium(maya, side=-12, push=0.1))
 # ---- 4: so limp that a gentle lift curls them more ------------------------------------------------------------------------
-ep.shot(L(3) - 0.1, 'lift', set='room', cast={maya: desk('worry')}, fx=[lab('LIMP', 0.3, 1.3, color='red'), lab('CURLS MORE', 0.9, 0.7, y=0.2, size=0.7)],
+ep.shot(L(3) - 0.1, 'lift', set='room', cast={maya: desk('worry')}, fx=[lab('LIMP', 0.3, 1.3, color='red')],   # 4 Dec lead: CURLS MORE (red on the shirt under the caption) dropped
         cam=KW.cam.face(maya, side=-22, push=0.12))
 ep.shot(L(3) + 1.61, 'lift_close', set='room', cast={maya: desk('worry')},
         cam=KW.cam.face(maya, side=-35, lens=135, push=0.1))
@@ -85,5 +85,10 @@ ep.shot(T_HEAL, 'heal', set='room', cast={maya: desk('worry').then(0.8, face='re
 LOOPT = ep.duration - 0.9
 ep.shot(LOOPT, 'loop', set='room', cast={maya: desk('relief').then(0.4, face='worry')}, cam=KW.cam.loop())
 ep.cap_loop = 0.25
+def _ldk(f):     # 4 Dec lead: room-shot labels ride just in front of the focus plane (sharp); x-ray shots unchanged
+    import bpy; c = bpy.context.scene.camera
+    if c is None or ep.shot_at(f / 24.0).set != 'room': return None
+    return max(0.08, c.data.dof.focus_distance - 0.03)
+ep.label_dk = _ldk
 ep.mouth_fix = True; ep.eyes_fix = True; ep.relight_after_pose = True
 ep.run()
