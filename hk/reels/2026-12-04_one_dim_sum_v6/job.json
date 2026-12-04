@@ -20,9 +20,9 @@
    "zh": "星期五想平價飲茶？"
   },
   {
-   "text": "One Dim Sum, Prince Edward: six plates for four, about HK$50 each.",
-   "say": "One Dim Sum, Prince Edward: six plates for four, about fifty Hong Kong dollars each.",
-   "zh": "太子一點心：四人六款點心，每人約HK$50"
+   "text": "One Dim Sum, Prince Edward: six plates for four, about HK$52 each.",
+   "say": "One Dim Sum, Prince Edward: six plates for four, about fifty-two dollars each.",
+   "zh": "太子一點心：四人六款點心，每人約HK$52"
   },
   {
    "text": "Take Exit A and walk along Playing Field Road.",
@@ -33,9 +33,9 @@
    "zh": "就在通菜街街角，步行約兩分鐘"
   },
   {
-   "text": "The catch: long queues. Come after 8 p.m.; it's open till 11.",
-   "say": "The catch: long queues. Come after eight p.m. It's open till eleven.",
-   "zh": "要排長龍：晚上8點後去，營業至11點"
+   "text": "The catch: long queues. It's usually calmer after 8 p.m., and it's open till 11.",
+   "say": "The catch: long queues. It's usually calmer after eight p.m., and it's open till eleven.",
+   "zh": "要排長龍：晚上8點後通常較易入座，營業至11點"
   },
   {
    "text": "Har gow or siu mai first?",
@@ -44,8 +44,8 @@
   }
  ],
  "headline": {
-  "en": "Dim sum for four:\nabout {HK$50} each",
-  "zh": "四人飲茶 每人約{HK$50}",
+  "en": "Dim sum for four:\nabout {HK$52} each",
+  "zh": "四人飲茶 每人約{HK$52}",
   "until": 2.45,
   "width": 830,
   "size_en": 80,
@@ -307,7 +307,7 @@
    "at": 0.55,
    "from": 1.2,
    "until": 2.6,
-   "price": "≈HK$50 each",
+   "price": "≈HK$52 each",
    "en": "6 plates + tea, 4 people",
    "en2": "Expect a queue · open till 11pm",
    "zh": "要排隊 · 營業至晚上11點",
@@ -352,7 +352,7 @@
     {
      "en": "Per head",
      "zh": "四人六款點心連茶",
-     "value": "≈HK$49"
+     "value": "≈HK$52"
     },
     {
      "en": "Prince Edward Exit A",
@@ -360,16 +360,17 @@
      "value": "2 min"
     },
     {
-     "en": "Queue? Go after 8pm",
-     "zh": "要排隊 · 營業至晚上11點"
+     "en": "Queue? Calmer after 8pm",
+     "zh": "晚上8點後通常較易入座"
     },
     {
      "en": "Har gow · Siu mai",
-     "zh": "薄皮鮮蝦餃 · 蟹黃蒸燒賣",
-     "value": "HK$40·34"
+     "zh": "蝦餃 · 燒賣",
+     "value": "HK$42 · HK$36",
+     "stack": true
     }
    ],
-   "foot": "Checked 4 Dec 2026 · OpenRice + 2026 guides · prices may change · route: OSM"
+   "foot": "Checked 4 Dec 2026 · OpenRice list prices Nov 2026 · may change · route: OSM"
   }
  ],
  "labels": [
@@ -408,7 +409,7 @@
  "no_photo_reason": "food and shopfront are drawn in code (owner: no real photos); map_day route guide",
  "topic": {
   "place": "One Dim Sum (一點心), Tung Choi Street, Prince Edward",
-  "angle": "Friday group dim sum: six plates plus tea for four about HK$50 each, Prince Edward Exit A two-minute walk, queue so come after 8 pm, open till 11",
+  "angle": "Friday group dim sum: six plates plus tea for four about HK$52 each, Prince Edward Exit A two-minute walk, queue usually calmer after 8 pm, open till 11",
   "category": "eats",
   "tags": [
    "one dim sum",
@@ -420,7 +421,7 @@
  },
  "improve": {
   "fixes": "2026-12-03 M+: the gate failed twice (first render 28.3 s long, a FREE stamp past the top of the safe area) and the 0-3 s caveat glyphs were only ~36 px; here the voice length is checked before rendering, every pill, stamp and label is placed inside x 70-900 / y 230-1400 and checked on stills, caption chunks over 34 characters split at full size, moving figures stay above y 1150, and the caveat line on the price pin is 44 px",
-  "new": "Tick-sheet bill split: the drawn paper dim sum order sheet gets a pencil tick per dish with its price, a bamboo steamer lands on the stack for each tick, then the total HK$197 splits into four HK$49 shares as four pairs of chopsticks drop in",
+  "new": "Tick-sheet bill split: the drawn paper dim sum order sheet gets a pencil tick per dish with its price, a bamboo steamer lands on the stack for each tick, then the total HK$209 splits into four HK$52 shares as four pairs of chopsticks drop in",
   "from": "the paper tick-box order sheets of Hong Kong dim sum shops (One Dim Sum's own pencil order sheet, 2026 guides)"
  },
  "cap_en": 46,
