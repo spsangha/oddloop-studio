@@ -1,0 +1,7 @@
+That lump on your charger cable is hiding a ring of magnetic ceramic.
+Most people think it stops the cable bending, but that's not it.
+Inside, that ring is ferrite, made mostly from iron oxide.
+Chargers switch power on and off so fast that the wire fills with electrical noise.
+The cable then acts like an antenna, beaming that noise at nearby electronics.
+But passing through the ring, the noise gets soaked up and turned into heat.
+The power still flows, and that little lump keeps it quiet.

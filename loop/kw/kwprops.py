@@ -13,7 +13,7 @@ import kwlib as L
 
 KINDS = ('tray', 'burger', 'fries', 'salmon', 'wedges', 'salad', 'cup', 'penlight', 'tweezers', 'probe', 'magnifier',
          'paperclip', 'pea', 'ball', 'bulb', 'bench', 'sweet_potato', 'beans', 'ketchup', 'fork', 'bar',
-         'kidney_dish', 'sprout', 'lens_arm', 'xray_screen', 'scope', 'peas', 'tape', 'block', 'tape_case_ph', 'road_section', 'pen', 'airway', 'padlock')
+         'kidney_dish', 'sprout', 'lens_arm', 'xray_screen', 'scope', 'peas', 'tape', 'block', 'tape_case_ph', 'road_section', 'pen', 'airway', 'padlock', 'ferrite')
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 
@@ -1614,6 +1614,99 @@ def padlock(c, K=None, **_):
         for k, o in enumerate(drips):
             u = (st['drip'] + k / len(drips)) % 1.0; o.location = (HX, 0, ZB - 0.0015 - u * u * 0.045); _show(o, flowing)
         pr.pts['hole'] = (HX, 0, ZB); pr.pts['key'] = (0, -D / 2, ZB + 0.012); pr.pts['body'] = (0, 0, ZB + H / 2); pr.pts['top'] = (0, 0, RZ)
+    pr._set = _s; _s(); return pr
+
+
+
+# ===================================================================================== ferrite bead on a charger cable (F1)
+FB_RC, FB_RO, FB_H = 0.0018, 0.0078, 0.011      # cable radius, bead shell radius, bead half length (shell ends add 6 mm)
+
+
+def ferrite(c, K=None, gadget=True, **_):
+    """charger cable lying on z=0 along +X (charger brick at x=-0.25, USB-C plug at +0.25) with a moulded ferrite bead at x=0.
+    controls: cut (0 whole .. 1 front (-y) half of the shell and the ring gone: ferrite ring, core), glow (0..1 rim rings on the
+    bead), noise (0..1 red ripple height on the wire, coming from the charger), flow (phase; key it rising: ripples and power
+    dots move +X), absorb (0..1 how much of the ripple dies inside the ring; 1 = none comes out), heat (0..1 the ring glows
+    orange), power (0..1 small blue dots keep flowing through), antenna (0..1 rings radiate from the cable at x=-0.09),
+    static (0..1 the gadget screen fills with noise).  points: 'bead', 'antenna', 'gadget'."""
+    pr = Prop('ferrite', c); RC, RO, H = FB_RC, FB_RO, FB_H; E = H + 0.006
+    jacket = plastic('kwp_fb_jacket', (0.025, 0.025, 0.028), 0.45, 0.5, 0.15); shell = plastic('kwp_fb_shell', (0.012, 0.012, 0.014), 0.5, 0.4, 0.0)
+    fer = L.mat('kwp_fb_ferrite', (0.11, 0.11, 0.115), 0.65, 0.3, emit=(1.0, 0.38, 0.06), es=0.0); L.bumpy(fer, 900.0, 0.25)
+    cu = L.mat('kwp_fb_copper', (0.95, 0.55, 0.32), 0.3, 1.0); wht = plastic('kwp_fb_white', (0.93, 0.93, 0.91), 0.4, 0.4, 0.2)
+    grey = L.mat('kwp_fb_grey', (0.55, 0.56, 0.58), 0.3, 1.0); glowm = L.mat('kwp_fb_glow', (1.0, 0.85, 0.2), 0.4, emit=(1.0, 0.8, 0.15), es=0.0)
+    noisem = L.mat('kwp_fb_noise', (1.0, 0.2, 0.25), 0.4, emit=(1.0, 0.12, 0.2), es=4.0)
+    powm = L.mat('kwp_fb_power', (0.6, 0.85, 1.0), 0.4, emit=(0.45, 0.8, 1.0), es=3.0)
+    ax = bpy.data.objects.new('kwp_fb_axis', None); c.objects.link(ax); ax.parent = pr.root
+    ax.location = (0, 0, RO); ax.rotation_euler = (0, math.radians(90), 0)          # local +z -> world +X, local y = world y
+    def put(o): pr.add(o); o.parent = ax; return o
+    put(L.cyl('kwp_fb_core', RC * 0.6, 2 * E, (0, 0, 0), cu, None, verts=16))
+    for k, z0, z1 in (('l', -0.25, -E + 0.002), ('r', E - 0.002, 0.25)):
+        put(L.cyl(f'kwp_fb_cable_{k}', RC, z1 - z0, (0, 0, (z0 + z1) / 2), jacket, None, verts=24))
+    jac_in = {'full': put(_lathe('kwp_fb_jin_full', [(RC * 0.62, -E), (RC, -E), (RC, E), (RC * 0.62, E)], jacket, 24)),
+              'half': put(_lathe('kwp_fb_jin_half', [(RC * 0.62, -E), (RC, -E), (RC, E), (RC * 0.62, E)], jacket, 12, 0, 180))}
+    sp = [(RC, -E), (0.0032, -E), (0.0046, -H - 0.002), (RO - 0.0008, -H + 0.002), (RO, -H + 0.004), (RO, H - 0.004),
+          (RO - 0.0008, H - 0.002), (0.0046, H + 0.002), (0.0032, E), (RC, E),
+          (RC, H - 0.0008), (RO - 0.0009, H - 0.0008), (RO - 0.0009, -H + 0.0008), (RC, -H + 0.0008)]     # thin wall: the cut shows the ring
+    sh = {'full': put(_lathe('kwp_fb_shell_full', sp, shell, 48)), 'half': put(_lathe('kwp_fb_shell_half', sp, shell, 24, 0, 180))}
+    rp = [(RC + 0.0002, -H + 0.0015), (RO - 0.0011, -H + 0.0015), (RO - 0.0011, H - 0.0015), (RC + 0.0002, H - 0.0015)]
+    ring = {'full': put(_lathe('kwp_fb_ring_full', rp, fer, 48)), 'half': put(_lathe('kwp_fb_ring_half', rp, fer, 24, 0, 180))}
+    rims = [put(L.prim('torus', f'kwp_fb_rim{i}', glowm, None, major_radius=RO + 0.0003, minor_radius=0.00022, location=(0, 0, z)))
+            for i, z in enumerate((-H + 0.003, H - 0.003))]
+    br = _box('kwp_fb_brick', (0.042, 0.03, 0.03), (-0.25 - 0.021, 0, 0.015), wht, None, 0.004); pr.add(br)
+    for i, yy in enumerate((-0.006, 0.006)):
+        pr.add(_box(f'kwp_fb_prong{i}', (0.012, 0.0016, 0.006), (-0.25 - 0.048, yy, 0.015), grey, None, 0.0003))
+    pr.add(_box('kwp_fb_boot', (0.022, 0.009, 0.006), (0.25 + 0.009, 0, RO), jacket, None, 0.002))
+    pr.add(_box('kwp_fb_usbc', (0.008, 0.0083, 0.0025), (0.25 + 0.024, 0, RO), grey, None, 0.0011))
+    scr = None
+    if gadget:      # a small speaker/radio behind the cable that picks the noise up
+        gb = plastic('kwp_fb_gadget', (0.2, 0.34, 0.5), 0.45, 0.4, 0.2); pr.add(_box('kwp_fb_gadget', (0.07, 0.03, 0.05), (-0.09, 0.075, 0.025), gb, None, 0.004))
+        scr = L.mat('kwp_fb_screen', (0.02, 0.03, 0.04), 0.3, emit=(1, 1, 1), es=0.0)
+        nt, ns, ln, b = _nodes(scr); nz = ns.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 40.0; nz.inputs['Detail'].default_value = 1.0
+        ramp = ns.new('ShaderNodeValToRGB'); ramp.color_ramp.elements[0].position = 0.45; ramp.color_ramp.elements[1].position = 0.55
+        ln(nz.outputs['Fac'], ramp.inputs['Fac']); ln(ramp.outputs['Color'], b.inputs['Emission Color'])
+        so = _box('kwp_fb_screenq', (0.05, 0.001, 0.03), (-0.09, 0.0598, 0.028), scr, None, 0.0); pr.add(so)
+        pr.pts['gadget'] = (-0.09, 0.06, 0.028)
+    N = 260; ZN0, ZN1 = -0.2, 0.2; dots = []; pdots = []
+    for k in range(N):
+        o = L.prim('uv_sphere', f'kwp_fb_n{k}', noisem, None, radius=0.00045, segments=8, ring_count=5); put(o); dots.append(o)
+    for k in range(48):
+        o = L.prim('uv_sphere', f'kwp_fb_p{k}', powm, None, radius=0.0003, segments=8, ring_count=5); put(o); pdots.append(o)
+    ants = []
+    for i in range(3):
+        m = L.mat(f'kwp_fb_ant{i}', (1.0, 0.2, 0.25), 0.4, emit=(1.0, 0.15, 0.2), es=0.0)
+        o = L.prim('torus', f'kwp_fb_ant{i}', m, None, major_radius=1.0, minor_radius=0.04, major_segments=48, minor_segments=6, location=(0, 0, -0.09)); put(o); ants.append((o, m))
+    d_up = V((-0.7071, -0.7071, 0.0))     # local radial direction toward world up + camera (-y)
+    d_pw = V((-0.7071, 0.7071, 0.0)) * 0 + V((-1.0, 0.0, 0.0))
+    st = dict(cut=0.0, glow=0.0, noise=0.0, flow=0.0, absorb=1.0, heat=0.0, power=0.0, antenna=0.0, static=0.0)
+    def _s(**kw):
+        for k_, v_ in kw.items():
+            if k_ in st and v_ is not None: st[k_] = v_
+        cut = st['cut'] > 0.5
+        for d_ in (sh, ring, jac_in):
+            _show(d_['full'], not cut); _show(d_['half'], cut)
+        L.bsdf(glowm).inputs['Emission Strength'].default_value = 6.0 * st['glow']
+        for o in rims: _show(o, st['glow'] > 0.01 and not cut)
+        L.bsdf(fer).inputs['Emission Strength'].default_value = 5.0 * st['heat'] ** 1.5
+        ph = st['flow']
+        for k, o in enumerate(dots):
+            z = ZN0 + (ZN1 - ZN0) * k / (N - 1)
+            if z < -H: a = 1.0
+            elif z < H * 0.5: a = 1.0 - st['absorb'] * (z + H) / (1.5 * H)
+            else: a = 1.0 - st['absorb']
+            a *= st['noise']; w = 0.5 + 0.5 * math.sin(z * 900.0 - ph * 60.0) * (0.75 + 0.25 * math.sin(z * 2300.0 + ph * 23.0))
+            inside = -E < z < E
+            r = RC + 0.0003 if inside else RC + 0.0006 + a * w * 0.0065
+            o.location = d_up * r + V((0, 0, z)); _show(o, a > 0.04 and (cut or not inside))
+        for k, o in enumerate(pdots):
+            z = ZN0 + ((k / len(pdots) + ph * 0.35) % 1.0) * (ZN1 - ZN0); inside = -E < z < E
+            o.location = V((-RC * 0.6 - 0.0002, 0, z)) * 1.0 if inside else d_pw * (RC + 0.0004) + V((0, 0, z))
+            _show(o, st['power'] > 0.5 and (cut or not inside))
+        for i, (o, m) in enumerate(ants):
+            u = (ph * 0.9 + i / 3.0) % 1.0; r = RC + 0.07 * u
+            o.scale = (r, r, 0.03); _show(o, st['antenna'] > 0.02)
+            L.bsdf(m).inputs['Emission Strength'].default_value = 5.0 * st['antenna'] * (1 - u) ** 1.5
+        if scr: L.bsdf(scr).inputs['Emission Strength'].default_value = 2.5 * st['static']
+        pr.pts['bead'] = (0, 0, RO); pr.pts['antenna'] = (-0.09, 0, RO)
     pr._set = _s; _s(); return pr
 
 
