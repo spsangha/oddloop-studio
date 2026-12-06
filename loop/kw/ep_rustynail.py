@@ -29,7 +29,7 @@ NAIL = lambda at: KW.fx.nail(ben, side='R', at=at)
 ep.sound(0.0, 'thud', 0.6)
 # ---- HOOK 0-3 s: the foot comes down on the nail (person) -> inside the sole (cutaway) -> his face (close-up) -----------
 ep.shot(0.0, 'foot_step', set='street', cast={ben: st(act=KW.act.step(at=0.45))}, fx=[NAIL(0.45), lab('RUSTY NAIL', -1.0, 1.9)],
-        cam=KW.cam.part(ben, 'foot_r', dist=0.55, push=0.12))
+        cam=KW.cam.part(ben, 'foot_r', dist=0.55, push=0.12, fstop=11.0))
 ep.shot(1.0, 'sole_nail', set='graphic', world='sky', fx=[KW.fx.skin_block(at=None, nail_at=0.05, dirt_at=0.1), lab('IN DEEP', 0.15, 0.8, color='red')],
         cam=KW.cam.prop(push=0.25))
 ep.shot(2.0, 'face_ouch', set='street', cast={ben: st(face='pain', act=KW.act.flinch(at=0.05))}, cam=KW.cam.face(ben, side=18, push=0.14, dist=0.62))
@@ -37,7 +37,7 @@ ep.shot(2.0, 'face_ouch', set='street', cast={ben: st(face='pain', act=KW.act.fl
 t_m = W(1, 'metal') - 0.05; t_d = W(1, 'dirt') - 0.15
 ep.shot(L(1) - 0.1, 'foot_in', set='street', cast={ben: st(face='pain', act=KW.act.step(at=0.0, recoil=0.6))}, fx=[NAIL(-1.0),
         lab('RUST?', 0.05, 0.55), lab('NOPE', 0.65, t_m - L(1) - 0.75, color='red')],
-        cam=KW.cam.part(ben, 'foot_r', dist=0.45, side=-25, push=0.1))
+        cam=KW.cam.part(ben, 'foot_r', dist=0.45, side=-25, push=0.1, fstop=11.0))
 ep.shot(t_m, 'medium_hurt', set='street', cast={ben: st(face='pain', act=KW.act.wince(at=0.2))},
         fx=[lab('METAL?', 0.05, 0.55), lab('NOPE', 0.65, t_d - t_m - 0.7, color='red'), lab('DIRT', t_d - t_m + 0.05, 1.0)], cam=KW.cam.medium(ben, side=24, push=0.1))
 # ---- 3 (~6 s): inside the sole - dirt rides the nail down, spores in it  (sole shots: absolute times -> one continuous block)
@@ -75,7 +75,7 @@ ep.shot(t_b, 'hos_doc', set='hospital',
               doc: KW.pose('stand', at='bedside_l', left='clipboard', right='write', face='calm', look=ben)},
         fx=[KW.fx.counter(0, 10, 'YEARS', at=0.1, dur=0.8, pos=(0.5, 0.82))], cam=KW.cam.two_shot(ben, doc, side=12, push=0.08))
 ep.shot(t_st, 'hos_face', set='hospital', cast={ben: KW.pose('sit', at='bed_sit', face='relief', look=doc)},
-        fx=[lab('BOOSTER', 0.05, 1.0)], cam=KW.cam.face(ben, side=-25, push=0.12))
+        fx=[lab('BOOSTER', 0.05, 1.0)], cam=KW.cam.face(ben, side=-25, push=0.12, fstop=8.0))
 # ---- 7: payoff + loop -----------------------------------------------------------------------------------------------
 t_n = W(6, 'nail') - 0.25
 ep.shot(L(6) - 0.1, 'cta', set='street', cast={ben: st(face='calm')},
@@ -83,5 +83,17 @@ ep.shot(L(6) - 0.1, 'cta', set='street', cast={ben: st(face='calm')},
             KW.fx.label('COMMENT BELOW', at=0.25, pos=(0.5, 0.735), dur=t_n - L(6) - 0.25, color='white', size=0.5)],
         cam=KW.cam.medium(ben, side=10, push=0.06))
 ep.shot(t_n, 'street_loop', set='street', cast={ben: st(act=KW.act.step(at=1.75))}, fx=[NAIL(1.75), lab('RUSTY NAIL', 0.0, 2.0)], cam=KW.cam.loop())
+def _fd(c):        # real focus depth: a focus object (part / face cams) wins over the stale focus_distance
+    fo = c.data.dof.focus_object
+    return -(c.matrix_world.inverted() @ fo.matrix_world.translation).z if fo else c.data.dof.focus_distance
+def _ldk(f):     # 6 Dec fixed-character re-render: lead 4 Dec label rule (street / hospital labels ride just in front of the focus plane)
+    import bpy; c = bpy.context.scene.camera
+    sh = ep.shot_at(f / 24.0)
+    if c is None or sh.set not in ('street', 'hospital'): return None
+    d = _fd(c)
+    near = {'foot_step': 0.78, 'foot_in': 0.78, 'street_loop': 0.78, 'hos_face': 0.86}.get(sh.name)    # jeans / back of the head sit nearer than the focus
+    if near: return d * near
+    return max(0.08, d - min(0.03, 0.04 * d))
+ep.label_dk = _ldk
 ep.waive = {"HOOK inside the body": "brief: vidIQ rule 1 person -> sole cut-away (skin block) at 1.0 s -> face close-up"}
 ep.run()
