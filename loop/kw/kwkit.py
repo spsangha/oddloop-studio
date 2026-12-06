@@ -418,7 +418,7 @@ class cam:
     @staticmethod
     def part(p, part, **o):
         """close-up of one body part (neck_l, eye_l, belly, wrist_r ...), seen from outside the body"""
-        _check_name('part', part, PARTS + ('calf_r', 'calf_l', 'foot_r', 'foot_l')); return Cam('part', p, part=part, **o)
+        _check_name('part', part, PARTS + ('calf_r', 'calf_l', 'foot_r', 'foot_l', 'thigh_r', 'thigh_l', 'shin_r', 'shin_l')); return Cam('part', p, part=part, **o)
     @staticmethod
     def plunge(p, into='nose', **o):
         """fly into the nose / mouth / ear_l / ear_r / eye_l / eye_r: the transition into the body (next shot = xray/macro)"""
@@ -575,6 +575,11 @@ class fx:
         """a healing cut on the person's own calf skin (kwwound).  keys = [(local_t, {open, stitches, out, red, collagen, vessels, line, scar}), ...]
         values ease (smoothstep) from key to key; missing names keep the previous key's value.  Camera: KW.cam.part(p, 'calf_r')."""
         return FX('wound', person=person, keys=[(float(t), dict(v)) for t, v in keys], side=side)
+    @staticmethod
+    def bruise(person, keys, side='R'):
+        """NEW4: bruise above the knee + scurvy red dots / corkscrew hairs on the shin, on the person's own skin (kwbruise).
+        keys = [(local_t, {bruise, dots, hairs}), ...] (0..1).  Jeans are hidden in this shot only.  Camera: KW.cam.part(p, 'thigh_r' | 'shin_r')."""
+        return FX('bruise', person=person, keys=[(float(t), dict(v)) for t, v in keys], side=side)
     @staticmethod
     def calendar(weeks=3, at=0.1, dur=1.0):
         """wall calendar flips from WEEK 1 to WEEK `weeks` (1..5). Own station: use set='graphic', cam=KW.cam.prop()"""

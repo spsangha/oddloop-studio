@@ -164,6 +164,13 @@ class Builder:
                 bn = 'lowerleg01.' + o.get('side', 'R'); M = rt.wmat(ra.p, bn)
                 ra.parts['calf_' + o.get('side', 'R').lower()] = (bn, M.inverted() @ w.C, (M.to_3x3().inverted() @ w.Nn).normalized())
             return dict(w=ws[a])
+        if k == 'bruise':                 # NEW4: knee bruise + scurvy skin dots / corkscrew hairs (kwbruise)
+            bs = self.__dict__.setdefault('bruises', {}); a = o['person']
+            if a not in bs:
+                import kwbruise; ra = rt.actors[a]; sd = o.get('side', 'R'); w = kwbruise.Bruise(rt, ra, side=sd); bs[a] = w
+                for nm, bn, P, Nn in (('thigh_', 'upperleg01.', w.C, w.Nn), ('shin_', 'lowerleg01.', w.Cd, w.Nd)):
+                    M = rt.wmat(ra.p, bn + sd); ra.parts[nm + sd.lower()] = (bn + sd, M.inverted() @ P, (M.to_3x3().inverted() @ Nn).normalized())
+            return dict(w=bs[a])
         if k == 'item':
             import kwprops
             pr = kwprops.make(o['item'], c, rt.K, **o['params']); base = V(o['pos'])
@@ -439,6 +446,14 @@ class Builder:
                 if f.kind == 'wound': act[f.o['person']] = f.o['keys']
             for a, w in ws.items():
                 if a in act: w.set(**_wound_vals(act[a], u))
+                else: w.set(show=False)
+        bs = self.__dict__.get('bruises', {})
+        if bs:
+            act = {}
+            for f in shot.fx:
+                if f.kind == 'bruise': act[f.o['person']] = f.o['keys']
+            for a, w in bs.items():
+                if a in act: w.set(**_key_vals(act[a], u))
                 else: w.set(show=False)
         for f in shot.fx:                 # ep26 fx.nail: board + rusty nail under the planted foot
             if f.kind == 'nail' and self.items.get(f): self._nail_update(f, self.items[f], u)
