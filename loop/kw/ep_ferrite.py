@@ -39,13 +39,16 @@ CUT0 = C((BX + 0.012, -0.08, BZ + 0.018), (BX, 0, BZ), 60); CUT1 = C((BX + 0.008
 CHG0 = C((CX + 0.03, -0.11, TZ + 0.05), (CX, 0, BZ), 55); CHG1 = C((CX + 0.025, -0.095, TZ + 0.043), (CX, 0, BZ), 55)
 ANT0 = C((AX_ + 0.02, -0.26, TZ + 0.12), (AX_, 0.025, TZ + 0.02), 40); ANT1 = C((AX_ + 0.02, -0.23, TZ + 0.105), (AX_, 0.025, TZ + 0.02), 40)
 THR0 = C((BX + 0.004, -0.13, BZ + 0.06), (BX + 0.004, 0, BZ), 45); THR1 = C((BX + 0.004, -0.115, BZ + 0.052), (BX + 0.004, 0, BZ), 45)
-def shot(t, name, fx, *cam, fs=16.0): ep.shot(t, name, set='studio', fx=[bench()] + fx, cam=KW.cam.path([(0.0, *cam[0]), (2.2, *cam[-1])], fstop=fs))
+def shot(t, name, fx, *cam, fs=16.0):
+    import math as _m
+    if _m.dist(cam[0][0], cam[0][1]) < 0.2: fs = 64.0       # 6 Dec: close-ups need a deep focus zone or every label is soft
+    ep.shot(t, name, set='studio', fx=[bench()] + fx, cam=KW.cam.path([(0.0, *cam[0]), (2.2, *cam[-1])], fstop=fs))
 ep.sound(0.0, 'pinch', 0.9); ep.sound(0.05, 'tick', 1.0)
 # ---- HOOK 0-3 s: the glowing lump (macro) -> the whole cable -> the lump closer --------------------------------------------------
 shot(0.0, 'bead_macro', [fb([(0.3, {'glow': 1.0})]), lab('THIS LUMP', 0.1, 0.9)], MAC0, MAC1, fs=20.0)
 shot(0.9, 'cable_wide', [fb(glow=1.0), lab('CHARGER CABLE', 0.05, 0.9)], WIDE0, WIDE1)
 t_cr = W(0, 'magnetic') - 0.2
-shot(1.9, 'bead_close', [fb(glow=1.0), lab('CERAMIC RING', t_cr - 1.9, max(0.6, L(1) - t_cr - 0.2))], MAC1, MAC0, fs=20.0)
+shot(1.9, 'bead_close', [fb(glow=1.0), lab('CERAMIC', t_cr - 1.9, max(0.6, L(1) - t_cr - 0.2))], MAC1, MAC0, fs=20.0)
 # ---- 2: not a bend guard ------------------------------------------------------------------------------------------------------
 t_nt = W(1, 'not') - 0.15
 t_b2 = L(1) - 0.1 + 0.55 * (L(2) - L(1))
@@ -88,7 +91,7 @@ def _fd(c):        # real focus depth: a focus object wins over the stale focus_
 def _ldk(f):     # every label just in front of the focus plane (lead 4 Dec label rule); 
     import bpy; c = bpy.context.scene.camera
     if c is None: return None
-    d = _fd(c); return None if d < 0.12 else d - 0.012     # macro: default depth (sharp in the 5 Dec stills)
+    d = _fd(c); return d - min(0.003, 0.04 * d)     # 6 Dec: just in front of the focus plane (with f/64 below 20 cm)
 ep.label_dk = _ldk
 ep.waive = {"HOOK inside the body": "lead 30 Nov ALL TYPES rule: non-body HOW Short, macro of the lump stands in",
             "HOOK 8-11 words spoken in 0-3 s": "lead 4 Dec: line 1 is the literal 13-word line",

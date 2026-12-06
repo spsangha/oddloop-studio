@@ -13,7 +13,7 @@ import kwlib as L
 
 KINDS = ('tray', 'burger', 'fries', 'salmon', 'wedges', 'salad', 'cup', 'penlight', 'tweezers', 'probe', 'magnifier',
          'paperclip', 'pea', 'ball', 'bulb', 'bench', 'sweet_potato', 'beans', 'ketchup', 'fork', 'bar',
-         'kidney_dish', 'sprout', 'lens_arm', 'xray_screen', 'scope', 'peas', 'tape', 'block', 'tape_case_ph', 'road_section', 'pen', 'airway', 'padlock', 'ferrite')
+         'kidney_dish', 'sprout', 'lens_arm', 'xray_screen', 'scope', 'peas', 'tape', 'block', 'tape_case_ph', 'road_section', 'pen', 'airway', 'padlock', 'ferrite', 'massage_gun')
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 
@@ -1707,6 +1707,39 @@ def ferrite(c, K=None, gadget=True, **_):
             L.bsdf(m).inputs['Emission Strength'].default_value = 5.0 * st['antenna'] * (1 - u) ** 1.5
         if scr: L.bsdf(scr).inputs['Emission Strength'].default_value = 2.5 * st['static']
         pr.pts['bead'] = (0, 0, RO); pr.pts['antenna'] = (-0.09, 0, RO)
+    pr._set = _s; _s(); return pr
+
+
+
+# ===================================================================================== massage gun (NEW4)
+def massage_gun(c, K=None, color=(0.05, 0.055, 0.06), accent=(0.95, 0.35, 0.05), **_):
+    """percussion massage gun standing on its handle base (base centre x=y=0 on z=0, motor body along +X, ball head at +X).
+    controls: beat (phase; key it rising: the head strokes 12 mm per cycle), run (0..1 stroke amplitude), glow (0..1 rim ring
+    on the head).  points: 'head' (front of the ball head)."""
+    pr = Prop('massage_gun', c); body = plastic('kwp_mg_body', color, 0.5, 0.6, 0.1); acc = plastic('kwp_mg_acc', accent, 0.4, 0.4, 0.2)
+    foam = L.mat('kwp_mg_foam', (0.14, 0.14, 0.15), 0.85); L.bumpy(foam, 600.0, 0.15)
+    steel = L.mat('kwp_mg_steel', (0.7, 0.71, 0.73), 0.25, 1.0); glowm = L.mat('kwp_mg_glow', (1.0, 0.85, 0.2), 0.4, emit=(1.0, 0.8, 0.15), es=0.0)
+    BZ = 0.15; RB = 0.03; BL = 0.17
+    pr.add(_box('kwp_mg_base', (0.06, 0.05, 0.012), (0.0, 0, 0.006), body, None, 0.005))
+    pr.add(_box('kwp_mg_handle', (0.036, 0.044, BZ - 0.02), (0.0, 0, (BZ - 0.02) / 2 + 0.01), body, None, 0.012))
+    pr.add(_box('kwp_mg_grip', (0.0382, 0.0462, 0.06), (0.0, 0, 0.07), acc, None, 0.012))
+    pr.add(L.cyl('kwp_mg_motor', RB, BL, (BL / 2 - 0.05, 0, BZ), body, None, rot=(0, 90, 0), verts=48))
+    pr.add(L.cyl('kwp_mg_cap', RB * 0.92, 0.006, (-0.053, 0, BZ), acc, None, rot=(0, 90, 0), verts=48))
+    pr.add(L.cyl('kwp_mg_nose', RB * 0.7, 0.012, (BL - 0.05 + 0.006, 0, BZ), body, None, rot=(0, 90, 0), verts=40))
+    hr = bpy.data.objects.new('kwp_mg_headroot', None); c.objects.link(hr); hr.parent = pr.root
+    X0 = BL - 0.05 + 0.012
+    for o in (L.cyl('kwp_mg_shaft', 0.006, 0.03, (0.015, 0, 0), steel, None, rot=(0, 90, 0), verts=24),
+              L.prim('uv_sphere', 'kwp_mg_ball', foam, None, radius=0.022, segments=40, ring_count=20, location=(0.05, 0, 0)),
+              L.prim('torus', 'kwp_mg_ring', glowm, None, major_radius=0.0225, minor_radius=0.0009, location=(0.05, 0, 0), rotation=(0, math.radians(90), 0))):
+        pr.add(o); o.parent = hr
+    ring = bpy.data.objects['kwp_mg_ring']
+    st = {'beat': 0.0, 'run': 0.0, 'glow': 0.0}
+    def _s(**kw):
+        for k_, v_ in kw.items():
+            if k_ in st and v_ is not None: st[k_] = v_
+        hr.location = (X0 + 0.006 * st['run'] * (1 - math.cos(2 * math.pi * st['beat'])), 0, BZ)
+        L.bsdf(glowm).inputs['Emission Strength'].default_value = 6.0 * st['glow']; _show(ring, st['glow'] > 0.01)
+        pr.pts['head'] = (hr.location.x + 0.072, 0, BZ)
     pr._set = _s; _s(); return pr
 
 
