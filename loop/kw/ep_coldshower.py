@@ -189,7 +189,7 @@ def strip_shirt(pp, on):
         R['masks'] = [m for m in hg.body.modifiers if m.type == 'MASK' and m.name in ('kw_hide', 'mask_torso', 'mask_arms_short')]
         for m in R['masks']:
             if m in hg.xray_mods: hg.xray_mods.remove(m)
-    for o in R['shirt']: o.hide_render = not on; o.hide_viewport = not on
+    for o in R['shirt']: o.hide_render = not on     # 6 Dec: hide_viewport dropped the tee from the depsgraph -> back in rest pose (arms out) in the clinic
     for m in R['masks']: m.show_render = on; m.show_viewport = on
 
 
