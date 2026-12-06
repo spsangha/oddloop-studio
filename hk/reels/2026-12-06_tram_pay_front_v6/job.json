@@ -1,0 +1,301 @@
+{
+ "slug": "tram_pay_front",
+ "date": "2026-12-06",
+ "format": "map",
+ "look": "sketch",
+ "category": "transport",
+ "out": "HKUnlocked_tram_pay_front_v6.mp4",
+ "format_row": 5,
+ "opener_pattern": "Legend has it… / one surprising fact",
+ "voice": {
+  "voice": "en-US-AvaNeural",
+  "rate": "+4%",
+  "gaps": {
+   "default": 0.18
+  }
+ },
+ "lines": [
+  {
+   "text": "Surprise: on Hong Kong trams, you pay last.",
+   "zh": "驚喜：香港電車係落車先俾錢"
+  },
+  {
+   "text": "Board at the back, ride any distance.",
+   "zh": "後門上車，坐幾遠都得",
+   "cuts": [
+    4
+   ]
+  },
+  {
+   "text": "Every adult trip is a flat HK$3.30.",
+   "say": "Every adult trip is a flat three dollars thirty.",
+   "zh": "成人每程劃一HK$3.30",
+   "cuts": [
+    4
+   ]
+  },
+  {
+   "text": "Sit upstairs at the front for the view.",
+   "zh": "上層最前排，景觀最好",
+   "cuts": [
+    5
+   ]
+  },
+  {
+   "text": "At your stop, exit at the front: tap Octopus or a card.",
+   "zh": "到站由車頭落車：拍八達通或信用卡",
+   "cuts": [
+    7
+   ]
+  },
+  {
+   "text": "The catch: no change, so bring exact coins.",
+   "zh": "注意：車上唔找續，現金要啱數",
+   "cuts": [
+    4
+   ]
+  },
+  {
+   "text": "Kennedy Town to Shau Kei Wan: which stretch first?",
+   "zh": "堅尼地城至筲箕灣，你會先坐邊段？",
+   "cuts": [
+    6
+   ]
+  }
+ ],
+ "captions_from": "L2",
+ "tail": 2.4,
+ "music": null,
+ "foley": true,
+ "headline": {
+  "en": "Back on, front off: {HK$3.30}",
+  "zh": "後上前落，HK$3.30",
+  "until": 2.5,
+  "max_w": 710
+ },
+ "price": {
+  "price": "HK$3.30"
+ },
+ "proof_at": 1.2,
+ "caveat": {
+  "at": 1.2,
+  "text": "No change: tap or exact coins"
+ },
+ "photos": [
+  {
+   "file": "tram_ken93110.jpg",
+   "title": "File:Bowrington, Hong Kong - panoramio (4).jpg",
+   "author": "ken93110",
+   "licence": "CC BY-SA 3.0",
+   "url": "https://commons.wikimedia.org/wiki/File:Bowrington,_Hong_Kong_-_panoramio_(4).jpg",
+   "platform": "Wikimedia Commons",
+   "crop": [
+    560,
+    190,
+    2145,
+    1233
+   ],
+   "label_en": "Hong Kong tram",
+   "label_zh": "香港電車 叮叮",
+   "near": [
+    [
+     [
+      0.05,
+      0.08
+     ],
+     [
+      0.83,
+      0.0
+     ],
+     [
+      0.86,
+      0.6
+     ],
+     [
+      0.86,
+      0.99
+     ],
+     [
+      0.05,
+      0.99
+     ]
+    ]
+   ],
+   "quiet": [
+    [
+     [
+      0.07,
+      0.32
+     ],
+     [
+      0.61,
+      0.32
+     ],
+     [
+      0.61,
+      0.57
+     ],
+     [
+      0.07,
+      0.57
+     ]
+    ],
+    [
+     [
+      0.09,
+      0.68
+     ],
+     [
+      0.53,
+      0.68
+     ],
+     [
+      0.53,
+      0.87
+     ],
+     [
+      0.09,
+      0.87
+     ]
+    ],
+    [
+     [
+      0.65,
+      0.3
+     ],
+     [
+      0.82,
+      0.3
+     ],
+     [
+      0.82,
+      0.51
+     ],
+     [
+      0.65,
+      0.51
+     ]
+    ],
+    [
+     [
+      0.65,
+      0.68
+     ],
+     [
+      0.82,
+      0.68
+     ],
+     [
+      0.82,
+      0.88
+     ],
+     [
+      0.65,
+      0.88
+     ]
+    ],
+    [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.05,
+      0.0
+     ],
+     [
+      0.05,
+      1.0
+     ],
+     [
+      0.0,
+      1.0
+     ]
+    ]
+   ]
+  }
+ ],
+ "sketch": {
+  "subject": [
+   0.05,
+   0.08,
+   0.83,
+   0.98
+  ],
+  "bloom_from": [
+   [
+    0.45,
+    0.6
+   ],
+   [
+    0.9,
+    0.1
+   ]
+  ]
+ },
+ "scenes": [
+  {
+   "from": 0,
+   "kind": "tram"
+  },
+  {
+   "from": "end-2.4",
+   "kind": "summary",
+   "title_en": "Ding ding rules",
+   "title_zh": "叮叮守則",
+   "rows": [
+    {
+     "en": "Adult, any distance",
+     "zh": "成人 · 任何路程",
+     "value": "HK$3.30"
+    },
+    {
+     "en": "Child 3-11 / Senior 65+",
+     "zh": "小童 / 長者",
+     "value": "$1.60 / $1.50"
+    },
+    {
+     "en": "On at the back, pay at the front",
+     "zh": "後門上車，前門落車付款"
+    },
+    {
+     "en": "Octopus, card, QR or coins",
+     "zh": "八達通、信用卡、二維碼或硬幣"
+    },
+    {
+     "en": "Cash: no change given",
+     "zh": "車上不設找贖",
+     "value": "exact",
+     "col": "red"
+    },
+    {
+     "en": "Kennedy Town - Shau Kei Wan",
+     "zh": "堅尼地城 - 筲箕灣",
+     "value": "13 km"
+    }
+   ]
+  }
+ ],
+ "credits": [
+  "Sketch from photo by ken93110, CC BY-SA 3.0, Wikimedia Commons",
+  "Tram, street, fare meter and cards drawn in code by HK Unlocked",
+  "Synthetic spoken narration (Microsoft Azure neural voice Ava via edge-tts)"
+ ],
+ "topic": {
+  "place": "Hong Kong Tramways (ding ding), Kennedy Town to Shau Kei Wan",
+  "angle": "board at the back, flat HK$3.30 adult fare paid at the front exit by Octopus, card, QR or exact coins; no change on board",
+  "category": "transport",
+  "tags": [
+   "tram",
+   "ding ding",
+   "hong kong tramways",
+   "shau kei wan",
+   "flat fare"
+  ]
+ },
+ "improve": {
+  "fixes": "2026-12-05 Lamma contact sheet: the 21-25 s summary card filled only the top third of the frame with rows too small to read on a phone, over half a screen of empty map; here the summary card fills x 70-900 / y 240-1400 with 50 px rows",
+  "new": "Frozen fare meter on a moving tram: a side-view pencil tram rolls along a parallax street (far towers slow, shopfronts fast, wheels turning) while a kilometre counter above it spins 0 to 13 km and the fare digits stay frozen at HK$3.30; a gold passenger's dotted footstep trail draws through the cut-away tram (back turnstile in, up to the top-deck front seat, down and out by the driver), ending in exact coins dropping and bouncing into the coin box",
+  "from": "topic bank #7 'Board one end. Pay at the other.' and the owner's 'something creative and new in every Reel' rule"
+ }
+}
