@@ -377,7 +377,7 @@ def door_tags(self, fr, t, dy, k):
         fr.put(stamp_img('IN', (30, 120, 70), 44, -6), 150, UFL - 0 + 70 + dy, k * min(1, u + 0.2), anchor='mm', tag='in_tag', scale=1.0 + 0.25 * max(0.0, 1 - u))
     if t >= tm['exit']:
         u = (t - tm['exit']) / 0.18
-        fr.put(stamp_img('OUT + PAY', SK['red'], 40, 6), 760, UFL + 70 + dy, k * min(1, u + 0.2), anchor='mm', tag='out_tag', scale=1.0 + 0.25 * max(0.0, 1 - u))
+        fr.put(stamp_img('OUT + PAY', SK['red'], 40, 6), 725, UFL + 70 + dy, k * min(1, u + 0.2), anchor='mm', tag='out_tag', scale=1.0 + 0.25 * max(0.0, 1 - u))
     if tm['view'] <= t < tm['exit']:
         fr.put(txt(self, 'best view', 44, SK['ink'], 260), 820, ROOF + 170 + dy, k * ease((t - tm['view']) / 0.3), anchor='rt', tag='view_tag')
     if tm['tap'] + 0.35 <= t < tm['catch'] + 0.2:
