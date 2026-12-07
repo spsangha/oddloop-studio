@@ -708,12 +708,14 @@ def street_sign(name, loc, en, zh, rz=0.0, w=1.15):
     """Hong Kong street name plate: white plate, black edge, English over Chinese, on a post"""
     root = empty(name, loc); root.rotation_euler = (0, 0, rz)
     prim('cyl', name + '_post', (0, 0.06, 1.2), (0.04, 0.04, 1.2), toon('steelt', hx('3a3a40')), parent=root, seg=8)
-    boxes_obj(name + '_pl', [(0, 0.02, 2.6, w + 0.06, 0.03, 0.56, 0), (0, 0, 2.6, w, 0.03, 0.5, 1)],
+    k_ = w / 1.15; zc = 2.35 + 0.25 * k_       # plate and lettering scale with the plate width
+    boxes_obj(name + '_pl', [(0, 0.02, zc, w + 0.06, 0.03, 0.56 * k_, 0), (0, 0, zc, w, 0.03, 0.5 * k_, 1)],
               [toon('plateedge', hx('1a1a1e')), toon('platewhite', hx('f6f4ee'), lit=0.95)]).parent = root
+    prim('cyl', name + '_post2', (0, 0.06, zc), (0.04, 0.04, 0.3 * k_), toon('steelt', hx('3a3a40')), parent=root, seg=8)
     for s_ in (-1, 1):
         rot = (math.radians(90), 0, 0 if s_ < 0 else math.pi); yy = -0.02 if s_ < 0 else 0.04
-        text(name + f'_en{s_}', en, (0, yy, 2.7), 0.15, glow('plateink', (0.06, 0.06, 0.08)), rot=rot).parent = root
-        text(name + f'_zh{s_}', zh, (0, yy, 2.49), 0.17, glow('plateink', (0.06, 0.06, 0.08)), rot=rot).parent = root
+        text(name + f'_en{s_}', en, (0, yy, zc + 0.1 * k_), 0.15 * k_, glow('plateink', (0.06, 0.06, 0.08)), rot=rot).parent = root
+        text(name + f'_zh{s_}', zh, (0, yy, zc - 0.11 * k_), 0.17 * k_, glow('plateink', (0.06, 0.06, 0.08)), rot=rot).parent = root
     return root
 
 def walker2(i, xc, x, y0, direction, speed, lo, hi, zf_expr=None, pause=0.0, shadow=True, prefix='w'):

@@ -93,7 +93,7 @@ for i, (x, yy, h) in enumerate([(-14, 100, 70), (6, 108, 85), (24, 96, 60), (-30
     boxes_obj(f'tower{i}', [(x, yy, h / 2 + 10, 14, 12, h, 0)] + [(x - 5 + b * 2.5, yy - 6.05, 12 + f * 3.2, 1.4, 0.06, 1.6, 1 + (b * 7 + f * 3) % 3 // 2) for f in range(int(h / 3.2) - 1) for b in range(5)],
               [toon('tower', hx('8f93a8')), toon('win', P['win']), glow('winlit', P['winlit'])])
 # the street name plate on the corner (west kerb at the foot of the lane) + Exit D2 sign on D'Aguilar St
-street_sign('lkf_sign', (-3.75, -1.2, 0.12), 'Lan Kwai Fong', '蘭桂坊', rz=math.radians(14), w=1.6)
+street_sign('lkf_sign', (-3.75, -1.2, 0.12), 'Lan Kwai Fong', '蘭桂坊', rz=math.radians(14), w=2.3)
 mtr_exit('exit_d2', (3.2, -11.7, 0.12), 'D2', rz=math.radians(-12))
 # festive lights across the lane every 7 m + red lanterns (theme LANTERN, all bulb-lit, no neon)
 FEST = [BULB, (0.95, 0.35, 0.25), (1.0, 0.8, 0.35), (0.55, 0.85, 0.5)]
@@ -143,6 +143,8 @@ for k_ in range(6):
 POOLS += [(-4.0, CHINA[0] + CHINA[1] / 2, 1.4, 2.0, 1.0)]
 for j, fy in enumerate((0.06, 0.24, 0.68, 0.84, 0.97)):            # adults drinking at the open front counter
     yy_ = cy0 + cl * fy; drinker(f'china_d{j}', -3.75, yy_, math.radians(90), z0=zf(yy_), rr=random.Random(900 + j))
+boxes_obj('china_val', [(-2.62, cy0 + cl / 2, cz + 2.98, 0.05, cl * 0.92, 0.5, 0)], [toon('chinaval', hx('f1e3c0'), lit=0.6)])   # painted name on the awning
+text2('china_valt', 'THE CHINA BAR', (-2.57, cy0 + cl / 2, cz + 2.98), 0.3, glow('chinavalink', (0.55, 0.12, 0.1)), rz=math.radians(90))
 for j in range(7):                                      # stools along the front counter
     yy_ = cy0 + cl * (0.1 + j * 0.13)
     prim('cyl', f'china_st{j}', (-3.95, yy_, zf(yy_) + 0.76), (0.17, 0.17, 0.03), toon('stool', hx('a8352d')), seg=12)
@@ -287,11 +289,11 @@ for yy in (-6, 26, 58):
 
 # ============================ cameras ============================
 C1 = cam('S1', [(0, (-1.6, -12.5, 1.65), (-2.4, 22, zf(22) + 3.0)), (60, (-1.9, -6.6, 1.65), (-2.4, 22, zf(22) + 3.0)), (140, (0.5, 0.8, 1.7 + zf(0.8)), (-0.2, 28, zf(28) + 2.6))], lens=22)
-C2 = cam('S2', [(140, (XB + 5.2, -9.0, 1.5), (XB + 2.0, 30, 9.0)), (282, (XB + 4.4, 7.0, 1.5), (XB - 0.5, 48, 8.4))], lens=22)
+C2 = cam('S2', [(140, (XB + 5.2, -9.0, 1.5), (XB + 2.0, 30, 12.0)), (282, (XB + 4.4, 7.0, 1.5), (XB - 0.5, 48, 12.5))], lens=22)
 C3 = cam('S3', [(282, (RX - 0.9, RY - 0.25, 1.62), (RX + 3.9, RY + 0.55, 1.9)), (366, (RX - 0.55, RY - 0.05, 1.55), (RX + 3.9, RY + 0.6, 2.0))], lens=26)
 C4 = cam('S4', [(366, (XC + 5.2, -7.0, 2.1), (XC - 1.2, 22, 3.8)), (400, (XC + 5.0, -5.6, 2.1), (XC - 1.4, 22, 3.6))], lens=24)
 C5 = cam('S5a', [(400, (2.0, -13.0, 1.7), (-0.2, 14, zf(14) + 3.0)), (441, (1.2, -6.0, 1.7), (-0.6, 18, zf(18) + 2.7))], lens=22)
 cy0, cl, cz = CHINA
-C6 = cam('S5b', [(441, (-0.9, cy0 - 0.4, zf(cy0) + 1.3), (-6.6, cy0 + cl * 0.62, cz + 2.4)), (556, (-1.5, cy0 + cl * 0.12, zf(cy0 + cl * 0.12) + 1.3), (-6.6, cy0 + cl * 0.6, cz + 2.3))], lens=22)
+C6 = cam('S5b', [(441, (-0.2, cy0 - 1.2, zf(cy0 - 1.2) + 1.3), (-6.6, cy0 + cl * 0.62, cz + 2.7)), (556, (-0.8, cy0 + cl * 0.08, zf(cy0 + cl * 0.08) + 1.3), (-6.6, cy0 + cl * 0.6, cz + 2.6))], lens=22)
 mark([(0, C1), (140, C2), (282, C3), (366, C4), (400, C5), (441, C6)])
 finish()
