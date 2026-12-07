@@ -121,8 +121,8 @@ def scene_sellout(self, fr, t, sc):
     sy = 562
     if sweep and t >= self.T('L5'):
         q = back(min(1.0, (t - self.T('L5')) / 0.35))
-        im = B.card_img([('The catch: queue up to 1 hour', 'black', 50, (255, 255, 255)), ('排隊最長1小時 · 晚上7點前賣完', 'zh', 40, (255, 255, 255))], width=830, pad=(26, 4), radius=24, gap=0, bg=C['coral'], align='center')
-        fr.put(im, 485, sy, min(1.0, q), anchor='mt', tag='caveat_card', scale=0.9 + 0.1 * q)
+        im = B.card_img([('The catch: queue up to 1 hour', 'black', 50, (255, 255, 255)), ('排隊最長1小時 · 晚上7點前賣完', 'zh', 40, (255, 255, 255))], width=810, pad=(26, 4), radius=24, gap=0, bg=C['coral'], align='center')
+        fr.put(im, 485, sy, min(1.0, q), anchor='mt', tag='caveat_card', scale=min(1.0, 0.9 + 0.1 * q))   # never above 1.0x (6 Dec / 7 Dec check-1 lesson)
     elif sweep and hour >= 14.0:
         im = B.card_img([('Weekday 2 pm: only 2 flavours left', 'black', 46, C['ink']), ('平日下午2點只剩兩款', 'zh', 40, C['ink'])], width=830, pad=(26, 4), radius=24, gap=0, bg=C['gold'], align='center')
         fr.put(im, 485, sy, 1.0, anchor='mt', tag='fact_card')
@@ -131,7 +131,7 @@ def scene_sellout(self, fr, t, sc):
         fr.put(im, 485, sy, k, anchor='mt', tag='price_strip')
     # baskets (start below the strip)
     for i, (en, zh, wrap, top, gone) in enumerate(FLAV):
-        cx, cy = POS[i]
+        cx, cy = POS[i]; cy += 4 * math.sin(t * 3.1 + i * 1.3); cx += 3 * math.cos(t * 2.3 + i)   # gentle steam-table jiggle (no frame held >= 2 s)
         basket(cr, cx, cy)
         left = 0
         for j, (dx, dy) in enumerate(PIECES):
@@ -143,7 +143,7 @@ def scene_sellout(self, fr, t, sc):
                 s = back(min(1.0, max(0.0, (u - 0.1 - i * 0.12 - j * 0.05) / 0.25))); lift = 0
             if s > 0.02: left += 1
             siumai(cr, cx + dx, cy + dy - lift, wrap, top, s)
-        if left: steam(cr, cx, cy - 70, t + i * 0.3, 0.45)
+        if left: steam(cr, cx, cy - 70, t + i * 0.3, 0.7)
         out = sweep and hour >= gone
         col = C['mute'] if out else C['ink']
         if i < 3 or t >= 3.02: fr.put(B.fit_img(f'{en} {zh}', 'zh', 36, col, 260), cx, cy + BR + 4, 1.0, anchor='mt', tag='flavour')
