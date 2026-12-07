@@ -716,6 +716,7 @@ def install(ep, auto=False, who=None, moves=None, seats=None):
 
     def hook(rt, t):
         if prev: prev(rt, t)
+        resolve = False; shot = rt.ep.shot_at(t)
         for ra in rt.actors.values():
             p = ra.p; G = getattr(p, 'hg', None)
             if G is None or (who and p.name not in who) or not has(p, 'upperarm01.L', 'upperleg01.L', 'foot.L', 'spine05', 'head'): continue
@@ -739,7 +740,9 @@ def install(ep, auto=False, who=None, moves=None, seats=None):
                         rep['skipped'] = 'no seat found'; p._rb_kind = None; undo(p)
                         for s_ in 'LR':           # setup() muted the kit arm IK: hand it back (the kit sets its influence per frame)
                             for c_ in p.pb(f'lowerarm02.{s_}').constraints:
-                                if c_.type == 'IK': c_.mute = False
+                                if c_.type == 'IK':
+                                    if c_.mute: resolve = True
+                                    c_.mute = False
                     else:
                         sit_real(p, G, ra, seat=sz, rep=rep, busy=bz); p._rb_kind = 'sit'
                 else: p._rb_kind = None
@@ -747,6 +750,10 @@ def install(ep, auto=False, who=None, moves=None, seats=None):
                 import traceback; log('failed', p.name, base, repr(e), traceback.format_exc()[-700:].replace('\n', ' | '))
             mark(p); REP[(p.name, shot.name)] = rep
             log('pose', p.name, shot.name, round(t, 3), json.dumps(rep))
+        if resolve:
+            # 7 Dec (ep18): a stand shot before this sit shot left the kit arm IK muted, so the kit solved this frame's hands
+            # with a dead IK (arms forward, tee ballooned); the IK is live again -> solve the hands once more
+            upd(); rt.solve_hands(shot, t - shot.t, t)
     ep.pose_hook = hook; ep.resolve_contacts = True     # kwrun: contact hand jobs re-solved after this hook
 
     import kwrun

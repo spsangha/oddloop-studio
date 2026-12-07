@@ -185,11 +185,14 @@ def strip_shirt(pp, on):
     hg = pp.hg
     if 'shirt' not in R:
         R['shirt'] = [o for o in pp.parts if o.name.startswith('HG_TSHIRT') or 'tee print' in o.name]
-        for o in R['shirt']: pp.parts.remove(o)
+        # 7 Dec: the tee stays in pp.parts (the kit fits / poses it per shot; outside parts it stayed in the stand fit in the clinic)
         R['masks'] = [m for m in hg.body.modifiers if m.type == 'MASK' and m.name in ('kw_hide', 'mask_torso', 'mask_arms_short')]
         for m in R['masks']:
             if m in hg.xray_mods: hg.xray_mods.remove(m)
-    for o in R['shirt']: o.hide_render = not on     # 6 Dec: hide_viewport dropped the tee from the depsgraph -> back in rest pose (arms out) in the clinic
+    for o in R['shirt']:      # 7 Dec: hide_render / hide_viewport both left the tee in rest pose (arms out) once shown again -> ray visibility only, always evaluated
+        if o.hide_render: o.hide_render = False
+        for k in ('visible_camera', 'visible_shadow', 'visible_diffuse', 'visible_glossy', 'visible_transmission', 'visible_volume_scatter'):
+            if getattr(o, k) != on: setattr(o, k, on)
     for m in R['masks']: m.show_render = on; m.show_viewport = on
 
 
