@@ -4,33 +4,97 @@
  "format": "diorama",
  "look": "3d_mini",
  "look_note": "3D miniature diorama drawn in code (cairo shading, soft shadows, tilt-shift blur via opencv) because only render_hk.yml (no Blender) is allowed",
- "palette": {"sea_teal": "#1F8A9A", "sea_deep": "#136F80", "sky_blue": "#BFE3F2", "hill_green": "#5E9E52", "hill_dark": "#3F7A3C", "bus_red": "#D7262E", "road_grey": "#6E747A", "ink": "#0E212E"},
+ "palette": {
+  "sea_teal": "#1F8A9A",
+  "sea_deep": "#136F80",
+  "sky_blue": "#BFE3F2",
+  "hill_green": "#5E9E52",
+  "hill_dark": "#3F7A3C",
+  "bus_red": "#D7262E",
+  "road_grey": "#6E747A",
+  "ink": "#0E212E"
+ },
  "route_guide": true,
  "format_row": 8,
  "opener_pattern": "Place for HK$X, not HK$Y",
  "extra": "owner-asked extra Reel, 7 Dec 16:20 lead order",
  "out": "HKUnlocked_stanley_bus6_3d.mp4",
- "voice": {"voice": "en-US-AvaNeural", "rate": "+4%", "gaps": {"default": 0.18}},
+ "voice": {
+  "voice": "en-US-AvaNeural",
+  "rate": "+4%",
+  "gaps": {
+   "default": 0.18
+  }
+ },
  "lines": [
-  {"text": "Stanley for HK$11.4, not a HK$140 taxi.", "say": "Stanley for eleven dollars forty, not a hundred and forty dollar taxi.", "zh": "去赤柱HK$11.4，唔使搭HK$140的士"},
-  {"text": "Citybus 6 leaves Exchange Square, by Hong Kong station Exit B1.", "say": "Citybus six leaves Exchange Square, by Hong Kong station, Exit B one.", "zh": "城巴6號由中環交易廣場開出，香港站B1出口"},
-  {"text": "Grab the top deck front seat for Repulse Bay.", "zh": "坐上層第一排，沿途睇淺水灣"},
-  {"text": "A taxi on the same roads meters about HK$140.", "say": "A taxi on the same roads meters about a hundred and forty dollars.", "zh": "同一條路搭的士，咪錶大約HK$140"},
-  {"text": "The catch: about an hour. Get off at Stanley Village.", "zh": "要留意：車程約1小時，赤柱村站落車"},
-  {"text": "Sea view or speed: which would you pick?", "say": "Sea view, or speed: which would you pick?", "zh": "海景定速度，你揀邊樣？"}
+  {
+   "text": "Stanley for HK$11.4, not a HK$140 taxi.",
+   "say": "Stanley for eleven dollars forty, not a hundred and forty dollar taxi.",
+   "zh": "去赤柱HK$11.4，唔使搭HK$140的士"
+  },
+  {
+   "text": "Citybus 6 leaves Exchange Square, by Hong Kong station Exit B1.",
+   "say": "Citybus six leaves Exchange Square, by Hong Kong station, Exit B one.",
+   "zh": "城巴6號由中環交易廣場開出，香港站B1出口"
+  },
+  {
+   "text": "Grab the top deck front seat for Repulse Bay.",
+   "zh": "坐上層第一排，沿途睇淺水灣"
+  },
+  {
+   "text": "A taxi on the same roads meters about HK$140.",
+   "say": "A taxi on the same roads meters about a hundred and forty dollars.",
+   "zh": "同一條路搭的士，咪錶大約HK$140"
+  },
+  {
+   "text": "The catch: about an hour. Get off at Stanley Village.",
+   "zh": "要留意：車程約1小時，赤柱村站落車"
+  },
+  {
+   "text": "Sea view or speed: which would you pick?",
+   "say": "Sea view, or speed: which would you pick?",
+   "zh": "海景定速度，你揀邊樣？"
+  }
  ],
- "headline": {"en": "Stanley for {HK$11.4},\nnot HK$140", "zh": "赤柱{$11.4} 唔使$140", "until": 2.45, "size_en": 92, "size_zh": 70},
+ "headline": {
+  "en": "Stanley for {HK$11.4},\nnot HK$140",
+  "zh": "赤柱{$11.4} 唔使$140",
+  "until": 2.45,
+  "size_en": 92,
+  "size_zh": 70
+ },
  "proof_at": 1.2,
- "caveat": {"at": 1.2, "text": "Bus ride about 1 hour · taxi fare is an estimate"},
+ "caveat": {
+  "at": 1.2,
+  "text": "Bus ride about 1 hour · taxi fare is an estimate"
+ },
  "captions_from": 3.0,
  "tail": 2.4,
  "scenes": [
-  {"from": 0, "kind": "coast"},
-  {"from": "L2", "kind": "board"},
-  {"from": "L3", "kind": "frontseat"},
-  {"from": "L4", "kind": "meter"},
-  {"from": "L5", "kind": "arrive"},
-  {"from": "L6", "kind": "summary"}
+  {
+   "from": 0,
+   "kind": "coast"
+  },
+  {
+   "from": "L2",
+   "kind": "board"
+  },
+  {
+   "from": "L3",
+   "kind": "frontseat"
+  },
+  {
+   "from": "L4",
+   "kind": "meter"
+  },
+  {
+   "from": "L5",
+   "kind": "arrive"
+  },
+  {
+   "from": "L6",
+   "kind": "summary"
+  }
  ],
  "music": null,
  "foley": true,
@@ -44,14 +108,20 @@
   "angle": "day out: Citybus 6 top deck HK$11.4 from Exchange Square (Hong Kong station Exit B1) over Wong Nai Chung Gap and Repulse Bay Road to Stanley Village, about an hour, vs about HK$140 by taxi on the TD fare table",
   "category": "attraction",
   "label": "day out",
-  "tags": ["stanley", "citybus 6", "repulse bay road", "exchange square", "stanley market"]
+  "tags": [
+   "stanley",
+   "citybus 6",
+   "repulse bay road",
+   "exchange square",
+   "stanley market"
+  ]
  },
  "improve": {
   "fixes": "2026-12-07 siu mai sheet: the 8.7-12 s map beat was mostly empty beige map and the end was the white table; here the only map beat is a 3D station diorama filled edge to edge, and the end is a bus-stop sign object carrying the facts",
   "new": "Top-deck front-seat view: the windscreen frame of the upper deck with the road bending ahead past Repulse Bay beach in parallax, then a taxi meter ticking from HK$29 to about HK$140 beside a fixed HK$11.4 bus fare",
   "from": "lead order 7 Dec 16:20 (owner: Reels look so similar) and kit/cards/hk.md VARIETY V7"
  },
- "sameness": "pending",
+ "sameness": "checked vs 2026-12-03_mplus_free_spaces_v6, 2026-12-04_one_dim_sum_v6, 2026-12-05_lamma_ferry_hike_v6, 2026-12-06_tram_pay_front_v6, 2026-12-07_kwai_chung_siu_mai_v6 (kit/hk_sameness_sheet.sh 6, /tmp/hkcmp/all.jpg): no match. Opening = red bus driving on the coast road over a teal sea, headline as white type over the scene (others: cream/beige map or paper with a white headline card); colour = sea teal / hill green / bus red (others cream, beige, paper map); ending = red and teal 3D bus-stop sign on a pole over a blurred coast (others: white table)",
  "cap_en": 46,
  "cap_zh": 46
 }

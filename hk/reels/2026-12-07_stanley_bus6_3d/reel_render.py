@@ -270,7 +270,8 @@ def scene_coast(self, fr, t, sc):
     if t >= self.job.get('proof_at', 1.2):
         q = back(clamp01((t - self.job['proof_at']) / 0.35))
         im = B.card_img([('Bus HK$11.4', 'black', 58, P['white']), ('巴士車費 · ride about 1 hour', 'zh', 34, P['white'])], width=380, pad=(22, 12), radius=24, gap=2, bg=P['red'], align='left')
-        fr.put(im, 70 - 24, 640 + 24 * (1 - q), min(1.0, q * 1.5), anchor='lt', tag='price_pin', scale=min(1.0, 0.9 + 0.1 * q))
+        sc_ = min(1.0, 0.9 + 0.1 * q)
+        fr.put(im, 72 - 24 * sc_, 640 + 24 * (1 - q), min(1.0, q * 1.5), anchor='lt', tag='price_pin', scale=sc_)   # inner edge stays >= x 70 while scaling
     if t >= 2.0:
         q = back(clamp01((t - 2.0) / 0.35))
         im = B.card_img([('Taxi ≈ HK$140', 'black', 58, P['white']), ('的士 · fare is an estimate', 'zh', 34, P['white'])], width=380, pad=(22, 12), radius=24, gap=2, bg=P['teal_card'], align='left')
