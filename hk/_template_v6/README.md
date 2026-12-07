@@ -38,3 +38,15 @@
 - `bloom_from[0]` is where the pen starts and where the first wash blooms. Later entries bloom after it.
 - Never use a food close-up or a crowd. Faces must be under 40 px.
 - The layers are cached in `<reel_dir>/.sketch_cache/`.
+## Themes (rule (0) of kit/cards/hk.md, 7 Dec 2026)
+A Reel's whole look is ONE field: `job.json "theme"`, one of HARBOUR, MARKET, TRAM, FESTIVE, TRAIL, LANTERN, TILE, SKETCHBOOK
+(definitions and colours in `themes.py`). The theme sets the map tint, paper (panel background), card colours and shape
+(ticket stub / receipt / enamel plate / gift tag / luggage tag / painted board / tile), the highlight (the old yellow price tag),
+the headline card and band, caption colours (+ optional flat bar) and the ending object that carries the facts in the summary
+(ticket / receipt / enamel signboard / gift tag / luggage tag / stall signboard / menu board). Optional `"ending": "chit"` (drinks chit)
+or any other ending name overrides the ending only. SKETCHBOOK (or no field) is the old cream look, pixel-identical.
+No neon: flat painted colour only. `python3 themes.py check` prints the contrast of every text/background pair (all themes >= 4.5).
+Gate: qa.py fails if the theme is missing, unknown, or used by any of the previous five Reels in used_topics.json (Reels without the
+field count as SKETCHBOOK; SKETCHBOOK also blocked in the previous six). Pick: the first theme in the rule (0) list that suits the
+topic and is not in the previous five; norepeat.py records the theme on GATE PASS. Hand-drawn plates (gen_plates.py) should use the
+same colours: `import themes; themes.T['FESTIVE']['c']`.
