@@ -66,11 +66,11 @@
   "from": "route guide (format_row 0): two bar streets joined by one tram ride"
  },
  "map": {
-  "area": "hkcore",
+  "area": "hkcore2",
   "view": [
-   114.15,
-   22.272,
-   114.178,
+   114.148,
+   22.265,
+   114.18,
    22.296
   ],
   "mpp": 1.0,
@@ -300,8 +300,8 @@
     "en": "Lockhart Road",
     "zh": "駱克道",
     "off": [
-     0,
-     70
+     110,
+     110
     ],
     "size": 38,
     "until": "L7"
