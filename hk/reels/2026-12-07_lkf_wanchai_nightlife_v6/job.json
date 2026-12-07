@@ -17,15 +17,16 @@
  "slug": "lkf_wanchai_nightlife",
  "date": "2026-12-07",
  "category": "nightlife",
- "out": "HKUnlocked_lkf_wanchai_nightlife_v6.mp4",
+ "out": "HKUnlocked_lkf_wanchai_nightlife_real.mp4",
  "route_guide": true,
  "format_row": 0,
  "opener_pattern": "famous thing + smarter way, both prices in the headline + timing hack; frame 0 = the drawn sloping LKF lane at dusk with paper lanterns",
- "no_photo_reason": "no real photos or clips by order; streets, tram, signs and glasses are drawn in code (pycairo); map from OSM",
+ "no_photo_reason": "no real photos or clips by order; streets, tram, taxi, bars and glasses are a hand-built Blender set drawn as ink + watercolour; reference photos used for shape only; map from OSM",
  "tail": 1.6,
  "credits": [
-  "Animation drawn in code by HK Unlocked",
-  "Map © OpenStreetMap contributors (ODbL)",
+  "Animation: hand-built Blender set by HK Unlocked",
+  "Map data © OpenStreetMap contributors (ODbL)",
+  "Signboard font: Yisu Huasha (SIL OFL)",
   "Synthetic spoken narration (Microsoft Azure neural voice Ava via edge-tts)"
  ],
  "headline": {
@@ -338,17 +339,25 @@
   }
  },
  "plate": {
-  "file": "plates/%04d.jpg",
-  "made_by": "HK Unlocked, drawn in Python (pycairo)",
-  "frames": 630,
+  "file": "blender/plates/%04d.png",
+  "made_by": "HK Unlocked, Blender (moving sketch)",
+  "frames": 557,
   "keys": [
    [
     0,
     0
    ],
    [
-    21,
-    630
+    12.17,
+    365
+   ],
+   [
+    14.67,
+    366
+   ],
+   [
+    21.0,
+    556
    ]
   ],
   "tags": [

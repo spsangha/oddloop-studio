@@ -141,6 +141,8 @@ drv(bpy.data.objects['bartender_sh1'], 'rotation_euler', 0, '0.5+0.35*sin(frame*
 for k_ in range(6):
     prim('cyl', f'china_tap{k_}', (cxf, cy0 + cl * 0.2 + k_ * 0.12, cz + 1.25), (0.015, 0.015, 0.14), toon('steel', P['steel']), seg=6)
 POOLS += [(-4.0, CHINA[0] + CHINA[1] / 2, 1.4, 2.0, 1.0)]
+for j, fy in enumerate((0.06, 0.82, 0.97)):            # adults drinking at the open front counter
+    yy_ = cy0 + cl * fy; drinker(f'china_d{j}', -3.75, yy_, math.radians(90), z0=zf(yy_), rr=random.Random(900 + j))
 # street lamps
 for yy in (3, 24, 46, 66):
     x = 4.0
