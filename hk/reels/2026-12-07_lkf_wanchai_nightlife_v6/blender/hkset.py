@@ -426,8 +426,6 @@ def cam(name, keys, lens=24):
             for kp in fcu.keyframe_points: kp.interpolation = 'LINEAR'
     return c
 
-C1 = cam('S1', [(0, (0.4, -14.0, 1.6), (0, 6, 3.9)), (90, (0.4, -9.5, 1.6), (0, 6, 3.6))], lens=22)
-C2 = cam('S2', [(90, (0.0, -3.0, 1.75), (0, 12, 3.2)), (210, (-0.3, 3.0, 1.75), (0.4, 18, 2.6))], lens=22)
 
 # ======================= shared set parts added 7 Dec 2026 (LKF + Wan Chai) =======================
 import os
@@ -581,7 +579,7 @@ def drinker(name, x, y, rz, z0=0.0, rr=None, sip=True):
     sh0 = bpy.data.objects[f'{name}_sh-1']; drv(sh0, 'rotation_euler', 0, f'0.15+0.2*max(0,sin(frame*0.06+{ph + 2:.2f}))')   # talking hand
     return p
 
-def bar_front(name, side, y, L, xc=0.0, xin=5.8, z0=0.0, sign=None, awn=None, seed=0, counter=False, clock=None, lanterns=True, deep=3.2, h0=4.2):
+def bar_front(name, side, y, L, xc=0.0, xin=5.8, z0=0.0, sign=None, awn=None, seed=0, counter=False, clock=None, lanterns=True, deep=3.2, h0=4.2, sign_size=None):
     """open bar front in the ground floor of building2(shop=True): warm lit room, back bar with bottles, awning with a
     bulb string, painted name board (plain lettering, no logo), optional front counter and wall clock"""
     rr = random.Random(seed); xw = xc + side * xin; xb = xw + side * deep
@@ -591,12 +589,12 @@ def bar_front(name, side, y, L, xc=0.0, xin=5.8, z0=0.0, sign=None, awn=None, se
           (xw + side * deep / 2, y + L / 2, z0 + h0 - 0.1, deep, L, 0.2, 1),             # ceiling
           (xw + side * deep / 2, y + L / 2, z0 + 0.03, deep, L, 0.06, 3),                # floor boards
           (xb - side * 0.75, y + L / 2, z0 + 0.55, 0.6, L - 0.6, 1.1, 2),               # back bar counter
-          (xb - side * 0.25, y + L / 2, z0 + 1.65, 0.3, L - 0.5, 0.04, 2), (xb - side * 0.25, y + L / 2, z0 + 2.15, 0.3, L - 0.5, 0.04, 2)]
+          (xb - side * 0.25, y + L / 2, z0 + 1.65, 0.3, L - 0.5, 0.04, 2), (xb - side * 0.25, y + L / 2, z0 + 2.15, 0.3, L - 0.5, 0.04, 2), (xb - side * 0.25, y + L / 2, z0 + 2.65, 0.3, L - 0.5, 0.04, 2)]
     if counter: bx.append((xw + side * 0.45, y + L / 2, z0 + 0.55, 0.55, L - 0.8, 1.1, 2))   # front bar counter on the street
     boxes_obj(name, bx, [toon('barwall', hx('e9c590'), lit=0.75), toon(f'barside{seed % 3}', hx('8a5a3c'), lit=0.4),
                          toon('barwood', hx('6b4228'), lit=0.35), toon('barfloor', hx('5a3c2a'), lit=0.3)])
     bot = []
-    for sh_ in (1.68, 2.18):
+    for sh_ in (1.68, 2.18, 2.68):
         for i in range(int((L - 0.8) / 0.16)):
             bot.append((xb - side * 0.25, y + 0.45 + i * 0.16, z0 + sh_ + 0.14, 0.07, 0.07, 0.24 + rr.uniform(-0.04, 0.06), rr.randrange(4)))
     boxes_obj(name + '_bottles', bot, [toon('bt0', hx('3f7a5c'), lit=0.5), toon('bt1', hx('b8732e'), lit=0.5), toon('bt2', hx('e2d6b8'), lit=0.5), toon('bt3', hx('7a2a2a'), lit=0.5)])
@@ -610,15 +608,30 @@ def bar_front(name, side, y, L, xc=0.0, xin=5.8, z0=0.0, sign=None, awn=None, se
     boxes_obj(name + '_val', [(xw - side * 1.7, y + L / 2, z0 + 3.05, 0.03, L, 0.32, 0)], [toon(f'awn{seed}', awn, lit=0.35)])
     bulb_string(name + '_bs', (xw - side * 1.72, y + 0.2, z0 + 2.88), (xw - side * 1.72, y + L - 0.2, z0 + 2.88), max(3, int(L / 0.55)), sag=0.12, seed=seed)
     if sign:     # painted name board above the awning, plain lettering
-        boxes_obj(name + '_sb', [(xw - side * 0.06, y + L / 2, z0 + 3.9, 0.1, L * 0.86, 0.55, 0)], [toon(f'sb{seed % 4}', P['board'][seed % 4], lit=0.5)])
+        ss = sign_size or (0.36 if len(sign) < 14 else 0.3)
+        boxes_obj(name + '_sb', [(xw - side * 0.06, y + L / 2, z0 + 3.9, 0.1, L * 0.86, max(0.55, ss * 1.5), 0)], [toon(f'sb{seed % 4}', P['board'][seed % 4], lit=0.5)])
         fg = (0.15, 0.1, 0.08) if seed % 4 in (0, 3) else (0.9, 0.86, 0.76)
-        text2(name + '_st', sign, (xw - side * 0.12, y + L / 2, z0 + 3.9), 0.36 if len(sign) < 14 else 0.3, glow(f'sbink{seed % 4}', fg), rz=facing(side))
+        text2(name + '_st', sign, (xw - side * 0.12, y + L / 2, z0 + 3.9), ss, glow(f'sbink{seed % 4}', fg), rz=facing(side))
     if lanterns:
         for yy in (y + 0.5, y + L - 0.5): lantern(f'{name}_lt{int(yy * 10)}', (xw - side * 1.5, yy, z0 + 2.4), r=0.2)
     if clock: wall_clock(name + '_clk', (xb - side * 0.22, y + L * 0.72, z0 + 2.95), side, clock)
     for i in range(int(L / 0.9) + 1):
         POOLS.append((xw - side * 0.6, y + i * 0.9, 0.9, 0.8, 0.8))
     POOLS.append((xw + side * deep / 2, y + L / 2, deep / 2, L / 2.5, 1.0))
+
+def over_boards(prefix, xc, xin, ys, words, seed=0, zr=(5.0, 10.5)):
+    """painted signboards hung out OVER the road on steel arms, perpendicular to the facade (Hong Kong style; bulb-lit, no neon)"""
+    rr = random.Random(seed)
+    for i, (side, y) in enumerate(ys):
+        w = rr.choice(words); h = 0.62 * len(w) + 0.5; bw = rr.uniform(1.3, 1.9); z = rr.uniform(*zr)
+        xw = xc + side * xin; xo = xw - side * (rr.uniform(2.2, 4.2) + bw / 2)
+        col = rr.randrange(len(P['board'])); fg = (0.15, 0.1, 0.08) if col in (0, 3) else (0.95, 0.9, 0.8)
+        boxes_obj(f'{prefix}{i}', [(xo, y, z, bw, 0.14, h, 0), (xo, y, z, bw + 0.12, 0.1, h + 0.12, 1),
+                                   ((xo + xw) / 2, y, z + h / 2 - 0.1, abs(xw - xo), 0.06, 0.06, 2), ((xo + xw) / 2, y, z - h / 2 + 0.1, abs(xw - xo), 0.06, 0.06, 2)],
+                  [toon(f'ob{col}', P['board'][col], lit=0.55), toon('obedge', hx('2a2420')), toon('steelt', hx('3a3a40'))])
+        for s_ in (-1, 1):
+            text2(f'{prefix}{i}_t{s_}', '\n'.join(w), (xo, y + s_ * 0.08, z + h / 2 - 0.65), 0.55, glow(f'obink{col}', fg), rz=0 if s_ < 0 else math.pi, font=BRUSH)
+        prim('sph', f'{prefix}{i}_bulb', (xo, y - 0.5, z + h / 2 + 0.15), (0.07, 0.07, 0.07), glow('bulb', BULB), coll=NOINK, seg=8)
 
 def wall_clock(name, loc, side, spec, r=0.3):
     """round wall clock facing the street; spec = (h, m0, m1, f0, f1): minute hand sweeps m0 -> m1 between frames f0..f1"""

@@ -9,7 +9,7 @@
 # plate frames: 0-365 = 0-12.17 s, 366-556 = 14.67-21.0 s (the map beat covers 12.17-14.67 s)
 import os, sys, math, random
 GX0, GX1, GY0, GY1, GRES = -32.0, 196.0, -34.0, 132.0, 0.12
-K, YT = 0.16, 72.0                         # LKF lane: rises 16 cm per metre from y 0 to y 72 (about 9 degrees)
+K, YT = 0.2, 72.0                          # LKF lane: rises 20 cm per metre from y 0 to y 72 (about 11 degrees)
 SLOPE = (K, 0.0, YT, -30.0, 30.0)
 SKY = ((0.30, 0.33, 0.54, 1), (0.13, 0.16, 0.34, 1), (0.035, 0.045, 0.11, 1))     # ink-blue dusk
 HERE = os.path.dirname(os.path.abspath(sys.argv[sys.argv.index('-P') + 1]))
@@ -38,7 +38,7 @@ while y < 74:                         # west side of the lane (side -1)
     pre = set(o.name for o in bpy.data.objects)
     building2(-1, y, ln, R.randint(5, 8), seed=500 + k, xc=0.0, xin=4.3, words=LKF_WORDS, board_p=0.55)
     if y <= CHINA_Y < y + ln:
-        bar_front(f'lbar{k}', -1, y + 0.3, ln - 0.6, xc=0.0, xin=4.3, sign='THE CHINA BAR', awn=hx('a8352d'), seed=7, counter=True,
+        bar_front(f'lbar{k}', -1, y + 0.3, ln - 0.6, xc=0.0, xin=4.3, sign='THE CHINA BAR', awn=hx('a8352d'), seed=7, counter=True, sign_size=0.5,
                   clock=(9, 57.0, 60.0, 441, 500))
         CHINA = (y + 0.3, ln - 0.6, zb)
     else:
@@ -93,7 +93,7 @@ for i, (x, yy, h) in enumerate([(-14, 100, 70), (6, 108, 85), (24, 96, 60), (-30
     boxes_obj(f'tower{i}', [(x, yy, h / 2 + 10, 14, 12, h, 0)] + [(x - 5 + b * 2.5, yy - 6.05, 12 + f * 3.2, 1.4, 0.06, 1.6, 1 + (b * 7 + f * 3) % 3 // 2) for f in range(int(h / 3.2) - 1) for b in range(5)],
               [toon('tower', hx('8f93a8')), toon('win', P['win']), glow('winlit', P['winlit'])])
 # the street name plate on the corner (west kerb at the foot of the lane) + Exit D2 sign on D'Aguilar St
-street_sign('lkf_sign', (-3.75, -1.2, 0.12), 'Lan Kwai Fong', '蘭桂坊', rz=math.radians(14))
+street_sign('lkf_sign', (-3.75, -1.2, 0.12), 'Lan Kwai Fong', '蘭桂坊', rz=math.radians(14), w=1.6)
 mtr_exit('exit_d2', (3.2, -11.7, 0.12), 'D2', rz=math.radians(-12))
 # festive lights across the lane every 7 m + red lanterns (theme LANTERN, all bulb-lit, no neon)
 FEST = [BULB, (0.95, 0.35, 0.25), (1.0, 0.8, 0.35), (0.55, 0.85, 0.5)]
@@ -141,8 +141,12 @@ drv(bpy.data.objects['bartender_sh1'], 'rotation_euler', 0, '0.5+0.35*sin(frame*
 for k_ in range(6):
     prim('cyl', f'china_tap{k_}', (cxf, cy0 + cl * 0.2 + k_ * 0.12, cz + 1.25), (0.015, 0.015, 0.14), toon('steel', P['steel']), seg=6)
 POOLS += [(-4.0, CHINA[0] + CHINA[1] / 2, 1.4, 2.0, 1.0)]
-for j, fy in enumerate((0.06, 0.82, 0.97)):            # adults drinking at the open front counter
+for j, fy in enumerate((0.06, 0.24, 0.68, 0.84, 0.97)):            # adults drinking at the open front counter
     yy_ = cy0 + cl * fy; drinker(f'china_d{j}', -3.75, yy_, math.radians(90), z0=zf(yy_), rr=random.Random(900 + j))
+for j in range(7):                                      # stools along the front counter
+    yy_ = cy0 + cl * (0.1 + j * 0.13)
+    prim('cyl', f'china_st{j}', (-3.95, yy_, zf(yy_) + 0.76), (0.17, 0.17, 0.03), toon('stool', hx('a8352d')), seg=12)
+    prim('cyl', f'china_sl{j}', (-3.95, yy_, zf(yy_) + 0.38), (0.025, 0.025, 0.38), toon('steelt', hx('3a3a40')), seg=6)
 # street lamps
 for yy in (3, 24, 46, 66):
     x = 4.0
@@ -198,10 +202,21 @@ T3 = taxi('taxi3', (XB + 6.0, 0, 0)); T3.rotation_euler = (0, 0, math.pi)
 drv(T3, 'location', 1, '110-0.36*(frame-140)')
 for i in range(30):
     d = 1 if i % 2 else -1; sd_ = -1 if i % 3 == 0 else 1
-    walker2(wi, XB, sd_ * R.uniform(8.0, 9.6), R.uniform(-26, 110), d, R.uniform(0.9, 1.35), -28.0, 114.0, pause=R.choice([0, 0, 0.8]), prefix='b'); wi += 1
+    walker2(wi, XB, sd_ * R.uniform(7.8, 8.6), R.uniform(-26, 110), d, R.uniform(0.9, 1.35), -28.0, 114.0, pause=R.choice([0, 0, 0.8]), prefix='b'); wi += 1
 for i, (x, yy) in enumerate([(9.4, 5), (9.3, 14), (-9.4, 9), (9.2, 38), (-9.3, 44), (9.4, 58)]):
     rr = random.Random(950 + i)
     DRINK.append(drinker(f'ld{i}', XB + x, yy, math.radians(90 if x < 0 else -90) + rr.uniform(-0.6, 0.6), z0=0.12, rr=rr))
+over_boards('lob', XB, 10.1, [((-1, 1)[i % 2], 2.0 + i * 3.6 + R.uniform(-0.8, 0.8)) for i in range(12)], LOCK_WORDS, seed=77, zr=(5.2, 11.0))
+for i, yy in enumerate((1.5, 6.5, 11.0, 16.5, 35.0, 40.5)):     # standing tables outside the pubs
+    sd_ = -1 if i % 2 else 1; rr = random.Random(970 + i)
+    high_table(f'lht{i}', XB + sd_ * 9.45, yy, z0=0.12, stools=1, rr=rr)
+    for q in (-0.6, 0.6):
+        DRINK.append(drinker(f'lhd{i}{q > 0}', XB + sd_ * 9.45, yy + q, math.radians(0 if q < 0 else 180) + rr.uniform(-0.4, 0.4), z0=0.12, rr=rr))
+for i in range(14):                                              # busy pavements in the S2 shot
+    d = 1 if i % 2 else -1; sd_ = -1 if i % 3 else 1
+    walker2(wi, XB, sd_ * R.uniform(7.8, 8.6), R.uniform(-4, 44), d, R.uniform(0.9, 1.3), -6.0, 46.0, pause=R.choice([0, 0.8]), prefix='b'); wi += 1
+T4 = taxi('taxi4', (XB - 5.8, 0, 0))
+drv(T4, 'location', 1, '-4+0.26*(frame-140)')
 # the pub room (S3): long bar, back shelves, wall clock running to 9:00, two pints set down
 RX, RY = 112.0, 60.0
 boxes_obj('room', [(RX, RY, -0.05, 10, 10, 0.1, 0), (RX + 4.0, RY, 2.0, 0.2, 10, 4.0, 1), (RX, RY + 4.5, 2.0, 10, 0.2, 4.0, 2),
@@ -271,13 +286,12 @@ for yy in (-6, 26, 58):
         POOLS.append((XC + s_ * 9.0, yy, 2.4, 2.2, 0.8))
 
 # ============================ cameras ============================
-C1 = cam('S1', [(0, (0.9, -9.5, 1.65), (-0.6, 22, zf(22) + 3.0)), (140, (0.5, 0.8, 1.7 + zf(0.8)), (-0.2, 28, zf(28) + 2.6))], lens=22)
-C2 = cam('S2', [(140, (XB + 5.2, -9.0, 2.3), (XB + 2.0, 30, 5.2)), (282, (XB + 4.4, 7.0, 2.3), (XB - 0.5, 48, 4.6))], lens=22)
+C1 = cam('S1', [(0, (-1.6, -12.5, 1.65), (-2.4, 22, zf(22) + 3.0)), (60, (-1.9, -6.6, 1.65), (-2.4, 22, zf(22) + 3.0)), (140, (0.5, 0.8, 1.7 + zf(0.8)), (-0.2, 28, zf(28) + 2.6))], lens=22)
+C2 = cam('S2', [(140, (XB + 5.2, -9.0, 1.5), (XB + 2.0, 30, 9.0)), (282, (XB + 4.4, 7.0, 1.5), (XB - 0.5, 48, 8.4))], lens=22)
 C3 = cam('S3', [(282, (RX - 0.9, RY - 0.25, 1.62), (RX + 3.9, RY + 0.55, 1.9)), (366, (RX - 0.55, RY - 0.05, 1.55), (RX + 3.9, RY + 0.6, 2.0))], lens=26)
 C4 = cam('S4', [(366, (XC + 5.2, -7.0, 2.1), (XC - 1.2, 22, 3.8)), (400, (XC + 5.0, -5.6, 2.1), (XC - 1.4, 22, 3.6))], lens=24)
 C5 = cam('S5a', [(400, (2.0, -13.0, 1.7), (-0.2, 14, zf(14) + 3.0)), (441, (1.2, -6.0, 1.7), (-0.6, 18, zf(18) + 2.7))], lens=22)
 cy0, cl, cz = CHINA
-C6 = cam('S5b', [(441, (1.6, cy0 + cl * 0.15, cz + 1.75), (-5.3, cy0 + cl * 0.62, cz + 1.75)),
-                 (556, (0.6, cy0 + cl * 0.35, cz + 1.65), (-5.3, cy0 + cl * 0.55, cz + 1.7))], lens=24)
+C6 = cam('S5b', [(441, (-0.9, cy0 - 0.4, zf(cy0) + 1.3), (-6.6, cy0 + cl * 0.62, cz + 2.4)), (556, (-1.5, cy0 + cl * 0.12, zf(cy0 + cl * 0.12) + 1.3), (-6.6, cy0 + cl * 0.6, cz + 2.3))], lens=22)
 mark([(0, C1), (140, C2), (282, C3), (366, C4), (400, C5), (441, C6)])
 finish()
