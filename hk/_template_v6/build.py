@@ -126,6 +126,12 @@ def text_img(s, kind, size, col, hi=None, hi_col=None):
     _sc[key] = im; return im
 
 
+def fit_w(im, maxw):
+    """last resort after fit_img's 70 % floor: scale the sprite down so it is never wider than maxw (no-op when it fits)"""
+    if im.width <= maxw: return im
+    return im.resize((int(maxw), max(1, round(im.height * maxw / im.width))), Image.LANCZOS)
+
+
 def fit_img(s, kind, size, col, maxw, hi_col=None):
     """text_img shrunk (never below 70 %) until it is at most maxw wide"""
     sz = size
@@ -695,9 +701,9 @@ class Reel:
             ry = y + 92 + i * rh; kk = ease((u - 0.15 - i * 0.12) / 0.35)
             cr.set_source_rgba(*rgb(EI, 0.1 * kk)); cr.rectangle(x0 + 40, ry - 4, w - 76, 2); cr.fill()
             vi = fit_img(r.get('value', ''), 'black', 60 if big else 50, EI, 340 if big else 330) if r.get('value') else None
-            lw = w - 76 - (vi.width + 16 if vi else 0)
-            fr.put(fit_img(r['en'], 'xb', 44 if big else 38, EI, lw), x0 + 40, ry + (8 if big else 6), kk, tag='sum_row')
-            fr.put(fit_img(r['zh'], 'zh', 38 if big else 34, ES, lw), x0 + 40, ry + (74 if big else 56), kk, tag='sum_row_zh')
+            lw = w - 76 - (vi.width + 24 if vi else 0)                       # value column reserved: label never reaches it (qa: gap >= 16 px)
+            fr.put(fit_w(fit_img(r['en'], 'xb', 44 if big else 38, EI, lw), lw), x0 + 40, ry + (8 if big else 6), kk, tag='sum_row')
+            fr.put(fit_w(fit_img(r['zh'], 'zh', 38 if big else 34, ES, lw), lw), x0 + 40, ry + (74 if big else 56), kk, tag='sum_row_zh')
             if vi: fr.put(vi, x0 + w - 30, ry + rh / 2, kk, anchor='rm', tag='sum_val')
         if sc.get('foot'): fr.put(fit_img(sc['foot'], 'semi', 28, (C['mute'] if ENDING == 'card' else ES), w - 76), x0 + 40, y + h - pt - (70 if pt else 50), k, tag='sum_foot')
 

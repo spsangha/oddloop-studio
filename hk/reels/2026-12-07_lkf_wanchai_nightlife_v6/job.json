@@ -301,7 +301,7 @@
     "zh": "駱克道",
     "off": [
      110,
-     110
+     160
     ],
     "size": 38,
     "until": "L7"
@@ -315,7 +315,7 @@
     "zh": "蘭桂坊",
     "off": [
      40,
-     -60
+     -120
     ],
     "size": 38,
     "until": "L7"
@@ -398,18 +398,18 @@
    "title_zh": "蘭桂坊灣仔夜",
    "rows": [
     {
-     "en": "Trafalgar pints, Lockhart Rd, to 9pm",
-     "zh": "Trafalgar 一品脫 駱克道 至9點",
+     "en": "Trafalgar, Lockhart Rd",
+     "zh": "pints to 9pm · 一品脫 至9點",
      "value": "HK$60"
     },
     {
-     "en": "Tram west, adult fare",
+     "en": "Tram west, adult",
      "zh": "電車 成人車費",
      "value": "HK$3.30"
     },
     {
-     "en": "The China Bar beers, LKF, to 10pm",
-     "zh": "The China Bar 啤酒 至10點",
+     "en": "The China Bar, LKF",
+     "zh": "beers to 10pm · 啤酒 至10點",
      "value": "40% off"
     },
     {
@@ -418,8 +418,8 @@
      "value": "~1am"
     },
     {
-     "en": "18+ only · drink responsibly",
-     "zh": "18歲以上 · 飲酒要適量",
+     "en": "Drink responsibly",
+     "zh": "飲酒要適量 · 只限18歲以上",
      "value": "18+"
     }
    ],

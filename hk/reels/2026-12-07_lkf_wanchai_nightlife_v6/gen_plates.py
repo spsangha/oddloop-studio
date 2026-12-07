@@ -149,8 +149,9 @@ def sc_lane(cr, t, variant='hook'):
     # protruding painted signboards (plain words, no logos)
     words = [('酒吧', 0), ('BAR', 1), ('餐廳', 0), ('啤酒', 1), ('蘭桂坊', 0), ('PUB', 1)] if variant == 'hook' else [('德己立街', 0), ('酒吧', 1), ('BAR', 0), ('啤酒', 1)]
     for k, (wd, sd) in enumerate(words):
-        u = depth(0.6 + k * 1.35); q = L if sd == 0 else R; x, y = quad_pt(q, u, 0.36 + 0.05 * (k % 2))
+        u = depth(1.2 + k * 1.35); q = L if sd == 0 else R; x, y = quad_pt(q, u, 0.36 + 0.05 * (k % 2))
         s = 1 - u; w = max(14, 118 * s); x += (w * 0.9) * (1 if sd == 0 else -1)
+        lim = 520 / zoom - w * 0.6 - 12; x = 540 + max(-lim, min(lim, x - 540))   # whole board stays in frame (no cut words)
         bg = (CREAM, (0.93, 0.36, 0.20), LANT, (0.16, 0.42, 0.40))[k % 4]; fg = INK if bg in (CREAM, LANT) else CREAM
         vsign(cr, x, y, w, list(wd) if all(ord(c) > 255 for c in wd) else list(wd), bg, fg, ZH if ord(wd[0]) > 255 else EN, size=w * 0.6)
     # strings of paper lanterns across the lane
@@ -223,8 +224,12 @@ def sc_lockhart(cr, t):
     for k in range(10):
         sx = (k * 230 - pan * 1.25) % (W + 460) - 230; wd = WORDS[k % len(WORDS)]
         bg = (CREAM, (0.93, 0.36, 0.20), LANT, (0.16, 0.42, 0.40), RED)[k % 5]; fg = INK if bg in (CREAM, LANT) else CREAM
+        ea = max(0.0, min(1.0, (min(sx, W - sx) - 70) / 60))            # fade near the edges: a board is never cut by the frame
+        if ea <= 0: continue
+        cr.push_group()
         cr.set_source_rgb(*INK); cr.set_line_width(5); cr.move_to(sx, 300 + 70 * (k % 3)); cr.line_to(sx, 300 + 70 * (k % 3) + 30); cr.stroke()
         vsign(cr, sx, 330 + 70 * (k % 3), 96, list(wd) if ord(wd[0]) > 255 else list(wd), bg, fg, ZH if ord(wd[0]) > 255 else EN, size=56)
+        cr.pop_group_to_source(); cr.paint_with_alpha(ea)
     # lantern string along the street front
     lantern_string(cr, (-40, 250), (W + 40, 270), 70, 8, 30, t, seed=3)
     # Exit A1 + street name plate (plain text)
@@ -240,9 +245,11 @@ def sc_lockhart(cr, t):
     # the pint and the street clock running to 9pm
     if t >= T_PINT - 0.3:
         v = ease((t - T_PINT + 0.3) / 0.5)
-        pint(cr, 760, 1100 + (1 - v) * 500, 1.25, fill=min(1.0, 0.2 + (t - T_PINT) / 1.2), a=v)
-        mins = min(59.5, 38 + (t - T_PINT) * 6.5); clock(cr, 860, 520 + (1 - v) * -300, 110, 8, mins, v)
-        txt(cr, 'until 9pm', 860, 680 + (1 - v) * -300, 40, CREAM, a=v)
+        pint(cr, 790, 1120 + (1 - v) * 500, 1.0, fill=min(1.0, 0.2 + (t - T_PINT) / 1.2), a=v)
+        mins = min(59.5, 38 + (t - T_PINT) * 6.5); cy = 790 + (1 - v) * 40
+        cr.set_source_rgba(*INK, 0.85 * v); rrect(cr, 470, cy - 100, 430, 200, 24); cr.fill()      # backing plate: clock sits clear of the boards
+        clock(cr, 800, cy, 80, 8, mins, v)
+        txt(cr, 'until 9pm', 600, cy, 40, CREAM, anchor='mm', a=v)
 
 
 # ---- scene 3a: the tram pulls in ------------------------------------------------------------------------------------
@@ -255,7 +262,8 @@ def tram(cr, x, y, s=1.0):
             cr.set_source_rgb(*WIN); rrect(cr, -330 + i * 112, yy, 92, 120 if row == 0 else 130, 10); cr.fill()
     cr.set_source_rgb(*INK); cr.rectangle(-360, -40, 720, 40); cr.fill()
     for wx in (-220, 220): cr.arc(wx, 4, 34, 0, 2 * math.pi); cr.fill()
-    cr.set_source_rgb(*CREAM); rrect(cr, -160, -590, 320, 64, 10); cr.fill(); txt(cr, 'WESTERN MARKET  上環', 0, -558, 22, INK, ZH)
+    if x + 170 * s < W - 10:
+        cr.set_source_rgb(*CREAM); rrect(cr, -160, -590, 320, 64, 10); cr.fill(); txt(cr, 'WESTERN MARKET  上環', 0, -558, 22, INK, ZH)
     cr.set_source_rgb(*INK); cr.set_line_width(5); cr.move_to(0, -590); cr.line_to(-60, -720); cr.stroke()   # trolley pole
     cr.restore()
 
@@ -294,8 +302,8 @@ def sc_bar(cr, t):
     txt(cr, 'THE CHINA BAR', 540, 440, 76, CREAM); txt(cr, 'HAPPY HOUR 4PM – 10PM', 540, 525, 46, LANT)
     cr.restore()
     for i, x in enumerate((-40, 1120)): lantern(cr, 90 + i * 900, 230, 46, 0.05 * math.sin(t * 1.6 + i))
-    clock(cr, 900, 730, 95, 9, min(59.5, 36 + u * 7.5))
-    txt(cr, 'until 10pm', 900, 868, 40, CREAM)
+    clock(cr, 790, 730, 85, 9, min(59.5, 36 + u * 7.5))
+    txt(cr, 'until 10pm', 790, 858, 40, CREAM)
     cr.set_source_rgb(*WOOD); cr.rectangle(0, 1180, W, 90); cr.fill(); planks(cr, 1270, 1920, WOOD, 60, 9)
     cr.set_source_rgba(*CREAM, 0.12); cr.rectangle(0, 1180, W, 10); cr.fill()
     for i in range(3):
