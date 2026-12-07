@@ -46,7 +46,7 @@ BEACH = (430.0, 640.0)
 # ---------------------------------------------------------------- vehicle motion (s along the coast road)
 def bus_s(f):
     if f < 106: return 138.0 + 0.36 * f                       # hook: rounding the headland bend (bend starts at s 150)
-    if 221 <= f < 283: return 330.0 + 0.40 * (f - 221)         # top deck: the left bend dropping towards Repulse Bay
+    if 221 <= f < 283: return 392.0 + 0.40 * (f - 221)         # top deck: the left bend dropping towards Repulse Bay
     if 283 <= f < 376: return 470.0 + 0.34 * (f - 283)         # two prices, beside the beach
     return 120.0
 def taxi_s(f): return bus_s(f) + 0.6 + 0.4 * math.sin((f - 283) / 30.0) if 283 <= f < 376 else -999.0
@@ -68,12 +68,12 @@ SHOTS = [
     (62,  ('rel', 'bus', (-15.0, 9.5, 8.5), (-12.0, 10.5, 7.2), (6.0, 0.0, 1.4), (8.0, 0.0, 1.2), 34, 34)),       # C high rear 3/4 over the sea
     (106, ('abs', add(B1, (-1.2, -4.6, 1.75)), add(B1, (0.8, -4.2, 1.9)), add(B1, (0.2, 0.0, 2.2)), add(B1, (0.6, 0.0, 2.3)), 34, 36)),  # Exit B1 pylon, bus behind
     (160, ('abs', add(STAND, (-26.0, -30.0, 15.0)), add(STAND, (-12.0, -32.0, 12.0)), add(STAND, (1.0, 0.0, 2.0)), add(STAND, (2.0, 0.0, 2.2)), 38, 40)),  # terminus wide
-    (221, ('rel', 'bus_in', (4.55, 0.25, 3.45), (4.65, 0.2, 3.45), (30.0, 1.5, 1.7), (30.0, 3.0, 1.5), 14, 14)),    # top-deck front seat
+    (221, ('rel', 'bus_in', (5.0, 0.3, 3.5), (5.1, 0.25, 3.5), (30.0, 8.0, 2.2), (30.0, 9.5, 2.0), 14, 14)),    # top-deck front seat
     (283, ('rel', 'pair', (16.0, -5.0, 5.5), (12.5, -5.5, 5.8), (-0.5, 3.9, 4.6), (-0.5, 3.9, 4.7), 30, 30)),       # two prices, front 3/4
     (330, ('rel', 'pair', (24.0, -1.5, 2.6), (19.0, -2.0, 3.0), (0.0, 3.5, 4.6), (0.0, 3.5, 4.6), 36, 36)),       # two prices, from the sea side
     (376, ('abs', add(ST, (-30.0, -1.0, 4.0)), add(ST, (-24.0, -1.2, 3.6)), add(ST, (10.0, -1.5, 2.6)), add(ST, (10.0, -1.5, 2.6)), 30, 30)),  # market street wide
     (420, ('abs', add(ST, (-6.0, -7.6, 2.4)), add(ST, (-5.0, -7.4, 2.3)), add(ST, (8.0, -2.5, 2.4)), add(ST, (8.0, -2.8, 2.3)), 36, 36)),     # at the stop
-    (463, ('abs', add(ENDP, (0.081, -4.95, 1.92)), add(ENDP, (0.081, -4.78, 1.94)), add(ENDP, (0.081, 0.0, 1.92)), add(ENDP, (0.081, 0.0, 1.94)), 40, 40)),  # end sign
+    (463, ('abs', add(ENDP, (0.32, -6.6, 1.85)), add(ENDP, (0.0, -6.1, 1.8)), add(ENDP, (0.0, 0.0, 1.95)), add(ENDP, (0.0, 0.0, 1.88)), 40, 40)),  # end sign
 ]
 CUTS = [s_[0] for s_ in SHOTS]
 SCENE_OF = {0: 'coast', 30: 'coast', 62: 'coast', 106: 'board', 160: 'board', 221: 'frontseat', 283: 'prices', 330: 'prices', 376: 'arrive', 420: 'arrive', 463: 'summary'}
