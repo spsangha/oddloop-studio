@@ -182,6 +182,10 @@ class Bruise(W.Wound):
     def set(self, bruise=0.0, dots=0.0, hairs=0.0, show=True):
         self.vb.outputs[0].default_value = bruise if show else 0.0
         self.vd.outputs[0].default_value = dots if show else 0.0
+        sm_ = self.body.modifiers.get('kw_smooth')          # 7 Dec: the x2 Catmull-Clark (357k verts) is only needed under the hair curves;
+        if sm_ is not None:                                  # on in every shot it made the CI shards 2-3x slower (5 h timeout)
+            on_ = bool(show and hairs > 0.01)
+            if sm_.show_render != on_: sm_.show_render = on_; sm_.show_viewport = on_
         for o in self.jeans: o.hide_render = show; o.hide_viewport = show
         for o in self.lights: o.hide_render = not show
         for grp, val in ((self.dots, dots), (self.hairs, hairs)):
