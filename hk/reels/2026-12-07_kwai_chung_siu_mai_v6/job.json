@@ -1,0 +1,338 @@
+{
+ "slug": "kwai_chung_siu_mai",
+ "date": "2026-12-07",
+ "format": "map",
+ "look": "map_day",
+ "route_guide": true,
+ "format_row": 0,
+ "opener_pattern": "Forget X... Y has everything",
+ "out": "HKUnlocked_kwai_chung_siu_mai_v6.mp4",
+ "voice": {
+  "voice": "en-US-AvaNeural",
+  "rate": "+4%",
+  "gaps": {
+   "default": 0.18
+  }
+ },
+ "lines": [
+  {
+   "text": "Skip the teahouse: HK$10 buys six siu mai.",
+   "say": "Skip the teahouse: ten dollars buys six siu mai.",
+   "zh": "唔使上酒樓：HK$10有6粒燒賣"
+  },
+  {
+   "text": "Handmade fish siu mai, Kwai Chung Plaza, ground floor shop A48B.",
+   "say": "Handmade fish siu mai, Kwai Chung Plaza, ground floor, shop A 48 B.",
+   "zh": "手工魚肉燒賣：葵涌廣場地下A48B舖"
+  },
+  {
+   "text": "Take Kwai Fong Exit D; the plaza is right there.",
+   "zh": "葵芳站D出口，葵涌廣場就在旁邊"
+  },
+  {
+   "text": "Doors open at noon, with five flavours from crab roe to coriander.",
+   "zh": "中午12點開門，五款口味：由蟹籽到芫荽"
+  },
+  {
+   "text": "The catch: queues up to an hour, sold out before seven.",
+   "zh": "要排隊最長1小時，晚上7點前已賣完"
+  },
+  {
+   "text": "Crab roe or coriander: which would you queue for?",
+   "say": "Crab roe, or coriander: which would you queue for?",
+   "zh": "蟹籽定芫荽，你會排邊款？"
+  }
+ ],
+ "headline": {
+  "en": "Kwai Chung Plaza:\nsix siu mai, {HK$10}",
+  "zh": "葵涌廣場 燒賣6粒{HK$10}",
+  "until": 2.45,
+  "width": 830,
+  "size_en": 80,
+  "size_zh": 68
+ },
+ "proof_at": 1.2,
+ "caveat": {
+  "at": 1.2,
+  "text": "Sells out before 7pm · queue 15-60 min"
+ },
+ "captions_from": 3.0,
+ "tail": 2.4,
+ "map": {
+  "area": "kwaifong",
+  "view": [
+   114.1225,
+   22.3525,
+   114.1335,
+   22.362
+  ],
+  "mpp": 0.15,
+  "route": [
+   {
+    "mode": "walk",
+    "pts": [
+     [
+      114.128,
+      22.35752
+     ],
+     [
+      114.1279,
+      22.35758
+     ],
+     [
+      114.12776,
+      22.35768
+     ],
+     [
+      114.12768,
+      22.35782
+     ],
+     [
+      114.12762,
+      22.358
+     ]
+    ]
+   }
+  ],
+  "camera": [
+   [
+    0,
+    114.12782,
+    22.35772,
+    0.16
+   ],
+   [
+    1.0,
+    114.12782,
+    22.35772,
+    0.15
+   ],
+   [
+    2.4,
+    114.12782,
+    22.35772,
+    0.13
+   ],
+   [
+    "L3",
+    114.12792,
+    22.3576,
+    0.11
+   ],
+   [
+    "L3+1.6",
+    114.12772,
+    22.35782,
+    0.105
+   ],
+   [
+    "L4",
+    114.12772,
+    22.35782,
+    0.105
+   ],
+   [
+    "end",
+    114.12772,
+    22.35782,
+    0.105
+   ]
+  ],
+  "progress": [
+   [
+    0,
+    0.2
+   ],
+   [
+    2.6,
+    0.6
+   ],
+   [
+    "L3-0.01",
+    0.6
+   ],
+   [
+    "L3",
+    0.0
+   ],
+   [
+    "L3+1.8",
+    1.0
+   ],
+   [
+    "end",
+    1.0
+   ]
+  ],
+  "pins": [
+   {
+    "at": [
+     114.128,
+     22.35752
+    ],
+    "col": "teal",
+    "from": 0
+   },
+   {
+    "at": [
+     114.12762,
+     22.358
+    ],
+    "col": "coral",
+    "from": 0
+   }
+  ],
+  "labels": [
+   {
+    "en": "Kwai Fong Exit D",
+    "zh": "葵芳站D出口",
+    "at": [
+     114.128,
+     22.35752
+    ],
+    "off": [
+     60,
+     80
+    ],
+    "anchor": "mt",
+    "size": 46,
+    "from": "L3",
+    "until": "L3+1.5"
+   },
+   {
+    "en": "Kwai Chung Plaza G/F A48B",
+    "zh": "葵涌廣場地下A48B",
+    "at": [
+     114.12762,
+     22.358
+    ],
+    "off": [
+     0,
+     90
+    ],
+    "anchor": "mt",
+    "size": 46,
+    "from": "L3+1.3",
+    "until": "L4"
+   }
+  ],
+  "price_pin": {
+   "seg": 0,
+   "at": 0.9,
+   "from": 1.2,
+   "until": 2.6,
+   "price": "HK$10 = 6 siu mai",
+   "en": "handmade fish siu mai",
+   "en2": "Sells out before 7pm · queue 15-60 min",
+   "zh": "晚上7點前賣完 · 排隊15-60分鐘",
+   "off": [
+    -300,
+    150
+   ],
+   "anchor": "lt",
+   "width": 640,
+   "size": 66,
+   "row": 44
+  }
+ },
+ "scenes": [
+  {
+   "from": 0,
+   "kind": "map"
+  },
+  {
+   "from": 2.6,
+   "kind": "sellout",
+   "sweep": false
+  },
+  {
+   "from": "L3",
+   "kind": "map"
+  },
+  {
+   "from": "L4",
+   "kind": "sellout",
+   "sweep": true
+  },
+  {
+   "from": "L6",
+   "kind": "summary",
+   "cam": [
+    114.12775,
+    22.3578,
+    0.13
+   ],
+   "title_en": "Kwai Chung Plaza",
+   "title_zh": "葵涌廣場燒賣",
+   "rows": [
+    {
+     "en": "Fish siu mai, 6 pieces",
+     "zh": "手工魚肉燒賣 6粒",
+     "value": "HK$10"
+    },
+    {
+     "en": "Kwai Fong Exit D",
+     "zh": "葵芳站D出口 → 地下A48B",
+     "value": "G/F"
+    },
+    {
+     "en": "Opens 12 noon",
+     "zh": "中午12點開門",
+     "value": "12:00"
+    },
+    {
+     "en": "Sold out before 7pm · queue",
+     "zh": "晚上7點前賣完 · 排隊15-60分鐘",
+     "value": "15-60 min",
+     "stack": true
+    }
+   ],
+   "foot": "Checked 7 Dec 2026 · prices may change"
+  }
+ ],
+ "labels": [
+  {
+   "en": "1  Exit D",
+   "zh": "① 葵芳站D出口",
+   "from": "L3",
+   "until": "L3+1.3",
+   "y": 290,
+   "accent": "teal"
+  },
+  {
+   "en": "2  G/F shop A48B",
+   "zh": "② 葵涌廣場地下A48B",
+   "from": "L3+1.4",
+   "until": "L4-0.1",
+   "y": 290,
+   "accent": "gold"
+  }
+ ],
+ "music": null,
+ "foley": true,
+ "credits": [
+  "Map data © OpenStreetMap contributors (ODbL), openstreetmap.org/copyright; vector tiles via OpenFreeMap / OpenMapTiles",
+  "Map, food and clock drawn in code by HK Unlocked",
+  "Synthetic spoken narration (Microsoft Azure neural voice Ava via edge-tts)"
+ ],
+ "no_photo_reason": "the stall has no sign or free photo and food is drawn in code (owner: no real photos); map_day route guide because the stall is unnamed and tucked beside an escalator on the ground floor",
+ "topic": {
+  "place": "Handmade siu mai stall (手工燒賣粉果專門店), Kwai Chung Plaza G/F A48B, Kwai Fong",
+  "angle": "HK$10 for six handmade fish siu mai, five flavours, Kwai Fong Exit D, opens 12 noon, sells out before 7 pm, queue 15-60 min",
+  "category": "eats",
+  "tags": [
+   "kwai chung plaza",
+   "kwai fong",
+   "siu mai",
+   "handmade siu mai",
+   "ten dollar siu mai"
+  ]
+ },
+ "improve": {
+  "fixes": "2026-12-06 tram contact sheet: the lower half of the frame was mostly empty pavement and the FLAT stamp sat half over the tram roof; here the clock card, price strip and five steamer baskets fill y 280-1240 so there is no empty half, and the SOLD OUT stamp lands in its own clear space inside x 70-900 / y 230-1400 even at its 1.25x pop, checked on stills",
+  "new": "Sell-out clock: a drawn clock sweeps from 12 noon to 7 pm while five steamer baskets (one per flavour, six siu mai each) empty one by one; at 2 pm only crab roe and coriander are left, then a SOLD OUT stamp lands",
+  "from": "playbook_v3 Weekly review 7 Dec (exact price + place in the headline, verdict in line 1); the Sing Tao 22 Nov report that by 2 pm on weekdays only crab roe and coriander were left"
+ },
+ "cap_en": 46,
+ "cap_zh": 46
+}
