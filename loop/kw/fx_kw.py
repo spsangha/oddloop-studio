@@ -61,3 +61,14 @@ def tick():  # soft dry suture tick: ~40 ms band-passed click, no ring
     return 0.8 * s / max(1e-6, np.max(np.abs(s)))
 FX = dict(tick=tick, engine=engine, rip=rip, thud=thud, sniff=sniff, pinch=pinch, puff=puff, rush=rush, bounce=bounce, pressure=pressure,
           bubbles=bubbles, crackle=crackle, heal=heal, inhale=inhale, sneeze=sneeze)
+
+# ---- real recordings (CC0; assets/sfx/real/SOURCE.md): rec_<name> loads the trimmed wav at the mix rate ----
+_REAL = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'assets', 'sfx', 'real')
+def _rec(name, gain=1.0):
+    def f():
+        import subprocess
+        r = subprocess.run(['ffmpeg', '-v', 'error', '-i', os.path.join(_REAL, name + '.wav'), '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'],
+                           capture_output=True, check=True).stdout
+        return gain * np.frombuffer(r, np.float32).astype(np.float64)
+    f.__name__ = 'rec_' + name; return f
+for _n in ('chicken', 'coins', 'market'): FX['rec_' + _n] = _rec(_n)

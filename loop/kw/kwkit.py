@@ -118,12 +118,14 @@ HANDS = ('rest', 'lap', 'wheel', 'pinch_nose', 'cover_mouth', 'cover_nose', 'tis
 ACTS = ('sneeze', 'cough', 'blow_nose', 'swallow', 'eat', 'drink', 'wince', 'nod', 'shake_head', 'gasp', 'breathe_hard', 'look_around', 'flinch', 'yawn', 'sniff', 'scratch', 'chew', 'step')
 ITEMS = ('tray', 'burger', 'fries', 'salmon', 'wedges', 'salad', 'cup', 'penlight', 'tweezers', 'probe', 'magnifier',
          'paperclip', 'pea', 'ball', 'bulb', 'bench', 'sweet_potato', 'beans', 'ketchup', 'fork', 'bar',
-         'kidney_dish', 'sprout', 'lens_arm', 'xray_screen', 'scope', 'peas', 'tape', 'block', 'tape_case_ph', 'road_section', 'pen', 'airway', 'padlock', 'ferrite', 'massage_gun')      # table-top props (kwprops) placed with fx.item
+         'kidney_dish', 'sprout', 'lens_arm', 'xray_screen', 'scope', 'peas', 'tape', 'block', 'tape_case_ph', 'road_section', 'pen', 'airway', 'padlock', 'ferrite', 'massage_gun',
+         'card', 'wallet', 'tally_stick', 'clay_tablet', 'timeline', 'vmap', 'noodle_bowl', 'boots', 'crate', 'grain_basket')      # table-top props (kwprops) placed with fx.item
 ITEM_CONTROLS = {'burger': ('eaten', 'gone'), 'fries': ('eaten', 'gone'), 'salmon': ('eaten', 'gone'), 'sweet_potato': ('gone',), 'beans': ('gone',), 'bar': ('fill', 'alpha', 'br'), 'tray': ('dx', 'dy'), 'wedges': ('eaten',), 'salad': ('eaten',),
                  'penlight': ('on',), 'pea': ('sprout',), 'ball': ('squash',),
                  'lens_arm': ('slide',), 'xray_screen': ('power', 'ring', 'path', 'pulse', 'glow'), 'scope': ('lift',), 'tape': ('ext', 'slide', 'hook_glow'), 'road_section': ('collapse', 'water', 'murk', 'flow', 'lift', 'drift'), 'pen': ('cap', 'solid', 'glow'), 'airway': ('drop', 'solid', 'air', 'flow', 'block'),
                  'padlock': ('cut', 'water', 'freeze', 'drain', 'drip', 'drips', 'rain', 'wet', 'rust', 'oil', 'open', 'glow', 'sealed'),
-                 'ferrite': ('cut', 'glow', 'noise', 'flow', 'absorb', 'heat', 'power', 'antenna', 'static'), 'massage_gun': ('beat', 'run', 'glow')}
+                 'ferrite': ('cut', 'glow', 'noise', 'flow', 'absorb', 'heat', 'power', 'antenna', 'static'), 'massage_gun': ('beat', 'run', 'glow'),
+                 'card': ('pop', 'lit', 'alpha'), 'wallet': ('gone',), 'tally_stick': ('n',), 'clay_tablet': ('marks',), 'timeline': ('run', 'coin'), 'vmap': ('scan',)}
 PROPS = ('tissue', 'cup', 'apple', 'pill', 'phone', 'pen', 'spoon', 'bottle', 'can', 'earbud', 'swab', 'pepper', 'slushie')
 ORGANS = ('airway', 'lungs', 'esophagus', 'stomach', 'heart', 'brain', 'intestines', 'sinus', 'eyes', 'skull', 'vessels', 'kidneys', 'bladder', 'liver')
 MACRO_KINDS = ('windpipe', 'esophagus', 'artery', 'vein', 'intestine', 'stomach', 'bone', 'nerve', 'sinus')

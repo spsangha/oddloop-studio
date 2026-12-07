@@ -13,7 +13,8 @@ import kwlib as L
 
 KINDS = ('tray', 'burger', 'fries', 'salmon', 'wedges', 'salad', 'cup', 'penlight', 'tweezers', 'probe', 'magnifier',
          'paperclip', 'pea', 'ball', 'bulb', 'bench', 'sweet_potato', 'beans', 'ketchup', 'fork', 'bar',
-         'kidney_dish', 'sprout', 'lens_arm', 'xray_screen', 'scope', 'peas', 'tape', 'block', 'tape_case_ph', 'road_section', 'pen', 'airway', 'padlock', 'ferrite', 'massage_gun')
+         'kidney_dish', 'sprout', 'lens_arm', 'xray_screen', 'scope', 'peas', 'tape', 'block', 'tape_case_ph', 'road_section', 'pen', 'airway', 'padlock', 'ferrite', 'massage_gun',
+         'card', 'wallet', 'tally_stick', 'clay_tablet', 'timeline', 'vmap', 'noodle_bowl', 'boots', 'crate', 'grain_basket')   # last row: kwwhatif (WHAT IF Shorts)
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 
@@ -1745,4 +1746,6 @@ def massage_gun(c, K=None, color=(0.05, 0.055, 0.06), accent=(0.95, 0.35, 0.05),
 
 def make(kind, c, K=None, **params):
     if kind not in KINDS: raise ValueError(f'item kind {kind!r}: one of {", ".join(KINDS)}')
+    import kwwhatif
+    if kind in kwwhatif.KINDS: return kwwhatif.make(kind, c, K, **params)
     return globals()[kind](c, K, **params)
