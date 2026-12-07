@@ -1,0 +1,13 @@
+# Sources - LKF + Wan Chai happy-hour hop (checked 7 Dec 2026, HKT; each fact on the venue's or operator's own page)
+- Trafalgar Wan Chai, own site (stated: "HK$60 Happy Hour Pints", "Daily until 9pm", "Pints from just HK$60"; address 5/F The Broadway, 54-62 Lockhart Road; hours Mon-Fri 11am-2am, Sat-Sun 12pm-3am). No service charge stated on the page: https://trafalgar.com.hk/
+- The China Bar LKF, own promotions page (stated: "Happy hour · every day 4pm – 10pm", "Beers — Draught & Bottle (40% OFF)"; 38–44 D'Aguilar Street, Ho Lee Commercial Building). The page lists no HK$ prices and no service charge, so the Reel says "40% off", not a price: https://thechinabar.com/lkf/promotions.html
+  - Not used: a HK$59/HK$89 figure appears only on a listing site (Happy Hour Almanac), not on the bar's own page: https://happyhouralmanac.com/hk/hong-kong/venues/the-china-bar-lkf
+- Hong Kong Tramways, schedules & fares (stated: adult fare $3.30; Octopus or cash, no change given): https://www.hktramways.com/en/schedules-fares
+- MTR, Central station guide (stated: "Lan Kwai Fong - a 4-minute walk from Central Station Exit D2"): https://www.mtr.com.hk/en/customer/main/discover-cen-shw.html ; MTR Central street map (Lan Kwai Fong at D2): https://www.mtr.com.hk/archive/ch/services/maps/cen.pdf
+- MTR, Wan Chai station exits (Exit A1 = Lockhart Road 駱克道): https://exit.mtrmb.mtr.com.hk/stations/wac
+- MTR service hours, Central (last trains 00:54 / 01:04 / 00:58; station open 05:56-01:14): https://www.mtr.com.hk/en/customer/services/service_hours_search.php?query_type=search&station=1
+- MTR service hours, Wan Chai (last trains 00:54 / 01:01; station open 05:53-01:11): https://www.mtr.com.hk/en/customer/services/service_hours_search.php?query_type=search&station=27  -> Reel says "about 1am".
+- Lan Kwai Fong, Christmas at Lan Kwai Fong (programme 8 Dec 2026 - 28 Feb 2027; Christmas on the Street 11, 12, 18, 19, 24, 25 Dec) - caption only: https://lankwaifong.com/pages/christmas-at-lan-kwai-fong
+- 18+: Hong Kong's legal minimum age for buying/being sold alcohol is 18 (Dutiable Commodities (Liquor) Regulations); shown on end card, VO and caption.
+- Map: © OpenStreetMap contributors (ODbL), https://www.openstreetmap.org/copyright. Tram segment drawn from OSM tram lines; walks approximate.
+- Care: informational only; venue names as plain text, no logos; no people drawn; no photos or clips; painted/lantern-lit signs only (no neon); spoken voice only (AvaNeural +4%), no whoosh.

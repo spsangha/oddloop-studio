@@ -1,0 +1,472 @@
+{
+ "format": "map",
+ "look": "map_day",
+ "theme": "LANTERN",
+ "ending": "chit",
+ "voice": {
+  "voice": "en-US-AvaNeural",
+  "rate": "+4%",
+  "gaps": {
+   "default": 0.15
+  }
+ },
+ "captions_from": 3.0,
+ "music": null,
+ "foley": true,
+ "proof_at": 1.2,
+ "slug": "lkf_wanchai_nightlife",
+ "date": "2026-12-07",
+ "category": "nightlife",
+ "out": "HKUnlocked_lkf_wanchai_nightlife_v6.mp4",
+ "route_guide": true,
+ "format_row": 0,
+ "opener_pattern": "famous thing + smarter way, both prices in the headline + timing hack; frame 0 = the drawn sloping LKF lane at dusk with paper lanterns",
+ "no_photo_reason": "no real photos or clips by order; streets, tram, signs and glasses are drawn in code (pycairo); map from OSM",
+ "tail": 1.6,
+ "credits": [
+  "Animation drawn in code by HK Unlocked",
+  "Map © OpenStreetMap contributors (ODbL)",
+  "Synthetic spoken narration (Microsoft Azure neural voice Ava via edge-tts)"
+ ],
+ "headline": {
+  "en": "Wan Chai pints {HK$60}\nthen LKF {40% off}",
+  "zh": "灣仔一品脫{HK$60} · 蘭桂坊啤酒{6折}",
+  "until": 2.45,
+  "max_w": 780,
+  "size_en": 68
+ },
+ "pill": {
+  "from": 0.9,
+  "until": 2.45,
+  "en": "Go before 9pm",
+  "zh": "晚上9點前去"
+ },
+ "caveat": {
+  "at": 1.2,
+  "text": "18+ · happy hour only",
+  "zh": "18歲以上 · 限歡樂時光",
+  "tag": "caveat",
+  "until": 2.45
+ },
+ "topic": {
+  "place": "Lan Kwai Fong and Lockhart Road, Wan Chai (bar streets)",
+  "angle": "bar-hop LKF and Wan Chai in happy hour: Trafalgar pints HK$60 until 9pm, tram HK$3.30, China Bar beers 40% off until 10pm, last train about 1am",
+  "category": "nightlife",
+  "tags": [
+   "lan kwai fong",
+   "lockhart road",
+   "happy hour",
+   "bar hop",
+   "wan chai nightlife"
+  ]
+ },
+ "improve": {
+  "fixes": "owner 7 Dec: the same cream theme every day; this Reel is the first on the LANTERN theme (ink-blue evening, lantern orange, cream type, drinks-chit ending)",
+  "new": "timing hack drawn as a running street clock: Wan Chai first (ends 9pm), tram west, LKF second (ends 10pm)",
+  "from": "route guide (format_row 0): two bar streets joined by one tram ride"
+ },
+ "map": {
+  "area": "hkcore",
+  "view": [
+   114.15,
+   22.272,
+   114.178,
+   22.296
+  ],
+  "mpp": 1.0,
+  "route": [
+   {
+    "mode": "walk",
+    "pts": [
+     [
+      114.1716,
+      22.2787
+     ],
+     [
+      114.1716,
+      22.27746
+     ]
+    ]
+   },
+   {
+    "mode": "tram",
+    "pts": [
+     [
+      114.1716,
+      22.27746
+     ],
+     [
+      114.170802,
+      22.277521
+     ],
+     [
+      114.169579,
+      22.277655
+     ],
+     [
+      114.16931,
+      22.27768
+     ],
+     [
+      114.169203,
+      22.277719
+     ],
+     [
+      114.169042,
+      22.277744
+     ],
+     [
+      114.167776,
+      22.277853
+     ],
+     [
+      114.167218,
+      22.277928
+     ],
+     [
+      114.166253,
+      22.278012
+     ],
+     [
+      114.164965,
+      22.278206
+     ],
+     [
+      114.164627,
+      22.27828
+     ],
+     [
+      114.164445,
+      22.278335
+     ],
+     [
+      114.164085,
+      22.278469
+     ],
+     [
+      114.163747,
+      22.278638
+     ],
+     [
+      114.163442,
+      22.278831
+     ],
+     [
+      114.162825,
+      22.279273
+     ],
+     [
+      114.162669,
+      22.279367
+     ],
+     [
+      114.162422,
+      22.279492
+     ],
+     [
+      114.16217,
+      22.279591
+     ],
+     [
+      114.161473,
+      22.279839
+     ],
+     [
+      114.161366,
+      22.279864
+     ],
+     [
+      114.160915,
+      22.279928
+     ],
+     [
+      114.160813,
+      22.279953
+     ],
+     [
+      114.160695,
+      22.279998
+     ],
+     [
+      114.160599,
+      22.280062
+     ],
+     [
+      114.16055,
+      22.280117
+     ],
+     [
+      114.160502,
+      22.280182
+     ],
+     [
+      114.160411,
+      22.28037
+     ],
+     [
+      114.160368,
+      22.280415
+     ],
+     [
+      114.160298,
+      22.280464
+     ],
+     [
+      114.160234,
+      22.280489
+     ],
+     [
+      114.158769,
+      22.280876
+     ],
+     [
+      114.158673,
+      22.280926
+     ],
+     [
+      114.158614,
+      22.280971
+     ]
+    ]
+   },
+   {
+    "mode": "walk",
+    "pts": [
+     [
+      114.158614,
+      22.280971
+     ],
+     [
+      114.1567,
+      22.2822
+     ],
+     [
+      114.1561,
+      22.2814
+     ],
+     [
+      114.1556,
+      22.2808
+     ]
+    ]
+   }
+  ],
+  "camera": [
+   [
+    "L4",
+    114.166,
+    22.2815,
+    1.25
+   ],
+   [
+    "L5",
+    114.161,
+    22.2815,
+    1.25
+   ]
+  ],
+  "progress": [
+   [
+    "L4",
+    0.0
+   ],
+   [
+    "L5",
+    1.0
+   ]
+  ],
+  "pins": [
+   {
+    "at": [
+     114.1716,
+     22.2787
+    ],
+    "col": "coral"
+   },
+   {
+    "at": [
+     114.1556,
+     22.2808
+    ],
+    "col": "coral"
+   }
+  ],
+  "labels": [
+   {
+    "at": [
+     114.1716,
+     22.2787
+    ],
+    "en": "Lockhart Road",
+    "zh": "駱克道",
+    "off": [
+     0,
+     70
+    ],
+    "size": 38,
+    "until": "L7"
+   },
+   {
+    "at": [
+     114.1556,
+     22.2808
+    ],
+    "en": "Lan Kwai Fong",
+    "zh": "蘭桂坊",
+    "off": [
+     40,
+     -60
+    ],
+    "size": 38,
+    "until": "L7"
+   }
+  ],
+  "price_pin": {
+   "seg": 1,
+   "at": 0.45,
+   "price": "HK$3.30",
+   "en": "Tram, adult",
+   "zh": "電車 成人",
+   "from": "L4",
+   "until": "L5",
+   "off": [
+    0,
+    -70
+   ],
+   "width": 360,
+   "size": 60
+  }
+ },
+ "plate": {
+  "file": "plates/%04d.jpg",
+  "made_by": "HK Unlocked, drawn in Python (pycairo)",
+  "frames": 600,
+  "keys": [
+   [
+    0,
+    0
+   ],
+   [
+    20,
+    600
+   ]
+  ],
+  "tags": [
+   {
+    "kind": "tag",
+    "from": 9.9,
+    "until": 11.5,
+    "price": "HK$60",
+    "en": "Happy hour pint",
+    "zh": "歡樂時光 一品脫",
+    "pos": [
+     70,
+     560
+    ]
+   },
+   {
+    "kind": "tag",
+    "from": 18.25,
+    "until": 19.9,
+    "price": "40% off",
+    "en": "Beers, 4–10pm",
+    "zh": "啤酒 下午4至10點",
+    "pos": [
+     70,
+     700
+    ]
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "kind": "plate",
+   "from": 0
+  },
+  {
+   "kind": "map",
+   "from": "L4"
+  },
+  {
+   "kind": "plate",
+   "from": "L5"
+  },
+  {
+   "kind": "summary",
+   "from": "L7",
+   "title_en": "LKF + Wan Chai night",
+   "title_zh": "蘭桂坊灣仔夜",
+   "rows": [
+    {
+     "en": "Trafalgar pints, Lockhart Rd, to 9pm",
+     "zh": "Trafalgar 一品脫 駱克道 至9點",
+     "value": "HK$60"
+    },
+    {
+     "en": "Tram west, adult fare",
+     "zh": "電車 成人車費",
+     "value": "HK$3.30"
+    },
+    {
+     "en": "The China Bar beers, LKF, to 10pm",
+     "zh": "The China Bar 啤酒 至10點",
+     "value": "40% off"
+    },
+    {
+     "en": "Last Island Line trains",
+     "zh": "港島綫尾班車",
+     "value": "~1am"
+    },
+    {
+     "en": "18+ only · drink responsibly",
+     "zh": "18歲以上 · 飲酒要適量",
+     "value": "18+"
+    }
+   ],
+   "foot": "Checked 7 Dec 2026 · trafalgar.com.hk · thechinabar.com · hktramways.com · mtr.com.hk · map: OSM",
+   "big": true,
+   "cam": [
+    114.1636,
+    22.283,
+    1.6
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "text": "Wan Chai pints HK$60, then LKF beer 40% off.",
+   "say": "Wan Chai pints for sixty dollars, then L K F beer at forty percent off.",
+   "zh": "灣仔一品脫HK$60，再去蘭桂坊啤酒6折"
+  },
+  {
+   "text": "Start on Lockhart Road, Exit A1.",
+   "say": "Start on Lockhart Road, exit A 1.",
+   "zh": "先去灣仔駱克道，A1出口"
+  },
+  {
+   "text": "Trafalgar: happy hour pints from HK$60 until 9pm.",
+   "say": "Trafalgar: happy hour pints from sixty dollars until nine p.m.",
+   "zh": "Trafalgar 歡樂時光一品脫HK$60起，至晚上9點"
+  },
+  {
+   "text": "Then tram west for HK$3.30.",
+   "say": "Then tram west for three dollars thirty.",
+   "zh": "之後搭電車向西，HK$3.30"
+  },
+  {
+   "text": "Central Exit D2, up to LKF.",
+   "say": "Central exit D 2, up to L K F.",
+   "zh": "中環D2出口，行上蘭桂坊"
+  },
+  {
+   "text": "The China Bar: beers 40% off until 10pm.",
+   "say": "The China Bar: beers forty percent off until ten p.m.",
+   "zh": "The China Bar 啤酒6折，至晚上10點"
+  },
+  {
+   "text": "Last trains about 1am. 18+, drink responsibly.",
+   "say": "Last trains about one a.m. Eighteen plus, drink responsibly.",
+   "zh": "尾班車約凌晨1點。18歲以上，飲酒要適量"
+  }
+ ]
+}

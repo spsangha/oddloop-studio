@@ -159,20 +159,23 @@ def card_img(rows, width=None, pad=(38, 26), radius=30, bg=None, gap=8, align='l
 
 def paper_tag(price, en, zh):
     """hand-lettered paper price tag (cream card, gold band, string hole): our own drawing, not a copy of any real sign"""
-    key = ('ptag', price, en, zh)
+    key = ('ptag', price, en, zh, STYLE)
     if key in _sc: return _sc[key]
+    import themes as _th; _cr = lambda c: _th.contrast(c, (250, 240, 214))      # tag is always cream paper: pick the darkest-reading theme inks (SKETCHBOOK: ink/teal)
+    TI = max([C['ink'], C.get('end_ink', C['ink']), C.get('hi_ink', C['ink'])], key=_cr)
+    TS = next((c for c in (C['teal'], C.get('end_sub', C['teal']), C.get('head_sub', C['teal'])) if _cr(c) >= 4.5), TI)
     fp = ImageFont.truetype(T5 + '/fonts/PatrickHand-Regular.ttf', 120)
-    rows = [fit_img(en, 'xb', 40, C['ink'], 440), fit_img(zh, 'zh', 40, C['teal'], 440)]
+    rows = [fit_img(en, 'xb', 40, TI, 440), fit_img(zh, 'zh', 40, TS, 440)]
     pw = int(fp.getlength(price)); w = max(pw + 60, max(r.width for r in rows) + 40, 300); h = 70 + 128 + sum(r.height for r in rows) + 24
     S = 2; im = Image.new('RGBA', ((w + 40) * S, (h + 40) * S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
     sd = Image.new('RGBA', im.size, (0, 0, 0, 0)); ImageDraw.Draw(sd).rounded_rectangle((20 * S, 30 * S, (20 + w) * S, (30 + h) * S), radius=18 * S, fill=(0, 0, 0, 110))
     im = Image.alpha_composite(im, sd.filter(ImageFilter.GaussianBlur(10 * S))); d = ImageDraw.Draw(im)
-    d.rounded_rectangle((20 * S, 20 * S, (20 + w) * S, (20 + h) * S), radius=18 * S, fill=(250, 240, 214, 255), outline=C['ink'] + (255,), width=3 * S)
+    d.rounded_rectangle((20 * S, 20 * S, (20 + w) * S, (20 + h) * S), radius=18 * S, fill=(250, 240, 214, 255), outline=TI + (255,), width=3 * S)
     d.rounded_rectangle((20 * S, 20 * S, (20 + w) * S, (20 + 52) * S), radius=18 * S, fill=C['gold'] + (255,))
-    d.rectangle((20 * S, 50 * S, (20 + w) * S, 72 * S), fill=C['gold'] + (255,)); d.line((20 * S, 72 * S, (20 + w) * S, 72 * S), fill=C['ink'] + (255,), width=3 * S)
-    d.ellipse(((20 + w / 2 - 9) * S, 35 * S, (20 + w / 2 + 9) * S, 53 * S), fill=(250, 240, 214, 255), outline=C['ink'] + (255,), width=3 * S)
+    d.rectangle((20 * S, 50 * S, (20 + w) * S, 72 * S), fill=C['gold'] + (255,)); d.line((20 * S, 72 * S, (20 + w) * S, 72 * S), fill=TI + (255,), width=3 * S)
+    d.ellipse(((20 + w / 2 - 9) * S, 35 * S, (20 + w / 2 + 9) * S, 53 * S), fill=(250, 240, 214, 255), outline=TI + (255,), width=3 * S)
     im = im.resize((w + 40, h + 40), Image.LANCZOS); d = ImageDraw.Draw(im)
-    d.text((20 + w / 2, 20 + 70 + 62), price, font=fp, fill=C['ink'] + (255,), anchor='mm')
+    d.text((20 + w / 2, 20 + 70 + 62), price, font=fp, fill=TI + (255,), anchor='mm')
     y = 20 + 70 + 126
     for r in rows: im.alpha_composite(r, (int(20 + (w - r.width) / 2), int(y))); y += r.height
     im.info['inner'] = (20, 20, w, h); _sc[key] = im; return im
