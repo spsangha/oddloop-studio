@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """LKF + Wan Chai night out (theme LANTERN): drawn in code with pycairo, flat painted colour, no glow, no neon tubes, no people.
-Scenes (VO times from words.json): 0 LKF lane at dusk with paper lanterns (hook) | 4.89 Lockhart Road, Wan Chai: painted
-signboards, Exit A1, pint glass + street clock to 9pm | (11.57 map beat, template) | 14.07 tram pulls in | 15.2 the lane up
-from Central Exit D2 | 16.59 bar counter: painted board, glasses, clock to 10pm | 19.96 end card over the map (template).
+Scenes (VO times from words.json): 0 LKF lane at dusk with paper lanterns (hook) | 4.66 Lockhart Road, Wan Chai: painted
+signboards, Exit A1, pint glass + street clock to 9pm | (12.17 map beat, template) | 14.67 tram pulls in | 15.8 the lane up
+from Central Exit D2 | 17.18 bar counter: painted board, glasses, clock to 10pm | 20.56 end card over the map (template).
 usage: python3 gen_plates.py plates [f0,f1,...]   or   python3 gen_plates.py out.jpg <frame>     30 fps, 1080x1920"""
 import cairo, math, os, sys
 import numpy as np
@@ -11,8 +11,8 @@ from multiprocessing import Pool
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 W, H, FPS = 1080, 1920, 30
-N = 600                                                       # 0 .. 20.0 s (the end card sits on the map after 19.96)
-T_WC, T_A1, T_PINT, T_MAP, T_TRAM, T_D2, T_BAR, T_END = 4.89, 6.6, 7.48, 11.57, 14.07, 15.2, 16.59, 19.96
+N = 630                                                       # 0 .. 21.0 s (the end card sits on the map after 20.56)
+T_WC, T_A1, T_PINT, T_MAP, T_TRAM, T_D2, T_BAR, T_END = 4.66, 6.4, 7.25, 12.17, 14.67, 15.8, 17.18, 20.56
 SKY_T = (0.050, 0.078, 0.180); SKY_B = (0.20, 0.22, 0.38); DUSK = (0.42, 0.30, 0.40)
 LANT = (0.965, 0.55, 0.17); LANT_D = (0.74, 0.33, 0.09); CREAM = (0.99, 0.93, 0.82); INK = (0.07, 0.09, 0.19)
 BLD = (0.11, 0.15, 0.28); BLD2 = (0.15, 0.19, 0.34); WIN = (0.98, 0.80, 0.48); WIN_D = (0.20, 0.25, 0.42)
@@ -209,12 +209,15 @@ def sc_lockhart(cr, t):
     sky(cr, 700, warm=0.25)
     x = -pan % 300 - 300; i = int(pan // 300)
     while x < W + 300:
-        tonglau(cr, x, 296, 180 + 160 * nz(i, 5), i); x += 300; i += 1
+        tonglau(cr, x, 296, 140 + 130 * nz(i, 5), i); x += 300; i += 1
     cr.set_source_rgb(*ROAD); cr.rectangle(0, 1500, W, 420); cr.fill()                       # Lockhart Road
     cr.set_source_rgb(0.30, 0.30, 0.40); cr.rectangle(0, 1470, W, 40); cr.fill()             # kerb / footpath
     cr.set_source_rgba(*CREAM, 0.55); cr.set_line_width(6); cr.set_dash([60, 50], -pan * 1.2)
     cr.move_to(0, 1700); cr.line_to(W, 1700); cr.stroke(); cr.set_dash([])
     planks(cr, 1470, 1510, (0.36, 0.36, 0.46), 60, 4); zebra(cr, 1760, 1920, -pan * 1.2)
+    cr.set_source_rgba(*CREAM, 0.5)
+    for k in range(-2, 14):                                # painted road words / arrows strip (row detail on the carriageway)
+        x = (k * 150 - pan * 1.2) % (W + 300) - 150; cr.rectangle(x, 1560, 70, 14); cr.fill(); cr.rectangle(x + 28, 1574, 14, 60); cr.fill()
     # hanging painted signboards (plain words) at two depths
     WORDS = ['酒吧', '啤酒', '灣仔', '駱克道', 'BAR', '小食', '茶餐廳', 'PUB']
     for k in range(10):

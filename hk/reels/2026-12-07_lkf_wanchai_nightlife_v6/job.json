@@ -69,7 +69,7 @@
   "area": "hkcore2",
   "view": [
    114.148,
-   22.265,
+   22.26,
    114.18,
    22.296
   ],
@@ -340,22 +340,22 @@
  "plate": {
   "file": "plates/%04d.jpg",
   "made_by": "HK Unlocked, drawn in Python (pycairo)",
-  "frames": 600,
+  "frames": 630,
   "keys": [
    [
     0,
     0
    ],
    [
-    20,
-    600
+    21,
+    630
    ]
   ],
   "tags": [
    {
     "kind": "tag",
-    "from": 9.9,
-    "until": 11.5,
+    "from": 9.76,
+    "until": 12.1,
     "price": "HK$60",
     "en": "Happy hour pint",
     "zh": "歡樂時光 一品脫",
@@ -366,8 +366,8 @@
    },
    {
     "kind": "tag",
-    "from": 18.25,
-    "until": 19.9,
+    "from": 18.84,
+    "until": 20.5,
     "price": "40% off",
     "en": "Beers, 4–10pm",
     "zh": "啤酒 下午4至10點",
@@ -423,20 +423,20 @@
      "value": "18+"
     }
    ],
-   "foot": "Checked 7 Dec 2026 · trafalgar.com.hk · thechinabar.com · hktramways.com · mtr.com.hk · map: OSM",
+   "foot": "Checked 7 Dec 2026 · bar & operator sites · map: OSM",
    "big": true,
    "cam": [
     114.1636,
-    22.283,
-    1.6
+    22.2755,
+    1.4
    ]
   }
  ],
  "lines": [
   {
-   "text": "Wan Chai pints HK$60, then LKF beer 40% off.",
-   "say": "Wan Chai pints for sixty dollars, then L K F beer at forty percent off.",
-   "zh": "灣仔一品脫HK$60，再去蘭桂坊啤酒6折"
+   "text": "Wan Chai pints HK$60, LKF beer 40% off.",
+   "say": "Wan Chai pints for sixty dollars, L K F beer at forty percent off.",
+   "zh": "灣仔一品脫HK$60，蘭桂坊啤酒6折"
   },
   {
    "text": "Start on Lockhart Road, Exit A1.",
@@ -444,9 +444,9 @@
    "zh": "先去灣仔駱克道，A1出口"
   },
   {
-   "text": "Trafalgar: happy hour pints from HK$60 until 9pm.",
-   "say": "Trafalgar: happy hour pints from sixty dollars until nine p.m.",
-   "zh": "Trafalgar 歡樂時光一品脫HK$60起，至晚上9點"
+   "text": "Trafalgar: happy hour pints from HK$60, daily until 9pm.",
+   "say": "Trafalgar: happy hour pints from sixty dollars, daily until nine p.m.",
+   "zh": "Trafalgar 歡樂時光一品脫HK$60起，每日至晚上9點"
   },
   {
    "text": "Then tram west for HK$3.30.",
