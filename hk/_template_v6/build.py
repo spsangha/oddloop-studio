@@ -730,8 +730,9 @@ class Reel:
                 key = ('cap', ph[0], ph[3])
                 if key not in _sc:
                     fe, fz = font('xb', self.job.get('cap_en', 40)), font('zh', self.job.get('cap_zh', 42))   # optional per-Reel caption size
-                    while fe.getlength(ph[0]) > 780 and fe.size > 30: fe = font('xb', fe.size - 2)
-                    while fz.getlength(ph[3]) > 780 and fz.size > 32: fz = font('zh', fz.size - 2)
+                    lim = 744 if C.get('cap_bar') else 780          # theme caption bar adds 18 px a side: keep it inside x70-900
+                    while fe.getlength(ph[0]) > lim and fe.size > 30: fe = font('xb', fe.size - 2)
+                    while fz.getlength(ph[3]) > lim and fz.size > 32: fz = font('zh', fz.size - 2)
                     im = Image.new('RGBA', (860, 110), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
                     for (txt, f, col, y, sw) in ((ph[0], fe, C['cap_en'], 24, 7), (ph[3], fz, getattr(self, 'CAP_ZH', C['cap_zh']), 80, 8)):
                         if not txt: continue

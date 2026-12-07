@@ -39,6 +39,20 @@ def rrect(cr, x, y, w, h, r):
     cr.arc(x + r, y + h - r, r, math.pi / 2, math.pi); cr.arc(x + r, y + r, r, math.pi, 1.5 * math.pi); cr.close_path()
 
 
+def planks(cr, y0, y1, base, step=46, seed=0):
+    """vertical boards / setts: alternate shades so every row has visible detail"""
+    x = 0; i = 0
+    while x < W:
+        w = step * (0.8 + 0.4 * nz(i, seed)); cr.set_source_rgb(*mix(base, INK, 0.10 + 0.22 * nz(i, seed + 1))); cr.rectangle(x, y0, w - 4, y1 - y0); cr.fill()
+        x += w; i += 1
+
+
+def zebra(cr, y0, y1, off=0.0):
+    cr.set_source_rgba(*CREAM, 0.55)
+    for k in range(-1, 13):
+        x = (k * 96 + off) % (W + 96) - 48; cr.rectangle(x, y0, 52, y1 - y0); cr.fill()
+
+
 def sky(cr, y1=H, warm=0.0):
     g = cairo.LinearGradient(0, 0, 0, y1); g.add_color_stop_rgb(0, *SKY_T); g.add_color_stop_rgb(0.75, *mix(SKY_B, DUSK, warm)); g.add_color_stop_rgb(1, *mix(SKY_B, DUSK, warm * 1.4))
     cr.set_source(g); cr.rectangle(0, 0, W, y1); cr.fill()
@@ -109,6 +123,9 @@ def sc_lane(cr, t, variant='hook'):
     for k in range(40):                                    # paving courses coming toward us as we walk uphill
         u = depth(k + (walk * 40) % 1.0)
         y = lerp(H, VP[1], u); half = lerp(W / 2 + 300, 50, u); cr.move_to(540 - half, y); cr.line_to(540 + half, y); cr.stroke()
+    cr.set_source_rgba(*CREAM, 0.20); cr.set_line_width(6)
+    for k in range(-16, 17):                               # sett joints converging on the VP (row detail on the paving)
+        cr.move_to(540 + k * 90, H + 300); cr.line_to(VP[0] + k * 3, VP[1]); cr.stroke()
     cr.set_source_rgba(*LANT, 0.30)                        # warm lamp pools on the paving (flat, soft-edged shapes, not glow)
     for k in range(4):
         u = depth(1.5 + k * 2.2); y = lerp(H, VP[1], u); half = lerp(W / 2 + 300, 50, u)
@@ -197,6 +214,7 @@ def sc_lockhart(cr, t):
     cr.set_source_rgb(0.30, 0.30, 0.40); cr.rectangle(0, 1470, W, 40); cr.fill()             # kerb / footpath
     cr.set_source_rgba(*CREAM, 0.55); cr.set_line_width(6); cr.set_dash([60, 50], -pan * 1.2)
     cr.move_to(0, 1700); cr.line_to(W, 1700); cr.stroke(); cr.set_dash([])
+    planks(cr, 1470, 1510, (0.36, 0.36, 0.46), 60, 4); zebra(cr, 1760, 1920, -pan * 1.2)
     # hanging painted signboards (plain words) at two depths
     WORDS = ['酒吧', '啤酒', '灣仔', '駱克道', 'BAR', '小食', '茶餐廳', 'PUB']
     for k in range(10):
@@ -242,9 +260,15 @@ def tram(cr, x, y, s=1.0):
 def sc_tram(cr, t):
     u = t - T_TRAM
     sky(cr, 1100, warm=0.2)
+    for i in range(14):                                    # taller towers behind (Central skyline, plain blocks)
+        x = i * 80 - 20; top = 30 + 160 * nz(i, 11); cr.set_source_rgb(*mix(BLD2, SKY_B, 0.35)); cr.rectangle(x, top, 70, 900); cr.fill()
+        for j in range(int((330 - top) / 30) + 1):
+            if nz(i, j + 40) > 0.5: cr.set_source_rgb(*mix(WIN, SKY_B, 0.3)); cr.rectangle(x + 12 + 26 * (j % 2), top + 14 + j * 30, 14, 14); cr.fill()
     for i in range(6):
         x = i * 200 - 60; tonglau(cr, x, 196, 260 + 140 * nz(i, 9), i + 20)
     cr.set_source_rgb(*ROAD); cr.rectangle(0, 1380, W, 540); cr.fill()
+    cr.set_source_rgba(0.55, 0.55, 0.62, 1); cr.set_line_width(6)
+    planks(cr, 1480, 1650, ROAD, 70, 7); zebra(cr, 1650, 1920, 20)
     cr.set_source_rgba(0.55, 0.55, 0.62, 1); cr.set_line_width(6)
     for y in (1440, 1470): cr.move_to(0, y); cr.line_to(W, y); cr.stroke()                               # rails
     cr.set_source_rgb(*INK); cr.set_line_width(4); cr.move_to(0, 760); cr.line_to(W, 740); cr.stroke()     # overhead wire
@@ -269,7 +293,7 @@ def sc_bar(cr, t):
     for i, x in enumerate((-40, 1120)): lantern(cr, 90 + i * 900, 230, 46, 0.05 * math.sin(t * 1.6 + i))
     clock(cr, 900, 730, 95, 9, min(59.5, 36 + u * 7.5))
     txt(cr, 'until 10pm', 900, 868, 40, CREAM)
-    cr.set_source_rgb(*WOOD); cr.rectangle(0, 1180, W, 90); cr.fill(); cr.set_source_rgb(*WOOD_D); cr.rectangle(0, 1270, W, 650); cr.fill()
+    cr.set_source_rgb(*WOOD); cr.rectangle(0, 1180, W, 90); cr.fill(); planks(cr, 1270, 1920, WOOD, 60, 9)
     cr.set_source_rgba(*CREAM, 0.12); cr.rectangle(0, 1180, W, 10); cr.fill()
     for i in range(3):
         v = ease((u - 0.2 - i * 0.25) / 0.4); pint(cr, 520 + i * 150, 1185 - 140 * 0.75 + (1 - v) * 60, 0.75, fill=1.0, a=v)

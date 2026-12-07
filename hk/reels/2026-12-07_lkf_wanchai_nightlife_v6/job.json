@@ -29,8 +29,8 @@
   "Synthetic spoken narration (Microsoft Azure neural voice Ava via edge-tts)"
  ],
  "headline": {
-  "en": "Wan Chai pints {HK$60}\nthen LKF {40% off}",
-  "zh": "灣仔一品脫{HK$60} · 蘭桂坊啤酒{6折}",
+  "en": "Wan Chai {HK$60} pints\nLKF {40% off}",
+  "zh": "灣仔{HK$60} · 蘭桂坊{6折}",
   "until": 2.45,
   "max_w": 780,
   "size_en": 68
@@ -38,7 +38,7 @@
  "pill": {
   "from": 0.9,
   "until": 2.45,
-  "en": "Go before 9pm",
+  "en": "Go by 9pm",
   "zh": "晚上9點前去"
  },
  "caveat": {
