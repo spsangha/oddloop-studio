@@ -25,9 +25,12 @@ python3 -m pip install -q fonttools shapely numpy pillow imageio-ffmpeg edge-tts
 ../$B/blender -b -P $EPF -- --cues cues.json > ../cues.log 2>&1
 N=$(python3 -c "import json;c=json.load(open('cues.json'));print(round(c['duration']*c['fps']))")
 st "cues ok frames=$N samples=$SAMPLES"
-T0=$(date +%s); mkdir -p frames
-../$B/blender -b -P $EPF -- frames 0 $N 2>&1 | tee ../render.log | grep --line-buffered -E "KW_GPU|Saved" | while read l; do
-  case "$l" in KW_GPU*) st "$l";; *) c=$(ls frames | wc -l); if [ $((c % 24)) -eq 0 ]; then st "frames $c/$N in $(( $(date +%s) - T0 ))s"; fi;; esac; done
+T0=$(date +%s); mkdir -p frames; K=${PAR:-6}
+# per-frame scene setup is CPU-bound (~25 s) while the GPU renders 128 samples in ~3 s, so run K Blender processes side by side
+for i in $(seq 0 $((K-1))); do a=$((N*i/K)); b=$((N*(i+1)/K)); ../$B/blender -b -P $EPF -- frames $a $b > ../r$i.log 2>&1 & done
+st "parallel x$K started"
+while [ $(ls frames | wc -l) -lt $N ]; do sleep 30; st "frames $(ls frames | wc -l)/$N in $(( $(date +%s) - T0 ))s"; pgrep -f "blender -b -P" > /dev/null || { st "blenders exited early"; break; }; done
+wait
 st "render done $(ls frames | wc -l)/$N in $(( $(date +%s) - T0 ))s"
 FF=$(python3 -c 'import imageio_ffmpeg as f; print(f.get_ffmpeg_exe())'); mkdir -p $HOME/bin; ln -sf $FF $HOME/bin/ffmpeg; export PATH=$HOME/bin:$PATH
 python3 loop/kw/post_kw.py frames cues.json assets/music/${MUSIC:-sneaky_snitch.mp3} "$OUT" > ../post.log 2>&1
