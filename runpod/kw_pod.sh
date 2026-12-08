@@ -29,7 +29,8 @@ st "cues ok frames=$N samples=$SAMPLES"
 ../$B/blender -b --python-expr "import bpy;p=bpy.context.preferences.addons['cycles'].preferences;p.compute_device_type='CUDA';p.get_devices();print('GPUS', len([d for d in p.devices if d.type=='CUDA']))" 2>&1 | grep -q "GPUS [1-9]" || { st "NO GPU - stopping"; runpodctl remove pod $RUNPOD_POD_ID; exit 1; }
 T0=$(date +%s); mkdir -p frames; K=${PAR:-6}
 # per-frame scene setup is CPU-bound (~25 s) while the GPU renders 128 samples in ~3 s, so run K Blender processes side by side
-for i in $(seq 0 $((K-1))); do a=$((N*i/K)); b=$((N*(i+1)/K)); ../$B/blender -b -P $EPF -- frames $a $b > ../r$i.log 2>&1 & done
+G=${RUNPOD_GPU_COUNT:-1}
+for i in $(seq 0 $((K-1))); do a=$((N*i/K)); b=$((N*(i+1)/K)); CUDA_VISIBLE_DEVICES=$((i % G)) ../$B/blender -b -P $EPF -- frames $a $b > ../r$i.log 2>&1 & done
 st "parallel x$K started"
 while [ $(ls frames | wc -l) -lt $N ]; do sleep 30; st "frames $(ls frames | wc -l)/$N in $(( $(date +%s) - T0 ))s"; pgrep -f "blender -b -P" > /dev/null || { st "blenders exited early"; break; }; done
 wait
