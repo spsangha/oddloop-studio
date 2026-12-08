@@ -25,6 +25,8 @@ python3 -m pip install -q fonttools shapely numpy pillow imageio-ffmpeg edge-tts
 ../$B/blender -b -P $EPF -- --cues cues.json > ../cues.log 2>&1
 N=$(python3 -c "import json;c=json.load(open('cues.json'));print(round(c['duration']*c['fps']))")
 st "cues ok frames=$N samples=$SAMPLES"
+# fail fast: a host whose GPU cannot init would silently render on CPU (8 Dec: cuInit Unknown error -> 4 min/frame)
+../$B/blender -b --python-expr "import bpy;p=bpy.context.preferences.addons['cycles'].preferences;p.compute_device_type='CUDA';p.get_devices();print('GPUS', len([d for d in p.devices if d.type=='CUDA']))" 2>&1 | grep -q "GPUS [1-9]" || { st "NO GPU - stopping"; runpodctl remove pod $RUNPOD_POD_ID; exit 1; }
 T0=$(date +%s); mkdir -p frames; K=${PAR:-6}
 # per-frame scene setup is CPU-bound (~25 s) while the GPU renders 128 samples in ~3 s, so run K Blender processes side by side
 for i in $(seq 0 $((K-1))); do a=$((N*i/K)); b=$((N*(i+1)/K)); ../$B/blender -b -P $EPF -- frames $a $b > ../r$i.log 2>&1 & done
@@ -36,4 +38,5 @@ FF=$(python3 -c 'import imageio_ffmpeg as f; print(f.get_ffmpeg_exe())'); mkdir 
 python3 loop/kw/post_kw.py frames cues.json assets/music/${MUSIC:-sneaky_snitch.mp3} "$OUT" > ../post.log 2>&1
 cp "$OUT"* $W/out/ 2>/dev/null
 st "DONE $(ls $W/out)"
-sleep infinity
+# auto-stop: 45 min to collect the video, then the pod deletes itself
+sleep 2700; st "auto-terminate"; runpodctl remove pod $RUNPOD_POD_ID; sleep infinity
