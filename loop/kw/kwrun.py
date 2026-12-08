@@ -354,6 +354,18 @@ class Runtime:
         if K and hasattr(K, 'finish'):
             try: K.finish(S, SAMPLES)
             except Exception as e: print('finish failed', repr(e))
+        if os.environ.get('KW_GPU'):   # RunPod: render Cycles on the NVIDIA card (OptiX, CUDA fallback)
+            try:
+                cp = bpy.context.preferences.addons['cycles'].preferences
+                for t in ('OPTIX', 'CUDA'):
+                    try:
+                        cp.compute_device_type = t; cp.get_devices()
+                        if any(d.type == t for d in cp.devices): break
+                    except Exception: pass
+                for d in cp.devices: d.use = (d.type == cp.compute_device_type)
+                S.cycles.device = 'GPU'
+                print('KW_GPU', cp.compute_device_type, [d.name for d in cp.devices if d.use])
+            except Exception as e: print('KW_GPU failed', repr(e))
         try: import kw_realism as _R; _R.compositor_finish(S, glare=True, vignette=0, glare_threshold=1.0, glare_mix=-0.85)   # LESSON: the compositor ellipse-mask vignette renders as a sharp light oval in mid-frame (it looked like a skin patch); post_kw.grade does the vignette
         except Exception as e: print('compositor reset failed', repr(e))
         S.cycles.caustics_refractive = True   # LESSON: MPFB eyes sit behind a refractive cornea; without this the eyes render black
