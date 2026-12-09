@@ -39,3 +39,17 @@
 - 4 tests in parallel on one H100 dropped a 2x view; keep to 2-3 parallel tests.
 - Lab lock (char_lab.py) caught v3 at skin dE 19.8; v3.1 dE 1.3. HG hair 'Lightness': LOWER = darker (brows 0.6 dark brown, 4.0/6.0 pale). Clump 0.35 + noise 0.6 = flyaway tuft; 0.15/0.25 safe.
 - The 20-min approval wait does not fit a US$3 cap on an H100 together with tests + finals (~44 min guard); ask for approval early or budget the wait.
+
+## 10 Dec 2026 - pure HumGen pod
+- A bare `wait` in a pod script also waits for the self-remove timer subshell and the OptiX warm-up: the pod sat idle after the
+  pack downloads. Always `wait $PIDS`. The DRYRUN could not catch it (its timer is 3 s, and the download branch is pod-only).
+- `pkill -f "<text>"` inside a RunPod exec kills the exec's own `bash -c` (its command line contains the text) and, if the text
+  matches the container's start command, restarts the container. Never pkill by a pattern that appears in the exec command.
+- `gh auth token` cannot be used with plain curl here (401). A signed release-asset link comes from
+  `GH_DEBUG=api gh api -H 'Accept: application/octet-stream' repos/<o>/<r>/releases/assets/<id>` (read the `< Location:` line,
+  kill gh at once); the link lives ~5 min, so make it right before the upload.
+- Our cast blends pack HumGen maps at 1k; ben_finish only swaps back the files in humgen/tex (skin colour/normal/cavity, teeth,
+  aged layer). Eyes, freckle/facial-hair masks and HG clothing maps stay 1k in every v2/v3 render.
+- HumGen's default hair shader is "fast" (Eevee-safe), which renders near-black in Cycles at lightness 0.45; the guide says the
+  "accurate" shader is the realistic one for Cycles.
+- Sandbox RAM (7 GB) runs out with 4 Blender renders: render 2 blends at a time (same on the H100).

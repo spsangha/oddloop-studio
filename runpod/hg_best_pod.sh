@@ -44,7 +44,8 @@ mkdir -p kwa && tar xzf drop/kwa.tgz -C kwa && rm drop/kwa.tgz; st "cast ok $(ls
 if [ $DRYRUN = 1 ]; then mkdir -p hg; ln -sfn ${DRY_HGC:?} hg/content; ln -sfn ${DRY_HGS:?} hgs; st "HG packs (local) ok"
 else
   mkdir -p hg/content hgs/addons; T1=$(date +%s)
-  while read -r name url; do ( curl -fsSL --retry 3 -o "hg/$name" "$url" && st "got $name $(du -h "hg/$name" | cut -f1)" ) & done < drop/urls.txt; wait
+  DLP=""; while read -r name url; do ( curl -fsSL --retry 3 -o "hg/$name" "$url" && st "got $name $(du -h "hg/$name" | cut -f1)" ) & DLP="$DLP $!"; done < drop/urls.txt
+  wait $DLP    # only the downloads: a bare `wait` also waits for the warm-up and the 28-min self-remove timer (9 Dec bug)
   rm -f drop/urls.txt
   python3 - <<'P'
 import zipfile, glob, os
@@ -55,11 +56,11 @@ P
 fi
 export BLENDER_USER_SCRIPTS=$W/hgs HG_CONTENT=$W/hg/content KW_TEX=$W/kwa/humgen/tex
 BLD(){ HGMODE=$2 HGSET="$4" HGOUT=$W/r/$1.blend timeout 1200 ./$B/blender -b $3 -P repo/runpod/hg_best.py > build_$1.log 2>&1 && [ -f r/$1.blend ] && st "built $1 $(grep -o '"missing_images": \[[^]]*\]' build_$1.log)" || st "BUILD FAILED $1"; }
-BLD pure pure "" "" & BLD best best "" "" & BLD best2 best "" '{"hair": "hair/head/male/Short/Short Combed.json"}' &
-BLD v31 v31 kwa/humgen/cast/m_young_caucasian_v3_1.blend "" & wait
+BP=""; BLD pure pure "" "" & BP="$BP $!"; BLD best best "" "" & BP="$BP $!"; BLD best2 best "" '{"hair": "hair/head/male/Short/Short Combed.json"}' & BP="$BP $!"
+BLD v31 v31 kwa/humgen/cast/m_young_caucasian_v3_1.blend "" & BP="$BP $!"; wait $BP
 [ $DRYRUN != 1 ] && wait $WUP
 REN(){ HDRI=$W/ph/$HDR RDIR=$W/r TAG=$1 SAMPLES=${SAMPLES:-512} PCT=$PCT GPU=$GPU EXPO=${EXPO:-0} timeout 2400 ./$B/blender -b r/$1.blend -P repo/runpod/hg_render.py > render_$1.log 2>&1; st "rendered $1 $(ls r/$1_*.png 2>/dev/null | wc -l) views"; }
-T1=$(date +%s); for pair in "v31 pure" "best best2"; do for m in $pair; do [ -f r/$m.blend ] && REN $m & done; wait; done   # 2 at a time (H100 lesson; sandbox RAM)
+T1=$(date +%s); for pair in "v31 pure" "best best2"; do RP=""; for m in $pair; do [ -f r/$m.blend ] && { REN $m & RP="$RP $!"; }; done; wait $RP; done   # 2 at a time (H100 lesson; sandbox RAM)
 st "renders $(( $(date +%s) - T1 ))s"
 tar czf out/result.tgz r/*.png r/*_settings.json build_*.log render_*.log status.txt r/pure.blend r/best.blend r/best2.blend 2>/dev/null
 st "DONE result.tgz $(du -h out/result.tgz | cut -f1)"

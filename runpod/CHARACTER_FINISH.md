@@ -35,3 +35,19 @@ Dry-run tested on Ben: PASS (build 33 s, worlds kw_canary_wharf|kw_cayley_interi
 3. Measured lock: sample mean Lab of forehead/cheek skin, hair, brows from the approved reference render; FAIL automatically if skin dE>6 or L drifts >5 (hair/brows dE>8). Script prints the numbers.
 4. Separate check against these fixed rules, not the maker's opinion.
 5. Owner sees the free full-view test sheet and approves BEFORE any pod is rented.
+
+## Pure Human Generator baseline and "HumGen tools only" method (owner 10 Dec 01:21 / 01:35)
+Goal: the best result Human Generator itself can give (we paid for it), not a copy of the AI image and not our overrides.
+- `bash runpod/hg_best_run.sh` = free DRYRUN of `hg_best_pod.sh`, then ONE H100 SXM Secure pod. The pod downloads the HumGen V4
+  packs (kw-assets release humgen-v4) over 5-minute signed links (no token leaves the sandbox), installs the add-on, builds with
+  HumGen's API (`hg_best.py`) and renders `hg_render.py` (CC0 Poly Haven studio_small_09 HDRI, AgX, grey floor, 85 mm face front,
+  85 mm 3/4, 50 mm full body, 1080x1920, 512 spp). `hg_sheet.py` makes the comparison sheet.
+- HGMODE=pure: Nico preset, age 26, Short Side Part (Ben's HG hair, lightness 0.45), no face hair, HG Casual Weekday + HG leather
+  sneakers, 4K Male 03 skin set, HG SSS on, HG accurate (Cycles) hair shader, hair quality high, HG A-Pose. Nothing of ours.
+- HGMODE=best: pure + HumGen controls only (HGSET json overrides): hairstyle from the HG pack (Pixie Messy / Short Combed),
+  HG "Hair length" (child_length 0.9), skin cavity 0.25, normal 2.0, roughness 1.3, freckles 0.06, splotches 0.18, age wrinkles
+  0.15, age colour 0.05, beard shadow 0.35, moustache shadow 0.3, 1-click expression happy_smile at 0.3.
+- HGMODE=v31: our m_young_caucasian_v3_1 with exactly what ben_finish does at render time (true-res maps from humgen/tex, kit
+  Tone 0.55/Red 0.75/Sat 1.6), same pose and light, for a fair comparison.
+- Steps after approval (one change per test, on the pod): 1 hairstyle + HG hair length, 2 face shape with HG face sliders,
+  3 skin with HG skin/age sliders, 4 camera/light. Only HG controls; no BF_* or KW_STUDIO edits unless the owner asks.
