@@ -135,13 +135,13 @@ def v3_eyes():
 
 def v3_hair():
     hh = bpy.data.materials['.HG_Hair_Head']; g = next(n for n in hh.node_tree.nodes if n.type == 'GROUP')
-    g.inputs['Lightness'].default_value = 0.52; g.inputs['Redness'].default_value = 0.55; g.inputs['Roughness'].default_value = 0.33
+    g.inputs['Lightness'].default_value = float(E('BF_HAIRL', '0.52')); g.inputs['Redness'].default_value = float(E('BF_HAIRR', '0.55')); g.inputs['Roughness'].default_value = float(E('BF_HAIRRO', '0.33'))
     he = bpy.data.materials['.HG_Hair_Eye']; ge = next(n for n in he.node_tree.nodes if n.type == 'GROUP')
-    ge.inputs['Lightness'].default_value = float(E('BF_BROWL', '2.6')); ge.inputs['Redness'].default_value = 0.45
+    ge.inputs['Lightness'].default_value = float(E('BF_BROWL', '2.6')); ge.inputs['Redness'].default_value = float(E('BF_BROWR', '0.45'))
     for mat in (hh, he):
         gg = next(n for n in mat.node_tree.nodes if n.type == 'GROUP')
         for h in [n for n in gg.node_tree.nodes if n.bl_idname == 'ShaderNodeBsdfHairPrincipled']:
-            if 'Random Color' in h.inputs: h.inputs['Random Color'].default_value = 0.18
+            if 'Random Color' in h.inputs: h.inputs['Random Color'].default_value = float(E('BF_HAIRRC', '0.18'))
             if 'Random Roughness' in h.inputs: h.inputs['Random Roughness'].default_value = 0.25
     kx = float(E('BF_HAIRX', '3'))
     for ps in BODY.particle_systems:
@@ -158,6 +158,12 @@ def v3_hair():
             s.rendered_child_count = int(E('BF_BROWC', '16')); s.root_radius = 0.0030; s.tip_radius = 0.0004; s.clump_factor = 0.0
             s.roughness_endpoint = 0.001; s.roughness_2 = 0.0
         else: continue
+        if not nm.startswith('Eyebrows') and E('BF_CLN', ''):   # v3.1 textured cut: clump noise + kink, fewer children
+            s.clump_factor = float(E('BF_CLUMP', '0.35')); s.clump_shape = float(E('BF_CLSHAPE', '-0.2'))
+            s.use_clump_noise = True; s.clump_noise_size = float(E('BF_CLN', '0.6'))
+            s.roughness_1 = float(E('BF_R1', '0.004')); s.roughness_endpoint = float(E('BF_RE', '0.006'))
+            if E('BF_KINK', ''): s.kink = 'WAVE'; s.kink_amplitude = float(E('BF_KINK', '0.004')); s.kink_frequency = 6.0; s.kink_shape = 0.0
+            s.root_radius = float(E('BF_HROOT', str(s.root_radius))); s.tip_radius = float(E('BF_HTIP', str(s.tip_radius)))
         log('v3 hair', nm, s.count, 'x', s.rendered_child_count, 'r', s.root_radius, s.tip_radius)
 
 
