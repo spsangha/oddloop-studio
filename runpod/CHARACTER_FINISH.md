@@ -22,3 +22,9 @@ One pod at a time; download BEFORE terminate; never pay or top up; HumGen licenc
 
 ## Free dry run before every paid pod (owner 9 Dec 22:23, after the pod-1 loss)
 Before renting, run the EXACT pod script in the sandbox (or a GitHub Actions job) with DRYRUN=1: tiny resolution, 8 samples, 1 view, CPU. It must (1) load the built scene with all worlds/materials present, (2) render 1 frame, (3) write the status file, (4) serve the download, (5) exercise the self-remove timer logic without removing anything (print the command instead). Any failure = fix first, no pod rented. Log the dry-run result in the report.
+
+## Generic one-pod runner (Ben v3, 9 Dec 2026)
+`CHAR=<slot stem> NAME=<Name> bash runpod/char_finish_run.sh` (DRY=1 = no pod). STAGE auto: v2 from the base cast, v3 (face/hair/brows/jeans pass, runpod/ben_v3.py) when `<CHAR>_v2.blend` exists.
+Step 1 is ALWAYS the free pod-script dry run: `DRYRUN=1 W=<sandbox dir> bash runpod/char_finish_pod.sh` with local repo/Blender/textures, CPU, 1 view, 8 samples, 4% res; it checks build -> saved scene (SCENECHK worlds >= 2) -> 1 frame -> status file -> drop-server upload + download -> self-remove timer (printed, never run). Fail = exit 3, no pod.
+Then: cap = min(CAP 3.00, balance - KEEP 2.00); ONE Secure pod (H100 SXM -> H200 -> RTX 6000 Ada -> L40S -> H100 PCIe -> 4090; 32/24/16 vCPU); build once, one GPU warm-up frame, 6 workers (+ more if GPU < 85%), 20 views (18 + 2 face close-ups at 2x); download, terminate, confirm no pods, save to kw-assets studio/<name>_<stage>_finish_<date>/.
+Dry-run tested on Ben: PASS (build 33 s, worlds kw_canary_wharf|kw_cayley_interior, mats 16, upload/download 200/200, timer printed).

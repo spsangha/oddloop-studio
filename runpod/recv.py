@@ -1,6 +1,6 @@
 # Tiny token-protected file drop for a RunPod render pod: PUT /up?t=TOKEN&n=name, GET /out?t=TOKEN&n=name, GET /status?t=TOKEN
 import http.server, os, urllib.parse, shutil
-T = os.environ['DROP_TOKEN']; W = '/workspace/drop'; os.makedirs(W, exist_ok=True)
+T = os.environ['DROP_TOKEN']; WS = os.environ.get('KW_W', '/workspace'); W = WS + '/drop'; os.makedirs(W, exist_ok=True)
 class H(http.server.BaseHTTPRequestHandler):
     def _ok(self):
         q = urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query)
@@ -18,10 +18,10 @@ class H(http.server.BaseHTTPRequestHandler):
     def do_GET(self):
         n = self._ok()
         if n is None: return
-        if self.path.startswith('/status'): p = '/workspace/status.txt'
-        else: p = '/workspace/out/' + n
+        if self.path.startswith('/status'): p = WS + '/status.txt'
+        else: p = WS + '/out/' + n
         if not os.path.exists(p): self.send_response(404); self.end_headers(); return
         self.send_response(200); self.send_header('Content-Length', str(os.path.getsize(p))); self.end_headers()
         with open(p, 'rb') as f: shutil.copyfileobj(f, self.wfile)
     def log_message(self, *a): pass
-http.server.ThreadingHTTPServer(('0.0.0.0', 8000), H).serve_forever()
+http.server.ThreadingHTTPServer(('0.0.0.0', int(os.environ.get('KW_PORT', '8000'))), H).serve_forever()
