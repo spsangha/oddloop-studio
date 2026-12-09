@@ -28,3 +28,10 @@ Before renting, run the EXACT pod script in the sandbox (or a GitHub Actions job
 Step 1 is ALWAYS the free pod-script dry run: `DRYRUN=1 W=<sandbox dir> bash runpod/char_finish_pod.sh` with local repo/Blender/textures, CPU, 1 view, 8 samples, 4% res; it checks build -> saved scene (SCENECHK worlds >= 2) -> 1 frame -> status file -> drop-server upload + download -> self-remove timer (printed, never run). Fail = exit 3, no pod.
 Then: cap = min(CAP 3.00, balance - KEEP 2.00); ONE Secure pod (H100 SXM -> H200 -> RTX 6000 Ada -> L40S -> H100 PCIe -> 4090; 32/24/16 vCPU); build once, one GPU warm-up frame, 6 workers (+ more if GPU < 85%), 20 views (18 + 2 face close-ups at 2x); download, terminate, confirm no pods, save to kw-assets studio/<name>_<stage>_finish_<date>/.
 Dry-run tested on Ben: PASS (build 33 s, worlds kw_canary_wharf|kw_cayley_interior, mats 16, upload/download 200/200, timer printed).
+
+## Anti-mistake rules (owner 10 Dec 00:37 "Why you are making mistakes again and again?", after v3 skin-tone overshoot)
+1. Free tests use the EXACT final light (same HDRIs, AgX, exposure) and judge FULL-face + FULL-body views, never crops alone.
+2. One change per test image; never stack face+hair+brows+clothes untested.
+3. Measured lock: sample mean Lab of forehead/cheek skin, hair, brows from the approved reference render; FAIL automatically if skin dE>6 or L drifts >5 (hair/brows dE>8). Script prints the numbers.
+4. Separate check against these fixed rules, not the maker's opinion.
+5. Owner sees the free full-view test sheet and approves BEFORE any pod is rented.
