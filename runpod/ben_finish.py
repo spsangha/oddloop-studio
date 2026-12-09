@@ -610,7 +610,7 @@ if 'kw_cam' not in bpy.data.objects:
     # kit look for Ben (heads_hg SKIN_TONE / OUTFIT_COLOR), applied at render time exactly as the kit does
     for n in bpy.data.materials['.Human'].node_tree.nodes:
         if n.type == 'GROUP' and n.node_tree and 'Skin_Tone' in n.node_tree.name:
-            for k, v in (dict(Tone=float(E('BF_TONE', '0.2')), Redness=float(E('BF_RED', '1.0')), Saturation=float(E('BF_SAT', '1.5'))) if BODY.get('kw_v3') else dict(Tone=0.55, Redness=0.75, Saturation=1.6)).items():
+            for k, v in (dict(Tone=float(E('BF_TONE', '0.55')), Redness=float(E('BF_RED', '0.75')), Saturation=float(E('BF_SAT', '1.6'))) if BODY.get('kw_v3') else dict(Tone=0.55, Redness=0.75, Saturation=1.6)).items():
                 if k in n.inputs and not n.inputs[k].is_linked: n.inputs[k].default_value = v
     for n in (TEE.material_slots[0].material.node_tree.nodes if TEE else []):
         if CHAR == 'm_young_caucasian' and n.type == 'GROUP' and 'Main Color_C0' in n.inputs: n.inputs['Main Color_C0'].default_value = (0.62, 1.0, 0.84, 1.0)
@@ -780,7 +780,7 @@ def build_scene():
     # kit look for Ben (heads_hg SKIN_TONE / OUTFIT_COLOR), applied at render time exactly as the kit does
     for n in bpy.data.materials['.Human'].node_tree.nodes:
         if n.type == 'GROUP' and n.node_tree and 'Skin_Tone' in n.node_tree.name:
-            for k, v in (dict(Tone=float(E('BF_TONE', '0.2')), Redness=float(E('BF_RED', '1.0')), Saturation=float(E('BF_SAT', '1.5'))) if BODY.get('kw_v3') else dict(Tone=0.55, Redness=0.75, Saturation=1.6)).items():
+            for k, v in (dict(Tone=float(E('BF_TONE', '0.55')), Redness=float(E('BF_RED', '0.75')), Saturation=float(E('BF_SAT', '1.6'))) if BODY.get('kw_v3') else dict(Tone=0.55, Redness=0.75, Saturation=1.6)).items():
                 if k in n.inputs and not n.inputs[k].is_linked: n.inputs[k].default_value = v
     for n in (TEE.material_slots[0].material.node_tree.nodes if TEE else []):
         if CHAR == 'm_young_caucasian' and n.type == 'GROUP' and 'Main Color_C0' in n.inputs: n.inputs['Main Color_C0'].default_value = (0.62, 1.0, 0.84, 1.0)

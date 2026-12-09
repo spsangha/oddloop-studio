@@ -32,3 +32,10 @@
 - Sandbox face crops UNDER-predict tone shifts: Tone 0.2 looked fine in a small crop but the full-light renders came out far too dark/orange. Judge skin tone on a low-res FULL face view with the real world light, not a crop.
 - 3x hair children made the hair denser and smoother, not more textured. Texture needs clump noise / fewer children, not more.
 - Generic runner: CHAR=<stem> NAME=<Name> bash runpod/char_finish_run.sh (DRY=1 = no pod).
+
+## Ben v3.1 live session (10 Dec 2026, pod k8ezq2d2gysulj, H100 SXM, SESSION=1)
+- One pod for tests AND finals: warm-up during upload 337 s; each 4-view test (face front, 3/4, full body, hair) at 128 spp / 50% = 27-58 s on the GPU. 10 tests in ~12 min.
+- RunPod exec kills child processes when the call returns: detach remote jobs with `setsid nohup ... < /dev/null & disown` (first launch lost 3 tests). Parallel exec calls must not share one JSON file (race) - mktemp per call.
+- 4 tests in parallel on one H100 dropped a 2x view; keep to 2-3 parallel tests.
+- Lab lock (char_lab.py) caught v3 at skin dE 19.8; v3.1 dE 1.3. HG hair 'Lightness': LOWER = darker (brows 0.6 dark brown, 4.0/6.0 pale). Clump 0.35 + noise 0.6 = flyaway tuft; 0.15/0.25 safe.
+- The 20-min approval wait does not fit a US$3 cap on an H100 together with tests + finals (~44 min guard); ask for approval early or budget the wait.
