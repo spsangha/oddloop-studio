@@ -23,9 +23,11 @@ S = bpy.context.scene
 RIG = next(o for o in bpy.data.objects if o.type == 'ARMATURE')
 BODY = bpy.data.objects['HG_Body']
 EYES = next(o for o in bpy.data.objects if o.name.startswith('HG_Eyes'))
-TEE = next(o for o in bpy.data.objects if 'TSHIRT' in o.name.upper())
-JEANS = next(o for o in bpy.data.objects if 'JEANS' in o.name.upper())
-SHOES = next(o for o in bpy.data.objects if 'SNEAKER' in o.name.upper())
+CHAR = E('BF_CHAR', 'm_young_caucasian')      # cast slot (file stem); Ben by default
+def _find(*keys): return next((o for o in bpy.data.objects if o.type == 'MESH' and any(k in o.name.upper() for k in keys)), None)
+TEE = _find('TSHIRT', 'SHIRT', 'TOP', 'BLOUSE')
+JEANS = _find('JEANS', 'TROUSER', 'PANTS', 'SKIRT')
+SHOES = _find('SNEAKER', 'SHOE', 'BOOT', 'FOOTWEAR')
 
 
 # ------------------------------------------------------------------ node helpers
@@ -552,7 +554,7 @@ def body_subdiv():
 
 
 # ------------------------------------------------------------------ build the character (v2)
-if 'kw_cam' not in bpy.data.objects:
+if 'kw_cam' not in bpy.data.objects and not str(BODY.get('kw_cast', '')).startswith('v'):
     log('start', bpy.data.filepath)
     SKIP = E('BF_SKIP', '').split(',')
     P, Nn = skin_maps()
@@ -561,12 +563,22 @@ if 'kw_cam' not in bpy.data.objects:
         nails, creases = nail_and_crease_frames(P)
         if 'hands' not in SKIP: hands_shader(nt, b, col, nails, creases)
     for fn in (eyes, hair, tee, jeans, shoes, body_subdiv):
-        if fn.__name__ not in SKIP: fn()
+        if fn.__name__ not in SKIP and {'tee': TEE, 'jeans': JEANS, 'shoes': SHOES}.get(fn.__name__, 1) is not None: fn()
     BODY['kw_cast'] = 'v2 (ben_finish 2026-12-09)'
     V2 = E('BF_V2')
     if V2:
         bpy.ops.wm.save_as_mainfile(filepath=V2, copy=True, relative_remap=True, compress=True)
         log('saved v2', V2, os.path.getsize(V2) // 1024, 'KB')
+
+# ------------------------------------------------------------------ v3 layer (face, hair, brows, jeans only) on top of v2
+if 'kw_cam' not in bpy.data.objects and E('BF_V3') == '1' and not BODY.get('kw_v3'):
+    log('v3 from', bpy.data.filepath, BODY.get('kw_cast'))
+    exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ben_v3.py')).read())
+    BODY['kw_cast'] = 'v3 (ben_v3 2026-12-09)'
+    V3 = E('BF_V3PATH')
+    if V3:
+        bpy.ops.wm.save_as_mainfile(filepath=V3, copy=True, relative_remap=True, compress=True)
+        log('saved v3', V3, os.path.getsize(V3) // 1024, 'KB')
 
 
 
@@ -586,10 +598,10 @@ if 'kw_cam' not in bpy.data.objects:
                             new.alpha_mode = n.image.alpha_mode; new['kw_true'] = 1; n.image.user_remap(new)
         log('true-res maps from', HGT)
     DR = E('KW_HG_DRAPE', '')
-    f = os.path.join(DR, 'm_young_caucasian_tee.npy') if DR else ''
+    f = os.path.join(DR, f'{CHAR}_tee.npy') if DR else ''
     if f and os.path.isfile(f):
         d = np.load(f)
-        if len(d) == len(TEE.data.vertices):
+        if TEE and len(d) == len(TEE.data.vertices):
             if not TEE.data.shape_keys: TEE.shape_key_add(name='Basis')
             k = TEE.shape_key_add(name='kw_drape', from_mix=False); base = TEE.data.shape_keys.key_blocks[0]
             co = np.empty(3 * len(d), dtype=np.float32); base.data.foreach_get('co', co); k.data.foreach_set('co', co + d.reshape(-1)); k.value = 1.0
@@ -598,10 +610,10 @@ if 'kw_cam' not in bpy.data.objects:
     # kit look for Ben (heads_hg SKIN_TONE / OUTFIT_COLOR), applied at render time exactly as the kit does
     for n in bpy.data.materials['.Human'].node_tree.nodes:
         if n.type == 'GROUP' and n.node_tree and 'Skin_Tone' in n.node_tree.name:
-            for k, v in dict(Tone=0.55, Redness=0.75, Saturation=1.6).items():
+            for k, v in (dict(Tone=float(E('BF_TONE', '0.2')), Redness=float(E('BF_RED', '1.0')), Saturation=float(E('BF_SAT', '1.5'))) if BODY.get('kw_v3') else dict(Tone=0.55, Redness=0.75, Saturation=1.6)).items():
                 if k in n.inputs and not n.inputs[k].is_linked: n.inputs[k].default_value = v
-    for n in TEE.material_slots[0].material.node_tree.nodes:
-        if n.type == 'GROUP' and 'Main Color_C0' in n.inputs: n.inputs['Main Color_C0'].default_value = (0.62, 1.0, 0.84, 1.0)
+    for n in (TEE.material_slots[0].material.node_tree.nodes if TEE else []):
+        if CHAR == 'm_young_caucasian' and n.type == 'GROUP' and 'Main Color_C0' in n.inputs: n.inputs['Main Color_C0'].default_value = (0.62, 1.0, 0.84, 1.0)
 
 
 # ---- poses (all from the one build; stored on the rig so render copies only switch them)
@@ -687,6 +699,7 @@ EXPR = {
     'surprised': {'browInnerUp': 0.85, 'browOuterUp_L': 0.7, 'browOuterUp_R': 0.7, 'eyeWide_L': 0.6, 'eyeWide_R': 0.6,
                   'jawOpen': 0.42, 'mouthFunnel': 0.25, 'mouthStretch_L': 0.15, 'mouthStretch_R': 0.15},
 }
+if BODY.get('kw_v3'): EXPR['calm'] = {'eyeBlink_L': 0.14, 'eyeBlink_R': 0.12, 'eyeSquint_L': 0.08, 'eyeSquint_R': 0.1}   # v3: relaxed lids, no stare
 def face(name):
     kb = BODY.data.shape_keys.key_blocks
     for ex in EXPR.values():
@@ -767,10 +780,10 @@ def build_scene():
     # kit look for Ben (heads_hg SKIN_TONE / OUTFIT_COLOR), applied at render time exactly as the kit does
     for n in bpy.data.materials['.Human'].node_tree.nodes:
         if n.type == 'GROUP' and n.node_tree and 'Skin_Tone' in n.node_tree.name:
-            for k, v in dict(Tone=0.55, Redness=0.75, Saturation=1.6).items():
+            for k, v in (dict(Tone=float(E('BF_TONE', '0.2')), Redness=float(E('BF_RED', '1.0')), Saturation=float(E('BF_SAT', '1.5'))) if BODY.get('kw_v3') else dict(Tone=0.55, Redness=0.75, Saturation=1.6)).items():
                 if k in n.inputs and not n.inputs[k].is_linked: n.inputs[k].default_value = v
-    for n in TEE.material_slots[0].material.node_tree.nodes:
-        if n.type == 'GROUP' and 'Main Color_C0' in n.inputs: n.inputs['Main Color_C0'].default_value = (0.62, 1.0, 0.84, 1.0)
+    for n in (TEE.material_slots[0].material.node_tree.nodes if TEE else []):
+        if CHAR == 'm_young_caucasian' and n.type == 'GROUP' and 'Main Color_C0' in n.inputs: n.inputs['Main Color_C0'].default_value = (0.62, 1.0, 0.84, 1.0)
     poses = {}
     pose_walk(); poses['walk'] = snap()
     pose_sit(); poses['sit'] = snap()
@@ -899,6 +912,8 @@ VIEWLIST = [
     ('15_hair', 'in', 'rest', 'calm', lambda: wp('head') + V((0, 0.0, 0.15)), 35, 25, 1.10, 85, 3.5, lambda: wp('head') + V((0, -0.05, 0.16)), 30, 0.5),
     ('16_shoes', 'out', 'rest', 'calm', lambda: V((0, -0.05, 0.06)), 25, 14, 1.50, 70, 4.5, lambda: V((0.0, -0.08, 0.06)), 40, 0.7),
     ('17_neck_collar', 'in', 'rest', 'calm', lambda: wp('neck') + V((0, 0.05, 0.03)), 165, 8, 1.35, 100, 4.0, lambda: wp('neck') + V((0, 0.07, 0.02)), -40, 0.5),
+    ('19_face_front_2x', 'in', 'rest', 'calm', lambda: EYE() + V((0, 0, -0.035)), 0, 2, 1.50, 85, 2.4, lambda: EYE() + V((0, -0.012, 0)), 38, 0.5),
+    ('20_face_34_2x', 'in', 'rest', 'calm', lambda: EYE() + V((0, 0, -0.035)), 35, 2, 1.50, 85, 2.4, lambda: EYE() + V((0, -0.012, 0)), 38, 0.5),
     ('18_indoor_full', 'in', 'rest', 'calm', lambda: V((0, 0, 0.93)), 22, 4, 4.6, 50, 3.2, lambda: wp('neck') + V((0, -0.06, 0)), 40, 0.7),
 ]
 def EYE(): return (wp('eyeball.L') + wp('eyeball.R')) / 2
@@ -919,6 +934,7 @@ for (nm, wn, pose, fc, tg, az, el, dist, lens, fs, fo, kaz, lx) in VIEWLIST:
     place(KEY, tgt, az + kaz, 30 if close else 35, 2.2 if close else 3.4)
     place(RIM, tgt, az + (165 if kaz > 0 else -165), 25, 2.4 if close else 3.6)
     KEY.data.energy = 320.0 * lx * float(E('BF_KEYX', '1')); RIM.data.energy = 260.0 * lx * float(E('BF_RIMX', '1'))
+    S.render.resolution_percentage = PCT * (2 if nm.endswith('_2x') else 1)
     S.render.filepath = os.path.join(OUT, nm + '.png')
     t0 = time.time(); bpy.ops.render.render(write_still=True)
     log('rendered', nm, f'{time.time() - t0:.1f}s')

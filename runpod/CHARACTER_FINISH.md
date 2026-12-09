@@ -19,3 +19,6 @@ Run: `CHAR=<slot> NAME=<Name> bash runpod/char_finish_run.sh` (one command: sand
 
 ## Rules (all characters)
 One pod at a time; download BEFORE terminate; never pay or top up; HumGen licence: models and textures stay private; no whoosh irrelevant; owner approves each master sheet before first use in a Short.
+
+## Free dry run before every paid pod (owner 9 Dec 22:23, after the pod-1 loss)
+Before renting, run the EXACT pod script in the sandbox (or a GitHub Actions job) with DRYRUN=1: tiny resolution, 8 samples, 1 view, CPU. It must (1) load the built scene with all worlds/materials present, (2) render 1 frame, (3) write the status file, (4) serve the download, (5) exercise the self-remove timer logic without removing anything (print the command instead). Any failure = fix first, no pod rented. Log the dry-run result in the report.
