@@ -17,6 +17,7 @@ Goal: a FINISHED Ben master that reads as a real human from every side at phone 
 7. Build ONCE, render all views from that one build (no per-frame rebuild). Views 1080x1920, 512 samples + denoise: front, back, left, right, 3/4, face close, hands close (relaxed + gripping), clothes close. 9 images.
 
 ## Self-check (no owner checks in between)
+- FIRST make the target: generate a photoreal AI image of Ben (same face, hair, teal KINDA WILD tee, light jeans, brown shoes; front + 3/4 + face close + hand close) from /tmp/bs/now/f0081.png and f0027.png as references (owner 20:28: "You can generate ai image for Ben for comparison"). Internal target only, never published. Match the renders to it.
 - Compare each view with real human photo refs (download CC0/Unsplash portraits for INTERNAL comparison only) and Zack frames in /tmp/zref (INTERNAL ONLY, never publish). Tick each work-list item PASS/FAIL. Up to 3 fix rounds on your own. Do cheap material tests at low res in the sandbox Blender /tmp/blender-4.2.3-linux-x64 first; use RunPod only for the finals.
 
 ## RunPod rules
