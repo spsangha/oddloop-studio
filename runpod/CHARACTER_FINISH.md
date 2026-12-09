@@ -1,0 +1,21 @@
+# Character complete finish - reusable command for every Kinda Wild character
+Owner 9 Dec 2026 21:46: "Save commands for remaining characters as well so we can reuse".
+Method proven on Ben (v2 9 Dec, v3 in progress): runpod/BEN_FINISH.md + LESSONS.md. Scripts: ben_finish.py (build once), ben_finish_render.sh (18-view queue), ben_finish_pod.sh / ben_finish_run.sh (one-pod runner), ben_finish_sheet.py, ben_v3.py (face/hair/brows/jeans pass). These are being made generic with CHAR=<slot> (see "Generic scripts" below).
+
+## Characters
+| Name | Slot / file (kw-assets humgen/cast) | Look notes | Status |
+|---|---|---|---|
+| Ben | m_young_caucasian.blend -> _v2, _v3 | young man ~25, short brown hair, teal KINDA WILD tee, light jeans, brown shoes | v2 done, v3 running |
+| Maya | f_young_hispanic.blend | woman ~28, ~166 cm, dark brown hair tied back (bun/ponytail), own outfit per cast_master | next |
+| Howard | m_old_caucasian.blend | older man, grey hair, own outfit per cast_master | after Maya |
+| Ruth | (not built) | woman ~70, see kindawild/cast/cast_plan.md | build straight to finished standard when a script needs her |
+| Sam | (not built) | second man, darker skin, short black hair, green scrubs (doctor) | same |
+
+## The one command (give this to a helper, change NAME and SLOT)
+Finish <NAME> completely (slot <SLOT>) exactly like Ben: read runpod/CHARACTER_FINISH.md, runpod/BEN_FINISH.md and runpod/LESSONS.md fully. Step 1 photoreal AI target of <NAME> from the current renders (internal only, never publish). Fix ALL: skin (warm uneven tone, pores at 1080p, redness, no plastic shine), eyes (cornea refraction, wet line, less bright sclera), hair (thin tapered strands, many children, scalp visible, Principled Hair melanin), brows (match hair, single hairs), hands and nails (natural free edge, real grip contact), clothes (real fabric maps, seams, stitching, natural fit and folds), shoes, real CC0 HDRI light and set, everything in frame real. Sandbox low-res tests + full-res crops, up to 3 self-check rounds vs AI target, real photos and Zack frames (/tmp/zref, internal). Then ONE RunPod run on the best GPU (H100 SXM Secure first), build once, 18 views 1080x1920 512 samples + 2 face close-ups at 2x, GPU warm-up during upload, GPU near 100%. Budget about US$3, keep at least US$2 balance, download before terminate, confirm no pods. Save <SLOT>_v2.blend + maps to kw-assets (private, branch studio), sheets to studio/<name>_finish_<date>/, code + LESSONS to oddloop-studio runpod-gpu, update kit/cast_master.md + kit/NOW.md, run bash kit/backup_knowledge.sh. Not default until the owner approves. Report once: sheets, PASS/FAIL per item, gaps, time, cost, balance, commits.
+
+## Generic scripts
+Run: `CHAR=<slot> NAME=<Name> bash runpod/char_finish_run.sh` (one command: sandbox build check, one pod, 18 views, download, terminate, sheet, save). Until char_finish_run.sh exists, use the ben_finish_* scripts with the slot path changed.
+
+## Rules (all characters)
+One pod at a time; download BEFORE terminate; never pay or top up; HumGen licence: models and textures stay private; no whoosh irrelevant; owner approves each master sheet before first use in a Short.
