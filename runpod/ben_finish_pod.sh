@@ -5,7 +5,8 @@
 W=/workspace; mkdir -p $W/out $W/r; cd $W
 st(){ echo "$(date -u +%H:%M:%S) $*" >> $W/status.txt; }
 st boot
-( sleep $(( ${MAXMIN:-60} * 60 )); st "SELF-REMOVE timer"; runpodctl remove pod $RUNPOD_POD_ID ) &
+# safety timer: `&&` so killing the sleep can never remove the pod early (9 Dec: pkill of the sleep removed the pod)
+( sleep $(( ${MAXMIN:-75} * 60 )) && { st "SELF-REMOVE timer"; runpodctl remove pod $RUNPOD_POD_ID; } ) &
 curl -fsSL "https://raw.githubusercontent.com/spsangha/oddloop-studio/${BRANCH}/runpod/recv.py" -o recv.py && (python3 recv.py > recv.log 2>&1 &)
 st "drop server up"
 B=blender-4.2.3-linux-x64
@@ -19,5 +20,5 @@ mkdir -p kwa && tar xzf drop/kwa.tgz -C kwa && rm drop/kwa.tgz && cp -n ph/* kwa
 st "cast ok $(ls kwa/humgen/cast | tr '\n' ' ')"
 ./$B/blender -b --python-expr "import bpy;p=bpy.context.preferences.addons['cycles'].preferences;p.compute_device_type='OPTIX';p.get_devices();print('GPUS', len([d for d in p.devices if d.type=='OPTIX']))" 2>&1 | grep -q "GPUS [1-9]" || { st "NO GPU - stopping"; runpodctl remove pod $RUNPOD_POD_ID; exit 1; }
 nvidia-smi --query-gpu=name,memory.total --format=csv,noheader >> status.txt; st "cpus $(nproc) ram $(free -g | awk '/Mem/{print $2}')G"
-source repo/runpod/ben_finish_render.sh
+NW=${NW:-4} source repo/runpod/ben_finish_render.sh
 sleep 1200; st "auto-terminate"; runpodctl remove pod $RUNPOD_POD_ID; sleep infinity
