@@ -9,7 +9,7 @@ rp $API/billing/balance | head -c 300 >> $L; echo >> $L
 # 1 machine: Ada cards first (RT cores -> OptiX; H100 has none and costs ~3x), then H100, then 4090; most vCPUs first
 for v in 32 24 16; do for g in "NVIDIA RTX 6000 Ada Generation" "NVIDIA L40S" "NVIDIA L40" "NVIDIA H100 PCIe" "NVIDIA H100 80GB HBM3" "NVIDIA GeForce RTX 4090"; do
   case "$g" in *H100*) P=2.99;; *4090*) P=0.69;; *) P=0.99;; esac
-  MAXMIN=${MAXMIN:-75}   # owner 9 Dec: run until finish; timer is only a runaway guard
+  case "$g" in *H100*) MAXMIN=36;; *) MAXMIN=75;; esac   # owner 9 Dec: US$3 cap (first pod used ~0.23); : run until finish; timer is only a runaway guard
   python3 - "$g" $v "$T" $MAXMIN $BR > /tmp/bf_pod.json <<'P'
 import json,sys
 g,v,t,mm,br=sys.argv[1],int(sys.argv[2]),sys.argv[3],sys.argv[4],sys.argv[5]
