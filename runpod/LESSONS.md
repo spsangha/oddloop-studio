@@ -26,7 +26,7 @@
 - Honest look vs AI target: skin still too smooth/pale at 1080p (pores invisible), brows too red and solid, jeans too skinny/smooth,
   free nail edge too white (French-manicure look), pinky squashes into the bottle. Fix these before v3.
 
-## Ben v3 pod run (9 Dec 2026, pod p7zd0r1yg5engk, H100 80GB HBM3, 1302 s, ~US$1.59 billed, balance 7.02 -> 5.60)
+## Ben v3 pod run (9 Dec 2026, pod p7zd0r1yg5engk, H100 80GB HBM3, 1302 s; list price 1302 s x US$4.39/h = US$1.59, actual balance drop US$1.41 (7.02 -> 5.60))
 - Free pod-script dry run (DRYRUN=1) PASSED twice before renting; real run had zero script errors (build 5 s, SCENECHK 2 worlds/16 mats, warm-up 345 s, 6 workers at 100% GPU / 45 GB, 20 views in 1246 s).
 - 2x face close-ups (2160x3840) with 3x hair took ~890 s each; they start first, so they set the wall time. Next time: render them at 1.5x or give them 2 workers' worth of samples budget.
 - Sandbox face crops UNDER-predict tone shifts: Tone 0.2 looked fine in a small crop but the full-light renders came out far too dark/orange. Judge skin tone on a low-res FULL face view with the real world light, not a crop.
