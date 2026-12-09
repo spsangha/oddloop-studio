@@ -59,7 +59,7 @@ BLD pure pure "" "" & BLD best best "" "" & BLD best2 best "" '{"hair": "hair/he
 BLD v31 v31 kwa/humgen/cast/m_young_caucasian_v3_1.blend "" & wait
 [ $DRYRUN != 1 ] && wait $WUP
 REN(){ HDRI=$W/ph/$HDR RDIR=$W/r TAG=$1 SAMPLES=${SAMPLES:-512} PCT=$PCT GPU=$GPU EXPO=${EXPO:-0} timeout 2400 ./$B/blender -b r/$1.blend -P repo/runpod/hg_render.py > render_$1.log 2>&1; st "rendered $1 $(ls r/$1_*.png 2>/dev/null | wc -l) views"; }
-T1=$(date +%s); for m in v31 pure best best2; do [ -f r/$m.blend ] && REN $m & done; wait
+T1=$(date +%s); for pair in "v31 pure" "best best2"; do for m in $pair; do [ -f r/$m.blend ] && REN $m & done; wait; done   # 2 at a time (H100 lesson; sandbox RAM)
 st "renders $(( $(date +%s) - T1 ))s"
 tar czf out/result.tgz r/*.png r/*_settings.json build_*.log render_*.log status.txt r/pure.blend r/best.blend r/best2.blend 2>/dev/null
 st "DONE result.tgz $(du -h out/result.tgz | cut -f1)"

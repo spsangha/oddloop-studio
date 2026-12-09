@@ -914,14 +914,35 @@ VIEWLIST = [
     ('17_neck_collar', 'in', 'rest', 'calm', lambda: wp('neck') + V((0, 0.05, 0.03)), 165, 8, 1.35, 100, 4.0, lambda: wp('neck') + V((0, 0.07, 0.02)), -40, 0.5),
     ('19_face_front_2x', 'in', 'rest', 'calm', lambda: EYE() + V((0, 0, -0.035)), 0, 2, 1.50, 85, 2.4, lambda: EYE() + V((0, -0.012, 0)), 38, 0.5),
     ('20_face_34_2x', 'in', 'rest', 'calm', lambda: EYE() + V((0, 0, -0.035)), 35, 2, 1.50, 85, 2.4, lambda: EYE() + V((0, -0.012, 0)), 38, 0.5),
+    # AI-photo match step 1 (camera + light only): head-and-shoulders, 85 mm at eye height, f/2, outdoor shade HDRI, soft key front-left
+    ('21_portrait_front', 'pt', 'rest', 'calm', lambda: EYE() + V((0, 0, -float(E('BF_PTDROP', '0.056')))), 0, 0, float(E('BF_PTDIST', '1.52')), 85, float(E('BF_PTF', '2.0')), lambda: EYE() + V((0, -0.012, 0)), -40, 0.5),
+    ('22_portrait_34', 'pt', 'rest', 'calm', lambda: EYE() + V((0, 0, -float(E('BF_PTDROP', '0.056')))), 35, 0, float(E('BF_PTDIST', '1.52')), 85, float(E('BF_PTF', '2.0')), lambda: EYE() + V((0, -0.012, 0)), -40, 0.5),
     ('18_indoor_full', 'in', 'rest', 'calm', lambda: V((0, 0, 0.93)), 22, 4, 4.6, 50, 3.2, lambda: wp('neck') + V((0, -0.06, 0)), 40, 0.7),
 ]
 def EYE(): return (wp('eyeball.L') + wp('eyeball.R')) / 2
+_LOOK0 = S.view_settings.look
+def W_PT():
+    if 'kw_portrait' in bpy.data.worlds: return bpy.data.worlds['kw_portrait']
+    w = bpy.data.worlds.new('kw_portrait'); w.use_nodes = True; nt = w.node_tree; nt.nodes.clear()
+    o = node(nt, 'ShaderNodeOutputWorld'); bg = node(nt, 'ShaderNodeBackground'); bg.inputs['Strength'].default_value = float(E('BF_PTW', '1.0'))
+    et = node(nt, 'ShaderNodeTexEnvironment'); et.image = bpy.data.images.load(os.path.join(TEX, E('BF_PTHDR', 'killesberg_park_2k.hdr')), check_existing=True)
+    tc = node(nt, 'ShaderNodeTexCoord'); mp = node(nt, 'ShaderNodeMapping'); mp.inputs['Rotation'].default_value = (0, 0, math.radians(float(E('BF_PTROT', '0'))))
+    nt.links.new(tc.outputs['Generated'], mp.inputs[0]); nt.links.new(mp.outputs[0], et.inputs[0]); nt.links.new(et.outputs[0], bg.inputs[0]); nt.links.new(bg.outputs[0], o.inputs[0])
+    log('portrait world', E('BF_PTHDR', 'killesberg_park_2k.hdr'), 'strength', bg.inputs['Strength'].default_value); return w
+def portrait_look(on):
+    vs = S.view_settings
+    try: vs.look = E('BF_PTLOOK', 'AgX - Base Contrast') if on else _LOOK0
+    except Exception: pass
+    vs.use_curve_mapping = on
+    if on:   # slight warm white balance like the photo: white level >1 on blue, <1 on red
+        wb = [float(x) for x in E('BF_PTWB', '0.97,1.0,1.06').split(',')]
+        vs.curve_mapping.white_level = wb; vs.curve_mapping.update()
 os.makedirs(OUT, exist_ok=True)
 for (nm, wn, pose, fc, tg, az, el, dist, lens, fs, fo, kaz, lx) in VIEWLIST:
     if VIEWS != 'all' and not any(v in nm for v in VIEWS.split(',')): continue
-    S.world = W_OUT if wn == 'out' else W_IN
-    FLOOR.hide_render = wn != 'out'; FLOOR_IN.hide_render = wn == 'out'
+    S.world = W_OUT if wn == 'out' else (W_PT() if wn == 'pt' else W_IN)
+    FLOOR.hide_render = wn != 'out'; FLOOR_IN.hide_render = wn != 'in'
+    portrait_look(wn == 'pt')
     apply_pose(POSES[pose]); face(fc)
     BOT.hide_render = pose != 'grip'; BENCH.hide_render = pose != 'sit'
     for c in BOT.children: c.hide_render = BOT.hide_render
@@ -934,6 +955,10 @@ for (nm, wn, pose, fc, tg, az, el, dist, lens, fs, fo, kaz, lx) in VIEWLIST:
     place(KEY, tgt, az + kaz, 30 if close else 35, 2.2 if close else 3.4)
     place(RIM, tgt, az + (165 if kaz > 0 else -165), 25, 2.4 if close else 3.6)
     KEY.data.energy = 320.0 * lx * float(E('BF_KEYX', '1')); RIM.data.energy = 260.0 * lx * float(E('BF_RIMX', '1'))
+    KEY.data.size = 1.4; RIM.data.size = 0.9; KEY.data.color = (1.0, 0.96, 0.92); RIM.data.color = (0.92, 0.96, 1.0)
+    if wn == 'pt':   # soft daylight key front-left (camera left), gentle broad fill front-right, NO rim
+        place(KEY, tgt, az + kaz, 22, 2.0); KEY.data.size = 2.6; KEY.data.color = (1.0, 0.95, 0.88); KEY.data.energy = float(E('BF_PTKEY', '150'))
+        place(RIM, tgt, az + 55, 5, 2.6); RIM.data.size = 3.0; RIM.data.color = (1.0, 0.98, 0.95); RIM.data.energy = float(E('BF_PTFILL', '40'))
     S.render.resolution_percentage = PCT * (2 if nm.endswith('_2x') else 1)
     S.render.filepath = os.path.join(OUT, nm + '.png')
     t0 = time.time(); bpy.ops.render.render(write_still=True)
