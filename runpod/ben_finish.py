@@ -842,6 +842,7 @@ if not BUILT:
     build_scene()
     SC = E('BF_SCENE')
     if SC:
+        for d in list(bpy.data.worlds) + [o for o in bpy.data.objects if o.name.startswith('kw_')]: d.use_fake_user = True   # unused world was dropped on save (9 Dec pod)
         bpy.ops.wm.save_as_mainfile(filepath=SC, copy=True, compress=False); log('saved scene', SC, os.path.getsize(SC) // 1048576, 'MB')
     if E('BF_MODE') == 'build': log('BUILD ONLY DONE'); sys.exit(0)
 import json
