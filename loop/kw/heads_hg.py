@@ -274,6 +274,29 @@ def _true_res(objs):
     print('humgen true-res maps:', done)
 
 
+STUDIO = os.environ.get('KW_STUDIO', '0') == '1'   # studio detail (RunPod): render-only subdivision + denser, smoother hair
+
+
+def _studio(objs):
+    """KW_STUDIO=1: smoother skin, knuckles and fingers (render-only Catmull-Clark on the HG body, viewport off so
+    every code read of the evaluated mesh keeps the base vertex count), denser and smoother hair, brows and lashes."""
+    if not STUDIO: return
+    lv = int(os.environ.get('KW_STUDIO_SUB', '2')); hx = float(os.environ.get('KW_STUDIO_HAIR', '1.6'))
+    for o in objs:
+        if o.type != 'MESH': continue
+        if o.name.startswith('HG_Body'):
+            m = o.modifiers.new('kw_studio_sub', 'SUBSURF'); m.levels = 0; m.render_levels = lv
+            m.show_viewport = False; m.show_render = True; m.uv_smooth = 'PRESERVE_BOUNDARIES'; m.boundary_smooth = 'ALL'
+            for ps in o.particle_systems:
+                st = ps.settings
+                if st.type != 'HAIR': continue
+                st.rendered_child_count = max(1, int(round(st.rendered_child_count * hx))); st.render_step = min(7, st.render_step + 2)
+        elif any(k in o.name.upper() for k in ('TSHIRT', 'JEANS', 'SNEAKER', 'SHOE')):
+            for m in o.modifiers:
+                if m.type == 'SUBSURF': m.render_levels = max(m.render_levels, 2)
+    print(f'humgen studio: body render subdiv {lv}, hair x{hx}')
+
+
 DRAPE = os.environ.get('KW_HG_DRAPE', '') if os.environ.get('KW_DRAPE', '1') != '0' else ''   # cast v1.3+: baked tee drape
 
 
@@ -305,7 +328,7 @@ def graft(kr, ra, role):
         dst.objects = list(src.objects)
     objs = [o for o in dst.objects if o is not None]
     for o in objs: coll.objects.link(o)
-    _true_res(objs); _drape(objs, slot)
+    _true_res(objs); _drape(objs, slot); _studio(objs)
     if role.get('barefoot'):     # ep26: no HG shoes, feet unmasked
         print('humgen barefoot: objs', [o.name for o in objs], 'masks', [(m.name, m.vertex_group) for o in objs if o.type == 'MESH' and o.name.startswith('HG_Body') for m in o.modifiers if m.type == 'MASK'])
         for o in [o for o in objs if o.type == 'MESH' and any(k in o.name.upper() for k in ('SHOE', 'SNEAKER', 'BOOT', 'SOCK'))]:
