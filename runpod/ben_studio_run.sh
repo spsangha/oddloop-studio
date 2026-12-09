@@ -5,7 +5,7 @@ H=${RP_HANDLE:-custom-cred:82b568b8-93c9-412c-aa78-55b3b9ffc446@api.runpod.io}; 
 rp(){ pplx credentials run $H -- curl -s "$@"; }
 SHA=$(git -C /tmp/osr rev-parse HEAD); L=/tmp/bs_run.log; : > $L; log(){ echo "$(date +%H:%M:%S) $*" | tee -a $L; }
 # 1 best machine: most CPU first (frame setup is CPU-bound), Secure only (community GPUs failed 8 Dec)
-for v in 32 24 16; do for g in "NVIDIA GeForce RTX 4090" "NVIDIA L40S" "NVIDIA RTX 6000 Ada Generation" "NVIDIA L40" "NVIDIA RTX A6000" "NVIDIA A40"; do
+for v in 32 24 16 12 8; do for g in "NVIDIA GeForce RTX 4090" "NVIDIA L40S" "NVIDIA RTX 6000 Ada Generation" "NVIDIA L40" "NVIDIA RTX 5000 Ada Generation" "NVIDIA RTX A6000" "NVIDIA A40" "NVIDIA RTX A5000" "NVIDIA RTX 4000 Ada Generation"; do
   python3 - "$g" $v "$SHA" "$T" > /tmp/bs_pod.json <<'P'
 import json,sys
 g,v,sha,t=sys.argv[1],int(sys.argv[2]),sys.argv[3],sys.argv[4]
