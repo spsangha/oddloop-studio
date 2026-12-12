@@ -1,0 +1,44 @@
+# Human Generator (HumGen3D V4) manual rules for the Kinda Wild cast
+
+Source: the HumGen3D V4 user guide (getting started, skin, hair, clothing, age, pose, expression, face, body, height, batch
+generator), the add-on's own Python API (HumGen3D 4.0.38) and its test suite. These rules apply to every build made by
+`runpod/hg_cast.py` and to every episode that uses the `humgen/cast_hg/` files. Nothing here is the default until the owner
+approves it.
+
+## Build steps (as the guide does them)
+1. Start from a HumGen starting human: `Human.from_preset(<models/.../preset.json>)`. HumGen applies the skin, eyes, teeth,
+   age, body, face and hair colours itself. We only fill the preset's own `hair`, `face_hair`, `clothing.outfit` and
+   `clothing.footwear` entries from the HumGen library (method: a temporary copy of the preset JSON, deleted after loading).
+2. Skin: HumGen default skin values and the **Default 4K** texture set (never 1K or 512px; the HG eye maps are natively
+   1K and that is fine). No 8K: the 8K pack is not installed.
+3. Subsurface scattering ON (guide: "Enable this for the most photorealism"); on Blender 4 that is Principled
+   'Subsurface Weight' 1.0, which the starting humans already have.
+4. Hair: HumGen library hairstyles (`hair/head/<gender>/...`) and facial hair (`hair/face_hair/...`) only. Hair shader set
+   to **Accurate** for Cycles (HG_Hair node "Fast/Accurate" = 1); hair quality high. No hair edits, no custom hair materials.
+5. Clothing: HumGen outfits and footwear only (Base_Clothes: 47 outfits, 24 female + 23 male, and 16 footwear). Colour
+   changes only through HumGen's own colour field (the HG_Control node "Main Color" input = the colour swatch in HG's
+   clothing panel). HumGen fits clothing to the body itself (its deformation and body masks); we add no custom fitting.
+6. Pose: HumGen/DPL pose library (`poses/DPL Base Retargeting/Base IA Pose.blend`, falling back to `HG_A_Pose`); seated
+   check with `poses/Sitting/HG_sitting_straight.blend`; walking view with `poses/Walking/HG_Walking.blend`.
+7. Expressions: HumGen 1-click expressions (`shapekeys/expressions/Happy/happy_smile.npz`,
+   `Neutral/slight_surprise.npz`).
+8. Age: HumGen's age slider inside its range; we keep each starting human's own age (Ben: the 10 Dec approved 26).
+9. No overrides: no kit skin-tone tweaks, no `skin_shader` overrides, no heavy brows, no non-HG hair or clothes.
+
+## Gate (every file)
+- Rule checks written by hg_cast.py into `<slug>_settings.json`: skin_texture_4k, hg_full_res_maps,
+  skin_values_hg_default, sss_on, hair_shader_accurate, hair_quality_high, outfit_and_footwear, no_missing_images, pose,
+  hg_clip_under_5pct_standing, recolor_applied.
+- Clothing fit: HumGen's own clipping metric (`clothing.<cat>._calc_percentage_clipping_vertices`) with HumGen's own
+  test limit (`CLIPPING_THRESHOLD = 0.05`), standing (gate) and seated (reported), plus our count of visible body
+  vertices that have HG cloth within 1 cm inside the skin (`poke_standing`, `poke_seated`).
+- Lab skin gate: hair-hidden, clothes-hidden face render of the character and of its untouched HumGen default
+  (`_ref`, never uploaded), same light and camera; mean Lab of both cheek patches: **dE <= 6 and |dL| <= 5**.
+
+## Light and render
+Poly Haven CC0 `studio_small_09` (studio views) and `hotel_room` (indoor view), AgX, Cycles OptiX, denoised; 1080x1920
+bodies, 1080x1080 faces, 2160x2160 face_2x.
+
+## Not in HumGen (listed, not modelled)
+Glasses (Howard's glasses come from the episode kit at render time), scrubs (including Sam's green scrubs), coverall,
+sleepwear / nightdress, hospital gown, sportswear (only running shoes exist), the 8K skin pack.

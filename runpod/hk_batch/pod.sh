@@ -44,7 +44,7 @@ fi
 SUBJ=${ONLY:-$(python3 repo/runpod/hk_batch/order.py)}
 # OptiX kernel warm-up: tiny frame of a real scene (first OptiX load ~5 min on a fresh pod)
 T1=$(date +%s)
-GPU=$GPU PCT=5 STILL_SPP=1 STILL_ONLY=1 NF=4 ./$B/blender -b --factory-startup --python repo/runpod/hk_batch/render.py -- tram_street $W/warm > warm.log 2>&1
+GPU=$GPU PCT=5 STILL_SPP=1 STILL_ONLY=1 LOOP_ONLY=0 NF=4 ./$B/blender -b --factory-startup --python repo/runpod/hk_batch/render.py -- tram_street $W/warm > warm.log 2>&1
 st "warm-up $(( $(date +%s) - T1 ))s"
 # render window: everything must finish by T_END (loops abort early and keep the still)
 T_END=$(( T0 + ${RENDER_MIN:-30} * 60 )); [ $DRYRUN = 1 ] && T_END=$(( $(date +%s) + 3000 ))

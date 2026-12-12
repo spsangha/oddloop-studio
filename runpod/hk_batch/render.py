@@ -77,8 +77,10 @@ if os.environ.get('STILL_ONLY') != '1':
         sc.render.filepath = os.path.join(fd, '%04d.png' % f)
         bpy.ops.render.render(write_still=True)
         loop_info['frames'] = f
+        if f == 1:
+            t2 = time.time()                       # frame 1 may include kernel compile: estimate from frames 2+
         if DEADLINE and f >= 3:
-            per = (time.time() - tl) / f
+            per = (time.time() - t2) / (f - 1)
             if time.time() + per * (nfr - f) > DEADLINE:
                 loop_info['skipped'] = 'deadline: est %.1fs/frame' % per
                 print('[render] %s loop aborted (%s)' % (subj, loop_info['skipped']), flush=True)
