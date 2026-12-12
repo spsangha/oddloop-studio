@@ -46,10 +46,10 @@ PLG = (MX + 0.058, -0.026, TZ + 0.160)         # the plug in the common bile duc
 DK0 = C((DX + 0.03, -0.30, TZ + 0.24), (DX, 0.0, TZ + 0.035), 50); DK1 = C((DX + 0.02, -0.27, TZ + 0.21), (DX, 0.0, TZ + 0.03), 50)
 DKC = C((DX + 0.05, -0.17, TZ + 0.13), (DX, 0.0, TZ + 0.02), 60)
 MW0 = C((MX - 0.02, -0.66, TZ + 0.27), (MX, 0.0, TZ + 0.19), 50); MW1 = C((MX - 0.01, -0.60, TZ + 0.26), (MX, 0.0, TZ + 0.19), 50)
-GB0 = C((GBW[0] - 0.03, -0.36, GBW[2] + 0.05), GBW, 60); GB1 = C((GBW[0] - 0.02, -0.30, GBW[2] + 0.04), GBW, 60)
+GB0 = C((GBW[0] - 0.03, -0.50, GBW[2] + 0.06), GBW, 60); GB1 = C((GBW[0] - 0.02, -0.46, GBW[2] + 0.05), GBW, 60)
 DC0 = C((PLG[0] + 0.04, -0.32, PLG[2] + 0.04), PLG, 60); DC1 = C((PLG[0] + 0.03, -0.27, PLG[2] + 0.03), PLG, 60)
 NKW = (MX + 0.0, -0.035, TZ + 0.215)
-ES0 = C((NKW[0] - 0.02, -0.40, NKW[2] + 0.04), (MX + 0.02, -0.03, TZ + 0.19), 55); ES1 = C((NKW[0] - 0.0, -0.36, NKW[2] + 0.03), (MX + 0.03, -0.03, TZ + 0.18), 55)
+ES0 = C((MX - 0.02, -0.52, TZ + 0.25), (MX + 0.005, -0.03, TZ + 0.195), 55); ES1 = C((MX - 0.01, -0.47, TZ + 0.24), (MX + 0.01, -0.03, TZ + 0.19), 55)
 def mshot(t, name, fx, c0, c1, dur=2.2, fs=16.0):
     ep.shot(t, name, set='studio', fx=[bench(), dish()] + fx, cam=KW.cam.path([(0.0, *c0), (dur, *c1)], fstop=fs))
 def dshot(t, name, fx, c0, c1, keys, dur=2.2, fs=18.0, k0=None):
@@ -68,27 +68,27 @@ P0 = 0.25                                       # the dish already holds a quart
 dshot(0.0, 'dish_hook', [KW.fx.counter(0, 836, '', at=0.0, dur=0.85, pos=(0.5, 0.80), color='red')], DK0, DK1,
       [(0.0, {'pour': P0}), (T['xray_hook'], {'pour': 0.62})], dur=T['xray_hook'], k0={'pour': P0})
 t = T['xray_hook']; ep.shot(t, 'xray_hook', **XR, cast={sam: st('pain')},
-        fx=[KW.fx.glow(sam, 'gallbladder', at=0.1, dur=0.9, color='yellow'), lab('836 STONES', 0.0, nx('xray_hook') - t - 0.15, color='red')],
+        fx=[KW.fx.glow(sam, 'gallbladder', at=0.1, dur=0.9, color='green'), lab('836 STONES', 0.0, nx('xray_hook') - t - 0.15, color='red')],
         cam=KW.cam.xray(sam, 'gallbladder', view='34', push=0.5, orbit=25, dist=0.62))
 t = T['face_man']; ep.shot(t, 'face_man', set='hospital', cast={sam: bed('pain', act=KW.act.wince(at=0.15))}, fx=[lab('ONE MAN', 0.15, w(0, 'body.') - t + 0.4)],
         cam=KW.cam.face(sam, side=-15, push=0.12))
 # ---- 2: every one hiding inside one small organ ----------------------------------------------------------------------------
 t = T['xray_organ']; ep.shot(t, 'xray_organ', **XR, cast={sam: st('worry')},
-        fx=[KW.fx.glow(sam, 'gallbladder', at=0.3, dur=1.6, color='yellow'), lab('HIDING', w(1, 'hiding') - t, w(1, 'small') - w(1, 'hiding') - 0.1),
-            lab('ONE SMALL ORGAN', w(1, 'small') - t, nx('xray_organ') - w(1, 'small') - 0.1)],
+        fx=[KW.fx.glow(sam, 'gallbladder', at=0.3, dur=1.6, color='green'), lab('HIDING', w(1, 'hiding') - t, w(1, 'small') - w(1, 'hiding') - 0.1),
+            lab('ONE ORGAN', w(1, 'small') - t, nx('xray_organ') - w(1, 'small') - 0.1)],
         cam=KW.cam.xray(sam, 'gallbladder', view='front', push=0.2, dist=0.45))
 # ---- 3: for days, his belly hurt, rock hard ----------------------------------------------------------------------------------
 t = T['desk_days']; ep.shot(t, 'desk_days', set='room', cast={sam: desk('pain', right='clutch_belly')}, fx=[lab('FOR DAYS', w(2, 'For') - t, nx('desk_days') - w(2, 'For') - 0.1)],
         cam=KW.cam.medium(sam, side=15, push=0.08))
-t = T['belly_hard']; ep.shot(t, 'belly_hard', set='room', cast={sam: desk('pain', right='clutch_belly', left='clutch_belly')},
-        fx=[lab('ROCK HARD', w(2, 'rock') - t, nx('belly_hard') - w(2, 'rock') - 0.1, color='red')], cam=KW.cam.part(sam, 'belly', dist=0.42, side=-12, push=0.1))
+t = T['belly_hard']; ep.shot(t, 'belly_hard', set='hospital', cast={sam: bed('pain', right='clutch_belly', left='clutch_belly')},
+        fx=[lab('ROCK HARD', w(2, 'rock') - t, nx('belly_hard') - w(2, 'rock') - 0.1, color='red')], cam=KW.cam.part(sam, 'belly', dist=0.6, side=-25, push=0.1))
 # ---- 4: scans -> his gallbladder, packed full of stones -----------------------------------------------------------------------
 t = T['xray_gb']; ep.shot(t, 'xray_gb', **XR, cast={sam: st('worry')},
-        fx=[KW.fx.glow(sam, 'gallbladder', at=w(3, 'gallbladder') - t, dur=0.7, color='yellow'), lab('SCANS', 0.1, w(3, 'gallbladder') - t - 0.2),
+        fx=[KW.fx.glow(sam, 'gallbladder', at=w(3, 'gallbladder') - t, dur=0.7, color='green'), lab('SCANS', 0.1, w(3, 'gallbladder') - t - 0.2),
             lab('GALLBLADDER', w(3, 'gallbladder') - t, nx('xray_gb') - w(3, 'gallbladder') - 0.1)],
         cam=KW.cam.xray(sam, 'gallbladder', view='34', push=0.25, dist=0.38))
 t = T['model_packed']; mshot(t, 'model_packed', [gb([(0.0, {'glow': 0.6})], bile=0.0), lab('PACKED', 0.05, nx('model_packed') - t - 0.2, color='red')],
-      GB1, C((GBW[0] - 0.01, -0.24, GBW[2] + 0.03), GBW, 60), dur=nx('model_packed') - t, fs=20.0)
+      GB1, C((GBW[0] - 0.01, -0.40, GBW[2] + 0.04), GBW, 60), dur=nx('model_packed') - t, fs=20.0)
 # ---- 5: some escaped into the bile tube and jammed it shut ----------------------------------------------------------------
 t = T['model_escape']; d = nx('model_escape') - t
 mshot(t, 'model_escape', [gb([(0.2, {'escape': 0.0}), (d, {'escape': 0.6})] + flow(0.0, d)), lab('ESCAPED', w(4, 'escaped') - t, w(4, 'tube') - w(4, 'escaped') - 0.1, color='red'),
@@ -104,17 +104,17 @@ t = T['desk_digest']; ep.shot(t, 'desk_digest', set='room', cast={sam: desk('wor
         fx=[lab("CAN'T DIGEST", w(5, 'digest') - t - 0.1, nx('desk_digest') - w(5, 'digest') - 0.05, color='red')], cam=KW.cam.face(sam, side=18, push=0.1))
 # ---- 7: doctors slid a tiny tube inside to force it open (stent) -----------------------------------------------------------
 t = T['hos_doc']; ep.shot(t, 'hos_doc', set='hospital', cast={sam: bed('worry', look=doc), doc: DOC()}, fx=[lab('DOCTORS', 0.1, nx('hos_doc') - t - 0.2)],
-        cam=KW.cam.medium(doc, side=-15, push=0.06))
+        cam=KW.cam.medium(doc, side=35, push=0.06))
 t = T['model_stent']; d = nx('model_stent') - t; t_op = w(6, 'open.')
 mshot(t, 'model_stent', [gb([(0.0, {'stent': 0.0}), (t_op - t, {'stent': 1.0})] + flow(0.0, d, 2.0, 0.55), escape=1.0, block=1.0),
                          lab('TINY TUBE', w(6, 'tiny') - t, t_op - w(6, 'tiny') - 0.15), lab('OPEN', t_op - t, d - (t_op - t) - 0.05, color='green')],
-      C((PLG[0] + 0.03, -0.36, PLG[2] - 0.0), (PLG[0], 0, PLG[2] - 0.02), 55), DC1, dur=d, fs=20.0)
+      C((PLG[0] + 0.03, -0.40, PLG[2] - 0.0), (PLG[0], 0, PLG[2] - 0.03), 55), DC0, dur=d, fs=20.0)
 # ---- 8: small cuts, the whole gallbladder out, nearly three hours ---------------------------------------------------------
 t = T['hos_cuts']; ep.shot(t, 'hos_cuts', set='hospital', cast={sam: bed('calm', look=doc), doc: DOC()},
         fx=[lab('SMALL CUTS', w(7, 'small') - t, nx('hos_cuts') - w(7, 'small') - 0.1)], cam=KW.cam.two_shot(sam, doc, side=-12, push=0.06))
 t = T['model_lift']; d = nx('model_lift') - t
 mshot(t, 'model_lift', [gb([(0.15, {'lift': 0.0}), (min(1.6, d), {'lift': 1.0})] + flow(0.0, d, 3.0, 0.6), escape=1.0, block=1.0, stent=1.0),
-                        lab('WHOLE GALLBLADDER', w(7, 'whole') - t, d - (w(7, 'whole') - t) - 0.1)], MW1, C((MX - 0.04, -0.70, TZ + 0.32), (MX - 0.03, 0.0, TZ + 0.23), 50), dur=d)
+                        lab('TAKEN OUT', w(7, 'whole') - t, d - (w(7, 'whole') - t) - 0.1)], MW1, C((MX - 0.07, -0.80, TZ + 0.36), (MX - 0.07, -0.06, TZ + 0.27), 50), dur=d)
 t = T['hos_surgery']; ep.shot(t, 'hos_surgery', set='hospital', cast={sam: bed('calm', look=doc), doc: DOC(face='calm')},
         fx=[lab('SURGERY', 0.15, w(7, 'three') - t - 0.25), KW.fx.counter(0, 3, ' HOURS', at=w(7, 'three') - t, dur=0.5, pos=(0.5, 0.80))], cam=KW.cam.medium(sam, side=20, push=0.08))
 # ---- 9: they counted the stones one by one... -> loop to the dish --------------------------------------------------------

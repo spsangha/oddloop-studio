@@ -1824,10 +1824,10 @@ def gallbladder(c, K=None, stones=48, **_):
     pr = Prop('gallbladder', c); rnd = random.Random(8)
     base = plastic('kwp_gb_base', (0.08, 0.08, 0.09), 0.5, 0.4, 0.1)
     liv = L.mat('kwp_gb_liver', (0.34, 0.06, 0.05), 0.42, sss=0.25, coat=0.35); L.bumpy(liv, 60.0, 0.15)
-    gbm = L.mat('kwp_gb_wall', (0.22, 0.62, 0.16), 0.22, trans=0.72, coat=0.5, emit=(0.18, 0.55, 0.1), es=0.0)
+    gbm = L.mat('kwp_gb_wall', (0.22, 0.62, 0.16), 0.08, trans=0.9, coat=0.5, emit=(0.18, 0.55, 0.1), es=0.0)
     gbe = L.bsdf(gbm)
-    duct = L.mat('kwp_gb_duct', (0.30, 0.62, 0.20), 0.3, sss=0.3, coat=0.4, emit=(0.3, 0.6, 0.15), es=0.15)
-    ductr = L.mat('kwp_gb_duct_red', (0.85, 0.08, 0.05), 0.3, sss=0.3, coat=0.4, emit=(1.0, 0.1, 0.05), es=1.2)
+    duct = L.mat('kwp_gb_duct', (0.30, 0.62, 0.20), 0.3, trans=0.6, coat=0.4, emit=(0.3, 0.6, 0.15), es=0.15)
+    ductr = L.mat('kwp_gb_duct_red', (0.85, 0.08, 0.05), 0.3, trans=0.5, coat=0.4, emit=(1.0, 0.1, 0.05), es=1.2)
     gut = L.mat('kwp_gb_gut', (0.86, 0.48, 0.42), 0.4, sss=0.35, coat=0.3)
     stm = plastic('kwp_gb_stent', (0.92, 0.94, 0.97), 0.3, 0.2, 0.2); clm = brushed('kwp_gb_clip', (0.8, 0.81, 0.83), 0.25)
     dotm = L.mat('kwp_gb_bile', (0.45, 0.9, 0.1), 0.3, emit=(0.4, 1.0, 0.05), es=3.0)
@@ -1926,7 +1926,7 @@ def gallbladder(c, K=None, stones=48, **_):
         gbr.matrix_basis = _M.Translation(_V((-0.050, -0.045, 0.085)) * (lf * lf * (3 - 2 * lf))) @ gb0
         _show(cys, lf < 0.02); _show(stub, lf >= 0.02)
         for o in clips: _show(o, lf >= 0.02)
-        for o in [x for x in pr.objs if x.parent is gbr]: _show(o, lf < 0.999)
+        for o in [x for x in pr.objs if x.parent is gbr]: _show(o, True)      # the stones stay inside the lifted gallbladder
         gbw = gbr.matrix_basis @ _V((0, 0, Lg * 0.45))
         pr.pts['gb'] = tuple(gbw * GB_S); pr.pts['plug'] = tuple(P * GB_S); pr.pts['neck'] = tuple(NK * GB_S); pr.pts['gut'] = tuple(D * GB_S)
         pr.pts['top'] = (0, 0, 0.2 * GB_S)
