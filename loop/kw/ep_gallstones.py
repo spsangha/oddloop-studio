@@ -15,7 +15,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ep = KW.Episode('ep_gallstones', injury="836 stones",
                 voice_lines=[l.strip() for l in open(os.path.join(HERE, 'ep_gallstones.txt')) if l.strip()],
                 music='sneaky_snitch', gap=0.25)
-sam = ep.person('Sam', 'civilian', 'new8-sam', gender='m', age='old', race='southasian', hair='short02', tee='blue')
+sam = ep.person('Sam', 'civilian', 'new8-sam', gender='m', age='old', race='southasian', hair='short02', tee='skyblue')
 doc = ep.person('Howard', 'scientist', 'eatmore-sci', gender='m', age='old', race='caucasian', hair='short02', clipboard=True)
 L = ep.line
 def W(i, w):
