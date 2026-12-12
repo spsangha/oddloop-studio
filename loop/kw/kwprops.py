@@ -1879,7 +1879,7 @@ def gallbladder(c, K=None, stones=48, **_):
         q = J.lerp(NK, f); o = A(L.box(f'kwp_gb_clip{k}', (0.0018, 0.0075, 0.0018), q, clm, None, bev=0.0004)); clips.append(o)
     # stent: a white tube from inside the gut up the duct, drawn to stent fraction
     sp_ = [D + _V((0, 0, -0.008)), D, P.lerp(D, 0.5) + _V((0.001, 0, 0)), P, J.lerp(P, 0.5) + _V((0.0015, 0, 0))]
-    stn = A(L.tube('kwp_gb_stent', sp_, 0.0022, stm, None, res=4)); stn.data.bevel_factor_mapping_end = 'SPLINE'
+    stn = A(L.tube('kwp_gb_stent', sp_, 0.0041, stm, None, res=4)); stn.data.bevel_factor_mapping_end = 'SPLINE'
     # escaped stones: 4 stones, path neck -> cystic -> J -> plug
     def poly(pts, s):
         seg = [(pts[i + 1] - pts[i]).length for i in range(len(pts) - 1)]; tot = sum(seg); d = max(0.0, min(1.0, s)) * tot
