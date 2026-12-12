@@ -1826,10 +1826,11 @@ def gallbladder(c, K=None, stones=48, **_):
     liv = L.mat('kwp_gb_liver', (0.34, 0.06, 0.05), 0.42, sss=0.25, coat=0.35); L.bumpy(liv, 60.0, 0.15)
     gbm = L.mat('kwp_gb_wall', (0.22, 0.62, 0.16), 0.08, trans=0.9, coat=0.5, emit=(0.18, 0.55, 0.1), es=0.0)
     gbe = L.bsdf(gbm)
-    duct = L.mat('kwp_gb_duct', (0.30, 0.62, 0.20), 0.3, trans=0.6, coat=0.4, emit=(0.3, 0.6, 0.15), es=0.15)
-    ductr = L.mat('kwp_gb_duct_red', (0.85, 0.08, 0.05), 0.3, trans=0.5, coat=0.4, emit=(1.0, 0.1, 0.05), es=1.2)
+    duct = L.mat('kwp_gb_duct', (0.30, 0.62, 0.20), 0.15, trans=0.85, coat=0.4, emit=(0.3, 0.6, 0.15), es=0.15)
+    ductr = L.mat('kwp_gb_duct_red', (0.85, 0.08, 0.05), 0.15, trans=0.8, coat=0.4, emit=(1.0, 0.1, 0.05), es=1.2)
     gut = L.mat('kwp_gb_gut', (0.86, 0.48, 0.42), 0.4, sss=0.35, coat=0.3)
-    stm = plastic('kwp_gb_stent', (0.92, 0.94, 0.97), 0.3, 0.2, 0.2); clm = brushed('kwp_gb_clip', (0.8, 0.81, 0.83), 0.25)
+    stm = L.mat('kwp_gb_stent', (0.95, 0.96, 1.0), 0.25, emit=(0.9, 0.95, 1.0), es=0.9);   # glows through the see-through duct
+    clm = brushed('kwp_gb_clip', (0.8, 0.81, 0.83), 0.25)
     dotm = L.mat('kwp_gb_bile', (0.45, 0.9, 0.1), 0.3, emit=(0.4, 1.0, 0.05), es=3.0)
     dotr = L.mat('kwp_gb_bile_red', (1.0, 0.15, 0.1), 0.3, emit=(1.0, 0.12, 0.08), es=3.0)
     sc = bpy.data.objects.new('kwp_gb_scale', None); c.objects.link(sc); sc.parent = pr.root; sc.scale = (GB_S,) * 3
