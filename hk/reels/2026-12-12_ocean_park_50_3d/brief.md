@@ -1,6 +1,26 @@
 # Brief: HK Unlocked, owner-asked EXTRA 12 Dec 2026, Ocean Park HK$50 birthday ticket + Christmas now
-Folder hkunlocked/reels/2026-12-12_ocean_park_50_3d (repo hk/reels/2026-12-12_ocean_park_50_3d). Owner posts on Meta himself. Builder never posts.
-Look: real 3D miniature (Blender Cycles, like hk/mini/stanley_bus6.py), reuse runpod/hk_batch subjects where they fit (cable_car -> adapt to Ocean Park cable car over the sea at Aberdeen/Nam Long Shan headland; harbour_day water). Spoken voice only (AvaNeural +4%), no music, no whoosh, no neon, no real photos/video, no logos/character likenesses (McDull, B.Duck and Bulu Boo are trademarked: show only the kindergarten building and a plain Christmas tree, never character faces), no operator livery.
-Script: vo.txt (6 lines, ~60 words, ~22 s). Facts: sources.md.
-Shots: 0-4 s cable cars gliding over teal sea and green headland, headline "Ocean Park HK$50" on red card, struck "HK$538" teal card. 4-9 s giant 3D calendar page "10 JAN" with a "50" birthday cake candle, HKID-style card (blank, no real data) slides in. 9-13 s phone/ticket card "On sale late Dec" with partner-platform icon (generic). 13-17 s 8 m Christmas tree with lights twinkling at a waterfront plaza, small Santa figurine (generic) and visitors as figurines. 17-20 s Old Hong Kong street miniature with a kindergarten facade (generic sign "幼稚園"), then six giant robots built from ride parts (mine-train car, cable car cabin, coaster) standing in a row. 20-24 s end card on a miniature ticket booth: HK$50 / 10 Jan / HKID / sale late Dec; question line.
-Movement from frame 0, no hold over 2 s. Norepeat check (no earlier Ocean Park Reel). Sameness sheet vs last five Reels.
+Folder hkunlocked/reels/2026-12-12_ocean_park_50_3d (repo hk/reels/2026-12-12_ocean_park_50_3d). Owner posts on Meta himself; builder never posts. Owner order 20:06: "Do it like our top reels".
+
+## Why / what our top Reels share (improve_log 7 Dec; our public plays: airport A21 12.7K, Peak bus 8.4K, Mid-Levels escalator 5.6K)
+1. FAMOUS PLACE, CHEAPER WAY: both prices in the first line and on screen by 1.0 s (HK$50 big on red, HK$538 struck on teal).
+2. Subject first: open on the place itself in motion (cable cars over the sea + the park), never a map or white card.
+3. Practical route from the MTR exit with numbered step cards (1 South Island line, 2 Exit B, 3 footbridge, 4 gate), people walking.
+4. Shot change every 1.5-2 s, no hold over 2 s, every frame full 1080x1920 (no paper bands), labels >= 44 px inside x 70-900 / y 230-1400.
+5. Save CTA in the voice ("so save this") + cheat-sheet summary card held 2 s at the end for screenshots, on an OBJECT (a miniature ticket booth), not a white table.
+6. Question ending for comments.
+7. METHOD = rule (00) Temple Street method: the real place modelled in Blender from reference photos (Ocean Park main entrance plaza and footbridge from Exit B, cable car over Nam Long Shan / Deep Water Bay, waterfront plaza tree), people figurines in motion, reuse saved scene scripts (hk/mini/*, runpod/hk_batch subjects.py cable_car, harbour_day water). Theme from rule 0 rotation: not SKETCHBOOK or HARBOUR if those were the last two; pick a festive/teal-sea palette from the topic.
+
+## Script (vo.txt, 7 lines, ~75 words, ~24 s). Voice en-US-AvaNeural, brisk (+6% to +8%; owner says slow is bad). Spoken only, template ticks + end chime, no music, no whoosh.
+
+## Shots
+0-2.6 s cable cars gliding over teal sea and green headland toward the park, headline "Ocean Park HK$50" red card at 0.3 s, "HK$538" teal card struck at 1.0 s.
+2.6-6.5 s giant calendar page flips to "10 JAN" with a "50" candle cake; blank ID-style card (no real data) slides in, "HKID HK$50" label.
+6.5-10 s phone mock with a generic ticket card "On sale late Dec" pulsing + "SAVE THIS" bookmark icon.
+10-14 s route: MTR platform (South Island line green), people walking out Exit B, up the footbridge to the main entrance gate; numbered step cards 1-4.
+14-17.5 s waterfront plaza at dusk: 8 m Christmas tree lights twinkle, generic Santa figurine, families moving.
+17.5-20.5 s Old Hong Kong street: kindergarten facade with "幼稚園" sign; then six giant robots built from ride parts (mine-train car, cable-car cabin, coaster car) in a row, one waving.
+20.5-24.5 s end: miniature ticket booth carries the cheat sheet (HK$50 / Sun 10 Jan / HKID / sale late Dec / Exit B) held 2 s; question line.
+No character faces or logos (McDull, B.Duck, Bulu Boo, Ocean Park logo are trademarks). No real photos/video on screen.
+
+## Gate
+norepeat OK (no earlier Ocean Park Reel), sameness sheet vs last five Reels, contact sheets 0-3 s and 1 fps, qa GATE: PASS, check budget 2.
