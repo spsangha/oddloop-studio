@@ -37,6 +37,26 @@ C = dict(land=(214, 198, 166), build=(196, 178, 146), park=(172, 196, 140), wate
          ink=(14, 33, 46), teal=(11, 79, 92), gold=(255, 201, 60), coral=(232, 84, 56), mute=(120, 128, 134),
          card=(255, 255, 255), paper=(248, 245, 238), off=(206, 210, 212))
 
+# ---- themes (rule (0), 7 Dec 2026): job.json "theme" -> map tint, paper, cards, highlight, headline band, captions, ending ----
+sys.path.insert(0, T5); import themes
+C0 = dict(C); THEME, SHAPE, ENDING = 'SKETCHBOOK', 'round', 'card'
+def set_theme(name=None, ending=None):
+    """SKETCHBOOK (or no field) = the original cream look, pixel-identical; other themes override C and the shapes"""
+    global THEME, SHAPE, ENDING, STYLE
+    n, th = themes.get(name); C.clear(); C.update(C0)
+    C.update(paper2=(236, 230, 216), hi_ink=C0['ink'], head_bg=C0['card'], head_ink=C0['ink'], head_sub=C0['teal'], head_band=C0['gold'],
+             cap_en=(255, 255, 255), cap_zh=YEL, cap_stroke=(11, 14, 20), cap_bar=None, end_bg=C0['card'], end_ink=C0['ink'], end_sub=C0['teal'], end_trim=C0['gold'])
+    C.update(th['c']); THEME, SHAPE, ENDING = n, th['card'], (ending or th['ending'])
+    STYLE = 'paper3' if n == 'SKETCHBOOK' else 'th_' + n.lower(); _sc.clear(); return n
+def HI(col, on=True):
+    """text sitting on the highlight colour: the theme's hi_ink (SKETCHBOOK keeps the original colour)"""
+    return C['hi_ink'] if on and THEME != 'SKETCHBOOK' else col
+def cap_bar(im, bb):
+    """optional theme caption bar (flat, translucent) behind the stroked caption pair"""
+    if not C.get('cap_bar') or not bb: return im
+    bar = Image.new('RGBA', im.size, (0, 0, 0, 0)); ImageDraw.Draw(bar).rounded_rectangle((max(0, bb[0] - 18), max(0, bb[1] - 6), min(im.width - 1, bb[2] + 18), min(im.height - 1, bb[3] + 6)), radius=22, fill=tuple(C['cap_bar']))
+    return Image.alpha_composite(bar, im)
+
 
 def rgb(c, a=1.0): return (c[0] / 255, c[1] / 255, c[2] / 255, a)
 def ease(u): u = max(0.0, min(1.0, u)); return u * u * (3 - 2 * u)
@@ -91,7 +111,7 @@ M_PER_UNIT = 40075016.7 * math.cos(math.radians(22.29))          # metres per me
 _sc = {}
 def text_img(s, kind, size, col, hi=None, hi_col=None):
     """one line of text; {braces} = highlighted (gold marker behind) span"""
-    key = (s, kind, size, col, hi_col)
+    key = (s, kind, size, col, hi_col, THEME)
     if key in _sc: return _sc[key]
     f = font(kind, size); segs = []
     for part in re.split(r'(\{[^}]*\})', s):
@@ -102,8 +122,14 @@ def text_img(s, kind, size, col, hi=None, hi_col=None):
     for (p, on), w in zip(segs, wds):
         if on:
             d.rounded_rectangle((x - pad * 0.55, pad + asc * 0.12, x + w + pad * 0.55, pad + asc + desc * 0.55), radius=int(size * 0.16), fill=(hi_col or C['gold']) + (255,))
-        d.text((x, pad), p, font=f, fill=col + (255,)); x += w
+        d.text((x, pad), p, font=f, fill=HI(col, on) + (255,)); x += w
     _sc[key] = im; return im
+
+
+def fit_w(im, maxw):
+    """last resort after fit_img's 70 % floor: scale the sprite down so it is never wider than maxw (no-op when it fits)"""
+    if im.width <= maxw: return im
+    return im.resize((int(maxw), max(1, round(im.height * maxw / im.width))), Image.LANCZOS)
 
 
 def fit_img(s, kind, size, col, maxw, hi_col=None):
@@ -117,7 +143,7 @@ def fit_img(s, kind, size, col, maxw, hi_col=None):
 
 def card_img(rows, width=None, pad=(38, 26), radius=30, bg=None, gap=8, align='left', accent=None, shadow=True):
     """rows = [(text, kind, size, colour), ...] -> rounded card sprite (2x supersampled corners)"""
-    key = ('card', tuple(rows), width, pad, radius, bg, gap, align, accent, shadow)
+    key = ('card', tuple(rows), width, pad, radius, bg, gap, align, accent, shadow, SHAPE)
     if key in _sc: return _sc[key]
     ims = [fit_img(r[0], r[1], r[2], r[3], (width - 2 * pad[0] - (12 if accent else 0)) if width else 2000) for r in rows]
     cw = width or max(i.width for i in ims) + 2 * pad[0]
@@ -128,6 +154,7 @@ def card_img(rows, width=None, pad=(38, 26), radius=30, bg=None, gap=8, align='l
         sd = Image.new('RGBA', big.size, (0, 0, 0, 0)); ImageDraw.Draw(sd).rounded_rectangle((sh * S, (sh + 10) * S, (sh + cw) * S, (sh + chh + 10) * S), radius=radius * S, fill=(10, 30, 40, 70))
         big = Image.alpha_composite(big, sd.filter(ImageFilter.GaussianBlur(14 * S))); d = ImageDraw.Draw(big)
     d.rounded_rectangle((sh * S, sh * S, (sh + cw) * S, (sh + chh) * S), radius=radius * S, fill=(bg or C['card']) + (255,))
+    if SHAPE != 'round': themes.decorate_pil(d, big, (sh * S, sh * S, (sh + cw) * S, (sh + chh) * S), S, SHAPE, C)
     if accent: d.rounded_rectangle((sh * S, sh * S, (sh + 12) * S, (sh + chh) * S), radius=6 * S, fill=accent + (255,))
     im = big.resize((cw + 2 * sh, chh + 2 * sh), Image.LANCZOS); y = sh + pad[1]
     for t in ims:
@@ -138,20 +165,23 @@ def card_img(rows, width=None, pad=(38, 26), radius=30, bg=None, gap=8, align='l
 
 def paper_tag(price, en, zh):
     """hand-lettered paper price tag (cream card, gold band, string hole): our own drawing, not a copy of any real sign"""
-    key = ('ptag', price, en, zh)
+    key = ('ptag', price, en, zh, STYLE)
     if key in _sc: return _sc[key]
+    import themes as _th; _cr = lambda c: _th.contrast(c, (250, 240, 214))      # tag is always cream paper: pick the darkest-reading theme inks (SKETCHBOOK: ink/teal)
+    TI = max([C['ink'], C.get('end_ink', C['ink']), C.get('hi_ink', C['ink'])], key=_cr)
+    TS = next((c for c in (C['teal'], C.get('end_sub', C['teal']), C.get('head_sub', C['teal'])) if _cr(c) >= 4.5), TI)
     fp = ImageFont.truetype(T5 + '/fonts/PatrickHand-Regular.ttf', 120)
-    rows = [fit_img(en, 'xb', 40, C['ink'], 440), fit_img(zh, 'zh', 40, C['teal'], 440)]
+    rows = [fit_img(en, 'xb', 40, TI, 440), fit_img(zh, 'zh', 40, TS, 440)]
     pw = int(fp.getlength(price)); w = max(pw + 60, max(r.width for r in rows) + 40, 300); h = 70 + 128 + sum(r.height for r in rows) + 24
     S = 2; im = Image.new('RGBA', ((w + 40) * S, (h + 40) * S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
     sd = Image.new('RGBA', im.size, (0, 0, 0, 0)); ImageDraw.Draw(sd).rounded_rectangle((20 * S, 30 * S, (20 + w) * S, (30 + h) * S), radius=18 * S, fill=(0, 0, 0, 110))
     im = Image.alpha_composite(im, sd.filter(ImageFilter.GaussianBlur(10 * S))); d = ImageDraw.Draw(im)
-    d.rounded_rectangle((20 * S, 20 * S, (20 + w) * S, (20 + h) * S), radius=18 * S, fill=(250, 240, 214, 255), outline=C['ink'] + (255,), width=3 * S)
+    d.rounded_rectangle((20 * S, 20 * S, (20 + w) * S, (20 + h) * S), radius=18 * S, fill=(250, 240, 214, 255), outline=TI + (255,), width=3 * S)
     d.rounded_rectangle((20 * S, 20 * S, (20 + w) * S, (20 + 52) * S), radius=18 * S, fill=C['gold'] + (255,))
-    d.rectangle((20 * S, 50 * S, (20 + w) * S, 72 * S), fill=C['gold'] + (255,)); d.line((20 * S, 72 * S, (20 + w) * S, 72 * S), fill=C['ink'] + (255,), width=3 * S)
-    d.ellipse(((20 + w / 2 - 9) * S, 35 * S, (20 + w / 2 + 9) * S, 53 * S), fill=(250, 240, 214, 255), outline=C['ink'] + (255,), width=3 * S)
+    d.rectangle((20 * S, 50 * S, (20 + w) * S, 72 * S), fill=C['gold'] + (255,)); d.line((20 * S, 72 * S, (20 + w) * S, 72 * S), fill=TI + (255,), width=3 * S)
+    d.ellipse(((20 + w / 2 - 9) * S, 35 * S, (20 + w / 2 + 9) * S, 53 * S), fill=(250, 240, 214, 255), outline=TI + (255,), width=3 * S)
     im = im.resize((w + 40, h + 40), Image.LANCZOS); d = ImageDraw.Draw(im)
-    d.text((20 + w / 2, 20 + 70 + 62), price, font=fp, fill=C['ink'] + (255,), anchor='mm')
+    d.text((20 + w / 2, 20 + 70 + 62), price, font=fp, fill=TI + (255,), anchor='mm')
     y = 20 + 70 + 126
     for r in rows: im.alpha_composite(r, (int(20 + (w - r.width) / 2), int(y))); y += r.height
     im.info['inner'] = (20, 20, w, h); _sc[key] = im; return im
@@ -364,6 +394,7 @@ def icon(cr, name, x, y, s, col):
 class Reel:
     def __init__(self, D, fps=FPS):
         self.D = D; self.job = json.load(open(f'{D}/job.json')); self.fps = fps
+        self.theme = set_theme(self.job.get('theme'), self.job.get('ending'))
         self.words = json.load(open(f'{D}/words.json'))
         self.lines_t = self._line_times()
         self.dur = round(self.words[-1][2] + self.job.get('tail', 1.4), 2)
@@ -452,7 +483,7 @@ class Reel:
             cr.set_source_rgba(*rgb(C['gold'])); cr.arc(p[0], p[1], max(0.1, 6 * back(u)), 0, 2 * math.pi); cr.fill()
             dx, dy = pp.get('off', (0, -40)); cr.set_line_width(4); cr.set_source_rgba(*rgb(C['ink'], al))
             cr.move_to(p[0], p[1]); cr.line_to(p[0] + dx * 0.8, p[1] + dy * 0.8); cr.stroke()
-            rows = [(pp['price'], 'black', pp.get('size', 66), C['ink']), (pp['en'], 'xb', 36, C['ink'])] + ([(pp['en2'], 'xb', 36, C['ink'])] if pp.get('en2') else []) + [(pp['zh'], 'zh', 36, C['ink'])]
+            rows = [(pp['price'], 'black', pp.get('size', 66), C['hi_ink']), (pp['en'], 'xb', 36, C['hi_ink'])] + ([(pp['en2'], 'xb', 36, C['hi_ink'])] if pp.get('en2') else []) + [(pp['zh'], 'zh', 36, C['hi_ink'])]
             im = card_img(rows, width=pp.get('width', 520), pad=(28, 14), radius=26, gap=0, bg=C['gold'])
             fr.put(im, p[0] + dx, p[1] + dy, al, anchor=pp.get('anchor', 'mb'), tag='price_pin', clamp=True, scale=max(0.3, 0.85 + 0.15 * back(u)))
 
@@ -469,7 +500,7 @@ class Reel:
     def paint_panel_bg(self, fr, t, sc):
         """diagram scenes sit on the same map, softly dimmed, so the Reel keeps one world; or on plain paper"""
         if self.map: self.paint_map(fr, t, cam=sc.get('cam') and tuple(sc['cam']) or None, dim=0.30); return True
-        cr = fr.cr; g = cairo.LinearGradient(0, 0, 0, H); g.add_color_stop_rgba(0, *rgb(C['paper'])); g.add_color_stop_rgba(1, *rgb((236, 230, 216))); cr.set_source(g); cr.paint()
+        cr = fr.cr; g = cairo.LinearGradient(0, 0, 0, H); g.add_color_stop_rgba(0, *rgb(C['paper'])); g.add_color_stop_rgba(1, *rgb(C['paper2'])); cr.set_source(g); cr.paint()
         cr.set_source_rgba(*rgb(C['ink'], 0.05)); cr.set_line_width(2)
         off = (t * 12) % 60
         for k in range(-2, 40): cr.move_to(k * 60 - off, 0); cr.line_to(k * 60 - off - 600, H); cr.stroke()
@@ -514,9 +545,9 @@ class Reel:
             rw = (620 + 70 * i) if ferry else w - 100; rx = x0 + (w - rw) / 2; ry = top + i * (rh + (6 if ferry else 24)) + (1 - k) * 30 + bob
             cr.set_source_rgba(*rgb(C['gold'] if hi else C['paper'], k)); rrect(cr, rx, ry, rw, rh, 22); cr.fill()
             cr.set_line_width(4); cr.set_source_rgba(*rgb(C['ink'], 0.18 * k)); rrect(cr, rx, ry, rw, rh, 22); cr.stroke()
-            fr.put(fit_img(r['en'], 'xb', 42, C['ink'], rw - 330), rx + 34, ry + rh * 0.34, k, anchor='lm', tag=f'row{i}')
-            fr.put(fit_img(r['zh'], 'zh', 38, C['teal'], rw - 330), rx + 34, ry + rh * 0.70, k, anchor='lm', tag='row_zh')
-            fr.put(text_img(r['price'], 'black', 76, C['ink']), rx + rw - 30, ry + rh / 2, k, anchor='rm', tag='row_price')
+            fr.put(fit_img(r['en'], 'xb', 42, HI(C['ink'], hi), rw - 330), rx + 34, ry + rh * 0.34, k, anchor='lm', tag=f'row{i}')
+            fr.put(fit_img(r['zh'], 'zh', 38, HI(C['teal'], hi), rw - 330), rx + 34, ry + rh * 0.70, k, anchor='lm', tag='row_zh')
+            fr.put(text_img(r['price'], 'black', 76, HI(C['ink'], hi)), rx + rw - 30, ry + rh / 2, k, anchor='rm', tag='row_price')
         if ferry:
             k = ease(u / 0.4); hy = top + len(rows) * (rh + 6) + bob; cx = x0 + w / 2
             cr.set_source_rgba(*rgb(C['teal'], k)); cr.move_to(cx - 370, hy); cr.line_to(cx + 370, hy); cr.line_to(cx + 320, hy + 80); cr.line_to(cx - 320, hy + 80); cr.close_path(); cr.fill()
@@ -539,8 +570,8 @@ class Reel:
             bx = x0 + i * (tw + gap); by = y0 + (1 - k) * 50
             cr.set_source_rgba(0.04, 0.12, 0.16, 0.12 * k); rrect(cr, bx, by + 12, tw, th, 34); cr.fill()
             cr.set_source_rgba(*rgb(C['gold'] if hi else C['card'], k)); rrect(cr, bx, by, tw, th, 34); cr.fill()
-            fr.put(fit_img(d['en'], 'black', 52, C['ink'], tw - 60), bx + tw / 2, by + 60, k, anchor='mm', tag=f'day{i}')
-            fr.put(fit_img(d['zh'], 'zh', 40, C['teal'], tw - 60), bx + tw / 2, by + 118, k, anchor='mm', tag='day_zh')
+            fr.put(fit_img(d['en'], 'black', 52, HI(C['ink'], hi), tw - 60), bx + tw / 2, by + 60, k, anchor='mm', tag=f'day{i}')
+            fr.put(fit_img(d['zh'], 'zh', 40, HI(C['teal'], hi), tw - 60), bx + tw / 2, by + 118, k, anchor='mm', tag='day_zh')
             cx, cy = bx + tw / 2, by + 280
             if d.get('art', 'cloud') in ('cloud', 'rain'):
                 drift = math.sin(t * 1.3 + i) * 10
@@ -552,8 +583,8 @@ class Reel:
                     for j in range(5):
                         ph = ((t * 1.6 + j * 0.37) % 1.0); xx = cx - 80 + j * 40 + drift; yy = cy + 66 + ph * 36
                         cr.set_source_rgba(*rgb(C['water'], k * (1 - ph))); cr.move_to(xx, yy); cr.line_to(xx - 7, yy + 20); cr.stroke()
-            fr.put(text_img(d['hi'], 'black', 96, C['ink']), bx + tw / 2, by + th - 150, k, anchor='mm', tag='row_price')
-            fr.put(text_img(d['lo'], 'xb', 46, C['mute']), bx + tw / 2, by + th - 64, k, anchor='mm', tag='day_lo')
+            fr.put(text_img(d['hi'], 'black', 96, HI(C['ink'], hi)), bx + tw / 2, by + th - 150, k, anchor='mm', tag='row_price')
+            fr.put(text_img(d['lo'], 'xb', 46, HI(C['mute'], hi)), bx + tw / 2, by + th - 64, k, anchor='mm', tag='day_lo')
 
     def scene_steps(self, fr, t, sc):
         """self-drawn numbered walkthrough; each step lands on its line; the current step is gold, done steps get a tick"""
@@ -568,10 +599,10 @@ class Reel:
             cr.set_source_rgba(*rgb(C['teal'] if not done else C['ink'], k)); cr.arc(x0 + 100, sy + sh / 2, 44, 0, 2 * math.pi); cr.fill()
             if done: icon(cr, 'check', x0 + 100, sy + sh / 2, 60, C['card'])
             else: fr.put(text_img(str(i + 1), 'black', 50, C['card']), x0 + 100, sy + sh / 2, k, anchor='mm', tag='stepnum')
-            if s.get('icon'): icon(cr, s['icon'], x0 + w - 110, sy + sh / 2, 90, C['ink'] if cur else C['mute'])
+            if s.get('icon'): icon(cr, s['icon'], x0 + w - 110, sy + sh / 2, 90, HI(C['ink'], cur) if cur else C['mute'])
             tw = w - 200 - (130 if s.get('icon') else 20)
-            fr.put(fit_img(s['en'], 'xb', 40, C['ink'], tw), x0 + 170, sy + sh * 0.36, k, anchor='lm', tag='step')
-            fr.put(fit_img(s['zh'], 'zh', 38, C['teal'], tw), x0 + 170, sy + sh * 0.68, k, anchor='lm', tag='step_zh')
+            fr.put(fit_img(s['en'], 'xb', 40, HI(C['ink'], cur), tw), x0 + 170, sy + sh * 0.36, k, anchor='lm', tag='step')
+            fr.put(fit_img(s['zh'], 'zh', 38, HI(C['teal'], cur), tw), x0 + 170, sy + sh * 0.68, k, anchor='lm', tag='step_zh')
 
     def scene_ladder(self, fr, t, sc):
         """2-3 prices as rising bars, cheapest first; numbers count up as they land"""
@@ -598,6 +629,7 @@ class Reel:
             for (t0, v0), (t1, v1) in zip(keys, keys[1:]):
                 if t <= t1: f = v0 + (v1 - v0) * (t - t0) / max(1e-6, t1 - t0); break
         f = max(0.0, min(float(nmax), f)); a = int(math.floor(f)); u = f - a
+        if pl.get('blend', True) is False: a = int(round(f)); u = 0.0                 # hard cuts in the plate: never mix two shots
         cache = self.__dict__.setdefault('_plate_cache', {})
         def load(n):
             if n not in cache:
@@ -631,14 +663,20 @@ class Reel:
             if al > 0: fr.put(cvim, SAFE[0] - 24, SAFE[3] + 24, al, anchor='lb', tag=cv.get('tag', 'caveat'))
         if pi and self.T(pi['from']) - 0.01 <= t < self.T(pi['until']) + 0.3:
             u = (t - self.T(pi['from'])) / 0.35; al = min(1, max(0, u) * 2.5) * min(1, ease((self.T(pi['until']) - t) / 0.3))
-            im = card_img([(pi['en'], 'black', 96, C['ink']), (pi['zh'], 'zh', 46, C['ink'])], pad=(40, 10), radius=30, gap=0, bg=C['gold'], align='center')
+            im = card_img([(pi['en'], 'black', 96, C['hi_ink']), (pi['zh'], 'zh', 46, C['hi_ink'])], pad=(40, 10), radius=30, gap=0, bg=C['gold'], align='center')
             yb = SAFE[3] + 24 - (cvim.info['inner'][3] + 30 if cvim else 0)
             if al > 0: fr.put(im, SAFE[0] - 24, yb, al, anchor='lb', tag='price_pin', scale=max(0.3, 0.85 + 0.15 * back(u)))
         for tg in pl.get('tags', []):
             a0, a1 = self.T(tg['from']), self.T(tg['until']); al = min(ease((t - a0) / 0.25), ease((a1 - t) / 0.25))
             if al <= 0: continue
             x, y = tg.get('pos', (SAFE[0], 300)); anc = tg.get('anchor', 'lt')
-            if tg.get('kind') == 'tag':
+            if tg.get('kind') == 'strike':                     # the usual price, struck through in red (price hook)
+                im = card_img([(tg['en'], 'black', tg.get('size', 64), C['ink']), (tg['zh'], 'zh', 44, C['teal'])], pad=(30, 12), radius=24, gap=0, accent=C['gold'])
+                im = im.copy(); d_ = ImageDraw.Draw(im); bx = im.info.get('inner', (0, 0, im.width, im.height)); k_ = min(1, max(0, (t - a0 - 0.25) / 0.3))
+                yy_ = bx[1] + bx[3] * 0.36                                      # inner = (x, y, w, h); the line crosses the price row
+                if k_ > 0: d_.line([(bx[0] + 18, yy_ + 14), (bx[0] + 18 + (bx[2] - 36) * k_, yy_ - 14)], fill=(214, 40, 57, 255), width=10)
+                fr.put(im, x, y, al, anchor=anc, tag='strike:' + tg['en'])
+            elif tg.get('kind') == 'tag':
                 im = paper_tag(tg['price'], tg['en'], tg['zh']); sw = 0.03 * math.sin((t - a0) * 2.4) * (1 - ease((t - a0) / 3))
                 k = back((t - a0) / 0.4)
                 fr.put(im, x, y - (1 - min(1, k)) * 30, al, anchor=anc, tag='pricetag:' + tg['en'], scale=max(0.3, 0.9 + 0.1 * min(1.2, k)))
@@ -652,32 +690,45 @@ class Reel:
         if self.map:
             c0 = tuple(sc['cam']); c1 = (c0[0], c0[1], c0[2] * 0.97)          # slow push-in so the end card never freezes
             S = self.paint_map(fr, t, cam=keyed([(sc['t0'], c0), (self.dur, c1)], t)); self.map_labels(fr, t, S)
+        elif sc.get('on_plate') and self.job.get('plate'):                       # cheat sheet on a rendered object (booth board)
+            im = self.plate_frame(t).convert('RGBA'); a = np.array(im)[:, :, [2, 1, 0, 3]].copy()
+            s2 = cairo.ImageSurface.create_for_data(a, cairo.FORMAT_ARGB32, W, H); cr.set_source_surface(s2, 0, 0); cr.paint(); del s2
         else: self.paint_panel_bg(fr, t, sc)
         big = sc.get('big', False); x0, w = 70, 830; rows = sc['rows']; rh = 138 if big else 112; h = 92 + len(rows) * rh + (56 if sc.get('foot') else 16)
-        y = (1270 - h if self.map else 380) + (1 - k) * 60
-        cr.set_source_rgba(0.04, 0.12, 0.16, 0.14 * k); rrect(cr, x0, y + 12, w, h, 34); cr.fill()
-        cr.set_source_rgba(*rgb(C['card'], k)); rrect(cr, x0, y, w, h, 34); cr.fill()
-        cr.set_source_rgba(*rgb(C['gold'], k)); rrect(cr, x0, y, 14, h, 7); cr.fill()
-        fr.put(fit_img(sc['title_en'], 'black', 46, C['ink'], 470), x0 + 40, y + 20, k, tag='sum_title')
-        fr.put(fit_img(sc['title_zh'], 'zh', 42, C['teal'], 300), x0 + w - 36, y + 22, k, anchor='rt', tag='sum_title_zh')
+        y = (1270 - h if self.map else sc.get('y', 380)) + (1 - k) * 60
+        pt = 0 if ENDING == 'card' else 40                                   # themed ending object: a top band for its trim
+        if ENDING == 'card':
+            cr.set_source_rgba(0.04, 0.12, 0.16, 0.14 * k); rrect(cr, x0, y + 12, w, h, 34); cr.fill()
+            cr.set_source_rgba(*rgb(C['card'], k)); rrect(cr, x0, y, w, h, 34); cr.fill()
+            cr.set_source_rgba(*rgb(C['gold'], k)); rrect(cr, x0, y, 14, h, 7); cr.fill()
+        else:
+            h += pt + 20; y -= (pt + 20) if self.map else 0
+            themes.ending(cr, ENDING, x0, y, w, h, k, C, rgb); y += pt
+        EI, ES = C['end_ink'], C['end_sub']
+        fr.put(fit_img(sc['title_en'], 'black', 46, EI, 470), x0 + 40, y + 20, k, tag='sum_title')
+        fr.put(fit_img(sc['title_zh'], 'zh', 42, ES, 300), x0 + w - 36, y + 22, k, anchor='rt', tag='sum_title_zh')
         for i, r in enumerate(rows):
             ry = y + 92 + i * rh; kk = ease((u - 0.15 - i * 0.12) / 0.35)
-            cr.set_source_rgba(*rgb(C['ink'], 0.1 * kk)); cr.rectangle(x0 + 40, ry - 4, w - 76, 2); cr.fill()
-            vi = fit_img(r.get('value', ''), 'black', 60 if big else 50, C['ink'], 340 if big else 330) if r.get('value') else None
-            lw = w - 76 - (vi.width + 16 if vi else 0)
-            fr.put(fit_img(r['en'], 'xb', 44 if big else 38, C['ink'], lw), x0 + 40, ry + (8 if big else 6), kk, tag='sum_row')
-            fr.put(fit_img(r['zh'], 'zh', 38 if big else 34, C['teal'], lw), x0 + 40, ry + (74 if big else 56), kk, tag='sum_row_zh')
+            cr.set_source_rgba(*rgb(EI, 0.1 * kk)); cr.rectangle(x0 + 40, ry - 4, w - 76, 2); cr.fill()
+            vi = fit_img(r.get('value', ''), 'black', 60 if big else 50, EI, 340 if big else 330) if r.get('value') else None
+            lw = w - 76 - (vi.width + 24 if vi else 0)                       # value column reserved: label never reaches it (qa: gap >= 16 px)
+            fr.put(fit_w(fit_img(r['en'], 'xb', 44 if big else 38, EI, lw), lw), x0 + 40, ry + (8 if big else 6), kk, tag='sum_row')
+            fr.put(fit_w(fit_img(r['zh'], 'zh', 38 if big else 34, ES, lw), lw), x0 + 40, ry + (74 if big else 56), kk, tag='sum_row_zh')
             if vi: fr.put(vi, x0 + w - 30, ry + rh / 2, kk, anchor='rm', tag='sum_val')
-        if sc.get('foot'): fr.put(fit_img(sc['foot'], 'semi', 28, C['mute'], w - 76), x0 + 40, y + h - 50, k, tag='sum_foot')
+        if sc.get('foot'): fr.put(fit_img(sc['foot'], 'semi', 28, (C['mute'] if ENDING == 'card' else ES), w - 76), x0 + 40, y + h - pt - (70 if pt else 50), k, tag='sum_foot')
 
     # ----- overlays -----
     def headline(self, fr, t):
         hd = self.job['headline']; t1 = self.T(hd.get('until', 2.5))
         al = 1.0 if t < t1 else 1 - ease((t - t1) / 0.3)
         if al <= 0: return
-        rows = [(ln, 'black', hd.get('size_en', 76), C['ink']) for ln in hd['en'].split('\n')] + [(hd['zh'], 'zh', hd.get('size_zh', 64), C['teal'])]
-        im = card_img(rows, width=hd.get('width', 800), pad=(40, 26), radius=34, gap=6, accent=C['gold'])
-        fr.put(im, (SAFE[0] + SAFE[2]) / 2, SAFE[1] + 20 - (1 - al) * 40, al, anchor='mt', tag='headline')
+        rows = [(ln, 'black', hd.get('size_en', 76), C['head_ink']) for ln in hd['en'].split('\n')] + [(hd['zh'], 'zh', hd.get('size_zh', 64), C['head_sub'])]
+        im = card_img(rows, width=hd.get('width', 800), pad=(40, 26), radius=34, gap=6, accent=C['head_band'], bg=C['head_bg'])
+        dy = 0
+        if hd.get('flag'):
+            fl = card_img([(hd['flag'], 'zh', 44, (255, 255, 255))], pad=(22, 6), radius=14, gap=0, bg=(214, 40, 57))
+            fr.put(fl, SAFE[0], SAFE[1] + 6 - (1 - al) * 40, al, anchor='lt', tag='flag'); dy = fl.info['inner'][3] + 14
+        fr.put(im, (SAFE[0] + SAFE[2]) / 2, SAFE[1] + 20 + dy - (1 - al) * 40, al, anchor='mt', tag='headline')
 
     def fact_labels(self, fr, t):
         """at most one compact pill, upper-left (visual_rules: x 70, y ~290, max width 560)"""
@@ -699,14 +750,15 @@ class Reel:
                 key = ('cap', ph[0], ph[3])
                 if key not in _sc:
                     fe, fz = font('xb', self.job.get('cap_en', 40)), font('zh', self.job.get('cap_zh', 42))   # optional per-Reel caption size
-                    while fe.getlength(ph[0]) > 780 and fe.size > 30: fe = font('xb', fe.size - 2)
-                    while fz.getlength(ph[3]) > 780 and fz.size > 32: fz = font('zh', fz.size - 2)
+                    lim = 720 if C.get('cap_bar') else 780          # theme caption bar (+18 px a side, + stroke) stays inside x70-900
+                    while fe.getlength(ph[0]) > lim and fe.size > 30: fe = font('xb', fe.size - 2)
+                    while fz.getlength(ph[3]) > lim and fz.size > 32: fz = font('zh', fz.size - 2)
                     im = Image.new('RGBA', (860, 110), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
-                    for (txt, f, col, y, sw) in ((ph[0], fe, (255, 255, 255), 24, 7), (ph[3], fz, getattr(self, 'CAP_ZH', YEL), 80, 8)):
+                    for (txt, f, col, y, sw) in ((ph[0], fe, C['cap_en'], 24, 7), (ph[3], fz, getattr(self, 'CAP_ZH', C['cap_zh']), 80, 8)):
                         if not txt: continue
                         d.text((432, y + 4), txt, font=f, fill=(0, 0, 0, 120), anchor='mm', stroke_width=sw, stroke_fill=(0, 0, 0, 120))
-                        d.text((430, y), txt, font=f, fill=col + (255,), anchor='mm', stroke_width=sw, stroke_fill=(11, 14, 20, 245))
-                    bb = im.getbbox(); im.info['inner'] = (bb[0], bb[1], bb[2] - bb[0], bb[3] - bb[1]); _sc[key] = im
+                        d.text((430, y), txt, font=f, fill=col + (255,), anchor='mm', stroke_width=sw, stroke_fill=C['cap_stroke'] + (245,))
+                    bb = im.getbbox(); im = cap_bar(im, bb); im.info['inner'] = (bb[0], bb[1], bb[2] - bb[0], bb[3] - bb[1]); _sc[key] = im
                 fr.put(_sc[key], 474, 1266, 1.0, anchor='mt', tag='caption'); return
 
     def build_phrases(self):
@@ -921,7 +973,7 @@ if __name__ == '__main__':
     D = os.path.abspath(sys.argv[1]); cmd = sys.argv[2] if len(sys.argv) > 2 else 'all'
     if cmd in ('voice',) or (cmd == 'all' and not os.path.exists(f'{D}/words.json')): voice(D)
     look = json.load(open(f'{D}/job.json')).get('look', 'map_day')
-    if look == 'map_day': R = Reel                                  # the v5 picture, unchanged
+    if look in ('map_day', '3d_mini'): R = Reel                     # the v5 picture; 3d_mini = plate-only Reel (own Blender world)
     else:
         sys.path.insert(0, T5); import looks; R = looks.FORMATS.get((look, json.load(open(f'{D}/job.json')).get('format')), looks.REEL[look])   # theme layer (neon / menu)
     if cmd == 'stills': R(D).stills([float(x) for x in sys.argv[3].split(',')])

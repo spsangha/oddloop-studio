@@ -1,0 +1,258 @@
+{
+ "slug": "ocean_park_50",
+ "voice": {
+  "voice": "en-US-AvaNeural",
+  "rate": "+8%",
+  "gaps": {
+   "default": 0.12
+  }
+ },
+ "lines": [
+  {
+   "text": "Ocean Park for HK$50, not HK$538.",
+   "zh": "海洋公園$50入場，唔使$538",
+   "say": "Ocean Park for fifty dollars, not five hundred thirty-eight."
+  },
+  {
+   "text": "On 10 January, its 50th birthday, with a Hong Kong ID.",
+   "zh": "1月10日50周年生日，憑香港身份證",
+   "say": "On January tenth, its fiftieth birthday, with a Hong Kong ID."
+  },
+  {
+   "text": "Tickets drop late December, so save this.",
+   "zh": "12月底開賣，記得Save低"
+  },
+  {
+   "text": "South Island line, Exit B, footbridge to the gate.",
+   "zh": "南港島綫B出口，行天橋到正門",
+   "say": "South Island line, Exit B, then the footbridge to the gate."
+  },
+  {
+   "text": "Sooner? The Christmas gala is on now: an 8-metre tree and Santa.",
+   "zh": "想早啲去？聖誕活動而家開始：8米聖誕樹同聖誕老人",
+   "say": "Sooner? The Christmas gala is on now: an eight-metre tree, and Santa."
+  },
+  {
+   "text": "Plus McDull's kindergarten and six giant ride robots.",
+   "zh": "仲有麥兜幼稚園同6大機動遊戲機械人",
+   "say": "Plus Mac Dull's kindergarten, and six giant ride robots."
+  },
+  {
+   "text": "Check your ID: got a five, a zero, or both? Comment below.",
+   "zh": "睇下你身份證：有5、有0，定係兩個都有？留言話我知"
+  }
+ ],
+ "date": "2026-12-12",
+ "format": "plate",
+ "look": "3d_mini",
+ "theme": "FESTIVE",
+ "category": "outing",
+ "out": "HKUnlocked_ocean_park_50_3d.mp4",
+ "format_row": 8,
+ "route_guide": true,
+ "opener_pattern": "Place for HK$X, not HK$Y",
+ "captions_from": 3.0,
+ "tail": 2.4,
+ "music": null,
+ "foley": true,
+ "gates": {
+  "dur": [
+   20,
+   30
+  ],
+  "words": [
+   48,
+   75
+  ]
+ },
+ "headline": {
+  "en": "Ocean Park {HK$50}",
+  "zh": "1月10日 海洋公園{$50}",
+  "until": 2.6,
+  "max_w": 760,
+  "flag": "快訊 NEW"
+ },
+ "proof_at": 1.0,
+ "caveat": {
+  "at": 1.2,
+  "text": "HKID holders · sale late Dec",
+  "zh": "香港身份證持有人 · 12月底開賣",
+  "tag": "caveat",
+  "until": "L2+0.4"
+ },
+ "pill": {
+  "from": 0.6,
+  "until": "L2+0.4",
+  "en": "HK$50",
+  "zh": "50周年 一日門票"
+ },
+ "plate": {
+  "file": "blender/plates/%04d.jpg",
+  "made_by": "HK Unlocked, Blender (own render library, kw-assets hk/renders_2026-12-12)",
+  "frames": 688,
+  "keys": [
+   [
+    0,
+    0
+   ],
+   [
+    28.63,
+    687
+   ]
+  ],
+  "tags": [
+   {
+    "from": 0.4,
+    "until": 2.6,
+    "kind": "strike",
+    "en": "HK$538",
+    "zh": "平時門票",
+    "pos": [
+     900,
+     740
+    ],
+    "anchor": "rt"
+   },
+   {
+    "from": "L2+0.1",
+    "until": "L3-0.2",
+    "kind": "chip",
+    "en": "Sun 10 Jan · 50th birthday",
+    "zh": "1月10日(日) · 50周年生日"
+   },
+   {
+    "from": "L3+0.1",
+    "until": "L4-0.2",
+    "kind": "chip",
+    "en": "On sale late Dec · save this",
+    "zh": "12月底開賣 · 記得Save低"
+   },
+   {
+    "from": "L4",
+    "until": 11.15,
+    "kind": "chip",
+    "en": "1  South Island line",
+    "zh": "① 南港島綫 海洋公園站"
+   },
+   {
+    "from": 11.25,
+    "until": 12.35,
+    "kind": "chip",
+    "en": "2  Exit B",
+    "zh": "② B出口"
+   },
+   {
+    "from": 12.45,
+    "until": 13.05,
+    "kind": "chip",
+    "en": "3  Footbridge",
+    "zh": "③ 行天橋"
+   },
+   {
+    "from": 13.05,
+    "until": "L5-0.1",
+    "kind": "chip",
+    "en": "4  Main gate",
+    "zh": "④ 到正門"
+   },
+   {
+    "from": "L5+0.1",
+    "until": 16.85,
+    "kind": "chip",
+    "en": "8 m tree · until 10 Jan",
+    "zh": "8米聖誕樹 · 至1月10日"
+   },
+   {
+    "from": 16.95,
+    "until": "L6-0.1",
+    "kind": "chip",
+    "en": "Santa · selected dates",
+    "zh": "聖誕老人 · 指定日子"
+   },
+   {
+    "from": "L6+0.05",
+    "until": 20.15,
+    "kind": "chip",
+    "en": "McDull's kindergarten",
+    "zh": "麥兜幼稚園"
+   },
+   {
+    "from": 20.25,
+    "until": "L7-0.1",
+    "kind": "chip",
+    "en": "6 giant ride robots",
+    "zh": "6大機動遊戲機械人"
+   }
+  ],
+  "blend": false
+ },
+ "scenes": [
+  {
+   "from": 0,
+   "kind": "plate"
+  },
+  {
+   "from": "L7",
+   "kind": "summary",
+   "on_plate": true,
+   "y": 330,
+   "title_en": "Ocean Park HK$50 day",
+   "title_zh": "海洋公園$50日",
+   "rows": [
+    {
+     "en": "HKID holders, Sun 10 Jan",
+     "zh": "香港身份證持有人 · 1月10日(日)",
+     "value": "HK$50"
+    },
+    {
+     "en": "Tickets on sale",
+     "zh": "12月底開賣 · 記得Save低",
+     "value": "late Dec"
+    },
+    {
+     "en": "MTR Ocean Park, footbridge",
+     "zh": "海洋公園站B出口 · 行天橋到正門",
+     "value": "Exit B"
+    },
+    {
+     "en": "5 or 0 = annual-pass upgrade",
+     "zh": "有5或0 = 年票升級75折",
+     "value": "25% off"
+    },
+    {
+     "en": "Both 5 and 0",
+     "zh": "兩個都有 = 半價",
+     "value": "½ price"
+    },
+    {
+     "en": "Comment 5, 0 or both",
+     "zh": "留言話我知",
+     "value": "5 / 0?"
+    }
+   ],
+   "foot": "Checked 12 Dec 2026 · oceanpark.com.hk · am730 · HKET"
+  }
+ ],
+ "credits": [
+  "Animation: HK Unlocked's own Blender miniature library (procedural models)",
+  "Map data © OpenStreetMap contributors (ODbL); terrain: Mapzen/AWS Terrain Tiles; skies: Poly Haven CC0",
+  "Synthetic spoken narration (Microsoft Azure neural voice Ava via edge-tts)"
+ ],
+ "topic": {
+  "place": "Ocean Park",
+  "angle": "HK$50 entry for HKID holders on 10 Jan 2027 (50th birthday), Christmas gala now",
+  "category": "outing",
+  "tags": [
+   "ocean park",
+   "hk$50",
+   "50th anniversary",
+   "christmas",
+   "hkid"
+  ]
+ },
+ "improve": {
+  "fixes": "stanley_bus6 (7 Dec) was the last 3D miniature: here the shot changes every 1.2-1.9 s, the route has numbered steps with people walking, and the cheat sheet hangs as a gift tag",
+  "new": "Reel cut only from the reusable HK library plates (no new render), FESTIVE theme, red 快訊 NEW flag + struck usual price",
+  "from": "lead brief 12 Dec (commits 77d41d4, e9bdb00, b2d256f) + owner 20:39 'no need to render'"
+ }
+}
