@@ -769,7 +769,7 @@ class Reel:
         for ln in self.job['lines']:
             toks = ln['text'].split(); seg = self.words[i:i + len(toks)]; i += len(toks); zh = ln.get('zh', '')
             cuts = [len(toks)]
-            if len(toks) > 8:
+            if len(toks) > 8 or (len(toks) >= 6 and len(ln['text']) > 44):        # long words: split by width too
                 best = min(range(3, len(toks) - 2), key=lambda k: abs(k - len(toks) / 2) - (3 if toks[k - 1][-1] in ',;' else 0) + (4 if toks[k - 1].lower() in SMALL else 0))
                 cuts = [best, len(toks)]
             a0 = 0

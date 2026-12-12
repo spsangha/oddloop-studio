@@ -11,7 +11,9 @@ Every subject is rendered once as a clean plate, with separate data passes so ot
 - `pass_albedo.png`: flat colour for paper, poster or flat-colour themes, re-tinted per series.
 - `meta.json`: camera, lens, frames, samples and timings, so a theme pass can be matched later.
 
-Status for this batch: R = rendered on the 12 Dec pod; L = listed for later. The final report has the actual list of what was rendered.
+Status for this batch: R = rendered on the 12 Dec pods (still + passes + loop); S = still + passes only; L = listed for later.
+
+Final state (12 Dec 2026): all 21 subjects have still.png, thumb and passes in kw-assets `hk/renders_2026-12-12/`; 20 have loop.mp4. xmas_square has no loop (8.9 s/frame, cut by the pod deadline twice) - render it with LOOP_ONLY=1 on a future pod. Contact sheet: `hk/renders_2026-12-12/contact_sheet.jpg`. Three H100 pods, about US$5.43 in total.
 
 | Rank | Subject id | What it shows | Why it is reused (topics so far plus the banks) | Themes it can carry | Batch |
 |---|---|---|---|---|---|
@@ -26,7 +28,7 @@ Status for this batch: R = rendered on the 12 Dec pod; L = listed for later. The
 | 9 | dragons_back | Dragon's Back ridge on real terrain with the real HK Trail stage 8 line and moving hikers | Dragon's Back + Big Wave Bay, the whole TRAIL GUIDE series (MacLehose, Lion Rock and others) | day, route line on the trail, sketch | R |
 | 10 | beach_bay | Beach bay on real Repulse Bay terrain: umbrellas, shark-net floats, lifeguard tower | Turtle Cove, Big Wave Bay, beach season and water quality, Tai Long Wan | day, flat colour | R |
 | 11 | peak_tram | Peak Tram on the slope with Central and the harbour below | Peak Circle Walk, skyline vs Sky100, the Peak on a budget | day, sketch | R |
-| 12 | xmas_square | Statue Square Christmas tree (WinterFest style) with twinkling bulbs and crowds | WinterFest, Pacific Place Christmas, Christmas markets, TST lights (yearly, 4+ topics every December) | night, warm | R |
+| 12 | xmas_square | Statue Square Christmas tree (WinterFest style) with twinkling bulbs and crowds | WinterFest, Pacific Place Christmas, Christmas markets, TST lights (yearly, 4+ topics every December) | night, warm | S (no loop) |
 | 13 | night_market | Night market stalls (Temple Street style) leading to a Tin Hau temple, warm bulbs | Temple Street, night markets, Ladies' Market, temple and culture topics | night, sketch | R |
 | 14 | island_pier | Outlying island ferry pier: docked ferry, sampans, village houses, bikes | Lamma hike, Cheung Chau, Peng Chau, Mui Wo, Tai O, DAY TRIP series | day, flat colour | R |
 | 15 | escalator | Mid-Levels escalator climbing a steep street | Mid-Levels escalator, Soho eats, Central secrets | day, sketch | R |

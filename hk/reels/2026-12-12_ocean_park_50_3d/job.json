@@ -33,8 +33,8 @@
    "say": "Sooner? The Christmas gala is on now: an eight-metre tree, and Santa."
   },
   {
-   "text": "Plus McDull's kindergarten and six giant ride robots.",
-   "zh": "仲有麥兜幼稚園同6大機動遊戲機械人",
+   "text": "Plus McDull's kindergarten, and six giant ride robots.",
+   "zh": "仲有麥兜幼稚園同6大機械人",
    "say": "Plus Mac Dull's kindergarten, and six giant ride robots."
   },
   {
@@ -46,7 +46,7 @@
  "format": "plate",
  "look": "3d_mini",
  "theme": "FESTIVE",
- "category": "outing",
+ "category": "attraction",
  "out": "HKUnlocked_ocean_park_50_3d.mp4",
  "format_row": 8,
  "route_guide": true,
@@ -55,16 +55,6 @@
  "tail": 2.4,
  "music": null,
  "foley": true,
- "gates": {
-  "dur": [
-   20,
-   30
-  ],
-  "words": [
-   48,
-   75
-  ]
- },
  "headline": {
   "en": "Ocean Park {HK$50}",
   "zh": "1月10日 海洋公園{$50}",
@@ -81,7 +71,7 @@
   "until": "L2+0.4"
  },
  "pill": {
-  "from": 0.6,
+  "from": 1.0,
   "until": "L2+0.4",
   "en": "HK$50",
   "zh": "50周年 一日門票"
@@ -240,19 +230,29 @@
  ],
  "topic": {
   "place": "Ocean Park",
-  "angle": "HK$50 entry for HKID holders on 10 Jan 2027 (50th birthday), Christmas gala now",
-  "category": "outing",
+  "angle": "HK$50 entry for HKID holders on 10 Jan 2027 (50th birthday), winter gala now",
+  "category": "attraction",
   "tags": [
    "ocean park",
    "hk$50",
    "50th anniversary",
-   "christmas",
-   "hkid"
+   "hkid",
+   "winter gala"
   ]
  },
  "improve": {
   "fixes": "stanley_bus6 (7 Dec) was the last 3D miniature: here the shot changes every 1.2-1.9 s, the route has numbered steps with people walking, and the cheat sheet hangs as a gift tag",
   "new": "Reel cut only from the reusable HK library plates (no new render), FESTIVE theme, red 快訊 NEW flag + struck usual price",
   "from": "lead brief 12 Dec (commits 77d41d4, e9bdb00, b2d256f) + owner 20:39 'no need to render'"
+ },
+ "gate": {
+  "dur": [
+   20,
+   30
+  ],
+  "words": [
+   48,
+   75
+  ]
  }
 }
