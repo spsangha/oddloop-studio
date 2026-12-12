@@ -53,3 +53,15 @@
 - HumGen's default hair shader is "fast" (Eevee-safe), which renders near-black in Cycles at lightness 0.45; the guide says the
   "accurate" shader is the realistic one for Cycles.
 - Sandbox RAM (7 GB) runs out with 4 Blender renders: render 2 blends at a time (same on the H100).
+
+## 12 Dec 2026 - HG cast check pod (z3vhh7zny0zk9g, 223 packs, ~US$11.06)
+- The pod CPU quota starves Cycles' OptiX kernel warm-up while 8 Blender builds run: SIGSTOP the builds until warm-up ends.
+- The RunPod HTTP proxy answers Python urllib with 403: fetch with curl (hg_cast_sync.py does).
+- `pkill -f` self-matches the exec command: run every pod script through px.sh (base64, no text on the command line).
+- The H100 GPU, not the CPU, is the bottleneck: 8 render workers finish about as fast as 4.
+- The pod exec API rejects command[2] longer than 4,096 chars: PUT bigger scripts to the drop (`$U/up?n=`) and run them.
+- curl downloads through the proxy can stop short with exit 0 (epslots.tgz 49.97 of 51.65 MB): always check size + md5.
+- Slots saved on the pod keep EXTERNAL HG map paths (//../hg/content/...) and render magenta off the pod: run
+  runpod/hg_slot_pack.py (pack every map, >1024 px down-sized; true-res skin/teeth/aged maps into humgen/tex) before any
+  render_kw use. Cast tag hg-12dec is unpacked (do not use); hg-12dec2 is the packed one.
+- `out?n=` on the drop server serves flat names only (no sub-folders).

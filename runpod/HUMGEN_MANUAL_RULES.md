@@ -42,3 +42,7 @@ bodies, 1080x1080 faces, 2160x2160 face_2x.
 ## Not in HumGen (listed, not modelled)
 Glasses (Howard's glasses come from the episode kit at render time), scrubs (including Sam's green scrubs), coverall,
 sleepwear / nightdress, hospital gown, sportswear (only running shoes exist), the 8K skin pack.
+
+## Episode slots (12 Dec)
+- A slot blend for GitHub/render_kw must have every image packed (runpod/hg_slot_pack.py); check with
+  `blender -b slot.blend` -> every bpy.data.images entry has packed_file. Unpacked maps render magenta.
