@@ -13,7 +13,7 @@ import kwlib as L
 
 KINDS = ('tray', 'burger', 'fries', 'salmon', 'wedges', 'salad', 'cup', 'penlight', 'tweezers', 'probe', 'magnifier',
          'paperclip', 'pea', 'ball', 'bulb', 'bench', 'sweet_potato', 'beans', 'ketchup', 'fork', 'bar',
-         'kidney_dish', 'sprout', 'lens_arm', 'xray_screen', 'scope', 'peas', 'tape', 'block', 'tape_case_ph', 'road_section', 'pen', 'airway', 'padlock', 'ferrite', 'massage_gun',
+         'kidney_dish', 'sprout', 'lens_arm', 'xray_screen', 'scope', 'peas', 'tape', 'block', 'tape_case_ph', 'road_section', 'pen', 'airway', 'padlock', 'ferrite', 'massage_gun', 'gallstones', 'gallbladder',
          'card', 'wallet', 'tally_stick', 'clay_tablet', 'timeline', 'vmap', 'noodle_bowl', 'boots', 'crate', 'grain_basket')   # last row: kwwhatif (WHAT IF Shorts)
 HERE = os.path.dirname(os.path.abspath(__file__))
 
@@ -1742,6 +1742,196 @@ def massage_gun(c, K=None, color=(0.05, 0.055, 0.06), accent=(0.95, 0.35, 0.05),
         L.bsdf(glowm).inputs['Emission Strength'].default_value = 6.0 * st['glow']; _show(ring, st['glow'] > 0.01)
         pr.pts['head'] = (hr.location.x + 0.072, 0, BZ)
     pr._set = _s; _s(); return pr
+
+
+
+# ===================================================================================== NEW8 gallstones (12 Dec)
+GS_COLS = ('C9B43C', 'B3A537', '9DAA3E', 'D2BE52', '8E9A34')      # yellow-green, faceted (cholesterol / mixed stones)
+
+
+def _stone_meshes(tag, n=5, seed=3):
+    """n faceted stone meshes (ico subdiv 1, flat, jittered corners), radius 1 -> scale per stone"""
+    import bmesh as _bm
+    rnd = random.Random(seed); out = []
+    for k in range(n):
+        me = bpy.data.meshes.new(f'kwp_{tag}_stone{k}'); bm = _bm.new(); _bm.ops.create_icosphere(bm, subdivisions=1, radius=1.0)
+        for v in bm.verts: v.co *= rnd.uniform(0.82, 1.08)
+        for v in bm.verts: v.co.z *= rnd.uniform(0.7, 0.9)
+        bm.to_mesh(me); bm.free(); out.append(me)
+    return out
+
+
+def _stone_mats(tag):
+    ms = []
+    for i, h in enumerate(GS_COLS):
+        c = _hexlin(h); m = two_tone(f'kwp_{tag}_gs{i}', c, tuple(0.72 * x for x in c), 900, 0.42, coat=0.25, sss=0.04, bump=0.25); ms.append(m)
+    return ms
+
+
+def gallstones(c, K=None, count=260, heap=(0.072, 0.034, 0.022), src=(0.0, -0.01, 0.26), size=(0.0028, 0.0042), **_):
+    """a heap of small yellow-green faceted gallstones that pours into the kidney dish (place with on=dish, point='gauze').
+    controls: pour (0 none .. 1 all landed; a stream of ~14 stones falls from `src` above the dish), count (0..1 extra hide
+    from the top of the heap, unused = 1).  points: 'top' (heap top), 'src' (the stream start)."""
+    pr = Prop('gallstones', c); rnd = random.Random(836); mes = _stone_meshes('gs'); ms = _stone_mats('gs')
+    rx, ry, hh = heap; placed = []; tries = 0
+    while len(placed) < count and tries < 300 * count:
+        tries += 1; rr = rnd.uniform(*size); a = rnd.uniform(0, 2 * math.pi); d_ = math.sqrt(rnd.random()); x, y = rx * d_ * math.cos(a), ry * d_ * math.sin(a)
+        z = rr * 0.8
+        for (px, py, pz, pr_) in placed:
+            h2 = (rr + pr_) ** 2 * 0.8 - (x - px) ** 2 - (y - py) ** 2
+            if h2 > 0: z = max(z, pz + math.sqrt(h2))
+        if z > rr + hh * (1 - d_ ** 2) + 0.0015: continue
+        placed.append((x, y, z, rr))
+    placed.sort(key=lambda q: q[2])               # bottom first: the heap builds up as they land
+    N = len(placed); print('KW gallstones placed', N, 'of', count)
+    objs = []
+    for i, (x, y, z, rr) in enumerate(placed):
+        o = bpy.data.objects.new(f'kwp_gs{i}', mes[i % len(mes)]); c.objects.link(o)
+        if not o.data.materials: o.data.materials.append(ms[0])
+        o.material_slots[0].link = 'OBJECT'; o.material_slots[0].material = ms[rnd.randrange(len(ms))]
+        o.scale = (rr, rr, rr); o.rotation_euler = (rnd.uniform(0, 6.3), rnd.uniform(0, 6.3), rnd.uniform(0, 6.3)); pr.add(o); objs.append(o)
+    jit = [(rnd.uniform(-0.006, 0.006), rnd.uniform(-0.006, 0.006), rnd.uniform(0, 6.3)) for _ in range(N)]
+    st = {'pour': 1.0, 'count': 1.0}; FL = 14.0
+    def _s(**kw):
+        for k_, v_ in kw.items():
+            if k_ in st and v_ is not None: st[k_] = v_
+        p = max(0.0, min(1.0, st['pour'])) * (N + FL); nmax = int(round(N * max(0.0, min(1.0, st['count']))))
+        for i, ((x, y, z, rr), o) in enumerate(zip(placed, objs)):
+            u = max(0.0, min(1.0, (p - i) / FL)); show = u > 0.0 and i < nmax
+            _show(o, show)
+            if not show: continue
+            jx, jy, jr = jit[i]; sx, sy, sz = src[0] + jx, src[1] + jy, src[2]
+            o.location = (sx + (x - sx) * u, sy + (y - sy) * u, sz - (sz - z) * u * u)
+        pr.pts['top'] = (0, 0, placed[-1][2] if placed else 0.0)
+    pr.pts['src'] = src
+    pr._set = _s; _s()
+    return pr
+
+
+GB_S = 2.0                                       # the gallbladder model is shown at 2x life size
+
+
+def gallbladder(c, K=None, stones=48, **_):
+    """teaching model of the gallbladder and bile ducts at 2x life size on a small black stand (centre on x=y=0, standing on
+    z=0, front = -Y).  Liver lobe (dark red) on top; under it the pear-shaped green gallbladder (see-through) packed with
+    small yellow-green faceted stones; cystic duct + common bile duct (green tubes) down into the duodenum (pink).
+    controls: escape (0..1: 4 stones slide out of the neck down the duct and jam at 'plug'), block (0..1 duct turns red,
+    bile stops at the plug and piles up), bile (0..1 green bile dots shown), flow (dot phase; key it rising),
+    stent (0..1 a white tube slides up the duct from the gut through the plug; at 1 the bile flows again), lift (0..1 the whole
+    gallbladder rises up and away; two silver clips close the duct stub), glow (0..1 the gallbladder lights up).
+    points: 'gb' (gallbladder centre), 'plug', 'neck', 'gut', 'top'.  No blood, no cut tissue."""
+    from mathutils import Vector as _V, Matrix as _M
+    pr = Prop('gallbladder', c); rnd = random.Random(8)
+    base = plastic('kwp_gb_base', (0.08, 0.08, 0.09), 0.5, 0.4, 0.1)
+    liv = L.mat('kwp_gb_liver', (0.34, 0.06, 0.05), 0.42, sss=0.25, coat=0.35); L.bumpy(liv, 60.0, 0.15)
+    gbm = L.mat('kwp_gb_wall', (0.22, 0.62, 0.16), 0.22, trans=0.72, coat=0.5, emit=(0.18, 0.55, 0.1), es=0.0)
+    gbe = L.bsdf(gbm)
+    duct = L.mat('kwp_gb_duct', (0.30, 0.62, 0.20), 0.3, sss=0.3, coat=0.4, emit=(0.3, 0.6, 0.15), es=0.15)
+    ductr = L.mat('kwp_gb_duct_red', (0.85, 0.08, 0.05), 0.3, sss=0.3, coat=0.4, emit=(1.0, 0.1, 0.05), es=1.2)
+    gut = L.mat('kwp_gb_gut', (0.86, 0.48, 0.42), 0.4, sss=0.35, coat=0.3)
+    stm = plastic('kwp_gb_stent', (0.92, 0.94, 0.97), 0.3, 0.2, 0.2); clm = brushed('kwp_gb_clip', (0.8, 0.81, 0.83), 0.25)
+    dotm = L.mat('kwp_gb_bile', (0.45, 0.9, 0.1), 0.3, emit=(0.4, 1.0, 0.05), es=3.0)
+    dotr = L.mat('kwp_gb_bile_red', (1.0, 0.15, 0.1), 0.3, emit=(1.0, 0.12, 0.08), es=3.0)
+    sc = bpy.data.objects.new('kwp_gb_scale', None); c.objects.link(sc); sc.parent = pr.root; sc.scale = (GB_S,) * 3
+    def A(o, par=None):
+        pr.add(o); o.parent = par or sc; return o
+    A(L.cyl('kwp_gb_base', 0.045, 0.008, (0, 0, 0.004), base, None, verts=48)); A(L.cyl('kwp_gb_post', 0.0035, 0.05, (0.0, 0.012, 0.03), base, None, verts=16))
+    # liver lobe on top, behind
+    o = A(L.sphere('kwp_gb_liver', 1, (-0.005, 0.016, 0.158), liv, None, 40, 20, (0.085, 0.034, 0.036))); o.rotation_euler = (0, math.radians(-8), 0)
+    for v in o.data.vertices: v.co.z *= 1.0 - 0.35 * max(0.0, v.co.x)        # thinner toward the left lobe
+    # key points (model space, life size)
+    H = _V((0.022, -0.006, 0.128)); J = _V((0.026, -0.012, 0.106)); NK = _V((-0.004, -0.016, 0.118)); FU = _V((-0.040, -0.024, 0.068))
+    P = _V((0.029, -0.013, 0.080)); D = _V((0.032, -0.012, 0.050))
+    # duodenum: a C-loop under it all
+    gp = [_V((-0.040, -0.006, 0.050)), _V((-0.010, -0.010, 0.040)), _V((0.032, -0.012, 0.042)), _V((0.058, -0.010, 0.056)), _V((0.072, -0.004, 0.080))]
+    A(L.tube('kwp_gb_gut', gp, 0.0095, gut, None, res=6))
+    # gallbladder: a lathe pear along local +z (fundus z=0 .. neck z=Lg), oriented fundus -> neck
+    Lg = (NK - FU).length; R0 = 0.019
+    def rad(t): u = t ** 0.72; return max(0.0045 * t, R0 * math.sqrt(max(0.0, 4 * u * (1 - u)))) if t < 0.98 else 0.0045
+    prof = [(rad(k / 24) if k else 0.0, Lg * k / 24) for k in range(25)] + [(0.0, Lg)]
+    gbr = bpy.data.objects.new('kwp_gb_root', None); c.objects.link(gbr); gbr.parent = sc
+    rot = (NK - FU).normalized().to_track_quat('Z', 'Y').to_matrix().to_4x4(); gbr.matrix_basis = _M.Translation(FU) @ rot
+    w = _lathe('kwp_gb_wall', prof, gbm, 40); A(w, gbr); L.smooth(w)
+    # stones packed inside (local pear space)
+    mes = _stone_meshes('gb', 4, 11); ms = _stone_mats('gb'); placed = []; tries = 0
+    while len(placed) < stones and tries < 5000:
+        tries += 1; rr = rnd.uniform(0.0026, 0.0040); z = rnd.uniform(0.004, Lg * 0.82); t = z / Lg; rm = rad(t) - rr - 0.0012
+        if rm <= 0: continue
+        a = rnd.uniform(0, 2 * math.pi); d_ = rm * math.sqrt(rnd.random()); x, y = d_ * math.cos(a), d_ * math.sin(a)
+        if any((x - q[0]) ** 2 + (y - q[1]) ** 2 + (z - q[2]) ** 2 < (rr + q[3]) ** 2 * 0.85 for q in placed): continue
+        placed.append((x, y, z, rr))
+    for i, (x, y, z, rr) in enumerate(placed):
+        o = bpy.data.objects.new(f'kwp_gb_st{i}', mes[i % 4]); c.objects.link(o)
+        if not o.data.materials: o.data.materials.append(ms[0])
+        o.material_slots[0].link = 'OBJECT'; o.material_slots[0].material = ms[rnd.randrange(len(ms))]
+        o.location = (x, y, z); o.scale = (rr,) * 3; o.rotation_euler = (rnd.uniform(0, 6.3), rnd.uniform(0, 6.3), rnd.uniform(0, 6.3)); A(o, gbr)
+    print('KW gallbladder stones', len(placed))
+    # ducts (green): hepatic H->J, cystic NK->J, common bile duct J->P->D
+    hep = A(L.tube('kwp_gb_hep', [H, H.lerp(J, 0.5) + _V((0.002, 0, 0)), J], 0.0032, duct, None, res=4))
+    cy_pts = [NK, NK.lerp(J, 0.5) + _V((0, -0.002, 0.006)), J]
+    cys = A(L.tube('kwp_gb_cystic', cy_pts, 0.0028, duct, None, res=4))
+    cbd_pts = [J, J.lerp(P, 0.5) + _V((0.0015, 0, 0)), P, P.lerp(D, 0.5) + _V((0.001, 0, 0)), D]
+    cbd = A(L.tube('kwp_gb_cbd', cbd_pts, 0.0036, duct, None, res=4))
+    stub = A(L.tube('kwp_gb_stub', [J, J.lerp(NK, 0.22)], 0.0028, duct, None, res=4))
+    clips = []
+    for k, f in enumerate((0.12, 0.19)):
+        q = J.lerp(NK, f); o = A(L.box(f'kwp_gb_clip{k}', (0.0018, 0.0075, 0.0018), q, clm, None, bev=0.0004)); clips.append(o)
+    # stent: a white tube from inside the gut up the duct, drawn to stent fraction
+    sp_ = [D + _V((0, 0, -0.008)), D, P.lerp(D, 0.5) + _V((0.001, 0, 0)), P, J.lerp(P, 0.5) + _V((0.0015, 0, 0))]
+    stn = A(L.tube('kwp_gb_stent', sp_, 0.0022, stm, None, res=4)); stn.data.bevel_factor_mapping_end = 'SPLINE'
+    # escaped stones: 4 stones, path neck -> cystic -> J -> plug
+    def poly(pts, s):
+        seg = [(pts[i + 1] - pts[i]).length for i in range(len(pts) - 1)]; tot = sum(seg); d = max(0.0, min(1.0, s)) * tot
+        for i, sl in enumerate(seg):
+            if d <= sl or i == len(seg) - 1: return pts[i].lerp(pts[i + 1], min(1.0, d / sl if sl else 0.0))
+            d -= sl
+    esc_path = [NK - (NK - FU).normalized() * 0.006, NK] + cy_pts[1:] + [J.lerp(P, 0.5), P]
+    esc = []
+    for k in range(4):
+        o = bpy.data.objects.new(f'kwp_gb_esc{k}', mes[k % 4]); c.objects.link(o)
+        if not o.data.materials: o.data.materials.append(ms[0])
+        o.material_slots[0].link = 'OBJECT'; o.material_slots[0].material = ms[k % len(ms)]; o.scale = (0.0029,) * 3; A(o); esc.append(o)
+    # bile dots along H -> J -> P -> D -> into the gut
+    bpath = [H, J, J.lerp(P, 0.5), P, P.lerp(D, 0.5), D, D + _V((0.012, 0.0, -0.004))]
+    seg = [(bpath[i + 1] - bpath[i]).length for i in range(len(bpath) - 1)]; tot = sum(seg)
+    s_plug = (sum(seg[:3])) / tot
+    ND = 46; dots = []
+    for k in range(ND):
+        o = L.prim('uv_sphere', f'kwp_gb_dot{k}', dotm, None, radius=0.0011, segments=10, ring_count=6); A(o); dots.append(o)
+    par = [(rnd.random(), rnd.uniform(-0.0012, 0.0012), rnd.uniform(-0.0012, 0.0012)) for _ in range(ND)]
+    st = {'escape': 0.0, 'block': 0.0, 'bile': 0.0, 'flow': 0.0, 'stent': 0.0, 'lift': 0.0, 'glow': 0.0}
+    gb0 = gbr.matrix_basis.copy()
+    def _s(**kw):
+        for k_, v_ in kw.items():
+            if k_ in st and v_ is not None: st[k_] = v_
+        e = max(0.0, min(1.0, st['escape'])); bl = st['block'] > 0.5; s = max(0.0, min(1.0, st['stent'])); lf = max(0.0, min(1.0, st['lift']))
+        for k, o in enumerate(esc):        # staggered: the first one leads and jams lowest
+            u = max(0.0, min(1.0, e * 1.6 - k * 0.2)); end = 1.0 - k * 0.055
+            q = poly(esc_path, u * end); o.location = q + (_V((0.0022, 0, 0)) * min(1.0, s * 3) if s > 0.5 else _V((0, 0, 0)))
+            _show(o, e > 0.0 and (u > 0.0) and not (lf > 0.5 and k > 9))
+        red = bl and s < 0.95
+        for o in (cbd,): o.material_slots[0].material = ductr if (st['block'] > 0.02 and s < 0.95) else duct
+        if st['block'] > 0.02 and s < 0.95:
+            ductr.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value = 1.2
+        stn.data.bevel_factor_end = max(0.0, min(1.0, s)); _show(stn, s > 0.01)
+        ok = s >= 0.95
+        for (ph, jx, jz), o in zip(par, dots):
+            sp = (ph + st['flow']) % 1.0; hide = st['bile'] < 0.05; rd = False
+            if st['block'] > 0.5 and not ok:
+                if sp > s_plug - 0.01: hide = True
+                else: sp = s_plug - 0.012 - (s_plug - sp) * 0.25; rd = st['block'] > 0.5     # piled up above the plug
+            q = poly(bpath, sp); o.location = q + _V((jx, 0, jz)); _show(o, not hide)
+            o.material_slots[0].material = dotr if rd else dotm
+        g = max(0.0, min(1.0, st['glow'])); gbe.inputs['Emission Strength'].default_value = 1.6 * g
+        gbr.matrix_basis = _M.Translation(_V((-0.050, -0.045, 0.085)) * (lf * lf * (3 - 2 * lf))) @ gb0
+        _show(cys, lf < 0.02); _show(stub, lf >= 0.02)
+        for o in clips: _show(o, lf >= 0.02)
+        for o in [x for x in pr.objs if x.parent is gbr]: _show(o, lf < 0.999)
+        gbw = gbr.matrix_basis @ _V((0, 0, Lg * 0.45))
+        pr.pts['gb'] = tuple(gbw * GB_S); pr.pts['plug'] = tuple(P * GB_S); pr.pts['neck'] = tuple(NK * GB_S); pr.pts['gut'] = tuple(D * GB_S)
+        pr.pts['top'] = (0, 0, 0.2 * GB_S)
+    pr._set = _s; _s()
+    return pr
 
 
 def make(kind, c, K=None, **params):

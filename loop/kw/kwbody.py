@@ -272,6 +272,19 @@ class Body:
             Scan.organic(lm, (.13, .022, .028), (.49, .12, .10), 27., .0013)
             for v in o.data.vertices: v.co.z *= 1. - .39 * max(0., v.co.x)
         self.add('liver', o, 'spine03'); self.set_anchor('liver', 'spine03', belly + V((-0.055, 0.04, 0.11)))
+        # NEW8: gallbladder under the liver (his right, in front): green pear packed with small yellow-green stones
+        gm = self.reg_mat('gallbladder', organ_mat('kw_gallbladder', (0.25, 0.85, 0.12), 0.9, 0.25, 0.2, 0.5))
+        sm_ = self.reg_mat('gallbladder', organ_mat('kw_gallstone', (0.95, 0.88, 0.25), 1.6, 0.4, 0.0, 0.2))
+        gc = belly + V((-0.072, -0.012, 0.072)); ax = V((0.25, -0.15, 1.0)).normalized()
+        o = L.sphere('x_gallbladder', 1, gc, gm, None, 24, 12, (0.013, 0.013, 0.027))
+        o.rotation_euler = ax.to_track_quat('Z', 'Y').to_euler()
+        for v in o.data.vertices: v.co.x *= 1.0 - 0.38 * max(0.0, v.co.z); v.co.y *= 1.0 - 0.38 * max(0.0, v.co.z)   # pear: narrow neck up
+        self.add('gallbladder', o, 'spine03')
+        rg = random.Random(836)
+        for k in range(14):
+            t = rg.uniform(-0.75, 0.45); q = gc + ax * (0.027 * t) + V((rg.uniform(-1, 1), rg.uniform(-1, 1), 0)) * 0.0065 * (1.0 - 0.4 * max(0.0, t))
+            s_ = L.ico(f'x_gstone{k}', rg.uniform(0.0022, 0.0031), q, sm_, None, sub=1); self.add('gallbladder', s_, 'spine03')
+        self.set_anchor('gallbladder', 'spine03', gc)
         km = self.reg_mat('kidneys', organ_mat('kw_kidney', (0.75, 0.12, 0.1), 0.8, 0.3, 0.3, 0.5))
         for sx in (1, -1):
             o = L.sphere(f'x_kidney{sx}', 1, s4 + V((sx * 0.06, -0.02, 0.03)), km, None, 24, 12, (0.022, 0.018, 0.04)); self.add('kidneys', o, 'spine04')
@@ -322,7 +335,7 @@ class Body:
         self.coll.hide_render = not on
         visible = set(organs)
         if visible & {'skull', 'brain', 'airway'}: visible.add('_cervical')
-        if visible & {'lungs', 'heart', 'esophagus', 'stomach', 'liver'}: visible.add('_thorax')
+        if visible & {'lungs', 'heart', 'esophagus', 'stomach', 'liver', 'gallbladder'}: visible.add('_thorax')
         for nm, objs in self.organs.items():
             h = not (on and nm in visible)
             for o in objs:
