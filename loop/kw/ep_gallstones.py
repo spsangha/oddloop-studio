@@ -47,9 +47,10 @@ DK0 = C((DX + 0.03, -0.30, TZ + 0.24), (DX, 0.0, TZ + 0.035), 50); DK1 = C((DX +
 DKC = C((DX + 0.05, -0.17, TZ + 0.13), (DX, 0.0, TZ + 0.02), 60)
 MW0 = C((MX - 0.02, -0.66, TZ + 0.27), (MX, 0.0, TZ + 0.19), 50); MW1 = C((MX - 0.01, -0.60, TZ + 0.26), (MX, 0.0, TZ + 0.19), 50)
 GB0 = C((GBW[0] - 0.03, -0.50, GBW[2] + 0.06), GBW, 60); GB1 = C((GBW[0] - 0.02, -0.46, GBW[2] + 0.05), GBW, 60)
-DC0 = C((PLG[0] + 0.04, -0.32, PLG[2] + 0.04), PLG, 60); DC1 = C((PLG[0] + 0.03, -0.27, PLG[2] + 0.03), PLG, 60)
+DCL = (MX + 0.03, -0.03, TZ + 0.18)            # between the jammed stones and the plug
+DC0 = C((MX + 0.04, -0.58, TZ + 0.24), DCL, 60); DC1 = C((MX + 0.035, -0.52, TZ + 0.23), DCL, 60)
 NKW = (MX + 0.0, -0.035, TZ + 0.215)
-ES0 = C((MX - 0.02, -0.52, TZ + 0.25), (MX + 0.005, -0.03, TZ + 0.195), 55); ES1 = C((MX - 0.01, -0.47, TZ + 0.24), (MX + 0.01, -0.03, TZ + 0.19), 55)
+ES0 = C((MX - 0.03, -0.56, TZ + 0.25), (MX - 0.012, -0.03, TZ + 0.19), 55); ES1 = C((MX - 0.025, -0.51, TZ + 0.24), (MX - 0.008, -0.03, TZ + 0.185), 55)
 def mshot(t, name, fx, c0, c1, dur=2.2, fs=16.0):
     ep.shot(t, name, set='studio', fx=[bench(), dish()] + fx, cam=KW.cam.path([(0.0, *c0), (dur, *c1)], fstop=fs))
 def dshot(t, name, fx, c0, c1, keys, dur=2.2, fs=18.0, k0=None):
@@ -81,7 +82,7 @@ t = T['xray_organ']; ep.shot(t, 'xray_organ', **XR, cast={sam: st('worry')},
 t = T['desk_days']; ep.shot(t, 'desk_days', set='room', cast={sam: desk('pain', right='clutch_belly')}, fx=[lab('FOR DAYS', w(2, 'For') - t, nx('desk_days') - w(2, 'For') - 0.1)],
         cam=KW.cam.medium(sam, side=15, push=0.08))
 t = T['belly_hard']; ep.shot(t, 'belly_hard', set='hospital', cast={sam: bed('pain', right='clutch_belly', left='clutch_belly')},
-        fx=[lab('ROCK HARD', w(2, 'rock') - t, nx('belly_hard') - w(2, 'rock') - 0.1, color='red')], cam=KW.cam.part(sam, 'belly', dist=0.6, side=-25, push=0.1))
+        fx=[lab('ROCK HARD', w(2, 'rock') - t, nx('belly_hard') - w(2, 'rock') - 0.1, color='red')], cam=KW.cam.medium(sam, side=-25, push=0.1))
 # ---- 4: scans -> his gallbladder, packed full of stones -----------------------------------------------------------------------
 t = T['xray_gb']; ep.shot(t, 'xray_gb', **XR, cast={sam: st('worry')},
         fx=[KW.fx.glow(sam, 'gallbladder', at=w(3, 'gallbladder') - t, dur=0.7, color='green'), lab('SCANS', 0.1, w(3, 'gallbladder') - t - 0.2),
@@ -108,15 +109,15 @@ t = T['hos_doc']; ep.shot(t, 'hos_doc', set='hospital', cast={sam: bed('worry', 
 t = T['model_stent']; d = nx('model_stent') - t; t_op = w(6, 'open.')
 mshot(t, 'model_stent', [gb([(0.0, {'stent': 0.0}), (t_op - t, {'stent': 1.0})] + flow(0.0, d, 2.0, 0.55), escape=1.0, block=1.0),
                          lab('TINY TUBE', w(6, 'tiny') - t, t_op - w(6, 'tiny') - 0.15), lab('OPEN', t_op - t, d - (t_op - t) - 0.05, color='green')],
-      C((PLG[0] + 0.03, -0.40, PLG[2] - 0.0), (PLG[0], 0, PLG[2] - 0.03), 55), DC0, dur=d, fs=20.0)
+      C((MX + 0.045, -0.62, TZ + 0.22), DCL, 55), DC0, dur=d, fs=20.0)
 # ---- 8: small cuts, the whole gallbladder out, nearly three hours ---------------------------------------------------------
 t = T['hos_cuts']; ep.shot(t, 'hos_cuts', set='hospital', cast={sam: bed('calm', look=doc), doc: DOC()},
         fx=[lab('SMALL CUTS', w(7, 'small') - t, nx('hos_cuts') - w(7, 'small') - 0.1)], cam=KW.cam.two_shot(sam, doc, side=-12, push=0.06))
 t = T['model_lift']; d = nx('model_lift') - t
 mshot(t, 'model_lift', [gb([(0.15, {'lift': 0.0}), (min(1.6, d), {'lift': 1.0})] + flow(0.0, d, 3.0, 0.6), escape=1.0, block=1.0, stent=1.0),
-                        lab('TAKEN OUT', w(7, 'whole') - t, d - (w(7, 'whole') - t) - 0.1)], MW1, C((MX - 0.07, -0.80, TZ + 0.36), (MX - 0.07, -0.06, TZ + 0.27), 50), dur=d)
+                        lab('TAKEN OUT', w(7, 'whole') - t, d - (w(7, 'whole') - t) - 0.1)], MW1, C((MX - 0.10, -0.98, TZ + 0.36), (MX - 0.09, -0.07, TZ + 0.27), 50), dur=d)
 t = T['hos_surgery']; ep.shot(t, 'hos_surgery', set='hospital', cast={sam: bed('calm', look=doc), doc: DOC(face='calm')},
-        fx=[lab('SURGERY', 0.15, w(7, 'three') - t - 0.25), KW.fx.counter(0, 3, ' HOURS', at=w(7, 'three') - t, dur=0.5, pos=(0.5, 0.80))], cam=KW.cam.medium(sam, side=20, push=0.08))
+        fx=[lab('SURGERY', 0.15, w(7, 'three') - t - 0.25), lab('3 HOURS', w(7, 'three') - t, nx('hos_surgery') - w(7, 'three') - 0.1)], cam=KW.cam.medium(sam, side=20, push=0.08))
 # ---- 9: they counted the stones one by one... -> loop to the dish --------------------------------------------------------
 t = T['dish_count']; d = nx('dish_count') - t
 dshot(t, 'dish_count', [KW.fx.counter(1, 836, '', at=w(8, 'counted') - t, dur=d - (w(8, 'counted') - t) - 0.1, pos=(0.5, 0.80), color='red')], DKC,
