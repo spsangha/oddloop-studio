@@ -51,7 +51,8 @@ sc.frame_set(1)
 sc.render.image_settings.file_format = 'PNG'; sc.render.image_settings.color_depth = '8'; sc.render.image_settings.color_mode = 'RGB'
 sc.render.filepath = os.path.join(od, 'still.png')
 t1 = time.time()
-bpy.ops.render.render(write_still=True)
+if os.environ.get('LOOP_ONLY') != '1':      # LOOP_ONLY=1: still + passes already exist (second pod for cut loops)
+    bpy.ops.render.render(write_still=True)
 t_still = time.time() - t1
 for name, *_ in spec:
     for ext in ('.exr', '.png'):

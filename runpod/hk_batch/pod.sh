@@ -51,15 +51,16 @@ T_END=$(( T0 + ${RENDER_MIN:-30} * 60 )); [ $DRYRUN = 1 ] && T_END=$(( $(date +%
 echo $SUBJ | tr ' ' '\n' > queue.txt; : > done.txt
 one(){  # render + encode + publish one subject
   s=$1; T1=$(date +%s)
-  GPU=$GPU PCT=$PCT STILL_SPP=$STILL_SPP LOOP_SPP=$LOOP_SPP LOOP_FRAMES=$LOOP_FRAMES DEADLINE=$T_END \
+  GPU=$GPU PCT=$PCT STILL_SPP=$STILL_SPP LOOP_SPP=$LOOP_SPP LOOP_FRAMES=$LOOP_FRAMES LOOP_ONLY=${LOOP_ONLY:-0} DEADLINE=$T_END \
     timeout 1500 ./$B/blender -b --factory-startup --python repo/runpod/hk_batch/render.py -- $s $W/r > r/$s.log 2>&1
-  d=r/$s; [ -f $d/still.png ] || { st "FAILED $s $(grep -m1 -A3 Traceback r/$s.log | tr '\n' ' ' | cut -c1-300)"; return; }
+  d=r/$s; [ -f $d/still.png ] || [ "${LOOP_ONLY:-0}" = 1 -a -f $d/meta.json ] || { st "FAILED $s $(grep -m1 -A3 Traceback r/$s.log | tr '\n' ' ' | cut -c1-300)"; return; }
   n=$(ls $d/frames 2>/dev/null | wc -l)
   if python3 -c "import json,sys;sys.exit(0 if json.load(open('$d/meta.json'))['loop'].get('complete') else 1)" 2>/dev/null; then
     ffmpeg -loglevel error -y -framerate 24 -i $d/frames/%04d.png -vf 'scale=trunc(iw/2)*2:trunc(ih/2)*2' -c:v libx264 -preset slow -crf 19 -pix_fmt yuv420p -movflags +faststart $d/loop.mp4
   fi
+  TH=$d/still.png; [ -f $TH ] || TH=$d/frames/0001.png
+  ffmpeg -loglevel error -y -i $TH -vf scale=270:-2 -q:v 3 $d/thumb.jpg
   rm -rf $d/frames
-  ffmpeg -loglevel error -y -i $d/still.png -vf scale=270:-2 -q:v 3 $d/thumb.jpg
   cp repo/runpod/hk_batch/LICENCES.md $d/LICENCES.md 2>/dev/null
   F=""; for f in $(ls $d); do mv $d/$f out/${s}__$f; F="$F ${s}__$f"; done
   echo $s >> done.txt

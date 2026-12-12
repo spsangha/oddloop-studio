@@ -16,7 +16,7 @@ TOKF=/tmp/hkb_tok; [ -s $TOKF ] || python3 -c "import secrets;print(secrets.toke
 
 # ---------------------------------------------------------------- 1 DRY RUN (always first)
 DW=$D/dryws; rm -rf $DW; mkdir -p $DW; DT=dry$RANDOM$RANDOM; DP=${DRY_PORT:-8771}; T1=$(date +%s)
-env DRYRUN=1 W=$DW KW_PORT=$DP DROP_TOKEN=$DT DRY_REPO=$OSR DRY_BL=$BL DRY_DATA=${DRY_DATA:-} MAXMIN=1 \
+env DRYRUN=1 W=$DW KW_PORT=$DP DROP_TOKEN=$DT DRY_REPO=$OSR DRY_BL=$BL DRY_DATA=${DRY_DATA:-} MAXMIN=1 LOOP_ONLY=${LOOP_ONLY:-0} ${ONLY:+ONLY="$ONLY"} \
     nice -n 15 bash $H/pod.sh > $D/dry_pod.log 2>&1 & DPID=$!
 DU="http://127.0.0.1:$DP"; for i in $(seq 1 60); do curl -s -m 5 "$DU/status?t=$DT" | grep -q "drop server" && break; sleep 1; done
 for i in $(seq 1 120); do grep -qE "DONE|NO GPU" $DW/status.txt 2>/dev/null && break; sleep 3; done
@@ -25,7 +25,8 @@ c2=$(curl -s -m 30 -o $D/dry_index.json "$DU/out?t=$DT&n=index.json" -w '%{http_
 wait $DPID; kill $(cat $DW/recv.pid 2>/dev/null) 2>/dev/null
 ok=1; [ "$c" = 200 ] && [ "$c2" = 200 ] || ok=0
 for s in $(python3 -c "import json;print(' '.join(json.load(open('$D/dry_index.json'))['order']))" 2>/dev/null); do
-  for f in still.png pass_normal.exr pass_depth.exr pass_index.exr pass_albedo.png meta.json thumb.jpg; do
+  FL="still.png pass_normal.exr pass_depth.exr pass_index.exr pass_albedo.png meta.json thumb.jpg"; [ "${LOOP_ONLY:-0}" = 1 ] && FL="meta.json thumb.jpg"
+  for f in $FL; do
     [ -f $DW/out/${s}__$f ] || { ok=0; log "dry missing ${s}__$f"; }; done
   [ -s $DW/out/${s}__loop.mp4 ] || { ok=0; log "dry empty mp4 $s"; }
   python3 -c "import json;import sys;sys.exit(0 if json.load(open('$DW/out/${s}__meta.json'))['loop']['frames']==2 else 1)" || { ok=0; log "dry loop frames wrong $s"; }
@@ -42,11 +43,11 @@ BAL=$(bal); LIMUSD=$(python3 -c "print(round(min($CAP, $BAL - $KEEP_RUN), 2))");
 python3 -c "import sys;sys.exit(0 if $LIMUSD > 0.8 else 1)" || { log "NOT ENOUGH BALANCE"; exit 4; }
 MAXMIN=$(python3 -c "print(int($LIMUSD/$CPH_EST*60))"); RENDER_MIN=$(( MAXMIN - 9 ))
 mkreq(){ python3 - "$1" $2 "$T" $MAXMIN $RENDER_MIN "$BR" $PAR <<'P'
-import json,sys
+import json,sys,os
 g,v,t,mm,rm,br,par=sys.argv[1],int(sys.argv[2]),*sys.argv[3:]
 print(json.dumps({"name":"hk-render-library","cloud":"SECURE","gpu":{"id":g,"count":1,"minVcpuCountPerGpu":v},
  "image":"runpod/pytorch:2.4.0-py3.11-cuda12.4.1-devel-ubuntu22.04","disk":60,"ports":["8000/http"],
- "env":{"DROP_TOKEN":t,"BRANCH":br,"MAXMIN":mm,"RENDER_MIN":rm,"PAR":par,"NVIDIA_DRIVER_CAPABILITIES":"all"},
+ "env":{"DROP_TOKEN":t,"BRANCH":br,"MAXMIN":mm,"RENDER_MIN":rm,"PAR":par,"LOOP_ONLY":os.environ.get("LOOP_ONLY","0"),**({"ONLY":os.environ["ONLY"]} if os.environ.get("ONLY") else {}),"NVIDIA_DRIVER_CAPABILITIES":"all"},
  "cmd":["bash","-c",f"curl -fsSL https://raw.githubusercontent.com/spsangha/oddloop-studio/{br}/runpod/hk_batch/pod.sh -o /b.sh && bash /b.sh > /workspace_boot.log 2>&1"]}))
 P
 }
