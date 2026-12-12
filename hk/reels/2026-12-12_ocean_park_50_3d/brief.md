@@ -24,3 +24,7 @@ No character faces or logos (McDull, B.Duck, Bulu Boo, Ocean Park logo are trade
 
 ## Gate
 norepeat OK (no earlier Ocean Park Reel), sameness sheet vs last five Reels, contact sheets 0-3 s and 1 fps, qa GATE: PASS, check budget 2.
+
+## Peer check 12 Dec 20:10 (how top IG pages post this type)
+- Klook HK / KS Media: "快訊" breaking tag + price in the headline; Ocean Park official: 【#tag】 bracket title, Chinese first then English, one emoji line per fact (📅📍🎟️), CTA to grab tickets; HolidaySmart: exact price + proof, 17-30 s; peers 30 Nov: FREE/price Christmas installations and price-from deals lead.
+- Apply: small red "快訊 NEW" tag top-left from frame 0 to 2.6 s; every on-screen label bilingual (English big, 中文 under it, 44 px+); HKID "5 or 0" line as an extra card on the end cheat sheet (comment bait "check your ID"); cover frame = cable cars + "HK$50" + "1月10日" readable at thumbnail size.
