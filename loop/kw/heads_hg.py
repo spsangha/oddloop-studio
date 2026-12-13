@@ -1322,7 +1322,9 @@ def _goal(self, kr, ra, side, h, g, u, t):
     if h is not None and h.kind == 'touch' and h.part == 'belly' and shape == 'claw':
         from mathutils.bvhtree import BVHTree
         pt, nr = kr.part_world(ra, 'belly')
-        tee = next(o for o in self.meshes if 'SHIRT' in o.name.upper())
+        print('humgen belly-touch meshes', [o.name for o in self.meshes])
+        tee = next((o for o in self.meshes if 'SHIRT' in o.name.upper()), None) or next((o for o in self.meshes if any(k in o.name.upper() for k in ('TOP', 'BLOUSE', 'SWEATER', 'JUMPER', 'CARDIGAN', 'DRESS', 'JACKET', 'COAT', 'POLO', 'TEE'))), None) \
+              or max((o for o in self.meshes if o is not getattr(self, 'body', None)), key=lambda o: len(o.data.vertices), default=self.meshes[0])   # NEW9: Ruth's HG outfit has no 'SHIRT' mesh
         tw = _verts_world(tee); me = tee.evaluated_get(bpy.context.evaluated_depsgraph_get()).to_mesh()
         bv = BVHTree.FromPolygons([V(x) for x in tw], [list(pl.vertices) for pl in me.polygons]); tee.evaluated_get(bpy.context.evaluated_depsgraph_get()).to_mesh_clear()
         S = W @ self.palm[side]
