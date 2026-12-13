@@ -304,7 +304,7 @@ class Body:
         self.add('fishbone', L.tube('x_fishbone', [fb0, fb1, fb2, fb3], 0.0046, fbm, res=3, radii=(1.0, 0.8, 0.5, 0.12)), 'spine05')
         for k, d in enumerate((V((-0.008, 0.004, -0.004)), V((-0.004, 0.006, -0.009)))):
             self.add('fishbone', L.tube(f'x_fishfork{k}', [fb0, fb0 + d * 0.6, fb0 + d], 0.0020, fbm, res=3, radii=(1.0, 0.6, 0.15)), 'spine05')
-        self.set_anchor('fishbone', 'spine05', fb1.lerp(fb2, 0.5)); P['fishtip'] = fb3
+        self.set_anchor('fishbone', 'spine05', fb1.lerp(fb2, 0.5) + V((0, 0, 0.015))); P['fishtip'] = fb3   # anchor 3 cm above the bone: the cam keeps the belly in frame, not the crotch
         km = self.reg_mat('kidneys', organ_mat('kw_kidney', (0.75, 0.12, 0.1), 0.8, 0.3, 0.3, 0.5))
         for sx in (1, -1):
             o = L.sphere(f'x_kidney{sx}', 1, s4 + V((sx * 0.06, -0.02, 0.03)), km, None, 24, 12, (0.022, 0.018, 0.04)); self.add('kidneys', o, 'spine04')
