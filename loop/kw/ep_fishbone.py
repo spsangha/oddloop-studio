@@ -42,7 +42,9 @@ def pen(): return I('pen', (HX + 0.014, 0.0, TZ), rz=RZ)
 def dish(): return I('kidney_dish', (DX, DY, TZ), rz=0)
 def model(keys=(), **k0):
     k = {'bone': 0.0, 'pierce': 0.0, 'red': 0.0, 'abscess': 0.0, 'glow': 1.0, 'trail': 1.0, 'gone': 0.0}; k.update(k0)
-    return I('gut_model', (MX, MY, TZ), rz=0.0, keys=[(0.0, k)] + list(keys))
+    keys = list(keys)
+    if keys and keys[0][0] <= 0.0: k.update(keys.pop(0)[1])     # a key at 0 s merges (two 0 s keys left frame 0 on the defaults)
+    return I('gut_model', (MX, MY, TZ), rz=0.0, keys=[(0.0, k)] + keys)
 def C(pos, look, lens): return (tuple(pos), tuple(look), float(lens))
 def CA(look, dist, lens, elev=58.0, dx=0.01):    # high top-down bench cams
     e = math.radians(elev); return C((look[0] + dx, look[1] - dist * math.cos(e), look[2] + dist * math.sin(e)), look, lens)
@@ -61,10 +63,11 @@ KB = (PX + 0.045, -0.05, TZ + 0.07); KB0 = CA(KB, 0.24, 50, elev=55); KB1 = CA(K
 DC = (DX + 0.004, DY + 0.002, TZ + 0.014); D0 = CA(DC, 0.21, 50); D1 = CA(DC, 0.18, 50, dx=0.004)
 def sshot(t, name, fx, c0, c1, dur=2.2, fs=16.0):
     ep.shot(t, name, set='studio', fx=[bench(), pot(), dish()] + fx, cam=KW.cam.path([(0.0, *c0), (dur, *c1)], fstop=fs))
+GH0 = CA(MP(0.055, 0.01), 0.20, 50, elev=12, dx=0.0); GH1 = CA(MP(0.055, 0.01), 0.185, 50, elev=12, dx=0.006)
 DISH_BONE = I('fishbone', (DX + 0.004, DY + 0.002, TZ + 0.012), rz=70.0, keys=[(0.0, {'glow': 0.25, 'gone': 0.0})])
 ep.sound(0.0, 'thud', 1.0); ep.sound(0.05, 'tick', 0.9)
 # ---- shot starts from the vo.json word times -----------------------------------------------------------------------------
-T = dict(xray_hook=0.0, face_hook=1.0, model_hook=1.9,
+T = dict(pierce_hook=0.0, xray_hook=1.0, model_hook=1.9,
          hotpot=L(1) - 0.1, chew_fast=W(1, 'where') - 0.1, bone_pen=W(1, 'swallowed') - 0.1,
          xr_throat=L(2) - 0.15, model_eso=W(2, 'sliding') - 0.1, model_sto=W(2, 'through') - 0.1, model_int=W(2, 'along') - 0.1,
          model_last=L(3) - 0.1, model_pierce=W(3, 'pierced') - 0.15,
@@ -76,11 +79,12 @@ def nx(name):
 def dd(name): return nx(name) - T[name]
 def rel(i, w, name): return W(i, w) - T[name]
 # ---- 1 HOOK: x-ray, the bone lights up at the bottom of his gut 0 -> 4 CM -> his face -> it races down the whole gut ------
+PIERCED = {'bone': 4.0, 'pierce': 1.0, 'red': 1.0, 'trail': 0.0}
+t = T['pierce_hook']; d = dd('pierce_hook')     # 14 Dec: frame 0 = the 4 cm bone through the model's rectum wall (the HG glass pelvis read jagged and dark)
+sshot(t, 'pierce_hook', [model(**PIERCED), KW.fx.counter(0, 4, ' CM', at=0.0, dur=0.7, pos=(0.5, 0.80), size=1.5, color='yellow')], GH0, GH1, dur=d)
 t = T['xray_hook']; ep.shot(t, 'xray_hook', **XR, cast={ben: st('worry')},
-        fx=[KW.fx.glow(ben, 'fishbone', at=0.0, dur=dd('xray_hook'), color='yellow', gain=4.0), KW.fx.counter(0, 4, ' CM', at=0.0, dur=0.8, pos=(0.5, 0.80), size=1.5, color='yellow')],
-        cam=KW.cam.xray(ben, 'fishbone', view='34', push=0.12, dist=0.34, fstop=14.0))
-t = T['face_hook']; ep.shot(t, 'face_hook', set='room', cast={ben: desk('pain', right='clutch_belly', act=KW.act.wince(at=0.1))},
-        fx=[lab('FISH BONE', 0.05, dd('face_hook') - 0.15, y=0.90)], cam=KW.cam.face(ben, side=-15, push=0.12, aim=(0, 0, 0.065)))
+        fx=[KW.fx.glow(ben, 'intestines', at=0.0, dur=dd('xray_hook'), color='yellow'), KW.fx.glow(ben, 'fishbone', at=0.0, dur=dd('xray_hook'), color='yellow', gain=4.0)],
+        cam=KW.cam.xray(ben, 'intestines', view='front', push=0.15, dist=0.62))
 t = T['model_hook']; d = dd('model_hook')
 sshot(t, 'model_hook', [model([(0.0, {'bone': 0.0}), (d - 0.1, {'bone': 4.0})]), lab('ENTIRE GUT', 0.05, d - 0.15)], GW0, GW1, dur=d)
 # ---- 2: a fish hotpot in China; he ate too fast and swallowed an almost 4 cm bone --------------------------------------------
@@ -126,8 +130,8 @@ ep.shot(t, 'dish_found', set='studio', fx=[bench(), pot(), dish(), DISH_BONE, la
 t = T['hotpot_cb']; d = dd('hotpot_cb')
 ep.shot(t, 'hotpot_cb', set='studio', fx=[bench(), dish(), I('hotpot', (PX, 0.0, TZ), keys=[(0.0, {'glow': 0.0, 'bone': 1.0}), (0.4, {'glow': 1.0})]),
                                           lab('EAT SLOWLY', 0.05, d - 0.1, color='green')], cam=KW.cam.path([(0.0, *KB0), (d, *KB1)], fstop=16.0))
-t = T['loop_xray']; D_lp = ep.duration - t
-ep.shot(t, 'loop_xray', **XR, cast={ben: st('worry')}, fx=[KW.fx.glow(ben, 'fishbone', at=0.0, dur=max(0.3, D_lp), color='yellow', gain=4.0)], cam=KW.cam.loop())
+t = T['loop_xray']; D_lp = ep.duration - t     # loop: lands back on the frame-0 picture
+ep.shot(t, 'loop_xray', set='studio', fx=[bench(), pot(), dish(), model(**PIERCED)], cam=KW.cam.loop())
 ep.cap_loop = 0.25
 def _fd(c):
     fo = c.data.dof.focus_object
@@ -140,7 +144,6 @@ def _ldk(f):     # every label just in front of the focus plane; x-ray labels in
         while q is not None and not q.name.startswith('KW Label'): q = q.parent
         if q is not None and o.visible_shadow: o.visible_shadow = False
     sh_ = ep.shot_at(f / 24.0); xr_ = sh_.set == 'xray'
-    if sh_.name in ('xray_hook', 'loop_xray'): bpy.context.scene.view_settings.exposure = 0.8     # 14 Dec preflight: frame 0 read 36 (rule > 40); the loop shot matches it
     for m_ in bpy.data.materials:      # 14 Dec: the lit lacquer read olive in the dark x-ray scan; self-lit there only
         if m_.name.startswith('KW label | candy lacquer') and m_.node_tree:
             for n_ in m_.node_tree.nodes:
@@ -151,5 +154,5 @@ def _ldk(f):     # every label just in front of the focus plane; x-ray labels in
     d = _fd(c); return d - min(0.05, 0.1 * d)      # 14 Dec stills: HG hair reaches far forward, so person shots frame the head low (aim) and the labels sit above it      # 14 Dec stills: 3 cm lead let his fringe/face cover FISH BONE and 5 DAYS
 ep.label_dk = _ldk
 ep.counter_dk = True
-ep.waive = {"HOOK frame-0 shot shows a person": "frame 0 = his x-ray body with the fish bone glowing (clamp/umbrella-rod precedent); his face follows at 1.0 s"}
+ep.waive = {"HOOK frame-0 shot shows a person": "frame 0 = the 4 cm bone through the gut model's rectum wall (macro look), his x-ray at 1.0 s, his face at 5.2 s"}
 ep.run()
