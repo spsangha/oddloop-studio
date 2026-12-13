@@ -198,6 +198,8 @@ plook = prev[-1].get('look', 'map_day') if prev else None
 md7 = sum(1 for e in prev if 1 <= (today - _dt.date.fromisoformat(e['date'])).days <= 6 and e.get('look', 'map_day') == 'map_day')
 # owner 24 Nov: route guides (hike, beach, eatery, outing: one place with a mapped route) keep the map and directions look on any day
 route_guide = bool(job.get('route_guide')) and look in ('map_day', 'sketch')
+# owner 12 Dec + HK automation: daily Reels are cut from the reusable 3D library (no new render), so 3d_mini may repeat
+route_guide = route_guide or (look == '3d_mini' and 'render library' in str(job.get('plate', {}).get('made_by', '')))
 _npr = str(job.get('no_photo_reason', '')).strip()
 chk('look differs from the previous Reel (route guides exempt; map_day may repeat only with "no_photo_reason" saying why no sketch photo exists)', route_guide or look != plook or (look == 'map_day' and len(_npr) >= 12), f'this {look}, previous {plook}, route_guide {route_guide}, no_photo_reason {_npr[:40]!r}')
 pe = prev[-1] if prev else {}

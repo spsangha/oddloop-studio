@@ -1,0 +1,243 @@
+{
+ "slug": "brands_expo_free_7pm",
+ "voice": {
+  "voice": "en-US-AvaNeural",
+  "rate": "+8%",
+  "gaps": {
+   "default": 0.12
+  }
+ },
+ "lines": [
+  {
+   "text": "Hong Kong's biggest fair: free after 7 pm.",
+   "zh": "全港最大型工展會 晚上7點後免費入場",
+   "say": "Hong Kong's biggest fair: free after seven p.m."
+  },
+  {
+   "text": "The 60th Brands Expo, Victoria Park, until 4 January.",
+   "zh": "第60屆工展會 維園 至1月4日",
+   "say": "The sixtieth Brands Expo, Victoria Park, until January fourth."
+  },
+  {
+   "text": "Otherwise HK$10. Seniors and small kids: free all day.",
+   "zh": "7點前$10；65歲或以上、1米以下小童全日免費",
+   "say": "Otherwise ten dollars. Seniors and small kids: free all day."
+  },
+  {
+   "text": "Visitors: show a travel document for a free ticket.",
+   "zh": "訪港旅客憑有效旅遊證件 免費入場券"
+  },
+  {
+   "text": "Tin Hau Exit A2, or Causeway Bay Exit E.",
+   "zh": "天后站A2出口 或 銅鑼灣站E出口"
+  },
+  {
+   "text": "Last entry 8:30, and 4 January isn't free.",
+   "zh": "每晚8:30停止入場；1月4日晚上唔免費",
+   "say": "Last entry eight thirty, and January fourth isn't free."
+  },
+  {
+   "text": "When are you going? Comment below.",
+   "zh": "你幾時去？留言話我知"
+  }
+ ],
+ "date": "2026-12-13",
+ "format": "plate",
+ "look": "3d_mini",
+ "theme": "MARKET",
+ "category": "event",
+ "out": "HKUnlocked_brands_expo_free_7pm.mp4",
+ "format_row": 4,
+ "route_guide": true,
+ "opener_pattern": "Place free after X",
+ "captions_from": 3.0,
+ "tail": 2.4,
+ "music": null,
+ "foley": true,
+ "headline": {
+  "en": "Expo {FREE} after 7pm",
+  "zh": "工展會 晚上7點後{免費}",
+  "until": 2.6,
+  "max_w": 760,
+  "flag": "快訊 NEW"
+ },
+ "proof_at": 1.0,
+ "caveat": {
+  "at": 1.2,
+  "text": "Victoria Park · to 4 Jan",
+  "zh": "維園 · 至1月4日",
+  "tag": "caveat",
+  "until": "L2+0.4"
+ },
+ "pill": {
+  "from": 1.0,
+  "until": "L2+0.4",
+  "en": "FREE",
+  "zh": "晚上7點後免費"
+ },
+ "plate": {
+  "file": "blender/plates/%04d.jpg",
+  "made_by": "HK Unlocked, Blender (own render library, kw-assets hk/renders_2026-12-12)",
+  "frames": 620,
+  "keys": [
+   [
+    0,
+    0
+   ],
+   [
+    25.79,
+    619
+   ]
+  ],
+  "tags": [
+   {
+    "from": 0.4,
+    "until": 1.05,
+    "kind": "strike",
+    "en": "HK$10",
+    "zh": "7點前門票",
+    "pos": [
+     900,
+     740
+    ],
+    "anchor": "rt"
+   },
+   {
+    "from": "L2+0.1",
+    "until": "L3-0.2",
+    "kind": "chip",
+    "en": "To 4 Jan · 11am–9pm",
+    "zh": "至1月4日 · 上午11時至晚上9時"
+   },
+   {
+    "from": "L3+0.1",
+    "until": 10.3,
+    "kind": "chip",
+    "en": "65+ · under 1 m: free all day",
+    "zh": "65歲或以上 · 1米以下小童 全日免費"
+   },
+   {
+    "from": 10.4,
+    "until": "L4-0.1",
+    "kind": "chip",
+    "en": "Persons with disabilities: free",
+    "zh": "殘疾人士 全日免費"
+   },
+   {
+    "from": "L4+0.1",
+    "until": "L5-0.1",
+    "kind": "chip",
+    "en": "Visitors: free ticket",
+    "zh": "訪港旅客 憑旅遊證件 免費入場券"
+   },
+   {
+    "from": "L5",
+    "until": 16.85,
+    "kind": "chip",
+    "en": "1  Tin Hau Exit A2",
+    "zh": "① 天后站A2出口"
+   },
+   {
+    "from": 16.95,
+    "until": "L6-0.1",
+    "kind": "chip",
+    "en": "or Causeway Bay Exit E",
+    "zh": "或 銅鑼灣站E出口"
+   },
+   {
+    "from": "L6+0.05",
+    "until": 20.1,
+    "kind": "chip",
+    "en": "Last entry 8:30 pm",
+    "zh": "晚上8:30停止入場"
+   },
+   {
+    "from": 20.2,
+    "until": "L7-0.1",
+    "kind": "chip",
+    "en": "4 Jan: closes 8 pm, not free",
+    "zh": "1月4日 晚上8時關門 不設免費"
+   }
+  ],
+  "blend": false
+ },
+ "scenes": [
+  {
+   "from": 0,
+   "kind": "plate"
+  },
+  {
+   "from": "L7",
+   "kind": "summary",
+   "on_plate": true,
+   "y": 330,
+   "title_en": "Expo: free after 7 pm",
+   "title_zh": "工展會 晚上7點後免費",
+   "rows": [
+    {
+     "en": "Everyone 7pm+ (not 4 Jan)",
+     "zh": "所有人 晚上7點後(1月4日除外)",
+     "value": "FREE"
+    },
+    {
+     "en": "Standard ticket",
+     "zh": "標準門票",
+     "value": "HK$10"
+    },
+    {
+     "en": "65+, under 1 m, disabled",
+     "zh": "65歲或以上 · 1米以下 · 殘疾人士",
+     "value": "FREE"
+    },
+    {
+     "en": "Visitors: free ticket",
+     "zh": "訪港旅客 憑旅遊證件",
+     "value": "FREE"
+    },
+    {
+     "en": "Tin Hau A2 / Causeway Bay E",
+     "zh": "天后A2 / 銅鑼灣E",
+     "value": "MTR"
+    },
+    {
+     "en": "Comment your day",
+     "zh": "留言話我知",
+     "value": "?"
+    }
+   ],
+   "foot": "Checked 13 Dec 2026 · hkbpe.com.hk · cma.org.hk · HKTB"
+  }
+ ],
+ "credits": [
+  "Animation: HK Unlocked's own Blender miniature library (procedural models)",
+  "Map data © OpenStreetMap contributors (ODbL); terrain: Mapzen/AWS Terrain Tiles; skies: Poly Haven CC0",
+  "Synthetic spoken narration (Microsoft Azure neural voice Ava via edge-tts)"
+ ],
+ "topic": {
+  "place": "Victoria Park, Causeway Bay",
+  "angle": "60th Brands and Products Expo free after 7pm (not 4 Jan); seniors, small kids, disabled free all day; visitor free ticket",
+  "category": "event",
+  "tags": [
+   "brands and products expo",
+   "工展會",
+   "victoria park",
+   "free entry",
+   "causeway bay"
+  ]
+ },
+ "improve": {
+  "fixes": "ocean_park_50 used FESTIVE and day scenes; here MARKET receipt theme, night stalls, free-time tag",
+  "new": "price struck to FREE, audience row for seniors/kids/visitors, Tin Hau route card",
+  "from": "daily HK automation 13 Dec"
+ },
+ "gate": {
+  "dur": [
+   20,
+   30
+  ],
+  "words": [
+   48,
+   75
+  ]
+ }
+}
