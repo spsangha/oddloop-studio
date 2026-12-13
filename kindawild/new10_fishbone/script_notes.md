@@ -1,5 +1,5 @@
 # NEW10 script - top-creator structure (all six peers, see kindawild/2026-12-14/peer_study.md)
-- 0-3 s HOOK (11 words, passes kwhook gate 6a-c): object + body part + the twist in one line ("skipped his throat and rode his entire gut") over a glowing x-ray bone with a 0→4 CM counter (Zack line-1 rule + NYK counter + Zeck macro at 0 s), then his wince (face at 1.0 s), then the bone racing down the see-through gut model.
+- 0-3 s HOOK (11 words, passes kwhook gate 6a-c): object + body part + the twist in one line ("skipped his throat and rode his entire gut") over a close-up of the bone sticking out through the rectum wall with a 0→4 CM counter (Zack line-1 rule + NYK counter + Zeck macro at 0 s), then his x-ray gut glowing at 1.0 s, then the bone racing down the see-through gut model.
 - Relatable start (His Story): dinner, a hotpot, eating too fast. The bone's size is a late number (Zack) shown against a pen.
 - "You see," turn (Zack) explains why it didn't stick; every stop on the model gets a pointer label (Professor Of How).
 - Stake (His Story): a week of pain he blames on piles; counter 1→7 DAYS.

@@ -45,3 +45,4 @@
 - 2026-12-10 ep18 cold_shower What Cold Showers For 30 Days Do To Your Body 🚿 HANDED to owner 05:50 HKT (manual kit); confirm on the feed at the next run
 - 2026-12-13 00:15 NEW8 gallstones: handed to owner for manual upload (title: Doctors Pulled 836 Gallstones Out Of One Man 😨)
 - 2026-12-13 14:55 NEW9 clamp: handed to owner for manual upload (title: Surgeons Forgot A 16cm Clamp Inside Her 😨; desk shot fixed by patch run 49071616495; preflight PASS except loop gap 23.0; skin dE 1.8 vs first render; no C2PA tag; altered content No)
+- 2026-12-14 NEW10 fishbone: ready for 2026-12-14, handed to owner (title: A Fish Bone Rode Through His Entire Gut 😨; Body Wild slot, Ben patient + Howard doctor; HSAM considered, no swap; full render 49139814711 + patches 49155775020 (opening) and 49159391175 (loop); preflight PASS, loop gap 3.7; GitHub only, no RunPod spend; altered content No)

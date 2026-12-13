@@ -43,5 +43,5 @@ Hot types now (channel shelves, views vs channel median): Zack medical/swallowed
 | "Here is the organ" pointer labels on every beat (FOOD PIPE, STOMACH, INTESTINES, LAST STOP) | Professor Of How | model shots 8-12 |
 | Relatable everyday start (dinner with friends) + ticking stake (a week of pain) | His Story | lines 2 and 5, 1→7 DAYS counter |
 | Callback object paid off at the end (the hotpot slice with the bone glowing) | Afrimax English | hotpot_cb shot |
-| Macro object inside 1 s; unfinished last line that loops into line 1 | Zeck Felms | x-ray at 0.0 s; "because sometimes..." → "A fish bone..." |
+| Macro object inside 1 s; unfinished last line that loops into line 1 | Zeck Felms | bone-through-the-wall macro at 0.0 s, x-ray at 1.0 s; "because sometimes..." → "A fish bone..." |
 | Big 3D counter in the hook (0→4 CM) and an everyday tip as payoff (eat fish slowly) | NYKentertain | hook counter, last line |
