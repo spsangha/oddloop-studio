@@ -20,25 +20,25 @@
  {
   "item": "length 20-30 s",
   "ok": true,
-  "detail": "27.57 s",
+  "detail": "27.21 s",
   "level": "FAIL"
  },
  {
   "item": "word count 48-75",
   "ok": true,
-  "detail": "58",
+  "detail": "57",
   "level": "FAIL"
  },
  {
   "item": "first sentence <= 8 words",
   "ok": true,
-  "detail": "8: Hong Kong's biggest fair: free after 7 pm.",
+  "detail": "8: The 60th Brands Expo: free after 7 pm.",
   "level": "FAIL"
  },
  {
   "item": "natural speech rate 2.3-3.2 words/s (no speed-up)",
   "ok": true,
-  "detail": "2.38 w/s",
+  "detail": "2.46 w/s",
   "level": "FAIL"
  },
  {
@@ -56,13 +56,13 @@
  {
   "item": "voice onset <= 0.20 s (measured from the mp4)",
   "ok": true,
-  "detail": "0.04 s",
+  "detail": "0.03 s",
   "level": "FAIL"
  },
  {
   "item": "loudness -14 +/-1 LUFS",
   "ok": true,
-  "detail": "-13.9 LUFS",
+  "detail": "-14.0 LUFS",
   "level": "FAIL"
  },
  {
@@ -140,7 +140,7 @@
  {
   "item": "end object: labels clear of values (no overlap, gap >= 16 px; theme MARKET)",
   "ok": true,
-  "detail": "132 frames checked",
+  "detail": "138 frames checked",
   "level": "FAIL"
  },
  {
@@ -152,19 +152,19 @@
  {
   "item": "motion by 0.35 s (route already moving)",
   "ok": true,
-  "detail": "diff 9.45",
+  "detail": "diff 10.71",
   "level": "FAIL"
  },
  {
   "item": "full frame: no flat paper band > 12 % of the height (1 fps, outside captions)",
   "ok": true,
-  "detail": "28 s checked",
+  "detail": "27 s checked",
   "level": "FAIL"
  },
  {
   "item": "no frame held >= 2.0 s",
   "ok": true,
-  "detail": "longest still 0.70 s",
+  "detail": "longest still 0.63 s",
   "level": "FAIL"
  },
  {
@@ -176,13 +176,13 @@
  {
   "item": "average shot length 1.0-2.2 s",
   "ok": true,
-  "detail": "1.53 s over 18 states",
+  "detail": "1.24 s over 22 states",
   "level": "INFO"
  },
  {
   "item": "bright frame (mean luma ~120-175 for drawn day maps)",
   "ok": true,
-  "detail": "mean 170 (gray, full range)",
+  "detail": "mean 168 (gray, full range)",
   "level": "INFO"
  },
  {
@@ -194,7 +194,7 @@
  {
   "item": "plate: our own render, \"made_by\" set, every frame file on disk",
   "ok": true,
-  "detail": "made_by 'HK Unlocked, Blender', 451/451 frames",
+  "detail": "made_by 'HK Unlocked, Blender', 580/580 frames",
   "level": "FAIL"
  },
  {
@@ -224,13 +224,13 @@
  {
   "item": "thumbnails at 0 s and 3.0 s differ from the last two Reels (mean abs diff >= 18)",
   "ok": true,
-  "detail": "lkf_wanchai_nightlife 67.1, ocean_park_50 42.1",
+  "detail": "lkf_wanchai_nightlife 69.4, ocean_park_50 43.3",
   "level": "FAIL"
  },
  {
   "item": "caption.txt one block <= 2200 chars",
   "ok": true,
-  "detail": "883 chars",
+  "detail": "1343 chars",
   "level": "FAIL"
  },
  {
@@ -254,7 +254,7 @@
  {
   "item": "sources.md with URLs",
   "ok": true,
-  "detail": "6 URLs",
+  "detail": "13 URLs",
   "level": "FAIL"
  },
  {

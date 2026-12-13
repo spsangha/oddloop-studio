@@ -85,7 +85,7 @@
     0
    ],
    [
-    "L2-0.15",
+    "L1e-0.55",
     105
    ],
    [
@@ -122,22 +122,26 @@
     "from": "L2+0.1",
     "until": "L3-0.2",
     "kind": "chip",
-    "en": "900+ booths · to 4 Jan · 11am–9pm",
-    "zh": "逾900個攤位 · 至1月4日 · 上午11時至晚上9時"
+    "en": "900+ booths · to 4 Jan",
+    "zh": "逾900個攤位 · 至1月4日"
    },
    {
     "from": "L3+0.1",
     "until": "L3+1.9",
     "kind": "chip",
-    "en": "HK Brands Square: Lee Kum Kee, Apollo, Vita Green",
-    "zh": "香港名牌廣場：李錦記、阿波羅、維特健靈"
+    "en": "Lee Kum Kee, Apollo, Vita Green",
+    "zh": "名牌：李錦記、阿波羅、維特健靈",
+    "pos": [
+     47,
+     300
+    ]
    },
    {
     "from": "L3+2.0",
     "until": "L4-0.2",
     "kind": "chip",
-    "en": "On Kee abalone bag HK$248 (booth 2B50-59)",
-    "zh": "安記鮑魚福袋 $248（2B50-59）"
+    "en": "On Kee abalone bag HK$248",
+    "zh": "安記鮑魚福袋 $248 · 2B50-59"
    },
    {
     "from": "L4+0.1",
@@ -193,13 +197,8 @@
      "value": "HK$10"
     },
     {
-     "en": "65+, under 1 m, disabled",
-     "zh": "65歲或以上 · 1米以下 · 殘疾人士",
-     "value": "FREE"
-    },
-    {
-     "en": "Visitors: free ticket",
-     "zh": "訪港旅客 憑旅遊證件",
+     "en": "65+, under 1 m, disabled, visitors",
+     "zh": "65歲+・1米以下・殘疾人士・旅客",
      "value": "FREE"
     },
     {
@@ -208,14 +207,9 @@
      "value": "900+"
     },
     {
-     "en": "$1 deals daily",
-     "zh": "每日$1筍貨",
-     "value": "$1"
-    },
-    {
-     "en": "E-wallet: $10 off $100",
-     "zh": "電子支付 滿$100減$10",
-     "value": "-$10"
+     "en": "$1 deals daily · e-wallet $10 off",
+     "zh": "每日$1筍貨・電子支付滿$100減$10",
+     "value": "DEALS"
     },
     {
      "en": "Tin Hau A2 / Causeway Bay E",
@@ -228,7 +222,7 @@
      "value": "7pm"
     }
    ],
-   "foot": "Checked 13 Dec 2026 · hkbpe.com.hk · cma.org.hk · HKTB · am730 · U Lifestyle · map: OSM",
+   "foot": "Checked 13 Dec 2026 · hkbpe.com.hk · CMA · HKTB · am730 · map: OSM",
    "cam": [
     114.1906,
     22.2824,
