@@ -285,6 +285,14 @@ class Body:
             t = rg.uniform(-0.75, 0.45); q = gc + ax * (0.027 * t) + V((rg.uniform(-1, 1), rg.uniform(-1, 1), 0)) * 0.0065 * (1.0 - 0.4 * max(0.0, t))
             s_ = L.ico(f'x_gstone{k}', rg.uniform(0.0022, 0.0031), q, sm_, None, sub=1); self.add('gallbladder', s_, 'spine03')
         self.set_anchor('gallbladder', 'spine03', gc)
+        # NEW9: a 16 cm surgical clamp left in the lower belly (her left of centre, in front of the gut, lying in the frontal plane)
+        cm_ = self.reg_mat('clamp', organ_mat('kw_clamp', (0.92, 0.95, 1.0), 2.4, 0.15, 0.0, 0.6))
+        cc = belly + V((0.012, 0.012, -0.045)); ca = math.radians(28)
+        ax_ = V((math.cos(ca), 0.0, math.sin(ca))); ay_ = V((-math.sin(ca), 0.0, math.cos(ca))); az_ = V((0.0, -1.0, 0.0))
+        def _xf(p, cc=cc): return cc + ax_ * p[0] + ay_ * p[1] + az_ * p[2]     # local flat clamp -> frontal plane, tilted 28 deg
+        arms_, _j, bj_ = L.clamp_arms('x_clamp', cm_, _xf, 0.16)
+        for o in [bj_] + [q for v in arms_.values() for q in v]: self.add('clamp', o, 'spine05')
+        self.set_anchor('clamp', 'spine05', cc)
         km = self.reg_mat('kidneys', organ_mat('kw_kidney', (0.75, 0.12, 0.1), 0.8, 0.3, 0.3, 0.5))
         for sx in (1, -1):
             o = L.sphere(f'x_kidney{sx}', 1, s4 + V((sx * 0.06, -0.02, 0.03)), km, None, 24, 12, (0.022, 0.018, 0.04)); self.add('kidneys', o, 'spine04')

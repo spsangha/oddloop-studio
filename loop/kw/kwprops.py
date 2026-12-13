@@ -13,7 +13,7 @@ import kwlib as L
 
 KINDS = ('tray', 'burger', 'fries', 'salmon', 'wedges', 'salad', 'cup', 'penlight', 'tweezers', 'probe', 'magnifier',
          'paperclip', 'pea', 'ball', 'bulb', 'bench', 'sweet_potato', 'beans', 'ketchup', 'fork', 'bar',
-         'kidney_dish', 'sprout', 'lens_arm', 'xray_screen', 'scope', 'peas', 'tape', 'block', 'tape_case_ph', 'road_section', 'pen', 'airway', 'padlock', 'ferrite', 'massage_gun', 'gallstones', 'gallbladder',
+         'kidney_dish', 'sprout', 'lens_arm', 'xray_screen', 'scope', 'peas', 'tape', 'block', 'tape_case_ph', 'road_section', 'pen', 'airway', 'padlock', 'ferrite', 'massage_gun', 'gallstones', 'gallbladder', 'clamp',
          'card', 'wallet', 'tally_stick', 'clay_tablet', 'timeline', 'vmap', 'noodle_bowl', 'boots', 'crate', 'grain_basket')   # last row: kwwhatif (WHAT IF Shorts)
 HERE = os.path.dirname(os.path.abspath(__file__))
 
@@ -1933,6 +1933,31 @@ def gallbladder(c, K=None, stones=48, **_):
         pr.pts['top'] = (0, 0, 0.2 * GB_S)
     pr._set = _s; _s()
     return pr
+
+
+def clamp(c, K=None, length=0.16, **_):
+    """NEW9: 16 cm surgical clamp (Kelly haemostat) lying flat on z=0 along X, tip at +X, centre at the origin, polished
+    steel.  controls: open (0 shut .. 1 jaws ~25 deg apart, rings out), glow (0..1 warm rim glow, reads on dark sets),
+    gone (0..1 3-frame fade with shrink).  points: 'tip', 'joint', 'rings'."""
+    pr = Prop('clamp', c); st = brushed('kwp_clamp_steel', (0.86, 0.87, 0.89), 0.16)
+    b = L.bsdf(st); b.inputs['Emission Color'].default_value = (1.0, 0.72, 0.25, 1); b.inputs['Emission Strength'].default_value = 0.0
+    _fadeable(st)
+    arms, j, bj = L.clamp_arms('kwp_clamp', st, None, length, c)
+    pr.add(bj)
+    for s_, objs in arms.items():
+        for o in objs: pr.add(o)
+    pr.pts['tip'] = (0.08 * length / 0.16, 0, 0.002); pr.pts['joint'] = tuple(j); pr.pts['rings'] = (-0.064 * length / 0.16, 0, 0.002)
+    every = [bj] + [o for v in arms.values() for o in v]
+    def _s(open=None, glow=None, gone=None, **_):
+        if open is not None:
+            a = math.radians(12.5) * max(0.0, min(1.0, open))
+            for s_, objs in arms.items():
+                Mx = Matrix.Translation(j) @ Matrix.Rotation(-s_ * a, 4, 'Z') @ Matrix.Translation(-j)
+                for o in objs: o.matrix_basis = Mx
+        if glow is not None: b.inputs['Emission Strength'].default_value = 3.0 * glow
+        if gone is not None:
+            for o in every: _fade_piece(o, gone)
+    pr._set = _s; return pr
 
 
 def make(kind, c, K=None, **params):

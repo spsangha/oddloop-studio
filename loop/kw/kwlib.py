@@ -117,3 +117,30 @@ def smooth_path(pts, n=6):
 def hide(objs, h):
     for o in objs:
         if o.hide_render != h: o.hide_render = h
+
+
+def clamp_arms(prefix, mt, xf=None, length=0.16, c=None):
+    """NEW9: a haemostat (Kelly / Rochester forceps) lying flat on its local XY plane, tip toward +X, centre at the origin.
+    xf(p) maps local points to world (default identity).  Returns ({+1: [objs], -1: [objs]}, joint_local, box_obj).
+    Each arm = finger ring + shank + jaw; the two arms cross at the box joint, so turning arm s about the joint by -s*a
+    swings its ring out to +s*y and its jaw to -s*y (the real scissor action)."""
+    from mathutils import Vector as V_
+    xf = xf or (lambda p: V_(p)); k = length / 0.16
+    tip = 0.08 * k; jx = tip - 0.046 * k; rx = -0.064 * k; rr = 0.0105 * k
+    arms = {}
+    for s in (1, -1):
+        z = (0.0024 if s > 0 else 0.0006) * k
+        jaw = [V_((jx, 0.0, z)), V_((jx + 0.016 * k, 0.0003 * s, z)), V_((jx + 0.034 * k, 0.0004 * s, z)), V_((tip, 0.0, z))]
+        shank = [V_((jx, 0.0, z)), V_((jx - 0.03 * k, s * 0.0045 * k, z)), V_((rx + rr * 0.9, s * 0.0115 * k, z))]
+        ring_c = V_((rx, s * (0.0115 * k + rr * 0.55), z))
+        ring = [ring_c + V_((rr * math.cos(a), rr * 0.82 * math.sin(a), 0.0)) for a in [2 * math.pi * i / 16 for i in range(16)]]
+        objs = [tube(f'{prefix}_jaw{s}', [xf(p) for p in jaw], 0.0021 * k, mt, c, res=3, radii=[1.25, 1.0, 0.75, 0.42]),
+                tube(f'{prefix}_shank{s}', [xf(p) for p in shank], 0.0019 * k, mt, c, res=3, radii=[1.2, 1.0, 0.95])]
+        ro = tube(f'{prefix}_ring{s}', [xf(p) for p in ring], 0.0017 * k, mt, c, res=3, caps=False); ro.data.splines[0].use_cyclic_u = True
+        objs.append(ro)
+        for i in range(3):          # ratchet teeth on the inner side of each shank, just in front of the ring
+            q = V_((rx + rr * 1.15 + 0.0035 * k * i, s * 0.0085 * k, z))
+            objs.append(tube(f'{prefix}_tooth{s}{i}', [xf(q), xf(q + V_((0.0, -s * 0.0028 * k, 0.0)))], 0.0007 * k, mt, c, res=2))
+        arms[s] = objs
+    bj = tube(f'{prefix}_box', [xf(V_((jx - 0.0045 * k, 0.0, 0.0015 * k))), xf(V_((jx + 0.0045 * k, 0.0, 0.0015 * k)))], 0.0036 * k, mt, c, res=3)
+    return arms, V_((jx, 0.0, 0.0)), bj
