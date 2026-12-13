@@ -695,6 +695,15 @@ boxes_obj('fb_cart', [(FX - 0.15, FY, 0.5, 0.9, 1.7, 1.0, 0), (FX - 0.15, FY, 1.
           [toon('cart', hx('c9d2d6')), STEEL, toon('cartback', hx('2f4858')), toon('tarpred', P['red']), toon('cartpanel', hx('a8b4b8'))])
 text('fb_sign', '咖喱魚蛋', (FX + 0.97, FY, 2.0), 0.36, glow('fbink', (0.86, 0.80, 0.66)), rot=(math.radians(90), 0, math.radians(-90)))
 text('fb_sign2', '燒賣 · 牛雜', (FX + 0.97, FY + 0.95, 2.28), 0.2, glow('fbink', (0.86, 0.80, 0.66)), rot=(math.radians(90), 0, math.radians(-90)))
+# striped tarp underside, painted valance and hanging bulbs (no flat colour block over the cart)
+boxes_obj('fb_stripes', [(FX + 0.2, FY - 1.25 + k * 0.5, 2.465, 2.18, 0.22, 0.012, 0) for k in range(6)] +
+          [(FX - 0.9, FY, 2.36, 0.04, 2.8, 0.26, 1), (FX - 0.91, FY, 2.245, 0.05, 2.8, 0.03, 2)], [WHT, toon('valance', hx('e3a83a'), lit=0.6), RED])
+text('fb_val', '魚蛋 · 燒賣 · 牛雜 · 港式小食', (FX - 0.94, FY, 2.36), 0.15, glow('valink', (0.55, 0.1, 0.08)), rot=(math.radians(90), 0, math.radians(-90)))
+for k in range(4):
+    pv = empty(f'fbpv{k}', (FX - 0.4 + (k % 2) * 0.9, FY - 0.9 + k * 0.6, 2.46))
+    prim('cyl', f'fbw{k}', (0, 0, -0.08), (0.005, 0.005, 0.08), toon('wire', hx('2a2420')), parent=pv, seg=4)
+    prim('sph', f'fbbulb{k}', (0, 0, -0.2), (0.06, 0.06, 0.075), glow('bulb', BULB), coll=NOINK, seg=8, parent=pv)
+    drv(pv, 'rotation_euler', 0, f'radians(5)*sin(frame/30*2*pi*0.6+{k * 0.9:.2f})')
 # steel bain-marie tray with three compartments of orange-brown curry sauce
 TRX, TRL, TRW = FX - 0.08, 0.96, 0.5
 boxes_obj('fb_tray', [(TRX, FY, 1.07, TRW, TRL, 0.08, 0),                                  # body 1.03-1.11
@@ -911,7 +920,7 @@ phone('tourist2')
 # ---------------- cameras ----------------
 C1 = cam('S1', [(0, (0.3, -23.0, 1.6), (0, 4, 4.7)), (89, (0.3, -13.5, 1.6), (0, 4, 5.4))], lens=22)
 C2 = cam('S2', [(90, (0.1, 9.6, 1.75), (0, 40, 3.1)), (164, (0.1, 15.2, 1.75), (0.3, 46, 2.9))], lens=22)
-C3 = cam('S3', [(165, (FX - 1.3, FY - 0.72, 1.5), (FX + 0.12, FY - 0.06, 1.29)), (229, (FX - 1.4, FY - 0.25, 1.48), (FX + 0.12, FY - 0.0, 1.29))], lens=33)
+C3 = cam('S3', [(165, (FX - 1.3, FY - 0.72, 1.5), (FX + 0.12, FY - 0.06, 1.66)), (229, (FX - 1.4, FY - 0.25, 1.48), (FX + 0.12, FY - 0.0, 1.66))], lens=33)
 C4 = cam('S4', [(230, (-0.6, 10.2, 1.6), (3.6, 3.0, 1.7)), (359, (-0.4, 7.4, 1.6), (3.4, 2.4, 1.6))], lens=26)
 C5 = cam('S5', [(360, (-0.1, 10.2, 1.65), (-4.4, 3.2, 1.5)), (450, (-0.1, 7.9, 1.65), (-4.0, 2.6, 1.6))], lens=26)
 for f, c in ((0, C1), (90, C2), (165, C3), (230, C4), (360, C5)):
