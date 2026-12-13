@@ -13,6 +13,7 @@ on:
       base_run: {description: "Patch: with range, run id(s), comma list, later wins, whose frames artifacts fill every frame outside the range; the finish job then builds the full Short", required: false, default: ''}
       cast: {description: "Private cast tag in kw-assets (v1.2 = the cast of every finished Short; v1.3 = true-res maps + draped tee)", required: false, default: 'v1.2'}
       real: {description: "KW_REAL switches, e.g. '1' (all) or 'face,body' (empty = off, the finished look)", required: false, default: ''}
+      motion: {description: "KW_HG_MOTION: '1' = HG clip/pose arms + IK contacts for seated/standing HG cast (empty = off)", required: false, default: ''}
       shards: {description: 'Shard count override (default: 20 for a whole Short, 1 per still up to 20, 1 per 15 frames for a range)', required: false, default: ''}
 env:
   BLENDER: blender-4.2.3-linux-x64
@@ -85,7 +86,7 @@ jobs:
           if [ -d "$RUNNER_TEMP/kw-assets/humgen/drape" ]; then echo "KW_HG_DRAPE=$RUNNER_TEMP/kw-assets/humgen/drape" >> "$GITHUB_ENV"; fi
           echo "cast tag $CAST, true-res maps: $(ls "$RUNNER_TEMP/kw-assets/humgen/tex" 2>/dev/null | wc -l)"
       - name: Render shard
-        env: {PCT: '${{ github.event.inputs.pct }}', SAMPLES: '${{ github.event.inputs.samples }}', KW_REAL: '${{ github.event.inputs.real }}', ZK_TEX: '${{ github.workspace }}/assets/tex'}
+        env: {PCT: '${{ github.event.inputs.pct }}', SAMPLES: '${{ github.event.inputs.samples }}', KW_REAL: '${{ github.event.inputs.real }}', KW_HG_MOTION: '${{ github.event.inputs.motion }}', ZK_TEX: '${{ github.workspace }}/assets/tex'}
         run: |
           EP=loop/kw/${{ github.event.inputs.episode }}.py; test -f $EP
           python3 -m pip install -q --break-system-packages fonttools shapely || true

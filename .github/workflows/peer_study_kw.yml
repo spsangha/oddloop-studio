@@ -1,0 +1,38 @@
+name: KW peer study (yt-dlp subs + keyframes)
+# Runs when kindawild/peer/ids.txt changes: '<creator> <videoId>' per line -> info, auto-subs, small keyframes.
+on:
+  push:
+    paths: ['kindawild/peer/ids.txt']
+  workflow_dispatch: {}
+jobs:
+  peer:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch
+        run: |
+          python3 -m pip install -q --break-system-packages -U yt-dlp
+          sudo apt-get install -y -qq ffmpeg >/dev/null 2>&1 || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null)
+          mkdir -p out
+          while read -r C ID; do
+            [ -z "$ID" ] && continue; D=out/${C}_$ID; mkdir -p $D
+            yt-dlp --no-warnings --write-info-json --write-auto-subs --write-subs --sub-langs 'en.*,en' --sub-format vtt \
+              -f 'worst[height>=360]/worst' -o "$D/v.%(ext)s" "https://www.youtube.com/shorts/$ID" 2>&1 | tail -3 || true
+            V=$(ls $D/v.mp4 $D/v.webm 2>/dev/null | head -1)
+            if [ -n "$V" ]; then
+              ffmpeg -loglevel error -i "$V" -vf "fps=2,scale=180:-2,tile=8x8" -frames:v 3 $D/sheet_%d.jpg
+              ffprobe -v error -show_entries format=duration -of csv=p=0 "$V" > $D/dur.txt
+              ffmpeg -loglevel error -i "$V" -filter:v "select='gt(scene,0.3)',showinfo" -f null - 2>&1 | grep -c pts_time > $D/cuts.txt || true
+              rm -f "$V"
+            fi
+            python3 - "$D" <<'PY' || true
+          import json,sys,os
+          d=sys.argv[1]; p=os.path.join(d,'v.info.json')
+          if os.path.exists(p):
+              j=json.load(open(p)); json.dump({k:j.get(k) for k in ('id','title','channel','upload_date','duration','view_count','like_count','comment_count','description','tags')},open(os.path.join(d,'meta.json'),'w'),indent=1); os.remove(p)
+          PY
+          done < kindawild/peer/ids.txt
+          ls -R out | head -100
+      - uses: actions/upload-artifact@v4
+        with: {name: peer, path: out/, retention-days: 3}
