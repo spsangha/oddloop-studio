@@ -1,0 +1,8 @@
+# HK Unlocked 13 Dec 2026 (v6 rebuild): Brands and Products Expo free after 7pm
+Audience: everyone (HKID holders, families, seniors, students) + visitors (free ticket). No helper targeting.
+Why rebuilt: the first 13 Dec cut (2026-12-13_brands_expo_free_7pm, look 3d_mini) used blurry generic library loops; owner: "not good looking". Owner top rule (00): the saved Temple Street method, the place must look actual.
+Method: Temple Street v6 (2026-11-26_temple_street_v6) adapted: blender/scene.py (same ink pipeline ink.py, toon materials, swinging bulbs, walkers, steam), plates rendered on GitHub Actions (render_hk_plate.yml), plate keys tied to line markers, OSM walking map, map summary.
+Look map_day, format map, format row 0, route guide. Theme MARKET (receipt cheat sheet). Opener "Place free after X".
+Landmarks drawn: Hing Fat Street entrance gate with red banner 第60屆工展會 / 60th Hong Kong Brands and Products Expo and the 興發街入口 sign, queue barriers, 售票處 ticket kiosk with the $10 / free-after-7pm board and 1 m height bar, 旅客中心 Visitor Centre beside the entrance, white booths with painted (not neon) boards 工展會 海味 零食 家品 港產品牌, zone banners, Food Plaza with a curry fish ball cart and steam, Victoria Park trees, Causeway Bay towers with lit windows.
+Shots: S1 dolly across Hing Fat St to the gate (from frame 0, headline over it); S2 aisle glide; S3 fish ball cart; S4 families at the ticket kiosk (child, grandparents); S5 Visitor Centre (visitor with suitcase and passport); map beat Tin Hau Exit A2 -> Hing Fat St entrance (Causeway Bay Exit E shown as a pin, no route or minutes claimed); summary on the map.
+Voice: en-US-AvaNeural +4%, gaps 0.3, fx b2. No music, quiet ticks only, no whoosh. Credit: "Animation drawn in code by HK Unlocked (Blender)".

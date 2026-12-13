@@ -1,0 +1,484 @@
+{
+ "slug": "brands_expo_free_7pm",
+ "voice": {
+  "voice": "en-US-AvaNeural",
+  "rate": "+4%",
+  "gaps": {
+   "default": 0.3
+  }
+ },
+ "lines": [
+  {
+   "text": "Hong Kong's biggest fair: free after 7 pm.",
+   "zh": "全港最大型工展會 晚上7點後免費入場",
+   "say": "Hong Kong's biggest fair: free after seven p.m."
+  },
+  {
+   "text": "The 60th Brands Expo, Victoria Park, until 4 January.",
+   "zh": "第60屆工展會 維園 至1月4日",
+   "say": "The sixtieth Brands Expo, Victoria Park, until January fourth."
+  },
+  {
+   "text": "Otherwise HK$10. Seniors and small kids: free all day.",
+   "zh": "7點前$10；65歲或以上、1米以下小童全日免費",
+   "say": "Otherwise ten dollars. Seniors and small kids: free all day."
+  },
+  {
+   "text": "Visitors: show a travel document for a free ticket.",
+   "zh": "訪港旅客憑有效旅遊證件 免費入場券"
+  },
+  {
+   "text": "Tin Hau Exit A2, or Causeway Bay Exit E.",
+   "zh": "天后站A2出口 或 銅鑼灣站E出口"
+  },
+  {
+   "text": "Last entry 8:30, and 4 January isn't free.",
+   "zh": "每晚8:30停止入場；1月4日晚上唔免費",
+   "say": "Last entry eight thirty, and January fourth isn't free."
+  },
+  {
+   "text": "When are you going? Comment below.",
+   "zh": "你幾時去？留言話我知"
+  }
+ ],
+ "date": "2026-12-13",
+ "format": "map",
+ "look": "map_day",
+ "theme": "MARKET",
+ "category": "event",
+ "out": "HKUnlocked_brands_expo_v6.mp4",
+ "format_row": 0,
+ "route_guide": true,
+ "opener_pattern": "Place free after X",
+ "captions_from": 3.0,
+ "tail": 2.4,
+ "music": null,
+ "foley": true,
+ "headline": {
+  "en": "Expo {FREE} after 7pm",
+  "zh": "工展會 晚上7點後{免費}",
+  "until": 2.6,
+  "max_w": 760,
+  "flag": "快訊 NEW"
+ },
+ "proof_at": 1.0,
+ "caveat": {
+  "at": 1.2,
+  "text": "Victoria Park · to 4 Jan",
+  "zh": "維園 · 至1月4日",
+  "tag": "caveat",
+  "until": "L2+0.4"
+ },
+ "pill": {
+  "from": 1.0,
+  "until": "L2+0.4",
+  "en": "FREE",
+  "zh": "晚上7點後免費"
+ },
+ "plate": {
+  "file": "blender/plates/%04d.png",
+  "made_by": "HK Unlocked, Blender",
+  "frames": 451,
+  "keys": [
+   [
+    0,
+    0
+   ],
+   [
+    "L2-0.15",
+    90
+   ],
+   [
+    "L3-0.15",
+    230
+   ],
+   [
+    "L4-0.15",
+    360
+   ],
+   [
+    "L5",
+    450
+   ]
+  ],
+  "tags": [
+   {
+    "from": 0.4,
+    "until": 1.05,
+    "kind": "strike",
+    "en": "HK$10",
+    "zh": "7點前門票",
+    "pos": [
+     900,
+     860
+    ],
+    "anchor": "rt"
+   },
+   {
+    "from": "L2+0.1",
+    "until": "L3-0.2",
+    "kind": "chip",
+    "en": "To 4 Jan · 11am–9pm",
+    "zh": "至1月4日 · 上午11時至晚上9時"
+   },
+   {
+    "from": "L3+0.1",
+    "until": "L3+2.3",
+    "kind": "chip",
+    "en": "65+ · under 1 m: free all day",
+    "zh": "65歲或以上 · 1米以下小童 全日免費"
+   },
+   {
+    "from": "L3+2.4",
+    "until": "L4-0.1",
+    "kind": "chip",
+    "en": "Persons with disabilities: free",
+    "zh": "殘疾人士 全日免費"
+   },
+   {
+    "from": "L4+0.1",
+    "until": "L5-0.1",
+    "kind": "chip",
+    "en": "Visitors: free ticket",
+    "zh": "訪港旅客 憑旅遊證件 免費入場券"
+   }
+  ],
+  "sizzle": [
+   "L2+1.0",
+   "L3-0.3"
+  ],
+  "grade": {
+   "from": 0.3,
+   "full": 0.65,
+   "k": 0.45
+  }
+ },
+ "scenes": [
+  {
+   "from": 0,
+   "kind": "plate"
+  },
+  {
+   "from": "L5",
+   "kind": "map"
+  },
+  {
+   "from": "L7",
+   "kind": "summary",
+   "title_en": "Expo: free after 7 pm",
+   "title_zh": "工展會 晚上7點後免費",
+   "rows": [
+    {
+     "en": "Everyone 7pm+ (not 4 Jan)",
+     "zh": "所有人 晚上7點後(1月4日除外)",
+     "value": "FREE"
+    },
+    {
+     "en": "Standard ticket",
+     "zh": "標準門票",
+     "value": "HK$10"
+    },
+    {
+     "en": "65+, under 1 m, disabled",
+     "zh": "65歲或以上 · 1米以下 · 殘疾人士",
+     "value": "FREE"
+    },
+    {
+     "en": "Visitors: free ticket",
+     "zh": "訪港旅客 憑旅遊證件",
+     "value": "FREE"
+    },
+    {
+     "en": "Tin Hau A2 / Causeway Bay E",
+     "zh": "天后A2 / 銅鑼灣E",
+     "value": "MTR"
+    },
+    {
+     "en": "Comment your day",
+     "zh": "留言話我知",
+     "value": "?"
+    }
+   ],
+   "foot": "Checked 13 Dec 2026 · hkbpe.com.hk · cma.org.hk · HKTB · map: OSM",
+   "cam": [
+    114.1906,
+    22.2824,
+    0.42
+   ]
+  }
+ ],
+ "credits": [
+  "Animation drawn in code by HK Unlocked (Blender)",
+  "Map data © OpenStreetMap contributors (ODbL)"
+ ],
+ "topic": {
+  "place": "Victoria Park, Causeway Bay",
+  "angle": "60th Brands and Products Expo free after 7pm (not 4 Jan); seniors, small kids, disabled free all day; visitor free ticket",
+  "category": "event",
+  "tags": [
+   "brands and products expo",
+   "工展會",
+   "victoria park",
+   "free entry",
+   "causeway bay"
+  ]
+ },
+ "improve": {
+  "fixes": "13 Dec first cut used blurry generic library loops and read as nowhere; here a Blender scene of the actual Expo: Hing Fat Street gate with the 第60屆工展會 banner, ticket kiosk, Visitor Centre, painted booth boards, fish ball cart, Causeway Bay towers",
+  "new": "OSM walking map Tin Hau Exit A2 to the Hing Fat Street entrance, map summary with receipt ending",
+  "from": "owner 13 Dec: not good looking; use the Temple Street method, place must look actual"
+ },
+ "gate": {
+  "dur": [
+   20,
+   30
+  ],
+  "words": [
+   48,
+   75
+  ]
+ },
+ "map": {
+  "area": "hkcore2",
+  "view": [
+   114.18,
+   22.272,
+   114.198,
+   22.291
+  ],
+  "mpp": 0.4,
+  "route": [
+   {
+    "mode": "walk",
+    "pts": [
+     [
+      114.1918868,
+      22.2829322
+     ],
+     [
+      114.19123,
+      22.2829
+     ],
+     [
+      114.19116,
+      22.28255
+     ],
+     [
+      114.1909806,
+      22.2826161
+     ]
+    ]
+   }
+  ],
+  "camera": [
+   [
+    0,
+    114.1913,
+    22.2828,
+    0.3
+   ],
+   [
+    "L5",
+    114.1913,
+    22.2828,
+    0.3
+   ],
+   [
+    "L5+1.5",
+    114.1913,
+    22.2828,
+    0.3
+   ],
+   [
+    "L5+2.3",
+    114.1885,
+    22.2817,
+    0.85
+   ],
+   [
+    "L6",
+    114.1885,
+    22.2817,
+    0.85
+   ],
+   [
+    "L6+0.8",
+    114.191,
+    22.2826,
+    0.4
+   ],
+   [
+    "end",
+    114.1906,
+    22.2824,
+    0.42
+   ]
+  ],
+  "progress": [
+   [
+    0,
+    0.0
+   ],
+   [
+    "L5+0.2",
+    0.0
+   ],
+   [
+    "L5+1.4",
+    1.0
+   ],
+   [
+    "end",
+    1.0
+   ]
+  ],
+  "pins": [
+   {
+    "at": [
+     114.1918868,
+     22.2829322
+    ],
+    "col": "teal",
+    "from": "L5"
+   },
+   {
+    "at": [
+     114.1909806,
+     22.2826161
+    ],
+    "col": "gold",
+    "from": "L5"
+   },
+   {
+    "at": [
+     114.1850696,
+     22.2803598
+    ],
+    "col": "teal",
+    "from": "L5+1.9"
+   }
+  ],
+  "labels": [
+   {
+    "en": "Tin Hau Exit A2",
+    "zh": "天后站A2出口",
+    "at": [
+     114.1918868,
+     22.2829322
+    ],
+    "off": [
+     0,
+     -80
+    ],
+    "anchor": "mb",
+    "size": 42,
+    "from": "L5",
+    "until": "L5+2.0"
+   },
+   {
+    "en": "Hing Fat St entrance",
+    "zh": "興發街入口",
+    "at": [
+     114.1909806,
+     22.2826161
+    ],
+    "off": [
+     0,
+     60
+    ],
+    "anchor": "mt",
+    "size": 42,
+    "from": "L5+0.3",
+    "until": "L7"
+   },
+   {
+    "en": "Cross Hing Fat Street",
+    "zh": "過興發街",
+    "at": [
+     114.19116,
+     22.2827
+    ],
+    "off": [
+     0,
+     260
+    ],
+    "anchor": "mt",
+    "size": 40,
+    "from": "L5+0.8",
+    "until": "L5+1.7"
+   },
+   {
+    "en": "or Causeway Bay Exit E",
+    "zh": "或 銅鑼灣站E出口",
+    "at": [
+     114.1850696,
+     22.2803598
+    ],
+    "off": [
+     0,
+     60
+    ],
+    "anchor": "mt",
+    "size": 40,
+    "from": "L5+1.9",
+    "until": "L6+0.5"
+   },
+   {
+    "en": "Last entry 8:30 pm",
+    "zh": "晚上8:30停止入場",
+    "at": [
+     114.1909806,
+     22.2826161
+    ],
+    "off": [
+     0,
+     -440
+    ],
+    "anchor": "mb",
+    "size": 44,
+    "from": "L6+0.6",
+    "until": "L7"
+   },
+   {
+    "en": "4 Jan: closes 8 pm, not free",
+    "zh": "1月4日 晚上8時關門 不設免費",
+    "at": [
+     114.1909806,
+     22.2826161
+    ],
+    "off": [
+     0,
+     -110
+    ],
+    "anchor": "mb",
+    "size": 40,
+    "from": "L6+1.6",
+    "until": "L7"
+   },
+   {
+    "en": "Victoria Park",
+    "zh": "維多利亞公園",
+    "at": [
+     114.1878,
+     22.2813
+    ],
+    "off": [
+     0,
+     0
+    ],
+    "anchor": "mm",
+    "size": 36,
+    "from": "L5+2.1",
+    "until": "L6+0.5"
+   }
+  ]
+ },
+ "sameness": "checked vs 2026-12-?? lamma ferry hike, 2026-12-06_tram_pay_front_v6, 2026-12-07_kwai_chung_siu_mai_v6, 2026-12-07_stanley_bus6_3d, 2026-12-12_ocean_park_50_3d (hk_sameness_sheet 6): first night ink street scene since Temple Street; Expo red/white/gold palette, receipt ending",
+ "palette": [
+  "c8323a",
+  "f4efe4",
+  "e3a83a",
+  "24406e",
+  "2f7f8a"
+ ]
+}
