@@ -422,6 +422,14 @@ def graft(kr, ra, role):
         c.inverse_matrix = (p.rig.matrix_world @ p.pb(mb).matrix).inverted()
     bpy.context.view_layer.update()
     G.fit = {hb: (mb, (p.rig.matrix_world @ p.pb(mb).matrix).inverted() @ W) for hb, (mb, W) in fit.items()}
+    # 13 Dec (Ruth teeth through the lips): HG ships jaw / jaw_upper / eyeballs / breasts / toes with inherit_scale NONE, so
+    # with a global scale != 1 the teeth and eyes kept full size (Ruth 0.877: incisors 11 mm proud -> no lips).  Deform bones
+    # follow the fitted scale; facs_control (driver controls) stays as shipped.
+    _ns = [b.name for b in rig.data.bones if b.inherit_scale != 'FULL' and b.parent is not None and b.use_deform
+           and b.name != 'facs_control' and not b.name.startswith('kwp_') and (b.parent.name != 'facs_control')]
+    for n_ in _ns: rig.data.bones[n_].inherit_scale = 'FULL'
+    bpy.context.view_layer.update()
+    print(f'humgen {p.name}: inherit scale on {len(_ns)} bones', _ns)
     # --- 4. eyes aim where the MakeHuman eyes aim
     for s_ in 'LR':
         eb = rig.pose.bones.get(f'eyeball.{s_}'); me = p.pb(f'eye.{s_}')

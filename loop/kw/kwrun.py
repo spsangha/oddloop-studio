@@ -1533,6 +1533,15 @@ class Runtime:
                     bb = [o.matrix_world @ V(c) for c in o.bound_box]; c = sum(bb, V()) / 8; r = max((b - c).length for b in bb)
                     d = (c - cp).dot(fw)
                     if 0 < d < 2.5 and r < 3 and (c - cp - fw * d).length < r + 0.4: print(f'OBJDBG {o.name} d={d:.2f} r={r:.2f} c={tuple(round(x, 2) for x in c)}')
+            if os.environ.get('KW_FACEDBG'):
+                import numpy as _np
+                for o in self.S.objects:
+                    if o.type == 'MESH' and o.name.startswith(('HG_Body', 'HG_Teeth')) and not o.hide_render:
+                        sk = o.data.shape_keys
+                        nz = [(k.name, round(k.value, 2)) for k in sk.key_blocks if abs(k.value) > 0.01] if sk else []
+                        bb_ = [o.matrix_world @ V(c) for c in o.bound_box]
+                        print('FACEDBG', o.name, 'scale', tuple(round(x, 3) for x in o.matrix_world.to_scale()), 'parent', o.parent.name if o.parent else None, nz[:40], flush=True)
+                if os.environ.get('KW_FACEDBG') == 'save': bpy.ops.wm.save_as_mainfile(filepath='/tmp/facedbg.blend', copy=True)
             if os.environ.get('NORENDER'): print(f'frame {f} {shot.name} (no render)'); continue
             self.S.render.filepath = os.path.join(out, f'f{f:04d}.png'); bpy.ops.render.render(write_still=True)
             print(f'frame {f} {shot.name} {time.time() - t1:.1f}s', flush=True)

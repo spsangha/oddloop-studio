@@ -701,6 +701,11 @@ class Builder:
                 lab = it.get('label')
                 if lab is None: continue
                 place(lab.root, o['pos'], o['size'] * 0.62)
+                if getattr(rt.ep, 'counter_dk', False):     # 13 Dec (opt-in): counters follow ep.label_dk too (x-ray counter sat behind the glass body)
+                    ldk_ = getattr(rt.ep, 'label_dk', None); ldk_ = ldk_(bpy.context.scene.frame_current) if callable(ldk_) else ldk_
+                    if ldk_:
+                        Mw_ = lab.root.matrix_world; tr_ = Mw_.translation - P0; kk_ = ldk_ / max(1e-6, -(Rc.transposed() @ tr_).z)
+                        lab.root.matrix_world = Matrix.Translation(P0 + tr_ * kk_) @ Mw_.to_3x3().to_4x4() @ Matrix.Scale(kk_, 4)
                 v = o['v0'] + (o['v1'] - o['v0']) * ramp(u, o['at'], o['at'] + o['dur'])
                 ka = pop((u - o['at'] + 0.15) / 0.3) if u > o['at'] - 0.15 else 0.0
                 if o.get('end') is not None: x_ = min(1.0, max(0.0, (u - o['end']) / 0.25)); ka *= 1.0 - x_ * x_ * (3 - 2 * x_)     # ep11: opt-in exit
