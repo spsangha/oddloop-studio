@@ -139,7 +139,8 @@ def _ldk(f):     # every label just in front of the focus plane; x-ray labels in
         q = o
         while q is not None and not q.name.startswith('KW Label'): q = q.parent
         if q is not None and o.visible_shadow: o.visible_shadow = False
-    xr_ = ep.shot_at(f / 24.0).set == 'xray'
+    sh_ = ep.shot_at(f / 24.0); xr_ = sh_.set == 'xray'
+    if sh_.name in ('xray_hook', 'loop_xray'): bpy.context.scene.view_settings.exposure = 0.8     # 14 Dec preflight: frame 0 read 36 (rule > 40); the loop shot matches it
     for m_ in bpy.data.materials:      # 14 Dec: the lit lacquer read olive in the dark x-ray scan; self-lit there only
         if m_.name.startswith('KW label | candy lacquer') and m_.node_tree:
             for n_ in m_.node_tree.nodes:
