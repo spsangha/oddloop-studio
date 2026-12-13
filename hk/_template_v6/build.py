@@ -914,7 +914,15 @@ def voice(D):
         except Exception as e: print('tts retry', i + 1, type(e).__name__, flush=True)
         time.sleep(4 * (i + 1))
     else: sys.exit('voice service gave no audio')
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f'{D}/vo.mp3', '-ar', '48000', '-ac', '1', f'{D}/vo_raw.wav'], check=True)
+    fx = v.get('fx', 'b2')     # owner-approved 13 Dec 2026: HK voice = "B2 clearer" (light tint, crisp, no echo); timing unchanged
+    if fx == 'b2':
+        FC = ("[0:a]aresample=48000,asplit=2[d][r];[r]afftfilt=real='hypot(re,im)':imag='0':win_size=1024:overlap=0.875,"
+              "highpass=f=350,lowpass=f=6000,volume=0.5[rb];[d]highpass=f=90,acompressor=threshold=-20dB:ratio=3:attack=5:release=60[dd];"
+              "[dd][rb]amix=inputs=2:weights='1 0.28':normalize=0,equalizer=f=3200:t=q:w=1.2:g=3.5,equalizer=f=250:t=q:w=1:g=-2,"
+              "loudnorm=I=-14:TP=-1.2")
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f'{D}/vo.mp3', '-filter_complex', FC, '-ar', '48000', '-ac', '1', f'{D}/vo_raw.wav'], check=True)
+    else:
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f'{D}/vo.mp3', '-ar', '48000', '-ac', '1', f'{D}/vo_raw.wav'], check=True)
     a = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', f'{D}/vo_raw.wav', '-f', 'f32le', '-'], capture_output=True).stdout, np.float32)
     lead = int(np.argmax(np.abs(a) > 0.01)); keep = int(0.03 * 48000); cut = max(0, lead - keep)
     a = a[cut:]; a.astype(np.float32).tofile(f'{D}/vo.raw')
