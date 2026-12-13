@@ -46,3 +46,15 @@ sleepwear / nightdress, hospital gown, sportswear (only running shoes exist), th
 ## Episode slots (12 Dec)
 - A slot blend for GitHub/render_kw must have every image packed (runpod/hg_slot_pack.py); check with
   `blender -b slot.blend` -> every bpy.data.images entry has packed_file. Unpacked maps render magenta.
+
+## 13 Dec lessons (cast sheet v6 run)
+- HG facial rig drivers override every ARKit key value: kit expressions, blinks and jaw were silently 0 on all HG people
+  (measured 0.0 mm for smile+blink). heads_hg.Graft._unrig_face removes the face-rig drivers on the keys the kit sets
+  (eyeLook* stay on HG's gaze rig). KW_HG_FACERIG=1 keeps them. Always check T8-T14 of the cast sheet differ.
+- HG keeps height/proportions in LIVE_KEY_PERMANENT; the rig matches the shape-key MIX, not bare Basis. Read rest
+  positions with cast_v11.rest_co (Remy, HG preset height 199 cm, crashed the skin mask on Basis).
+- New race key 'black' (HG Black slot, MakeHuman proxy african).
+- A muted constraint still makes a depsgraph cycle: remove it. Never use a bare `wait` with the MAXMIN guard running.
+  The sandbox OOMs with two Blenders. The cast sheet with KW_SHEET_WHO renumbers frames: run `--tiles` with the same WHO.
+- Seated / desk / hand-contact arms from CHILD_OF-following the MakeHuman arm are not fixable by ARMC: replace with HG
+  poses/clips + IK (runpod/HG_POSE_METHOD.md).

@@ -13,7 +13,7 @@ How it works (runs before the kit's calibration, so every mouth/nose/hand/belly 
 - kit expressions -> HG ARKit face keys; the MakeHuman belly swell is transferred onto the HG body and clothes;
 - the eyes aim where the MakeHuman eye bones aim; the MakeHuman safety glasses are refitted to the HG face.
 """
-import os, time
+import os, re, time
 import numpy as np
 import bpy, math
 import kwkit as KW
@@ -140,6 +140,23 @@ class Graft:
         self.keys = [o.data.shape_keys.key_blocks for o in self.meshes if o.data.shape_keys]
         self.xray_mods = [m for m in self.body.modifiers if m.type in ('MASK', 'PARTICLE_SYSTEM') and m.show_render]
         self._xr = False
+        self._unrig_face()
+
+    def _unrig_face(self):
+        """13 Dec: HG's facial rig (loaded to get the ARKit keys) puts a driver on every ARKit key (bone loc x -50 etc.);
+        a driver overrides .value, so every kit expression/blink/jaw was silently 0 (measured: smile+blink moved 0.0 mm).
+        HG guide: 1-click expressions and the face rig conflict. We drive the keys ourselves, so remove the face-rig drivers
+        on the keys face() sets (body, teeth, clothes); eyeLook* stay driven by HG's gaze rig. KW_HG_FACERIG=1 keeps them."""
+        if os.environ.get('KW_HG_FACERIG') == '1': return
+        n = 0
+        for o in self.meshes:
+            sk = o.data.shape_keys
+            if not sk or not sk.animation_data: continue
+            for d in list(sk.animation_data.drivers):
+                m = re.match(r'key_blocks\["([^"]+)"\]\.value', d.data_path)
+                if m and m.group(1) in ARK_NAMES and not m.group(1).startswith('eyeLook'):
+                    sk.animation_data.drivers.remove(d); n += 1
+        print(f'humgen face {self.p.name}: removed {n} face-rig drivers so kit expressions reach the ARKit keys', flush=True)
 
     def face(self, exprs):
         want = {}
