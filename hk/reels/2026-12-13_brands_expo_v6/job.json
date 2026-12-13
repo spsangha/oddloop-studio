@@ -9,36 +9,36 @@
  },
  "lines": [
   {
-   "text": "Hong Kong's biggest fair: free after 7 pm.",
-   "zh": "全港最大型工展會 晚上7點後免費入場",
-   "say": "Hong Kong's biggest fair: free after seven p.m."
+   "text": "The 60th Brands Expo: free after 7 pm.",
+   "zh": "第60屆工展會 晚上7點後免費入場",
+   "say": "The sixtieth Brands Expo: free after seven p.m."
   },
   {
-   "text": "The 60th Brands Expo, Victoria Park, until 4 January.",
-   "zh": "第60屆工展會 維園 至1月4日",
-   "say": "The sixtieth Brands Expo, Victoria Park, until January fourth."
+   "text": "900 booths at Victoria Park, until 4 January.",
+   "zh": "維園逾900個攤位 至1月4日",
+   "say": "Nine hundred booths at Victoria Park, until January fourth."
   },
   {
-   "text": "Otherwise HK$10. Seniors and small kids: free all day.",
-   "zh": "7點前$10；65歲或以上、1米以下小童全日免費",
-   "say": "Otherwise ten dollars. Seniors and small kids: free all day."
+   "text": "Lee Kum Kee, Apollo ice cream, On Kee abalone: all here.",
+   "zh": "李錦記、阿波羅雪糕、安記海味 一次過買齊"
   },
   {
-   "text": "Visitors: show a travel document for a free ticket.",
-   "zh": "訪港旅客憑有效旅遊證件 免費入場券"
+   "text": "Before 7, HK$10. Seniors and small kids: free.",
+   "zh": "7點前$10 長者及1米以下小童免費",
+   "say": "Before seven, ten dollars. Seniors and small kids: free."
   },
   {
-   "text": "Tin Hau Exit A2, or Causeway Bay Exit E.",
-   "zh": "天后站A2出口 或 銅鑼灣站E出口"
+   "text": "Visitors get a free ticket with a travel document.",
+   "zh": "旅客憑旅遊證件免費入場"
   },
   {
-   "text": "Last entry 8:30, and 4 January isn't free.",
-   "zh": "每晚8:30停止入場；1月4日晚上唔免費",
-   "say": "Last entry eight thirty, and January fourth isn't free."
+   "text": "Tin Hau Exit A2. Last entry 8:30.",
+   "zh": "天后站A2出口 8:30停止入場",
+   "say": "Tin Hau Exit A two. Last entry eight thirty."
   },
   {
-   "text": "When are you going? Comment below.",
-   "zh": "你幾時去？留言話我知"
+   "text": "Who's coming with you? Comment below.",
+   "zh": "你同邊個去？留言話我知"
   }
  ],
  "date": "2026-12-13",
@@ -78,7 +78,7 @@
  "plate": {
   "file": "blender/plates/%04d.jpg",
   "made_by": "HK Unlocked, Blender",
-  "frames": 451,
+  "frames": 580,
   "keys": [
    [
     0,
@@ -86,19 +86,23 @@
    ],
    [
     "L2-0.15",
-    90
+    105
    ],
    [
-    "L3-0.15",
-    230
+    "L3+1.9",
+    285
    ],
    [
     "L4-0.15",
-    360
+    355
    ],
    [
-    "L5",
-    450
+    "L5-0.15",
+    490
+   ],
+   [
+    "L6",
+    579
    ]
   ],
   "tags": [
@@ -118,34 +122,48 @@
     "from": "L2+0.1",
     "until": "L3-0.2",
     "kind": "chip",
-    "en": "To 4 Jan · 11am–9pm",
-    "zh": "至1月4日 · 上午11時至晚上9時"
+    "en": "900+ booths · to 4 Jan · 11am–9pm",
+    "zh": "逾900個攤位 · 至1月4日 · 上午11時至晚上9時"
    },
    {
     "from": "L3+0.1",
-    "until": "L3+2.3",
+    "until": "L3+1.9",
+    "kind": "chip",
+    "en": "HK Brands Square: Lee Kum Kee, Apollo, Vita Green",
+    "zh": "香港名牌廣場：李錦記、阿波羅、維特健靈"
+   },
+   {
+    "from": "L3+2.0",
+    "until": "L4-0.2",
+    "kind": "chip",
+    "en": "On Kee abalone bag HK$248 (booth 2B50-59)",
+    "zh": "安記鮑魚福袋 $248（2B50-59）"
+   },
+   {
+    "from": "L4+0.1",
+    "until": "L4+2.0",
     "kind": "chip",
     "en": "65+ · under 1 m: free all day",
     "zh": "65歲或以上 · 1米以下小童 全日免費"
    },
    {
-    "from": "L3+2.4",
-    "until": "L4-0.1",
+    "from": "L4+2.1",
+    "until": "L5-0.1",
     "kind": "chip",
-    "en": "Persons with disabilities: free",
-    "zh": "殘疾人士 全日免費"
+    "en": "BoC Pay+: HK$10 off HK$100",
+    "zh": "BoC Pay+ 滿$100減$10 (指定攤位)"
    },
    {
-    "from": "L4+0.1",
-    "until": "L5-0.1",
+    "from": "L5+0.1",
+    "until": "L6-0.1",
     "kind": "chip",
     "en": "Visitors: free ticket",
     "zh": "訪港旅客 憑旅遊證件 免費入場券"
    }
   ],
   "sizzle": [
-   "L2+1.0",
-   "L3-0.3"
+   "L3+1.9",
+   "L4-0.3"
   ],
   "blend": false
  },
@@ -155,14 +173,14 @@
    "kind": "plate"
   },
   {
-   "from": "L5",
+   "from": "L6",
    "kind": "map"
   },
   {
    "from": "L7",
    "kind": "summary",
-   "title_en": "Expo: free after 7 pm",
-   "title_zh": "工展會 晚上7點後免費",
+   "title_en": "See you at the Expo",
+   "title_zh": "工展會見",
    "rows": [
     {
      "en": "Everyone 7pm+ (not 4 Jan)",
@@ -170,8 +188,8 @@
      "value": "FREE"
     },
     {
-     "en": "Standard ticket",
-     "zh": "標準門票",
+     "en": "Standard ticket (e-wallet)",
+     "zh": "標準門票 · 電子支付",
      "value": "HK$10"
     },
     {
@@ -185,17 +203,32 @@
      "value": "FREE"
     },
     {
+     "en": "Brands: Lee Kum Kee · Apollo · On Kee",
+     "zh": "名牌：李錦記・阿波羅・安記",
+     "value": "900+"
+    },
+    {
+     "en": "$1 deals daily",
+     "zh": "每日$1筍貨",
+     "value": "$1"
+    },
+    {
+     "en": "E-wallet: $10 off $100",
+     "zh": "電子支付 滿$100減$10",
+     "value": "-$10"
+    },
+    {
      "en": "Tin Hau A2 / Causeway Bay E",
      "zh": "天后A2 / 銅鑼灣E",
      "value": "MTR"
     },
     {
-     "en": "Comment your day",
-     "zh": "留言話我知",
-     "value": "?"
+     "en": "4 Jan: not free, last entry 7pm",
+     "zh": "1月4日不設免費 7點停止入場",
+     "value": "7pm"
     }
    ],
-   "foot": "Checked 13 Dec 2026 · hkbpe.com.hk · cma.org.hk · HKTB · map: OSM",
+   "foot": "Checked 13 Dec 2026 · hkbpe.com.hk · cma.org.hk · HKTB · am730 · U Lifestyle · map: OSM",
    "cam": [
     114.1906,
     22.2824,
@@ -209,7 +242,7 @@
  ],
  "topic": {
   "place": "Victoria Park, Causeway Bay",
-  "angle": "60th Brands and Products Expo free after 7pm (not 4 Jan); seniors, small kids, disabled free all day; visitor free ticket",
+  "angle": "promote the 60th Brands and Products Expo: free after 7pm (not 4 Jan), 900 booths, Lee Kum Kee / Apollo / On Kee abalone bag $248, seniors and small kids free, visitor free ticket, Tin Hau A2",
   "category": "event",
   "tags": [
    "brands and products expo",
@@ -220,8 +253,8 @@
   ]
  },
  "improve": {
-  "fixes": "13 Dec first cut used blurry generic library loops and read as nowhere; here a Blender scene of the actual Expo: Hing Fat Street gate with the 第60屆工展會 banner, ticket kiosk, Visitor Centre, painted booth boards, fish ball cart, Causeway Bay towers",
-  "new": "OSM walking map Tin Hau Exit A2 to the Hing Fat Street entrance, map summary with receipt ending",
+  "fixes": "13 Dec first cut used blurry generic library loops; here a Blender scene of the actual Expo: Hing Fat St gate with the 第60屆工展會 banner, ticket kiosk, Visitor Centre, verified brand boards (李錦記, 維特健靈, 阿波羅雪糕, 南北行, 阿一鮑魚, 新同樂, 大埔振興), the 安記海味 2B50-59 dried-seafood booth, Causeway Bay towers",
+  "new": "promo script (owner 13 Dec: promote the Expo), brand chips, 安記鮑魚福袋 $248 chip, OSM walk Tin Hau A2 to Hing Fat St entrance, 'See you at the Expo' receipt",
   "from": "owner 13 Dec: not good looking; use the Temple Street method, place must look actual"
  },
  "gate": {
@@ -274,34 +307,34 @@
     0.3
    ],
    [
-    "L5",
-    114.1913,
-    22.2828,
-    0.3
-   ],
-   [
-    "L5+1.5",
-    114.1913,
-    22.2828,
-    0.3
-   ],
-   [
-    "L5+2.3",
-    114.1885,
-    22.2817,
-    0.85
-   ],
-   [
     "L6",
+    114.1913,
+    22.2828,
+    0.3
+   ],
+   [
+    "L6+1.1",
+    114.1913,
+    22.2828,
+    0.3
+   ],
+   [
+    "L6+1.8",
     114.1885,
     22.2817,
     0.85
    ],
    [
-    "L6+0.8",
-    114.191,
-    22.2826,
-    0.4
+    "L7",
+    114.1885,
+    22.2817,
+    0.85
+   ],
+   [
+    "L7+0.8",
+    114.1906,
+    22.2824,
+    0.42
    ],
    [
     "end",
@@ -316,11 +349,11 @@
     0.0
    ],
    [
-    "L5+0.2",
+    "L6+0.1",
     0.0
    ],
    [
-    "L5+1.4",
+    "L6+1.0",
     1.0
    ],
    [
@@ -335,7 +368,7 @@
      22.2829322
     ],
     "col": "teal",
-    "from": "L5"
+    "from": "L6"
    },
    {
     "at": [
@@ -343,7 +376,7 @@
      22.2826161
     ],
     "col": "gold",
-    "from": "L5"
+    "from": "L6"
    },
    {
     "at": [
@@ -351,7 +384,7 @@
      22.2803598
     ],
     "col": "teal",
-    "from": "L5+1.9"
+    "from": "L6+1.5"
    }
   ],
   "labels": [
@@ -368,8 +401,8 @@
     ],
     "anchor": "mb",
     "size": 42,
-    "from": "L5",
-    "until": "L5+2.0"
+    "from": "L6",
+    "until": "L6+1.6"
    },
    {
     "en": "Hing Fat St entrance",
@@ -384,40 +417,8 @@
     ],
     "anchor": "mt",
     "size": 42,
-    "from": "L5+0.3",
+    "from": "L6+0.3",
     "until": "L7"
-   },
-   {
-    "en": "Cross Hing Fat Street",
-    "zh": "過興發街",
-    "at": [
-     114.19116,
-     22.2827
-    ],
-    "off": [
-     0,
-     260
-    ],
-    "anchor": "mt",
-    "size": 40,
-    "from": "L5+0.8",
-    "until": "L5+1.7"
-   },
-   {
-    "en": "or Causeway Bay Exit E",
-    "zh": "或 銅鑼灣站E出口",
-    "at": [
-     114.1850696,
-     22.2803598
-    ],
-    "off": [
-     0,
-     60
-    ],
-    "anchor": "mt",
-    "size": 40,
-    "from": "L5+1.9",
-    "until": "L6+0.5"
    },
    {
     "en": "Last entry 8:30 pm",
@@ -432,40 +433,40 @@
     ],
     "anchor": "mb",
     "size": 44,
-    "from": "L6+0.6",
-    "until": "L7"
+    "from": "L6+0.9",
+    "until": "L6+1.75"
    },
    {
-    "en": "4 Jan: closes 8 pm, not free",
-    "zh": "1月4日 晚上8時關門 不設免費",
+    "en": "4 Jan: not free, last entry 7pm",
+    "zh": "1月4日不設免費 7點停止入場",
     "at": [
      114.1909806,
      22.2826161
     ],
     "off": [
      0,
-     -110
+     -440
     ],
     "anchor": "mb",
-    "size": 40,
-    "from": "L6+1.6",
+    "size": 42,
+    "from": "L6+1.85",
     "until": "L7"
    },
    {
-    "en": "Victoria Park",
-    "zh": "維多利亞公園",
+    "en": "or Causeway Bay Exit E",
+    "zh": "或 銅鑼灣站E出口",
     "at": [
-     114.1878,
-     22.2813
+     114.1850696,
+     22.2803598
     ],
     "off": [
      0,
-     0
+     60
     ],
-    "anchor": "mm",
-    "size": 36,
-    "from": "L5+2.1",
-    "until": "L6+0.5"
+    "anchor": "mt",
+    "size": 40,
+    "from": "L6+1.5",
+    "until": "L7"
    }
   ]
  },

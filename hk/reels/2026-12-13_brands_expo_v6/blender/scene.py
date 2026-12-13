@@ -268,8 +268,8 @@ FX, FY = 3.0, 40.0
 #   y 1-5    entry point: ticket kiosk (x +5.2) with the 1 m height bar, Visitor Centre kiosk 旅客中心 (x -5.2)
 #   y 8-118  the long central aisle between rows of white booths with painted fascia boards, warm bulb strings
 #   park trees behind both booth rows; Causeway Bay towers with lit windows far behind the trees
-# plate frames 0..450 at 30 fps: S1 gate 0-89, S2 aisle 90-164, S3 food stall 165-229, S4 families at the entry 230-359,
-#   S5 Visitor Centre 360-450
+# plate frames 0..579 at 30 fps: S1 gate 0-104, S2 brand aisle 105-284, S3 安記海味 dried-seafood booth 285-354, S4 families at the entry 355-489,
+#   S5 Visitor Centre 490-579
 # =====================================================================================
 GROUND = bpy.data.collections.new('Ground'); sc.collection.children.link(GROUND)
 ROAD_C = hx('8a8790'); WALK_C = hx('b9b0a4'); PAVE_C = hx('c2b8a8')
@@ -372,6 +372,10 @@ for sy, rz in ((-1, 0), (1, 180)):
 boxes_obj('hf_sign', [(-4.9, -0.62, 2.6, 1.9, 0.06, 1.0, 0)], [NAVY])
 text('hf_sign_zh', '興發街入口', (-4.9, -0.66, 2.8), 0.34, glow('signwhite', (0.95, 0.93, 0.88)))
 text('hf_sign_en', 'Hing Fat St Entrance', (-4.9, -0.66, 2.38), 0.17, glow('signwhite', (0.95, 0.93, 0.88)))
+# "Since 1938" painted plaque on the right pillar (first Expo 4 Feb 1938, CMA)
+boxes_obj('since_plq', [(4.6, -0.62, 4.4, 2.6, 0.06, 1.3, 0), (4.6, -0.64, 5.07, 2.6, 0.07, 0.07, 1), (4.6, -0.64, 3.73, 2.6, 0.07, 0.07, 1)], [RED, GOLDT])
+text('since_zh', '自1938年', (4.6, -0.66, 4.62), 0.55, glow('goldink', (0.93, 0.76, 0.36)))
+text('since_en', 'Since 1938', (4.6, -0.66, 4.05), 0.32, glow('goldink', (0.93, 0.76, 0.36)))
 for k in range(19):          # warm bare bulbs under the banner (swinging gently)
     pv = empty(f'gbpv{k}', (-6.0 + k * 0.667, -0.4, 6.05))
     prim('cyl', f'gbw{k}', (0, 0, -0.1), (0.006, 0.006, 0.1), toon('wire', hx('2a2420')), parent=pv, seg=4)
@@ -395,12 +399,25 @@ def kiosk(name, x, y, wall, trim, zh, en, side):
     text(name + '_en', en, (x - side * 1.45, y, 3.08), 0.23, glow(name + 'ink', (0.12, 0.2, 0.36)), rot=(math.radians(90), 0, math.radians(-90 * side)))
     # front sign facing up the aisle (+y) so the entry shots read it
     boxes_obj(name + '_front', [(x, y + 1.56, 3.35, 2.7, 0.08, 1.0, 0)], [WHT])
-    text(name + '_fzh', zh, (x, y + 1.61, 3.6), 1.05, glow(name + 'ink', (0.12, 0.2, 0.36)), rot=(math.radians(90), 0, math.radians(180)))
+    text(name + '_fzh', zh, (x, y + 1.61, 3.6), min(1.05, 4.4 / len(zh)), glow(name + 'ink', (0.12, 0.2, 0.36)), rot=(math.radians(90), 0, math.radians(180)))
     text(name + '_fen', en, (x, y + 1.61, 3.05), 0.42, glow(name + 'ink', (0.12, 0.2, 0.36)), rot=(math.radians(90), 0, math.radians(180)))
-    boxes_obj(name + '_win', [(x - side * 1.31, y, 1.7, 0.04, 2.2, 1.1, 0)], [toon('kwin', hx('f2d9a0'), lit=0.9)])
+    if name != 'tix':
+        boxes_obj(name + '_win', [(x - side * 1.31, y, 1.7, 0.04, 2.2, 1.1, 0)], [toon('kwin', hx('f2d9a0'), lit=0.9)])
+    else:                                     # no ticket window: e-wallet QR scan panels at the entry (pay at the gate)
+        rq = random.Random(5); QR = [(x - side * 1.31, y + dy, 1.7, 0.04, 0.9, 0.9, 0) for dy in (-0.6, 0.6)]
+        for dy in (-0.6, 0.6):
+            for cx in range(7):
+                for cz in range(7):
+                    corner = (cx < 2 and cz < 2) or (cx > 4 and cz < 2) or (cx < 2 and cz > 4)
+                    if corner or rq.random() < 0.45:
+                        QR.append((x - side * 1.335, y + dy - 0.33 + cx * 0.11, 1.37 + cz * 0.11, 0.01, 0.1, 0.1, 1))
+        boxes_obj(name + '_qr', QR, [WHT, toon('qrink', hx('1d2433'), lit=0.2)])
+        text(name + '_scan', '掃碼 Scan to pay', (x - side * 1.34, y, 2.32), 0.17, glow(name + 'ink', (0.12, 0.2, 0.36)), rot=(math.radians(90), 0, math.radians(-90 * side)))
+        for k_, qx in enumerate((2.15, 0.0, -2.15)):   # QR scanner posts at the queue lanes
+            boxes_obj(f'scanpost{k_}', [(qx, 0.6, 0.6, 0.12, 0.12, 1.2, 0), (qx, 0.55, 1.28, 0.3, 0.06, 0.22, 1)], [toon('steel', P['steel']), toon('scanscr', hx('5bb8c4'), lit=0.9)])
     prim('sph', name + '_bulb', (x - side * 1.7, y, 2.55), (0.08, 0.08, 0.1), glow('bulb', BULB), coll=NOINK, seg=8)
     POOLS.append((x - side * 2.0, y, 1.3, 1.6, 1.0))
-kiosk('tix', 5.3, 3.0, toon('tixwall', hx('c8323a'), lit=0.45), WHT, '售票處', 'Tickets', 1)
+kiosk('tix', 5.3, 3.0, toon('tixwall', hx('c8323a'), lit=0.45), WHT, '入口 掃碼付款', 'e-wallet entry', 1)
 kiosk('vc', -5.3, 3.0, toon('vcwall', hx('2f7f8a'), lit=0.45), WHT, '旅客中心', 'Visitor Centre', -1)
 # ticket boards: price before 7pm and who is free all day (facts from sources.md)
 boxes_obj('tix_board', [(3.7, 5.3, 1.75, 0.06, 1.3, 1.5, 0), (3.7, 5.3, 0.55, 0.05, 0.05, 1.1, 1)], [WHT, toon('pole', P['pole'])])
@@ -545,7 +562,7 @@ def walker(i, x, y0, direction, speed, lo, hi, pause=0.0):
                phase=rr.uniform(0, 6), pause=pause, rr=rr)
     span = hi - lo; T = p['T']
     Y = f'{lo:.2f}+(({y0 - lo:.2f}+{direction * speed:.3f}*{T})%{span:.2f})'
-    dodge = f'-{x - 0.25:.2f}*exp(-(({Y})-{FY - 0.6:.2f})**2/2.2)' if x > 0.25 else ''      # step round the S3 camera (behind it)
+    dodge = f'-{x - 0.25:.2f}*exp(-(({Y})-{FY - 2.5:.2f})**2/2.2)' if x > 0.25 else ''      # step round the S3 camera (behind it)
     drv(p, 'location', 0, f'{x:.2f}+0.12*sin(frame*0.02+{i}){dodge}')
     drv(p, 'location', 1, Y)
     p.rotation_euler = (0, 0, 0 if direction > 0 else math.pi)
@@ -588,7 +605,7 @@ def steam(name, base, n, rise=0.67, spread=0.12, period=60, height=0.9, coll=NOI
 
 
 # ---------------- booths: white aluminium frames, painted fascia boards, products, warm bulbs ----------------
-FASCIA = ['港產品牌', '海味', '零食', '家品', '工展會', '醬料', '餅食', '茶葉', '海味', '零食', '家品', '港產品牌', '優惠', '試食', '新品', '麵食']
+FASCIA = ['李錦記', '維特健靈', '阿波羅雪糕', '南北行', '阿一鮑魚', '新同樂', '大埔振興', '港產品牌', '李錦記', '阿波羅雪糕', '維特健靈', '南北行', '阿一鮑魚', '新同樂', '大埔振興', '工展會']
 GOODS = [hx('d65a4a'), hx('e3b04b'), hx('5b8fc4'), hx('7aa66a'), hx('e7e0cf'), hx('b07ab0'), hx('c8443a'), hx('2f5d8a')]
 def booth(side, y, L, word, seed):
     rr = random.Random(seed); xf = side * 2.5; xb = side * 5.5; xc = (xf + xb) / 2
@@ -643,7 +660,7 @@ def booth(side, y, L, word, seed):
         drv(bpy.data.objects[f'staff{seed}_el1'], 'rotation_euler', 0, f'0.6+0.3*sin(frame*0.1+{seed}+1)')
     return ob
 
-FOOD_Y0, FOOD_Y1 = 36.5, 43.5        # Food Plaza opening on the right (the fish ball cart stands in it)
+FOOD_Y0, FOOD_Y1 = 36.5, 43.5        # dried-seafood zone opening on the right (the abalone stall stands in it)
 bi = 0
 for side in (-1, 1):
     y = 8.0; k = 0
@@ -664,8 +681,8 @@ def zone_banner(y, zh, en, col, seed):
     drv(pv, 'rotation_euler', 0, f'0.05*sin(frame*0.09+{seed})')
     prim('cyl', f'zbc{seed}', (0, y, 5.45), (0.01, 0.01, 2.7), toon('wire', hx('2a2420')), rot=(0, math.radians(90), 0), seg=4)
 zone_banner(24.0, '港產品牌廣場', 'Hong Kong Brands Square', hx('c8323a'), 1)
-zone_banner(44.6, '美食廣場', 'Food Plaza', hx('d0892a'), 2)
-zone_banner(66.0, '海味街', 'Dried Seafood', hx('24406e'), 3)
+zone_banner(44.6, '參茸海味湯料區', 'Dried Seafood & Soup', hx('d0892a'), 2)
+zone_banner(66.0, '美食廣場', 'Food Plaza', hx('24406e'), 3)
 zone_banner(86.0, '家品區', 'Household', hx('2f7f8a'), 4)
 zone_banner(104.0, '零食 · 餅食', 'Snacks', hx('c8323a'), 5)
 # warm bulb strings zig-zagging across the aisle, every bulb on its own swinging drop
@@ -686,50 +703,68 @@ def bulb_string(y, z, seed):
         POOLS.append((-1.8 + i * 0.72, y, 0.55, 0.6, 0.45))
 for j, yy in enumerate([10.5, 16.0, 21.0, 29.0, 34.5, 40.0, 52.0, 58.0, 63.0, 71.0, 77.0, 82.0, 91.0, 97.0, 110.0]):
     bulb_string(yy, 4.25 + (j % 2) * 0.25, j)
-# ---------------- S3: fish ball cart (x 2.4, y 20) - vendor dips a skewer into curry sauce ----------------
+# ---------------- S3: dried seafood / abalone stall in the 參茸海味湯料區 (x 3-5, y 38-42) ----------------
 FX, FY = 3.0, 40.0
-STEEL = toon('steel', P['steel'])
-boxes_obj('fb_cart', [(FX - 0.15, FY, 0.5, 0.9, 1.7, 1.0, 0), (FX - 0.15, FY, 1.02, 1.0, 1.8, 0.05, 1),
-                      (FX + 1.0, FY, 1.5, 0.05, 2.6, 3.0, 2), (FX + 0.2, FY, 2.5, 2.2, 2.8, 0.06, 3),
-                      (FX - 0.62, FY, 0.55, 0.02, 1.6, 0.6, 4)],
-          [toon('cart', hx('c9d2d6')), STEEL, toon('cartback', hx('2f4858')), toon('tarpred', P['red']), toon('cartpanel', hx('a8b4b8'))])
-text('fb_sign', '咖喱魚蛋', (FX + 0.97, FY, 2.0), 0.36, glow('fbink', (0.86, 0.80, 0.66)), rot=(math.radians(90), 0, math.radians(-90)))
-text('fb_sign2', '燒賣 · 牛雜', (FX + 0.97, FY + 0.95, 2.28), 0.2, glow('fbink', (0.86, 0.80, 0.66)), rot=(math.radians(90), 0, math.radians(-90)))
-# striped tarp underside, painted valance and hanging bulbs (no flat colour block over the cart)
-boxes_obj('fb_stripes', [(FX + 0.2, FY - 1.25 + k * 0.5, 2.465, 2.18, 0.22, 0.012, 0) for k in range(6)] +
-          [(FX - 0.9, FY, 2.36, 0.04, 2.8, 0.26, 1), (FX - 0.91, FY, 2.245, 0.05, 2.8, 0.03, 2)], [WHT, toon('valance', hx('e3a83a'), lit=0.6), RED])
-text('fb_val', '魚蛋 · 燒賣 · 牛雜 · 港式小食', (FX - 0.94, FY, 2.36), 0.15, glow('valink', (0.55, 0.1, 0.08)), rot=(math.radians(90), 0, math.radians(-90)))
-for k in range(4):
-    pv = empty(f'fbpv{k}', (FX - 0.4 + (k % 2) * 0.9, FY - 0.9 + k * 0.6, 2.46))
+SEA_RED = toon('giftred', hx('b8262e'), warm=0.5, lit=0.35); SEA_GOLD = toon('giftgold', hx('d9a63a'), warm=0.5, lit=0.55)
+GLASS = toon('jarglass', hx('cfe0e2'), lit=0.75); LID = toon('jarlid', hx('c8323a'), lit=0.4)
+FILL = [toon('mushroom', hx('6b4a32'), warm=0.6, lit=0.15), toon('scallop', hx('d8a34a'), warm=0.8, lit=0.35),
+        toon('maw', hx('ead9b0'), warm=0.4, lit=0.5), toon('abalone', hx('a8743e'), warm=0.7, lit=0.3)]
+SX = FX + 0.35                                    # counter centre (front edge x ~3.0, staff side x ~3.7)
+BX = [(SX, FY, 0.5, 0.7, 2.8, 1.0, 0), (SX, FY, 1.02, 0.76, 2.9, 0.05, 1),               # counter + red top
+      (SX - 0.36, FY, 0.5, 0.02, 2.7, 0.75, 2),                                           # gold front panel
+      (FX + 2.0, FY, 1.4, 0.08, 3.6, 2.8, 3),                                             # back wall
+      (FX - 0.05, FY + 1.75, 1.3, 0.09, 0.09, 2.6, 4)]   # booth posts
+for t_ in range(4):                               # tiered shelves on the back wall
+    z = 0.62 + t_ * 0.42; d = 0.5 - t_ * 0.06
+    BX.append((FX + 1.95 - d / 2, FY, z, d, 3.3, 0.035, 0))
+boxes_obj('sea_booth', BX, [WHT, RED, toon('panelgold', hx('d9a63a'), lit=0.5), toon('seawall', hx('7a2a24'), lit=0.3), toon('alu', hx('cfd2d4'), lit=0.5)])
+rs = random.Random(88)
+for t_ in range(4):                               # glass jars of dried mushrooms, scallops, fish maw on the shelves
+    z = 0.62 + t_ * 0.42; d = 0.5 - t_ * 0.06; xj = FX + 1.95 - d / 2
+    for i in range(9):
+        yj = FY - 1.45 + i * 0.36 + rs.uniform(-0.03, 0.03)
+        if (i + t_) % 3 == 0:                     # red/gold gift box between jars
+            boxes_obj(f'shbox{t_}{i}', [(xj, yj, z + 0.13, 0.26, 0.24, 0.24, 0), (xj - 0.131, yj, z + 0.13, 0.005, 0.12, 0.12, 1)], [SEA_RED, SEA_GOLD])
+            continue
+        h = rs.uniform(0.13, 0.17)
+        prim('cyl', f'jar{t_}{i}', (xj, yj, z + 0.02 + h), (0.09, 0.09, h), GLASS, seg=12)
+        prim('cyl', f'jarf{t_}{i}', (xj, yj, z + 0.02 + h * 0.8), (0.078, 0.078, h * 0.78), FILL[rs.randrange(4)], seg=10)
+        prim('cyl', f'jarl{t_}{i}', (xj, yj, z + 0.04 + 2 * h), (0.095, 0.095, 0.02), LID, seg=12)
+# stacked red and gold gift boxes and round tins on the counter
+GB = []
+for i in range(5):
+    yb = FY - 1.25 + i * 0.32
+    for k in range(2 - (i % 2)):
+        GB.append((SX + 0.08, yb, 1.1 + k * 0.17, 0.34, 0.28, 0.16, (i + k) % 2))
+boxes_obj('giftstack', GB, [SEA_RED, SEA_GOLD])
+for i in range(4):                                # tins (abalone)
+    yt = FY + 1.0 + i * 0.2
+    for k in range(2 if i % 2 else 3):
+        prim('cyl', f'tin{i}{k}', (SX - 0.12, yt, 1.11 + k * 0.1), (0.085, 0.085, 0.045), SEA_GOLD if (i + k) % 2 else SEA_RED, seg=14)
+# painted booth board 安記海味 (booth 2B50-59) (red board, gold lettering) and the hand-written 年貨 優惠 board
+boxes_obj('sea_board', [(FX - 0.08, FY, 2.32, 0.06, 2.9, 0.62, 0), (FX - 0.1, FY, 2.66, 0.07, 3.0, 0.07, 1), (FX - 0.1, FY, 1.98, 0.07, 3.0, 0.05, 1)], [SEA_RED, SEA_GOLD])
+text('sea_board_t', '安記海味', (FX - 0.12, FY + 0.25, 2.31), 0.5, glow('goldink', (0.93, 0.76, 0.36)), rot=(math.radians(90), 0, math.radians(-90)))
+text('sea_board_no', '2B50-59', (FX - 0.12, FY - 1.05, 2.27), 0.17, glow('goldink', (0.93, 0.76, 0.36)), rot=(math.radians(90), 0, math.radians(-90)))
+boxes_obj('nh_board', [(SX - 0.2, FY - 1.15, 1.5, 0.03, 0.9, 0.72, 0), (SX - 0.18, FY - 1.15, 1.12, 0.05, 0.05, 0.2, 1)], [toon('kraft', hx('f2e6c8'), lit=0.7), toon('pole', P['pole'])])
+text('nh_t1', '鮑魚福袋', (SX - 0.22, FY - 1.15, 1.7), 0.2, glow('marker', (0.72, 0.1, 0.1)), rot=(math.radians(90), 0, math.radians(-90)))
+text('nh_t2', '$248', (SX - 0.22, FY - 1.15, 1.47), 0.26, glow('marker2', (0.14, 0.2, 0.36)), rot=(math.radians(90), 0, math.radians(-90)))
+text('nh_t3', '年貨 優惠', (SX - 0.22, FY - 1.15, 1.26), 0.13, glow('marker2', (0.14, 0.2, 0.36)), rot=(math.radians(90), 0, math.radians(-90)))
+# striped canopy underside + warm bulbs (no flat colour block at the top of the frame)
+boxes_obj('fb_stripes', [(FX + 1.0, FY - 1.55 + k * 0.62, 2.72, 2.1, 0.3, 0.012, 0) for k in range(6)] +
+          [(FX + 1.0, FY, 2.74, 2.2, 3.6, 0.03, 1)], [WHT, RED])
+for k in range(5):
+    pv = empty(f'fbpv{k}', (FX + 0.5 + (k % 2) * 0.6, FY - 1.2 + k * 0.6, 2.7))
     prim('cyl', f'fbw{k}', (0, 0, -0.08), (0.005, 0.005, 0.08), toon('wire', hx('2a2420')), parent=pv, seg=4)
     prim('sph', f'fbbulb{k}', (0, 0, -0.2), (0.06, 0.06, 0.075), glow('bulb', BULB), coll=NOINK, seg=8, parent=pv)
     drv(pv, 'rotation_euler', 0, f'radians(5)*sin(frame/30*2*pi*0.6+{k * 0.9:.2f})')
-# steel bain-marie tray with three compartments of orange-brown curry sauce
-TRX, TRL, TRW = FX - 0.08, 0.96, 0.5
-boxes_obj('fb_tray', [(TRX, FY, 1.07, TRW, TRL, 0.08, 0),                                  # body 1.03-1.11
-                      (TRX - TRW / 2, FY, 1.1325, 0.016, TRL, 0.045, 0), (TRX + TRW / 2, FY, 1.1325, 0.016, TRL, 0.045, 0),
-                      (TRX, FY - TRL / 2, 1.1325, TRW, 0.016, 0.045, 0), (TRX, FY + TRL / 2, 1.1325, TRW, 0.016, 0.045, 0)] +
-          [(TRX, FY - TRL / 2 + TRL * k / 3, 1.1325, TRW, 0.014, 0.045, 0) for k in (1, 2)] +
-          [(TRX, FY - TRL / 2 + TRL * (k + 0.5) / 3, 1.125, TRW - 0.02, TRL / 3 - 0.02, 0.01, 1) for k in range(3)],   # sauce top 1.13, rim 1.155
-          [STEEL, toon('curry', hx('c06a2c'), warm=1, lit=0.15)])
-for k in range(3):
-    for b in range(9):
-        rr_ = random.Random(k * 20 + b)
-        prim('sph', f'fbfloat{k}{b}', (TRX + rr_.uniform(-0.18, 0.18), FY - TRL / 2 + TRL * (k + 0.5) / 3 + rr_.uniform(-0.1, 0.1), 1.132),
-             (0.022, 0.022, 0.02), toon('fishball2', hx('eaa03a'), warm=1, lit=0.15), seg=12)
-prim('cyl', 'cup', (FX - 0.5, FY + 0.62, 1.12), (0.06, 0.06, 0.09), toon('cupred', P['red']), seg=10)
-for k in range(8):
-    prim('cyl', f'stick{k}', (FX - 0.5 + R.uniform(-0.025, 0.025), FY + 0.62 + R.uniform(-0.025, 0.025), 1.26), (0.004, 0.004, 0.16), toon('stick', hx('e0c79a')), seg=4)
-for k in range(5):
-    prim('cyl', f'bowl{k}', (FX - 0.48, FY - 0.62, 1.06 + k * 0.025), (0.07, 0.07, 0.012), toon('paperbowl', hx('ece6d6')), seg=12)
-prim('cyl', 'sauce_bottle', (FX - 0.42, FY + 0.42, 1.14), (0.035, 0.035, 0.1), toon('chilli', hx('a8352d')), seg=8)
+POOLS.append((FX + 0.2, FY, 1.6, 1.8, 1.0))
 # vendor: face, cap, apron, both arms
-VX, VY = FX + 0.44, FY + 0.06
-vend = person('vendor', hx('5b8fc4'), hx('34374a'), walk=False, hair='cap', top='tee', face=True, bag='', skin=SKINS[1])
+VX, VY = FX + 0.95, FY + 0.6
+vend = person('vendor', hx('c8323a'), hx('34374a'), walk=False, hair='cap', top='tee', face=True, bag='', skin=SKINS[1])
 vend.location = (VX, VY, 0); vend.rotation_euler = (0, 0, math.radians(90))
 prim('box', 'apron', (0, 0.112, 1.0), (0.165, 0.008, 0.3), toon('apron', hx('ece6d6')), parent=vend)
 prim('box', 'apron_n', (0, 0.1, 1.33), (0.09, 0.008, 0.04), toon('apron', hx('ece6d6')), parent=vend)
-drv(bpy.data.objects['vendor_hd'], 'rotation_euler', 0, '0.24+0.06*sin(frame*0.05)')          # looking down at the tray
+drv(bpy.data.objects['vendor_hd'], 'rotation_euler', 0, '0.08+0.05*sin(frame*0.05)')          # looking down at the tray
 drv(bpy.data.objects['vendor_hd'], 'rotation_euler', 2, '0.22*sin(frame*0.035)-0.05')        # slight head turn
 # human head: replace the mannequin face with jaw, ears, sketch eyes + brows, nose, mouth, cheek shading, blink
 for nm in ('vendor_eye-1', 'vendor_eye1', 'vendor_nose', 'vendor_mouth'):
@@ -750,43 +785,24 @@ for nm_, loc_, sc_, rot_ in (('vendor_nose', (0.004, 0.103, 0.088), (0.0035, 0.0
                              ('vendor_nosetip', (0.009, 0.1, 0.073), (0.008, 0.004, 0.0025), (0, 0, 0)),
                              ('vendor_mouth', (0, 0.1, 0.042), (0.017, 0.004, 0.0025), (0, 0, 0))):
     o_ = prim('box', nm_, loc_, sc_, FACE_INK, parent=hdv, rot=rot_); o_['same_idx'] = 'vendor_head'
-# skewer arm with real thickness: sleeve, forearm, a fist wrapped round the stick
-for nm_, k_ in (('vendor_arm-1', 1.3), ('vendor_fore-1', 1.2)):
-    o_ = bpy.data.objects[nm_]; o_.scale.x *= k_; o_.scale.y *= k_
-prim('cyl', 'vendor_sleeve', (0, 0, -0.06), (0.068, 0.068, 0.07), toon('c_vend', hx('5b8fc4')), parent=bpy.data.objects['vendor_sh-1'], seg=10)
-bpy.data.objects.remove(bpy.data.objects['vendor_hand-1'], do_unlink=True)
-# dipping arm (sd -1): IK between 'dipped' and 'lifted' hand targets, skewer always hangs ~17 deg forward
-SH_Z = 1.38; SKL = 0.30; SKA = 0.87
-D_Y, D_Z = 0.31, -0.09         # hand relative to shoulder when dipped (forward, up): skewer tip in the sauce
-L_Y, L_Z = 0.34, 0.0           # lifted, dripping (well below the face)
-a1d, e_d = ik2(D_Y, D_Z, 0.29, 0.29); a1l, e_l = ik2(L_Y, L_Z, 0.29, 0.29)
-K = '(0.5+0.5*sin(frame/30*2*pi/2.2-pi/2))'
-sh_ = bpy.data.objects['vendor_sh-1']; el_ = bpy.data.objects['vendor_el-1']
-drv(sh_, 'rotation_euler', 0, f'{a1d:.4f}+({a1l - a1d:.4f})*{K}')
-drv(el_, 'rotation_euler', 0, f'{e_d:.4f}+({e_l - e_d:.4f})*{K}')
-skp = empty('skewer_pv', (0, 0, -0.29), parent=el_)
-drv(skp, 'rotation_euler', 0, f'{SKA}-({a1d:.4f}+({a1l - a1d:.4f})*{K})-({e_d:.4f}+({e_l - e_d:.4f})*{K})')
-fist = prim('sph', 'vendor_fist', (0, -0.004, 0.012), (0.036, 0.04, 0.047), skv, parent=skp, seg=10)
-prim('cyl', 'vendor_thumb', (0.0, 0.03, 0.0), (0.011, 0.011, 0.022), skv, parent=skp, seg=6, rot=(0.5, 0, 0))
-for j_ in range(3):
-    kn_ = prim('box', f'vendor_knuckle{j_}', (0, 0.034, 0.03 - j_ * 0.017), (0.024, 0.005, 0.0016), toon('knuckle', hx('9a6e52')), parent=skp); kn_['same_idx'] = 'vendor_fist'
-prim('cyl', 'skewer', (0, 0, -SKL / 2 + 0.04), (0.004, 0.004, SKL / 2), toon('stick', hx('e0c79a')), parent=skp, seg=4)
-HL = toon('ballhl', (1.0, 0.97, 0.88), lit=1.0)
-for b in range(5):            # 5 evenly spaced golden-orange balls with a glossy highlight
-    fb_ = prim('sph', f'fishball{b}', (0, 0, -0.282 + b * 0.046), (0.022, 0.022, 0.022), toon('fishball2', hx('eaa03a'), warm=1, lit=0.15), parent=skp, seg=16)
-    h_ = prim('sph', f'fbhl{b}', (-0.007, 0.012, -0.282 + b * 0.046 + 0.01), (0.0055, 0.004, 0.0045), HL, parent=skp, seg=6); h_['same_idx'] = fb_.name
-# drips from the lifted skewer (world space): tip position in the lifted pose
-fwd = Vector((-1, 0, 0)); shw = Vector((VX, VY - 0.205, SH_Z))
-tip = shw + fwd * L_Y + Vector((0, 0, L_Z)) + fwd * (0.30 * math.sin(SKA)) - Vector((0, 0, 0.30 * math.cos(SKA)))
-for k in range(3):
-    d_ = prim('sph', f'drip{k}', (tip.x + 0.004 * k, tip.y, tip.z), (0.008, 0.008, 0.013), toon('curry', hx('b8642a'), warm=1), seg=6)
-    drv(d_, 'location', 2, f'({tip.z:.3f}-((frame+{k * 5})%14)/14*{tip.z - 1.125:.3f}) if {K}>0.8 else 1.10')
-# other arm holds a paper bowl near the counter edge
-sh2 = bpy.data.objects['vendor_sh1']; el2 = bpy.data.objects['vendor_el1']
-drv(sh2, 'rotation_euler', 0, '0.55+0.04*sin(frame*0.07)'); el2.rotation_euler = (1.0, 0, 0)
-prim('cyl', 'held_bowl', (0, 0.06, -0.32), (0.07, 0.07, 0.03), toon('paperbowl', hx('ece6d6')), parent=el2, seg=12, rot=(-1.55, 0, 0))
-for j, (dx, dy) in enumerate(((0.0, -0.32), (0.0, 0.0), (0.02, 0.32))):
-    steam(f'stm{j}_', (TRX + dx, FY + dy, 1.14), 6, period=70 + j * 9, height=0.6, spread=0.1)
+# staff hands a red shopping bag across the counter (both arms reach, bag swings), the shopper takes it
+K = '(0.5+0.5*sin(frame/30*2*pi/2.4-pi/2))'
+for sd_ in (1, -1):
+    drv(bpy.data.objects[f'vendor_sh{sd_}'], 'rotation_euler', 0, f'0.35+0.85*{K}')
+    drv(bpy.data.objects[f'vendor_el{sd_}'], 'rotation_euler', 0, f'0.55-0.35*{K}')
+bagpv = empty('redbag_pv', (0, 0.0, -0.3), parent=bpy.data.objects['vendor_el1'])
+boxes_obj('redbag', [(0, 0.02, -0.16, 0.26, 0.12, 0.3, 0), (0, 0.02, 0.02, 0.012, 0.012, 0.1, 1)], [SEA_RED, SEA_GOLD], loc=(0, 0, 0)).parent = bagpv
+text('redbag_t', '福', (0, 0.085, -0.15), 0.12, glow('goldink', (0.93, 0.76, 0.36)), rot=(math.radians(90), 0, math.radians(180))).parent = bagpv
+shp = person('shopper0', hx('e3a83a'), hx('34374a'), walk=False, rr=random.Random(901), bag='')
+shp.location = (FX - 0.25, FY + 0.6, 0); shp.rotation_euler = (0, 0, math.radians(-90))
+drv(bpy.data.objects['shopper0_sh-1'], 'rotation_euler', 0, f'0.3+0.9*{K}')
+drv(bpy.data.objects['shopper0_el-1'], 'rotation_euler', 0, f'0.4-0.2*{K}')
+for k in range(3):                                # a small queue waiting their turn, shuffling and looking around
+    rr = random.Random(910 + k)
+    q = person(f'queue{k}', rr.choice(P['cloth']), rr.choice(P['pants']), walk=False, rr=rr)
+    q.location = (FX - 0.45 - 0.08 * k, FY + 1.3 + k * 0.62, 0); q.rotation_euler = (0, 0, math.radians(-160 + k * 8))
+    drv(q, 'rotation_euler', 2, f'{math.radians(-160 + k * 8):.3f}+0.25*sin(frame*0.05+{k * 2})')
+    drv(bpy.data.objects[f'queue{k}_sh1'], 'rotation_euler', 0, f'0.15+0.25*max(0,sin(frame*0.06+{k * 3}))')
 def cam(name, keys, lens=24):
     cd = bpy.data.cameras.new(name); cd.lens = lens; cd.sensor_width = 36; cd.clip_end = 400
     c = bpy.data.objects.new(name, cd); sc.collection.objects.link(c)
@@ -800,19 +816,10 @@ def cam(name, keys, lens=24):
             for kp in fcu.keyframe_points: kp.interpolation = 'LINEAR'
     return c
 
-# Food Plaza backdrop behind the cart: kitchen wall, menu boards, fascia
-boxes_obj('fp_wall', [(5.6, (FOOD_Y0 + FOOD_Y1) / 2, 1.4, 0.1, FOOD_Y1 - FOOD_Y0, 2.8, 0), (2.5, (FOOD_Y0 + FOOD_Y1) / 2, 3.15, 0.1, FOOD_Y1 - FOOD_Y0, 0.7, 0),
-                      (2.48, (FOOD_Y0 + FOOD_Y1) / 2, 3.46, 0.08, FOOD_Y1 - FOOD_Y0, 0.12, 1)] +
-          [(5.5, FOOD_Y0 + 1.0 + k * 1.3, 2.0, 0.04, 1.0, 0.7, 2) for k in range(5)], [WHT, RED, toon('menu', hx('f2d9a0'), lit=0.6)])
-text('fp_fas', '美食廣場  Food Plaza', (2.44, (FOOD_Y0 + FOOD_Y1) / 2, 3.12), 0.42, glow('fasred', (0.72, 0.13, 0.13)), rot=(math.radians(90), 0, math.radians(-90)))
-for k, w_ in enumerate(['魚蛋', '燒賣', '雞蛋仔', '奶茶', '腸粉']):
-    text(f'menu{k}', w_, (5.46, FOOD_Y0 + 1.0 + k * 1.3, 2.0), 0.26, glow('menuink', (0.45, 0.12, 0.08)), rot=(math.radians(90), 0, math.radians(-90)))
-for k in range(3):     # standing customers at the cart, eating from paper bowls
-    rr = random.Random(700 + k)
-    p = person(f'eat{k}', rr.choice(P['cloth']), rr.choice(P['pants']), walk=False, rr=rr)
-    p.location = (FX - 1.0 - 0.1 * k, FY + 1.3 + k * 0.6, 0); p.rotation_euler = (0, 0, math.radians(-110 + k * 20))
-    drv(bpy.data.objects[f'eat{k}_sh1'], 'rotation_euler', 0, f'0.9+0.4*max(0,sin(frame*0.08+{k * 2}))')
-    drv(bpy.data.objects[f'eat{k}_el1'], 'rotation_euler', 0, f'1.2+0.4*max(0,sin(frame*0.08+{k * 2}))')
+# zone fascia over the opening: 參茸海味湯料區
+boxes_obj('fp_wall', [(2.5, (FOOD_Y0 + FOOD_Y1) / 2, 3.15, 0.1, FOOD_Y1 - FOOD_Y0, 0.7, 0), (2.48, (FOOD_Y0 + FOOD_Y1) / 2, 3.46, 0.08, FOOD_Y1 - FOOD_Y0, 0.12, 1),
+                      (5.6, (FOOD_Y0 + FOOD_Y1) / 2, 1.4, 0.1, FOOD_Y1 - FOOD_Y0, 2.8, 2)], [WHT, RED, toon('seawall', hx('7a2a24'), lit=0.3)])
+text('fp_fas', '參茸海味湯料區', (2.44, (FOOD_Y0 + FOOD_Y1) / 2, 3.12), 0.42, glow('fasred', (0.72, 0.13, 0.13)), rot=(math.radians(90), 0, math.radians(-90)))
 
 # ---------------- the crowd: walking both ways down the aisle and through the gate ----------------
 wi = 0
@@ -918,15 +925,15 @@ tour2.location = (-3.0, 2.3, 0); tour2.rotation_euler = (0, 0, math.radians(70))
 phone('tourist2')
 
 # ---------------- cameras ----------------
-C1 = cam('S1', [(0, (0.3, -23.0, 1.6), (0, 4, 4.7)), (89, (0.3, -13.5, 1.6), (0, 4, 5.4))], lens=22)
-C2 = cam('S2', [(90, (0.1, 9.6, 1.75), (0, 40, 3.1)), (164, (0.1, 15.2, 1.75), (0.3, 46, 2.9))], lens=22)
-C3 = cam('S3', [(165, (FX - 1.3, FY - 0.72, 1.5), (FX + 0.12, FY - 0.06, 1.66)), (229, (FX - 1.4, FY - 0.25, 1.48), (FX + 0.12, FY - 0.0, 1.66))], lens=33)
-C4 = cam('S4', [(230, (-0.6, 10.2, 1.6), (3.6, 3.0, 1.7)), (359, (-0.4, 7.4, 1.6), (3.4, 2.4, 1.6))], lens=26)
-C5 = cam('S5', [(360, (-0.1, 10.2, 1.65), (-4.4, 3.2, 1.5)), (450, (-0.1, 7.9, 1.65), (-4.0, 2.6, 1.6))], lens=26)
-for f, c in ((0, C1), (90, C2), (165, C3), (230, C4), (360, C5)):
+C1 = cam('S1', [(0, (0.3, -23.0, 1.6), (0, 4, 4.7)), (104, (0.3, -12.5, 1.6), (0, 4, 5.4))], lens=22)
+C2 = cam('S2', [(105, (0.1, 9.6, 1.75), (0, 40, 3.1)), (284, (0.1, 21.5, 1.75), (0.3, 52, 2.9))], lens=22)
+C3 = cam('S3', [(285, (0.55, FY - 2.9, 1.62), (FX + 0.9, FY + 0.15, 1.75)), (354, (0.85, FY - 2.1, 1.6), (FX + 0.9, FY + 0.25, 1.72))], lens=27)
+C4 = cam('S4', [(355, (-0.6, 10.2, 1.6), (3.6, 3.0, 1.7)), (489, (-0.4, 7.4, 1.6), (3.4, 2.4, 1.6))], lens=26)
+C5 = cam('S5', [(490, (-0.1, 10.2, 1.65), (-4.4, 3.2, 1.5)), (579, (-0.1, 7.9, 1.65), (-4.0, 2.6, 1.6))], lens=26)
+for f, c in ((0, C1), (105, C2), (285, C3), (355, C4), (490, C5)):
     mk = sc.timeline_markers.new(c.name, frame=f); mk.camera = c
 sc.camera = C1
-sc.frame_end = 450
+sc.frame_end = 579
 # ---------------- bake the light pools into the ground texture ----------------
 gx = GX0 + (np.arange(GW) + 0.5) * GRES; gy = GY0 + (np.arange(GH) + 0.5) * GRES
 acc = np.zeros((GH, GW), np.float32)
