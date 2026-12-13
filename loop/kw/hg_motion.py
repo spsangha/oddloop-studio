@@ -862,49 +862,12 @@ SEAT_EDGE = 0.012
 
 
 def prepare(kr):
-    """Seated HG people: the jeans waistband poked through the tee at the hip (bed sit, Maya).  Mask the jeans where
-    the tee covers it in the rest pose (outward ray hits the tee), eroded, and never within JEANS_EDGE of a tee opening,
-    the same way heads_hg._hide_under masks the skin under the clothes."""
-    import numpy as np
-    from mathutils.bvhtree import BVHTree
-    from mathutils.kdtree import KDTree
+    """Seated HG people: trousers masked under the top + the top's hem band out.  Since r4 heads_hg masks the trousers for
+    every HG person at graft time (_hide_jeans, KW_HG_HIDE_JEANS); here the hem band is added (motion only)."""
     import heads_hg as HH
     for ra in kr.actors.values():
         G = getattr(ra.p, 'hg', None)
-        if G is None or getattr(G, '_jeans_masked', False): continue
-        tee = next((o for o in G.meshes if any(k in o.name.upper() for k in ('SHIRT', 'TOP', 'SWEATER', 'BLOUSE'))), None)
-        jeans = next((o for o in G.meshes if any(k in o.name.upper() for k in ('JEANS', 'TROUSER', 'PANTS'))), None)
-        if tee is None or jeans is None: continue
-        tw = HH._mix_world(tee); tp = [list(pl.vertices) for pl in tee.data.polygons]
-        bv = BVHTree.FromPolygons([V(x) for x in tw], tp)
-        cnt = {}
-        for pl in tee.data.polygons:
-            for k in pl.edge_keys: cnt[k] = cnt.get(k, 0) + 1
-        edge = [tw[v] for v in sorted({v for k, c in cnt.items() if c == 1 for v in k})]
-        ke = KDTree(len(edge)); [ke.insert(x, j) for j, x in enumerate(edge)]; ke.balance()
-        jw = HH._mix_world(jeans); nr = HH._vnorm(jw, [list(pl.vertices) for pl in jeans.data.polygons]); n = len(jw)
-        hid = np.array([bv.ray_cast(V(jw[i]) + V(nr[i]) * 0.0005, V(nr[i]), 0.05)[0] is not None for i in range(n)])
-        kd = KDTree(n); [kd.insert(c, i) for i, c in enumerate(jw)]; kd.balance()
-        keep = np.array([hid[i] and all(hid[j] for _, j, _ in kd.find_range(jw[i], 0.015)) and ke.find(jw[i])[2] > JEANS_EDGE for i in range(n)])
-        G._jeans_rest_hid = hid
-        vg = jeans.vertex_groups.get('kw_hide_tee') or jeans.vertex_groups.new(name='kw_hide_tee')
-        vg.add([int(i) for i in np.where(keep)[0]], 1.0, 'REPLACE')
-        m = jeans.modifiers.new('kw_hide_tee', 'MASK'); m.vertex_group = 'kw_hide_tee'; m.invert_vertex_group = True
-        jeans.modifiers.move(jeans.modifiers.find('kw_hide_tee'), 0)
-        G._jeans_masked = True
-        print(f'hg_motion {G.p.name}: {int(keep.sum())} of {n} {jeans.name} verts masked under {tee.name}')
-        # the seated hip pushes the jeans OUT through the lower tee (outside the rest cover, so the mask cannot help):
-        # the tee's lower band stands TEE_OUT proud along its posed normals, full at the hem, 0 at TEE_BAND above it
-        zw = (G.rig.matrix_world @ G.rig.data.bones['spine.001'].head_local).z
-        hem = [x for x in edge if x[2] < zw]
-        if hem and TEE_OUT > 0:
-            kh = KDTree(len(hem)); [kh.insert(x, j) for j, x in enumerate(hem)]; kh.balance()
-            vt = tee.vertex_groups.get('kw_hem') or tee.vertex_groups.new(name='kw_hem')
-            for i in range(len(tw)):
-                d = kh.find(tw[i])[2]; wv = max(0.0, 1.0 - d / TEE_BAND) if tw[i][2] < zw + 0.02 else 0.0
-                if wv > 0: vt.add([i], wv, 'REPLACE')
-            md = tee.modifiers.new('kw_hem_out', 'DISPLACE'); md.direction = 'NORMAL'; md.mid_level = 0.0; md.strength = TEE_OUT; md.vertex_group = 'kw_hem'
-            print(f'hg_motion {G.p.name}: tee hem band {TEE_OUT * 1000:.0f} mm out over {TEE_BAND * 100:.0f} cm')
+        if G is not None: HH._hide_jeans(ra.p, G, band=True)
 
 
 def _eval_np(objs):

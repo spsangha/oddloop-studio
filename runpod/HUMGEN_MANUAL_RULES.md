@@ -89,4 +89,6 @@ sleepwear / nightdress, hospital gown, sportswear (only running shoes exist), th
   elbow while the kit wrist sits far in front of the face.
 - Cast-sheet hand close-ups need a clear set (street) and an aim at the HG hand bone; the room 'stand' spot is behind
   the desk and the camera lands in it for shorter people.
-
+- The trousers are an inner layer for the top's fit (shape key kw_fit): a fit to the skin alone pulls the tee sides
+  inside the waistband and the jeans show through at the hips. Mask the trousers under the top at graft time for every
+  episode (heads_hg._hide_jeans), including rim / belt-loop / tag verts whose normal ray misses the top.

@@ -493,6 +493,7 @@ def graft(kr, ra, role):
     except Exception as e: print('humgen airswell skipped', p.name, repr(e))
     _fit(p, G)
     _hide_under(p, G)
+    if HIDE_JEANS: _hide_jeans(p, G)
     _skin_tone(p, G)
     _outfit_color(p, G)
     if V11:
@@ -709,6 +710,11 @@ def _fit(p, G):
     bw = _mix_world(G.body); kd = KDTree(len(bw)); [kd.insert(c, i) for i, c in enumerate(bw)]; kd.balance()
     order = sorted([o for o in G.meshes if any(t in o.name.upper() for t in ('SHIRT', 'COAT'))], key=lambda o: 'COAT' in o.name.upper())
     inner = []
+    # r4 (13 Dec): the trousers are an inner layer too.  Without them the tee sides at the hips (|x| > FIT_X0) were pulled
+    # to FIT_GAP off the SKIN, i.e. inside the jeans waistband -> dark jeans patches through Maya's tee at both hips.
+    tr = _trousers(G)
+    if tr is not None:
+        tw_ = _mix_world(tr); kt = KDTree(len(tw_)); [kt.insert(c, i) for i, c in enumerate(tw_)]; kt.balance(); inner.append(kt)
     xs = bw[:, 0]; cx = float(np.median(xs))
     for o in order:
         under = 'SHIRT' in o.name.upper() and any('COAT' in x.name.upper() for x in G.meshes)
@@ -764,6 +770,89 @@ def _vnorm(w, polys):
         for i in range(1, len(pl) - 1):
             c = np.cross(w[pl[i]] - a, w[pl[i + 1]] - a); n[pl[0]] += c; n[pl[i]] += c; n[pl[i + 1]] += c
     l = np.linalg.norm(n, axis=1, keepdims=True); l[l == 0] = 1; return n / l
+
+
+TROUSER_KEYS = ('JEANS', 'TROUSER', 'PANTS', 'CHINOS')
+TOP_KEYS = ('SHIRT', 'TOP', 'SWEATER', 'BLOUSE')
+
+
+def _trousers(G):
+    return next((o for o in G.meshes if any(k in o.name.upper() for k in TROUSER_KEYS)), None)
+
+
+JEANS_EDGE = 0.015      # m: trousers stay visible this close to a tee opening (hem)
+TEE_OUT = float(os.environ.get('KW_HG_TEE_OUT', '0.009'))
+TEE_BAND = 0.06
+
+
+def _hide_jeans(p, G, band=False):
+    """r4 (13 Dec, was hg_motion.prepare, motion-only): mask the trousers where the top covers them in the rest pose
+    (outward ray hits the top), eroded 1.5 cm, never within JEANS_EDGE of a top opening - the same rule as the skin under
+    the clothes (HG hides the body under clothes the same way).  The top's lower band stands TEE_OUT proud along its
+    normals (full at the hem, 0 at TEE_BAND above it) so a hip pushing the waistband out when seated stays under it.
+    The band only with band=True (hg_motion.prepare, KW_HG_MOTION): on the kit poses the mask alone is clean, and the
+    band pushed the hem into the kit's crossed forearms (Maya T26 tee 0.045 -> 0.050, over the gate)."""
+    from mathutils.bvhtree import BVHTree
+    tee = next((o for o in G.meshes if any(k in o.name.upper() for k in TOP_KEYS)), None); jeans = _trousers(G)
+    if tee is None or jeans is None: return
+    if getattr(G, '_jeans_masked', False):
+        if band: _hem_out(p, G, tee)
+        return
+    tw = _mix_world(tee); bv = BVHTree.FromPolygons([V(x) for x in tw], [list(pl.vertices) for pl in tee.data.polygons])
+    cnt = {}
+    for pl in tee.data.polygons:
+        for k in pl.edge_keys: cnt[k] = cnt.get(k, 0) + 1
+    edge = [tw[v] for v in sorted({v for k, c in cnt.items() if c == 1 for v in k})]
+    ke = KDTree(len(edge)); [ke.insert(x, j) for j, x in enumerate(edge)]; ke.balance()
+    jw = _mix_world(jeans); nr = _vnorm(jw, [list(pl.vertices) for pl in jeans.data.polygons]); n = len(jw)
+    hid = np.array([bv.ray_cast(V(jw[i]) + V(nr[i]) * 0.0005, V(nr[i]), 0.05)[0] is not None for i in range(n)])
+    # the waistband rim / belt loops have normals pointing up or in, so their normal ray misses the top; a horizontal
+    # ray out from the spine axis catches them (they made the last dark dot at Maya's hip on T18)
+    sp = G.rig.matrix_world @ G.rig.data.bones['spine.001'].head_local
+    for i in np.where(~hid)[0]:
+        r = V((jw[i][0] - sp.x, jw[i][1] - sp.y, 0.0))
+        if r.length < 1e-4: continue
+        r.normalize()
+        if bv.ray_cast(V(jw[i]) + r * 0.0005, r, 0.05)[0] is not None: hid[i] = True
+        # jeans bits standing OUT through the top (the side tag at Maya's left hip): an inward ray hits the top, or the
+        # top surface is within 1 cm, and the vert is well inside the top (3 cm from any opening) -> hidden too
+        elif ke.find(jw[i])[2] > 0.03:
+            nh = bv.find_nearest(V(jw[i]))
+            if (nh[0] is not None and nh[3] < 0.01) or bv.ray_cast(V(jw[i]) - r * 0.0005, -r, 0.03)[0] is not None: hid[i] = True
+    kd = KDTree(n); [kd.insert(c, i) for i, c in enumerate(jw)]; kd.balance()
+    keep = np.array([hid[i] and all(hid[j] for _, j, _ in kd.find_range(jw[i], 0.015)) and ke.find(jw[i])[2] > JEANS_EDGE for i in range(n)])
+    G._jeans_rest_hid = hid
+    if os.environ.get('KW_HG_JDBG'):
+        ed = np.array([ke.find(jw[i])[2] for i in range(n)]); zt = min(x[2] for x in edge)
+        print('JDBG tee edges', len(edge), 'z', np.round(sorted({round(float(x[2]), 2) for x in edge}), 2))
+        for i in np.where(~keep & (jw[:, 2] > zt + 0.03))[0][:80]:
+            print('JDBG', i, np.round(jw[i], 3), 'hid', hid[i], 'edge', round(1000 * ed[i], 1), 'nbr_unhid', int(sum(not hid[j] for _, j, _ in kd.find_range(jw[i], 0.015))))
+    vg = jeans.vertex_groups.get('kw_hide_tee') or jeans.vertex_groups.new(name='kw_hide_tee')
+    vg.add([int(i) for i in np.where(keep)[0]], 1.0, 'REPLACE')
+    m = jeans.modifiers.new('kw_hide_tee', 'MASK'); m.vertex_group = 'kw_hide_tee'; m.invert_vertex_group = True
+    jeans.modifiers.move(jeans.modifiers.find('kw_hide_tee'), 0)
+    G._jeans_masked = True
+    print(f'humgen hide-jeans {p.name}: {int(keep.sum())} of {n} {jeans.name} verts masked under {tee.name}')
+    if band: _hem_out(p, G, tee)
+
+
+def _hem_out(p, G, tee):
+    if getattr(G, '_hem_done', False) or TEE_OUT <= 0: return
+    G._hem_done = True
+    tw = _mix_world(tee); cnt = {}
+    for pl in tee.data.polygons:
+        for k in pl.edge_keys: cnt[k] = cnt.get(k, 0) + 1
+    edge = [tw[v] for v in sorted({v for k, c in cnt.items() if c == 1 for v in k})]
+    zw = (G.rig.matrix_world @ G.rig.data.bones['spine.001'].head_local).z
+    hem = [x for x in edge if x[2] < zw]
+    if hem:
+        kh = KDTree(len(hem)); [kh.insert(x, j) for j, x in enumerate(hem)]; kh.balance()
+        vt = tee.vertex_groups.get('kw_hem') or tee.vertex_groups.new(name='kw_hem')
+        for i in range(len(tw)):
+            d = kh.find(tw[i])[2]; wv = max(0.0, 1.0 - d / TEE_BAND) if tw[i][2] < zw + 0.02 else 0.0
+            if wv > 0: vt.add([i], wv, 'REPLACE')
+        md = tee.modifiers.new('kw_hem_out', 'DISPLACE'); md.direction = 'NORMAL'; md.mid_level = 0.0; md.strength = TEE_OUT; md.vertex_group = 'kw_hem'
+        print(f'humgen hide-jeans {p.name}: {tee.name} hem band {TEE_OUT * 1000:.0f} mm out over {TEE_BAND * 100:.0f} cm')
 
 
 def _hide_under(p, G):
@@ -884,6 +973,7 @@ def _cuff_fix(p, tee, coat):
 ARM_SHIFT = {('Ben', 'L'): 0.025}
 ARM_CHAIN = ('upper_arm', 'forearm', 'hand', 'palm', 'f_index', 'f_middle', 'f_ring', 'f_pinky', 'thumb')
 FIT_X0 = 0.12
+HIDE_JEANS = os.environ.get('KW_HG_HIDE_JEANS', '1') not in ('', '0')   # r4: trousers masked under the top, every episode
 HIDE_ERODE = 0.015
 LAYER_OFF = 0.004
 BOARD_FWD = 0.03

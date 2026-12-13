@@ -137,14 +137,35 @@ too: the trouser clip comes from the kit leg/seat pose, not from the arms (other
   move the knees and feet off the kit's seat and floor contacts, so it needs a seated leg solve with foot IK, not a
   quick change.
 
+## Round 4 (13 Dec): Maya's jeans patches through the tee at both hips
+
+Root cause (not the pose): `heads_hg._fit` (shape key `kw_fit`) pulls tee verts with |x - cx| > FIT_X0 (12 cm: arms,
+shoulders, torso sides) to FIT_GAP 4 mm off the nearest BODY SKIN. The trousers were not an inner surface, so at Maya's
+hips (x ~ 0.16 m) the tee sides were pulled INSIDE the jeans waistband (raw blend: tee 7.9 mm over the jeans; after the
+fit they coincide, 0.7 mm out / 1.3 mm in). That is why the old rest-pose jeans mask (rest_hid False) never caught it.
+
+Fix, at graft time in `heads_hg.py`, for every HG person in every episode (kit poses and KW_HG_MOTION alike):
+1. `_fit`: the trousers (`_trousers(G)`: JEANS / TROUSER / PANTS / CHINOS) are an inner layer, so the tee stays FIT_GAP
+   off the jeans, as in the HG preset. Same tee, same jeans, same look.
+2. `_hide_jeans` (moved from `hg_motion.prepare`, switch `KW_HG_HIDE_JEANS`, default on): MASK modifier `kw_hide_tee` on
+   the trousers where the top covers them in rest, the same way HG hides the body under clothes. "Covered" = the normal
+   ray hits the top, or (waistband rim / belt loops) a horizontal ray out from the spine axis does, or (the jeans side
+   tag that stood 1-2 mm OUT through the tee at Maya's left hip) the top is within 1 cm and the vert is 3+ cm inside the
+   top's openings. Eroded 1.5 cm, never within JEANS_EDGE 1.5 cm of the hem: Maya 283 / 4797 verts masked.
+3. The tee hem band (DISPLACE `kw_hem_out`, 9 mm over 6 cm) only with KW_HG_MOTION (`hg_motion.prepare` calls
+   `_hide_jeans(band=True)`). On the kit poses the mask alone is clean and the band pushed the hem into the kit's crossed
+   forearms (Maya T26 kit tee 0.045 -> 0.050, over the gate).
+
+Results (sandbox, PCT 40; before = ac0039c cast sheet stills): see the round-4 report and
+`/tmp/kws/pose_ab/maya_hips_r4.jpg`. No visible jeans through the tee on Maya on T1, T15-T18, T25-T27 (kit and
+KW_HG_MOTION), a scratch walk test (street, 3 sides) and ep_massagescurvy 30/90/390/635. Ben T25 and Howard
+ep_gallstones f708 gates unchanged.
+
 ## Not right yet
 
 - Trouser (jeans/chinos) clip on seated men 0.05-0.12 is from the kit's seated legs; needs a seated HG leg pose or a
   seated cloth bake, out of scope for the arm fix.
-- Maya bed sit: ~2 cm jeans patch through the tee at the left hip. Probed (KW_HG_PROBE_PX): those jeans verts are NOT
-  under the tee in rest (rest_hid False), and seated the tee lies 0.3-1.7 mm on BOTH sides of them (the waistband is
-  in the tee layer). Widening the seated test to "tee within 3 mm / 15 mm both sides" masked 8 verts but not these
-  (tried, reverted). Needs a jeans waist shrink-wrap or a tee corrective at that hip.
+- Maya's jeans patches at the hips: fixed in round 4 (below), every episode, no KW_HG_MOTION needed.
 - Desk forearms are a static rest (no idle motion); the lap pose uses the clip at 0.45 speed.
 
 ## Baking more poses / clips (sandbox, ONE Blender)
