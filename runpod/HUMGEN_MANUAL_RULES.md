@@ -83,4 +83,10 @@ sleepwear / nightdress, hospital gown, sportswear (only running shoes exist), th
 - A flat hand on a desk: lift the knuckles about the wrist (tilt) rather than flattening the fingers past rest; HG's
   rest fingers are pre-curled and dig ~2 cm into the top otherwise.
 - Belly hands go on the FRONT of the stomach (wrist end <= 8.5 cm off the midline); 10+ cm reads as hand-on-hip.
+- Standing HG hands: the kit's rest hand plus HG's rest splay reads as a claw. Turn the hand palm-to-thigh, curl from
+  the clip, close the splay, and test the finger pads against the trousers with a bone-line inside test.
+- Hand to mouth: keep the fingertip on the lips and move the WRIST under the chin; an elbow pole alone cannot lower the
+  elbow while the kit wrist sits far in front of the face.
+- Cast-sheet hand close-ups need a clear set (street) and an aim at the HG hand bone; the room 'stand' spot is behind
+  the desk and the camera lands in it for shorter people.
 

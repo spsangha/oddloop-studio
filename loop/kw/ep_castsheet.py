@@ -21,6 +21,8 @@ ROSTER = dict(
     Remy=dict(role='civilian', look='cast-remy', gender='m', age='young', race='black', hair='short02', tee='skyblue'))
 WHO = [w for w in os.environ.get('KW_SHEET_WHO', ','.join(ROSTER)).split(',') if w in ROSTER]
 NT = 27
+# 13 Dec r3: T15/T16 on the street set (the room 'stand' spot is behind the desk: the women's hand tiles showed the desk /
+# went black with the camera inside it) and aimed at the HG hand bones (hg_hand) instead of the kit wrist - 9 cm
 ep = KW.Episode('ep_castsheet', voice_lines=["Cast master sheet."], duration=len(WHO) * NT * SHOT + 0.1)
 PEOPLE = []
 for w in WHO:
@@ -47,8 +49,8 @@ def tiles(p):
         ('T12', 'worry', 'room', st(face='worry'), KW.cam.face(p, side=30, push=0.0), 50),
         ('T13', 'mouth open (spoon)', 'room', st(face={'talk': 1.5}), KW.cam.face(p, side=30, push=0.0), 50),
         ('T14', 'eyes closed (mid blink)', 'room', st(face='sleep', blink=False), KW.cam.face(p, side=30, push=0.0), 50),
-        ('T15', 'right hand relaxed', 'room', st(), KW.cam.part(p, 'wrist_r', push=0.0, aim_dz=-0.09, dist=0.42, fstop=5.6, front=True, side=-40), 100),
-        ('T16', 'left hand relaxed', 'room', st(), KW.cam.part(p, 'wrist_l', push=0.0, aim_dz=-0.09, dist=0.42, fstop=5.6, front=True, side=40), 50),
+        ('T15', 'right hand relaxed', 'street', sc(), KW.cam.part(p, 'wrist_r', push=0.0, aim_dz=-0.09, dist=0.42, fstop=5.6, front=True, side=-40, hg_hand='R'), 100),
+        ('T16', 'left hand relaxed', 'street', sc(), KW.cam.part(p, 'wrist_l', push=0.0, aim_dz=-0.09, dist=0.42, fstop=5.6, front=True, side=40, hg_hand='L'), 50),
         ('T17', 'seated on the bed edge', 'hospital', KW.pose('sit', at='bed_sit', face='calm'), KW.cam.medium(p, side=25, push=0.0), 50),
         ('T18', 'right hand at the mouth', 'room', st(right='to_mouth'), KW.cam.medium(p, side=-35, push=0.0), 50),
         ('T19', 'head turned 45', 'street', sc(head=(0, 45, 0)), KW.cam.medium(p, side=20, push=0.0), 50),

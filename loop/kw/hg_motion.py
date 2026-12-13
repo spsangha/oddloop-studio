@@ -164,9 +164,15 @@ def mode_of(q, sd):
     m = getattr(q, 'motion', None)
     if m in ('off', 'kit'): return 'kit'
     if isinstance(m, dict): m = m.get(sd, m.get('both'))
-    if m in ('lap', 'desk', 'belly', 'ik'): return m
+    if m in ('lap', 'desk', 'belly', 'ik', 'hang'): return m
     if not ON and not m: return 'kit'
-    if q.base != 'sit': return 'kit'
+    if q.base != 'sit':
+        # standing (round 3): a free hand hangs relaxed ('hang': kit arm placement, HG hand + fingers); a hand at the
+        # mouth keeps the kit hand but gets a low elbow ('ik' with the mouth pole); every other hand job stays 'kit'
+        h = _hand(q, sd)
+        if q.base == 'stand' and HANG and (h is None or h.kind == 'rest'): return 'hang'
+        if q.base == 'stand' and h is not None and h.kind == 'touch' and h.part == 'mouth': return 'ik'
+        return 'kit'
     h = _hand(q, sd)
     if h is None or h.kind in ('rest', 'lap'):
         if h is None and _is_desk(q) and DESK_MODE == 'desk': return 'desk'
@@ -350,6 +356,62 @@ def _belly(kr, G, st, sd, cur, t, s, both, zmin=None):
     return W, H, P, fq
 
 
+HANG = os.environ.get('KW_HG_HANG', '1') not in ('', '0')     # standing free hands relax (with KW_HG_MOTION)
+HANG_CURL = (0.6, 0.45, 0.3, 0.15)       # shares of the lap clip's finger curl tried on a hanging hand (first that clears)
+HANG_TILTS = (0.0, 5.0, 10.0, 15.0, 20.0)   # deg the hand swings out off the thigh about the forward axis (wrist fixed)
+HANG_CLOSE = float(os.environ.get('KW_HG_HANG_CLOSE', '0.8'))
+HANG_BEND = 8.0          # deg the fingers' line bends forward off the forearm (relaxed wrist)
+MOUTH_FWD = float(os.environ.get('KW_HG_MOUTH_FWD', '0.20'))  # m pole forward of the shoulder for a hand at the mouth
+MOUTH_TILT = float(os.environ.get('KW_HG_MOUTH_TILT', '35'))   # deg off vertical of the tip -> wrist line (wrist under the chin, a bit forward / out)
+MOUTH_OUT = float(os.environ.get('KW_HG_MOUTH_OUT', '0.06'))  # m pole outward of the shoulder (elbow stays outside the chest line)
+
+
+def _hang(G, st, sd, cur, t, s):
+    """standing free hand: the kit keeps the arm where it is (shoulder, elbow plane, wrist); the hand continues the
+    forearm with a slight forward bend, palm toward the thigh, fingers from the lap clip's curl, splay closed, thumb
+    along the index"""
+    Lp, Fp, Up = _person_axes(G.p); sg = 1.0 if sd == 'L' else -1.0
+    S = cur[f'upper_arm.{sd}'].translation; E = cur[f'forearm.{sd}'].translation; W = cur[f'hand.{sd}'].translation.copy()
+    fd = (W - E).normalized()
+    yf = (fd * math.cos(math.radians(HANG_BEND)) + Fp * math.sin(math.radians(HANG_BEND))).normalized()
+    H = _hand_rot(st, sd, yf, -Lp * sg * 0.94 - Fp * 0.34)     # palm to the thigh, a little toward the back
+    off = E - (S + W) / 2
+    P = E + off.normalized() * 0.3 if off.length > 1e-3 else E - Fp * 0.3
+    lib = _conv(st, _sample(_load(LAP_SRC), t))
+    fq = _contact_fq(lib, sd, HANG_CURL, HANG_CLOSE)
+    bv = _legs_bvh(G); k = s / 0.873
+    Ta = cur[f'thigh.{sd}'].translation; Tb = cur[f'shin.{sd}'].translation
+    if bv is not None:
+        def fit(out):     # finger pads (bone line + 7 mm skin) stay out of the trousers
+            pen = 0.0
+            for b in TIPS + [f'{f}.02' for f in ('f_index', 'f_middle', 'f_ring', 'f_pinky')]:
+                M = out[f'{b}.{sd}']; L = G.rig.data.bones[f'{b}.{sd}'].length
+                for x in (0.5, 1.0):
+                    q = M.translation + M.col[1].to_3d() * L * x
+                    loc, nr, _i, d = bv.find_nearest(q)
+                    if loc is None: continue
+                    # inside = closer to the thigh bone line than the trouser surface is (cloth normals are not
+                    # reliable: Howard's jeans read 11 cm 'inside')
+                    sdist = d if _seg_d(q, Ta, Tb) >= _seg_d(loc, Ta, Tb) else -d
+                    pen = max(pen, 0.007 * k - sdist)
+            return pen
+        fq['_fit'] = fit; fq['_tilts'] = HANG_TILTS; fq['_tilt_ax'] = Fp.copy(); fq['_away'] = Lp * sg
+    return W, H, P, fq
+
+
+def _legs_bvh(G):
+    """evaluated trousers / jeans / skirt of this person (kit legs), cached per frame"""
+    from mathutils.bvhtree import BVHTree
+    key = bpy.context.scene.frame_current; c = getattr(G, '_mot_lbvh', None)
+    if c is not None and c[0] == key: return c[1]
+    ob = next((o for o in G.meshes if any(k in o.name.upper() for k in ('JEANS', 'TROUSER', 'PANTS', 'CHINOS', 'SKIRT'))), None)
+    bv = None
+    if ob is not None:
+        dg = bpy.context.evaluated_depsgraph_get(); ev = ob.evaluated_get(dg); me = ev.to_mesh(); Wm = ev.matrix_world
+        bv = BVHTree.FromPolygons([Wm @ v.co for v in me.vertices], [list(p.vertices) for p in me.polygons]); ev.to_mesh_clear()
+    G._mot_lbvh = (key, bv); return bv
+
+
 BELLY_DESK_UP = float(os.environ.get('KW_HG_BELLY_DESK_UP', '0.03'))   # m palm centre over the desk top (was 7.5 cm)
 PRESS = float(os.environ.get('KW_HG_PRESS', '0.004'))          # m palm pressed into the cloth on a belly contact
 WRIST_YAW = float(os.environ.get('KW_HG_WRIST_YAW', '0.5'))    # share the belly hand turns toward the forearm
@@ -479,8 +541,9 @@ def _chain(G, st, sd, S, W, H, P, Lu, Lf, s, fq, cur):
         _fk(G, st, sd, out, H, fq); return out, E, W
     # contact hands: strongest curl (of the clip's own finger rotations) whose finger / thumb tips stay out of the cloth
     lib, ws = fq['_lib'], fq['_ws']
-    ax = (H @ st.ax[sd]).normalized(); y0 = H.col[1].normalized()
-    if (Matrix.Rotation(0.1, 3, ax) @ y0).z < y0.z: ax = -ax          # +tilt lifts the fingertips (knuckles up)
+    ax = (H @ st.ax[sd]).normalized() if fq.get('_tilt_ax') is None else fq['_tilt_ax'].normalized()
+    y0 = H.col[1].normalized(); away = fq.get('_away', V((0, 0, 1)))
+    if (Matrix.Rotation(0.1, 3, ax) @ y0).dot(away) < y0.dot(away): ax = -ax   # +tilt lifts the tips (desk) / swings them off the thigh (hang)
     ok = False
     for tl in fq.get('_tilts', (0.0,)):
         Ht = H if tl == 0.0 else (Matrix.Rotation(math.radians(tl), 3, ax) @ H)
@@ -613,16 +676,45 @@ def _solve(kr, G, st, sd, q, mode, cur, t):
         if r is None: mode = 'ik'
         else:
             W, H, P, fq = r; out, E, W = _chain(G, st, sd, S, W, H, P, Lu, Lf, s, fq, cur); return out
+    if mode == 'hang':
+        W, H, P, fq = _hang(G, st, sd, cur, t, s)
+        out, E, W = _chain(G, st, sd, S, W, H, P, Lu, Lf, s, fq, cur); return out
     if mode == 'lap':
         W, H, P, fq = _lap(G, st, sd, cur, t, s)
         out, E, W = _chain(G, st, sd, S, W, H, P, Lu, Lf, s, fq, cur); return out
     # 'ik': the kit hand (and its props / finger contacts) stays exactly where it is; only the elbow is re-solved
     Lp, Fp, Up = _person_axes(G.p); sg = 1.0 if sd == 'L' else -1.0
     W = cur[f'hand.{sd}'].translation
-    P = S + Lp * sg * 0.20 - Up * 0.50 - Fp * 0.10
+    h = _hand(q, sd)
+    if h is not None and h.part == 'mouth':
+        return _mouth(G, st, sd, cur, S, Lu, Lf, s)
+    else:
+        P = S + Lp * sg * 0.20 - Up * 0.50 - Fp * 0.10
     out, E, W2 = _chain(G, st, sd, S, W, None, P, Lu, Lf, s, None, cur)
     if (W2 - W).length > 0.003:          # out of reach: keep the kit arm (never detach a held prop from the hand)
         return None
+    return out
+
+
+def _mouth(G, st, sd, cur, S, Lu, Lf, s):
+    """hand to mouth: the kit fingertip stays on the lips; the whole hand (with the kit's finger shape) turns about that
+    tip so the wrist sits BELOW and in front of the chin (hand pointing up to the lips), then the elbow is solved low and
+    in front of the chest (upper arm ~30-45 deg forward and down), not a raised wing"""
+    Lp, Fp, Up = _person_axes(G.p); sg = 1.0 if sd == 'L' else -1.0
+    tb = f'f_index.03.{sd}'; Mt = cur[tb]
+    T = Mt.translation + Mt.col[1].to_3d().normalized() * G.rig.data.bones[tb].length * s
+    W0 = cur[f'hand.{sd}'].translation; v = W0 - T
+    vd = (-Up * math.cos(math.radians(MOUTH_TILT)) + (Fp * 0.85 + Lp * sg * 0.5).normalized() * math.sin(math.radians(MOUTH_TILT))).normalized()
+    R = v.normalized().rotation_difference(vd).to_matrix()
+    R4 = Matrix.Translation(T) @ R.to_4x4() @ Matrix.Translation(-T)
+    W = T + R @ v; H = R @ _rot(cur[f'hand.{sd}'])
+    P = S - Up * 0.45 + Fp * MOUTH_FWD + Lp * sg * MOUTH_OUT
+    out, E, W2 = _chain(G, st, sd, S, W, H, P, Lu, Lf, s, None, cur)
+    if (W2 - W).length > 0.003: return None
+    out[f'hand.{sd}'] = _M(H, W, s)
+    for b in FING: out[f'{b}.{sd}'] = R4 @ cur[f'{b}.{sd}']
+    if os.environ.get('KW_HG_MOTION_DBG'):
+        u = (E - S).normalized(); print(f'hg_motion mouth {G.p.name} {sd}: upper arm {math.degrees(math.asin(max(-1, min(1, -u.dot(Up))))):.0f} deg below horizontal, fwd {u.dot(Fp):.2f}')
     return out
 
 

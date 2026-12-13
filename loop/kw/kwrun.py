@@ -1023,7 +1023,14 @@ class Runtime:
                     return pos, tgt, Vector((0, 0, 1)), lens, fs, tgt
                 if kind == 'part':
                     lens = lens or 50; d = dist or 0.36; sd0 = o.get('side', 0.0)
-                    pt = pt + V((0, 0, 1)) * o.get('aim_dz', 0.0)     # aim below/above the part (cast sheet: the hanging hand under the wrist)
+                    G_ = getattr(ra.p, 'hg', None); hb_ = o.get('hg_hand')
+                    if hb_ and G_ is not None and f'hand.{hb_}' in G_.rig.pose.bones:
+                        # cast sheet hand tiles (humgen): aim at the HG hand itself (palm / finger middle), not the kit wrist
+                        # anchor minus a guess; the women's hands hang lower than the men's
+                        Rw_ = G_.rig.matrix_world; pbs_ = G_.rig.pose.bones
+                        pt = (Rw_ @ pbs_[f'hand.{hb_}'].head).lerp(Rw_ @ pbs_[f'f_middle.01.{hb_}'].tail, 0.5)
+                    else:
+                        pt = pt + V((0, 0, 1)) * o.get('aim_dz', 0.0)     # aim below/above the part (cast sheet: the hanging hand under the wrist)
                     if o.get('front'): nr = C0['body_fwd']                # view from the body's front (cast sheet hands), then 'side' orbits
                     nrm = Matrix.Rotation(math.radians(sd0 + orbit * mv), 3, U) @ nr
                     pos = pt + nrm * d * (1 - push * mv) + U * height; pos += self._shake(t, o, u)

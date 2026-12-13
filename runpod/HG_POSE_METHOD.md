@@ -118,6 +118,25 @@ too: the trouser clip comes from the kit leg/seat pose, not from the arms (other
 | cast T25 Ben / Maya | desk + belly clutch | Maya PASS; Ben jeans 0.100 (kit legs, same with lap arms) |
 | cast T26 Ben / Maya | both hands on the front of the stomach | Maya PASS; Ben jeans 0.100 (kit legs) |
 
+## Round 3 (13 Dec): standing hands, hand at the mouth, cast-sheet hand tiles
+
+- Standing free hands (`hang`, base 'stand', no hand job or 'rest'; opt-in with KW_HG_MOTION, off with KW_HG_HANG=0,
+  or Pose(motion='hang')): the kit keeps shoulder, elbow plane and wrist; the hand continues the forearm bent 8 deg
+  forward, palm toward the thigh (a little back), lap-clip finger curl 0.6 (converted per rig), splay closed 80 %,
+  thumb 35 % toward the index. Fit: finger pads 7 mm off the trousers (inside = closer to the thigh bone line than the
+  trouser surface; cloth normals are not reliable), tried curl 0.6 -> 0.15, then the hand swung out 0-20 deg about the
+  forward axis (wrist fixed). Hands holding props (clipboard, tablet ...) stay 'kit'.
+- Hand at the mouth (`ik` with hand.part 'mouth'; standing, and seated people already in 'ik'; driving stays 'kit'): the kit index fingertip stays on the lips; the
+  hand (with the kit finger shape) turns about that tip so the wrist sits under the chin, 35 deg off vertical toward
+  forward / out (KW_HG_MOUTH_TILT); elbow pole 45 cm down, 20 cm forward, 6 cm out of the shoulder (KW_HG_MOUTH_FWD /
+  _OUT). With the kit wrist (21 cm in front of the chest at mouth height) no elbow could get lower than ~25 deg below
+  horizontal: the hand itself had to move. Howard: upper arm 33 deg below horizontal, no coat tear.
+- Cast sheet T15 / T16 on the street set (the room 'stand' spot is behind the desk: black / desk tiles for the women),
+  camera aimed at the HG hand (hand head -> f_middle.01 tail, `hg_hand='R'|'L'` on cam.part).
+- Seated trouser clip (Ben jeans 0.10, Sam chinos 0.05-0.066): not attempted. The clip's thigh / shin rotations would
+  move the knees and feet off the kit's seat and floor contacts, so it needs a seated leg solve with foot IK, not a
+  quick change.
+
 ## Not right yet
 
 - Trouser (jeans/chinos) clip on seated men 0.05-0.12 is from the kit's seated legs; needs a seated HG leg pose or a
