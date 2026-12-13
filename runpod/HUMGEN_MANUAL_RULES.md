@@ -76,3 +76,11 @@ sleepwear / nightdress, hospital gown, sportswear (only running shoes exist), th
 - Gate: KW_HG_GATE=1 prints HG's own clip metric per cloth (limit 0.05) and fingertip height over the desk. Residual
   trouser clip seated comes from the kit leg/seat pose, not the arms: Sam chinos 0.052-0.054 with motion OFF vs
   0.052-0.061 with motion on (ep_gallstones f225/f610).
+- HG rigs do NOT share bone rolls: retarget every baked clip through K = rot(bake rest)^-1 @ rot(target rest) per bone
+  (matrices M @ K, local quats K^-1 q K) or palms face the wrong way and finger curl becomes spread (Sam, 57-96 deg).
+- Finger splay must be closed in world space along the rig's own across-palm axis; HG's rest hand is splayed, so a
+  clip curl alone leaves an open "explaining" hand on the belly.
+- A flat hand on a desk: lift the knuckles about the wrist (tilt) rather than flattening the fingers past rest; HG's
+  rest fingers are pre-curled and dig ~2 cm into the top otherwise.
+- Belly hands go on the FRONT of the stomach (wrist end <= 8.5 cm off the midline); 10+ cm reads as hand-on-hip.
+

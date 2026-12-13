@@ -93,13 +93,39 @@ Cloth fixes (only with motion on):
 Gates: Maya and Ruth PASS (all cloth <= 0.05). Sam chinos 0.052-0.061 FAIL marginally, but 0.052-0.054 with motion OFF
 too: the trouser clip comes from the kit leg/seat pose, not from the arms (other men's jeans 0.07-0.12, same cause).
 
+## Round 2 (13 Dec): contact hands (belly, desk)
+
+- Rig convention: HG rigs differ in bone rolls. Sam's upper_arm / forearm / hand rest frames differ 57 / 79 / 96 deg
+  from the bake rig (f_young_hispanic). Per bone K = rot(bake rest)^-1 @ rot(this rest); clip matrices become M @ K and
+  local finger quats K^-1 q K (`_conv`). Without it Sam's palm faced out and "curl" turned into spread.
+- Contact fingers (`_contact_fq`): palm bones at rest, clip finger curl at a fixed weight, splay closed in WORLD space
+  along the rig's own across-palm axis (palm.01 - palm.04): index/ring/pinky .01 turned so their spread matches the
+  middle finger (belly 100 %, desk 85 %); thumb.01 35 % toward the index (relaxed along it).
+- Belly: palm centre pressed 4 mm into the outermost cloth; pole searched on a small grid for the straightest wrist
+  with the elbow close; hand yawed 50 % toward the forearm (wrist not cocked); curl 0.4 (the per-tip torso-ray fit
+  is only an estimate on cloth, so it is reported, not used). Offsets: both hands 8.5 cm lateral (wrist end) to 0.5 cm
+  past the midline (finger end); desk + belly 8.5 cm to 5.5 cm across; the belly hand may go down to 3 cm above the
+  desk top (`KW_HG_BELLY_DESK_UP`).
+- Desk: curl tried 0.4 -> 0.0, then the hand tilted knuckles-up about the wrist 0 -> 25 deg until every finger pad is
+  above the desk top (heel of the hand stays on it).
+
+| frame | result r2 | gate |
+|---|---|---|
+| ep_gallstones 225 | both hands pressed on the front of the stomach, fingers together, gently curled | PASS-ish: chinos 0.051 (kit legs) |
+| ep_gallstones 180 | belly hand flat on the front of the stomach just above the desk; desk hand palm down, fingers together | chinos 0.052 (kit legs); desk pads +9.8 mm |
+| ep_clamp 408 | unchanged look, desk hand fingers together | PASS 0.033; pads +13 mm |
+| ep_massagescurvy 90 | both forearms on the desk as round 1 | PASS 0.039; pads +10.5 / +8.5 mm |
+| cast T25 Ben / Maya | desk + belly clutch | Maya PASS; Ben jeans 0.100 (kit legs, same with lap arms) |
+| cast T26 Ben / Maya | both hands on the front of the stomach | Maya PASS; Ben jeans 0.100 (kit legs) |
+
 ## Not right yet
 
 - Trouser (jeans/chinos) clip on seated men 0.05-0.12 is from the kit's seated legs; needs a seated HG leg pose or a
   seated cloth bake, out of scope for the arm fix.
-- Maya bed sit: ~2 cm jeans patch through the tee at the left hip, not removed by the seat mask, TEE_OUT 18 mm or a
-  5 cm poke ray (tried); likely needs a jeans waist shrink-wrap or tee corrective at that hip.
-- Belly hands: fingers keep a slight fan (HG rest hand is splayed); acceptable at Shorts size, not perfect in close-up.
+- Maya bed sit: ~2 cm jeans patch through the tee at the left hip. Probed (KW_HG_PROBE_PX): those jeans verts are NOT
+  under the tee in rest (rest_hid False), and seated the tee lies 0.3-1.7 mm on BOTH sides of them (the waistband is
+  in the tee layer). Widening the seated test to "tee within 3 mm / 15 mm both sides" masked 8 verts but not these
+  (tried, reverted). Needs a jeans waist shrink-wrap or a tee corrective at that hip.
 - Desk forearms are a static rest (no idle motion); the lap pose uses the clip at 0.45 speed.
 
 ## Baking more poses / clips (sandbox, ONE Blender)

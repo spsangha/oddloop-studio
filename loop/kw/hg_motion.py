@@ -51,6 +51,15 @@ def _load(name):
     return rec
 
 
+def _conv(st, smp):
+    """bake-rig sample -> this rig's bone conventions (see _state K)"""
+    K = st.K; out = {}
+    for b, (M, q) in smp.items():
+        k = K.get(b)
+        out[b] = (M, q) if k is None else (M @ k.to_matrix().to_4x4(), k.inverted() @ q @ k)
+    return out
+
+
 def _sample(rec, t):
     """-> {bone: (rig-space matrix, local quaternion)} at time t (loops a clip)"""
     F = rec['F']
@@ -106,7 +115,15 @@ def _state(G):
     lib = _load(LAP_SRC)
     st.par = lib['parent']
     # hinge sign + palm normal (hand local) from the library pose (bent elbows, hands flat on the thighs)
-    F = lib['F'][0]; st.sig = {}; st.pn = {}; st.pc = {}
+    # bone-roll conventions differ between HG rigs (Sam's hand / finger bones are rolled ~90 deg against the bake rig):
+    # K[b] maps the bake rig's bone frame to this rig's, so world matrices and LOCAL finger rotations carry over
+    # anatomically (curl stays curl, not spread)
+    st.K = {}
+    for b, Rl in lib['rest_m'].items():
+        if b in st.rest: st.K[b] = (_rot(Rl).inverted() @ _rot(st.rest[b])).to_quaternion()
+    kmax = {b: round(math.degrees(q.angle), 0) for b, q in st.K.items() if q.angle > math.radians(10)}
+    if kmax: print(f'hg_motion {G.p.name}: bone frames differ from the bake rig (deg)', dict(list(kmax.items())[:12]), '...' if len(kmax) > 12 else '')
+    F = _conv(st, lib['F'][0]); st.sig = {}; st.pn = {}; st.pc = {}; st.ax = {}
     for sd in 'LR':
         Mu, Mf, Mh = F[f'upper_arm.{sd}'][0], F[f'forearm.{sd}'][0], F[f'hand.{sd}'][0]
         S, E, W = Mu.translation, Mf.translation, Mh.translation
@@ -116,6 +133,7 @@ def _state(G):
         nl = V((0, 1, 0)).cross(a).normalized()
         if (_rot(Mh) @ nl).z > 0: nl = -nl          # palm faces DOWN onto the thigh in the library pose
         st.pn[sd] = nl
+        ax = a - V((0, 1, 0)) * a.dot(V((0, 1, 0))); st.ax[sd] = ax.normalized()     # across the palm = spread direction
         # palm centre (hand local, unscaled): middle of the four metacarpals
         st.pc[sd] = sum((((Hl @ r[f'palm.0{k}.{sd}'].translation) + (Hl @ (r[f'palm.0{k}.{sd}'] @ V((0, rig.data.bones[f'palm.0{k}.{sd}'].length, 0))))) / 2 for k in (1, 2, 3, 4)), V()) / 4
     G._mot = st
@@ -192,7 +210,7 @@ def _desk_top(kr, G, C, Fp, Up):
 
 
 def _lap(G, st, sd, cur, t, s):
-    lib = _sample(_load(LAP_SRC), t); r = st.rest
+    lib = _conv(st, _sample(_load(LAP_SRC), t)); r = st.rest
     Tl, Hl = lib[f'thigh.{sd}'][0], lib[f'hand.{sd}'][0]; Cl, El = lib['spine.003'][0], lib[f'forearm.{sd}'][0]
     Tw, Cw = cur[f'thigh.{sd}'], cur['spine.003']
     Rt = _rot(Tw) @ _rot(Tl).transposed()
@@ -230,7 +248,7 @@ def _desk(kr, G, st, sd, cur, t, s, Lu, Lf):
     zt, edge = dk
     rf = 0.032 * s / 0.873        # forearm skin radius near the wrist (+ sleeve)
     # elbow: on the near desk edge (or just off it), close to the body (not splayed), at forearm height
-    lib = _sample(_load(LAP_SRC), t)
+    lib = _conv(st, _sample(_load(LAP_SRC), t))
     Eg = C + Lp * sg * 0.19 * s / 0.873 + Fp * (edge + 0.03)
     Eg.z = zt + rf + 0.004
     v = Eg - S
@@ -244,11 +262,14 @@ def _desk(kr, G, st, sd, cur, t, s, Lu, Lf):
     yf = (yf * math.cos(math.radians(6)) - V((0, 0, 1)) * math.sin(math.radians(6))).normalized()
     H = _hand_rot(st, sd, yf, V((0, 0, -1)))
     P = Eg + V((0, 0, -0.3))
-    fq = _close(st, sd, {b: Quaternion().slerp(lib[f'{b}.{sd}'][1], 0.40) for b in FING}, CLOSE)
+    fq = _contact_fq(lib, sd, DESK_CURL, DESK_CLOSE)
+    def fit(out):     # finger pads (bone line - 8 mm) stay on / above the desk top
+        return max(zt + 0.008 * s / 0.873 - (out[f'{b}.{sd}'].translation + out[f'{b}.{sd}'].col[1].to_3d() * G.rig.data.bones[f'{b}.{sd}'].length).z
+                   for b in TIPS)
+    fq['_fit'] = fit; fq['_tilts'] = DESK_TILTS
     return W, H, P, fq, zt
 
 
-CLOSE = float(os.environ.get('KW_HG_CLOSE', '0.6'))        # finger splay closed on belly / desk contacts
 BELLY_UP = float(os.environ.get('KW_HG_BELLY_UP', '0.09'))   # m above spine.001 (navel ~ +0.06, stomach +0.09)
 
 
@@ -271,7 +292,8 @@ def _belly(kr, G, st, sd, cur, t, s, both, zmin=None):
     base = A + Up * (BELLY_UP * k + zoff)
     if zmin is not None and base.z < zmin + zoff: base.z = zmin + zoff
     pts = []
-    for off in ((0.105 if both else 0.10) * k, (0.0 if both else -0.04) * k):     # wrist-end and finger-end belly points
+    offs = (0.085, -0.005) if both else ((0.085, -0.055) if zmin is not None else (0.10, -0.04))   # desk: toward the midline
+    for off in (offs[0] * k, offs[1] * k):     # wrist-end and finger-end belly points
         h = None
         for sh in (0.0, -0.015, 0.015, -0.03, 0.03):     # holes in the torso-only probe: nudge inward / up / down
             o = base + Lp * sg * (off + (sh if abs(sh) < 0.02 else 0) * -1) + Up * (sh if abs(sh) >= 0.02 else 0) + Fp * 0.45
@@ -283,20 +305,69 @@ def _belly(kr, G, st, sd, cur, t, s, both, zmin=None):
     (Pa, na), (Pb, nb) = pts
     n = (na + nb).normalized()
     yf = (Pb - Pa); yf = yf - n * yf.dot(n); yf = yf.normalized() * math.cos(math.radians(14)) - Up * math.sin(math.radians(14))
-    H = _hand_rot(st, sd, yf, -n)
-    # palm centre 1.6 cm (palm half thickness) + 4 mm off the OUTERMOST cloth over that skin point (tee, open coat or
-    # flannel flap: torso parts of the cloth only, sleeves excluded); CLOTH off the skin when no cloth is found
-    pc = H @ (st.pc[sd] * s)
     co = max(_cloth_off(G, Pa, n), _cloth_off(G, Pb, n), _cloth_off(G, (Pa + Pb) / 2, n))     # flat hand ON an open coat flap
-    W = Pa + n * (0.016 * k + co) - pc
+    S = cur[f'upper_arm.{sd}'].translation
+    Lu = G.rig.data.bones[f'upper_arm.{sd}'].length * s; Lf = G.rig.data.bones[f'forearm.{sd}'].length * s
+    def place(yf):
+        H = _hand_rot(st, sd, yf, -n)
+        # palm centre = palm half thickness off the OUTERMOST cloth over that skin point (tee, open coat or flannel flap;
+        # sleeves excluded), pressed PRESS into it (cloth pressed under the hand)
+        return H, Pa + n * (0.016 * k + co - PRESS) - H @ (st.pc[sd] * s)
+    # straight wrist: pole (elbow side) chosen so the forearm runs into the hand, then the hand yawed on the belly
+    # toward the forearm (a person holding the stomach keeps the wrist in line, not cocked)
+    H, W = place(yf); best = None
+    for a in (0.0, 0.05, 0.10):              # elbows close to the body (no wings)
+        for b_ in (-0.12, -0.04, 0.04, 0.10):
+            P_ = S - Up * 0.45 + Lp * sg * a + Fp * b_
+            E_, W_ = _ik(S, W, Lu, Lf, P_)
+            dev = (W_ - E_).normalized().angle(H.col[1].normalized())
+            if best is None or dev < best[0]: best = (dev, P_, E_)
+    dev0, P, E_ = best
+    fd = (W - E_); fd = (fd - n * fd.dot(n)).normalized()
+    if fd.length > 0.5:
+        yt = yf - n * yf.dot(n)
+        yf2 = yt.normalized().slerp(fd, WRIST_YAW) - Up * math.sin(math.radians(14)) * 0.5
+        H, W = place(yf2)
+    if os.environ.get('KW_HG_MOTION_DBG'):
+        E2, W2 = _ik(S, W, Lu, Lf, P); print(f'hg_motion belly {G.p.name} {sd}: wrist bend {math.degrees(dev0):.0f} -> {math.degrees((W2 - E2).angle(H.col[1])):.0f} deg')
+    pc = H @ (st.pc[sd] * s)
     if os.environ.get('KW_HG_MOTION_DBG'):
         C = cur['spine.003'].translation; loc = lambda x: tuple(round(100 * (x - C).dot(a), 1) for a in (Lp, Fp, Up))
         print(f'hg_motion belly {sd}: Pa {loc(Pa)} Pb {loc(Pb)} n {tuple(round(x, 2) for x in n)} pc {tuple(round(100 * x, 1) for x in pc)} yf {tuple(round(x, 2) for x in yf)}')
-    S = cur[f'upper_arm.{sd}'].translation
-    P = S - Up * 0.45 + Lp * sg * 0.10 - Fp * 0.12
-    lib = _sample(_load(LAP_SRC), t)
-    fq = _close(st, sd, {b: Quaternion().slerp(lib[f'{b}.{sd}'][1], 0.20) for b in FING}, CLOSE)     # near-flat, together
+    lib = _conv(st, _sample(_load(LAP_SRC), t))
+    fq = _contact_fq(lib, sd, BELLY_CURL, BELLY_CLOSE)
+    def fit(out):
+        # finger / thumb pads (bone line - 8 mm) vs the real torso under each tip (+ the cloth there)
+        pen = 0.0
+        for b in TIPS:
+            M = out[f'{b}.{sd}']; tip = M.translation + M.col[1].to_3d() * G.rig.data.bones[f'{b}.{sd}'].length
+            h = _torso_ray(G, tip + n * 0.10, -n)
+            if h is None: continue
+            hp, hn = h
+            pen = max(pen, ((hp + hn * co) - (tip - hn * 0.008 * k)).dot(hn))
+        return pen
+    fq['_fit'] = fit
     return W, H, P, fq
+
+
+BELLY_DESK_UP = float(os.environ.get('KW_HG_BELLY_DESK_UP', '0.03'))   # m palm centre over the desk top (was 7.5 cm)
+PRESS = float(os.environ.get('KW_HG_PRESS', '0.004'))          # m palm pressed into the cloth on a belly contact
+WRIST_YAW = float(os.environ.get('KW_HG_WRIST_YAW', '0.5'))    # share the belly hand turns toward the forearm
+BELLY_CURL = (0.4,)                      # fixed clip curl for belly (tip fit on cloth is an estimate only)
+DESK_CURL = (0.4, 0.3, 0.2, 0.1, 0.0)
+DESK_TILTS = (0.0, 4.0, 8.0, 12.0, 16.0, 20.0, 25.0)            # deg knuckles up (heel of the hand stays on the top)
+BELLY_CLOSE = float(os.environ.get('KW_HG_BELLY_CLOSE', '1.0'))
+DESK_CLOSE = float(os.environ.get('KW_HG_DESK_CLOSE', '0.85'))
+
+
+def _contact_fq(lib, sd, ws, close):
+    """contact-hand fingers: palm (metacarpal) bones at rest (the clip spreads them), finger curl from the clip at the
+    first weight in ws that keeps the tips out of the surface, splay closed `close`, thumb relaxed along the index"""
+    L = {b: lib[f'{b}.{sd}'][1] for b in FING}
+    fq = {b: Quaternion() for b in FING if b.startswith('palm')}
+    fq.update({b: Quaternion().slerp(L[b], ws[0]) for b in FING if not b.startswith('palm')})
+    fq.update({'_close': close, '_thumb': 0.35, '_lib': L, '_ws': ws})
+    return fq
 
 
 CLOTH = float(os.environ.get('KW_HG_CLOTH', '0.011'))      # m skin -> outside of a tee / top over the belly
@@ -403,11 +474,61 @@ def _chain(G, st, sd, S, W, H, P, Lu, Lf, s, fq, cur):
     out[f'forearm.{sd}'] = _M(Rf, E, s)
     if fq is None: return out, E, W
     out[f'hand.{sd}'] = _M(H, W, s)
-    for b in FING:                       # FK under the new hand, local rotations from the pose source
-        nm = f'{b}.{sd}'; pn = st.par[nm]; Mp = out[pn]
-        Ml = st.rest[pn].inverted() @ st.rest[nm]
-        out[nm] = Mp @ Ml @ fq[b].to_matrix().to_4x4()
+    fit = fq.get('_fit')
+    if fit is None:
+        _fk(G, st, sd, out, H, fq); return out, E, W
+    # contact hands: strongest curl (of the clip's own finger rotations) whose finger / thumb tips stay out of the cloth
+    lib, ws = fq['_lib'], fq['_ws']
+    ax = (H @ st.ax[sd]).normalized(); y0 = H.col[1].normalized()
+    if (Matrix.Rotation(0.1, 3, ax) @ y0).z < y0.z: ax = -ax          # +tilt lifts the fingertips (knuckles up)
+    ok = False
+    for tl in fq.get('_tilts', (0.0,)):
+        Ht = H if tl == 0.0 else (Matrix.Rotation(math.radians(tl), 3, ax) @ H)
+        out[f'hand.{sd}'] = _M(Ht, W, s)
+        for w in ws:
+            fw = dict(fq); fw.update({b: Quaternion().slerp(lib[b], w) for b in FING if not b.startswith('palm')})
+            _fk(G, st, sd, out, Ht, fw)
+            pen = fit(out)
+            if pen <= FIT_TOL: ok = True; break
+        if ok: break
+    H = Ht
+    if os.environ.get('KW_HG_MOTION_DBG'): print(f'hg_motion fingers {G.p.name} {sd}: curl {w:.2f} tilt {tl:.0f} tip pen {1000 * pen:.1f} mm (belly: probe estimate)')
+    if os.environ.get('KW_HG_MOTION_DBG'):
+        hz = (H @ st.ax[sd]).normalized()
+        print('hg_motion spread', sd, {f: round(out[f'{f}.01.{sd}'].col[1].to_3d().normalized().dot(hz), 3) for f in ('f_index', 'f_middle', 'f_ring', 'f_pinky', 'thumb')})
     return out, E, W
+
+
+FIT_TOL = 0.003      # m: finger pads may press 3 mm into the cloth (cloth pressed under the hand)
+TIPS = [f'{f}.03' for f in ('thumb', 'f_index', 'f_middle', 'f_ring', 'f_pinky')]
+
+
+def _fk(G, st, sd, out, H, fq):
+    """finger FK under the new hand from local rotations, then (contact hands) in world space:
+    _close k: index / ring / pinky .01 turned about their own spread axis until their spread component (along the hand's
+    local Z = the HG spread direction) matches the middle finger's (k=1: fingers together);
+    _thumb t: thumb.01 turned a share t toward the index direction (relaxed along the index, not abducted)"""
+    k = fq.get('_close', 0.0); tk = fq.get('_thumb', 0.0)
+    hz = (H @ st.ax[sd]).normalized()
+    def put(b):
+        nm = f'{b}.{sd}'; pn = st.par[nm]
+        out[nm] = out[pn] @ (st.rest[pn].inverted() @ st.rest[nm]) @ fq[b].to_matrix().to_4x4()
+    def turn(b, target):
+        nm = f'{b}.{sd}'; M = out[nm]; y = M.col[1].to_3d().normalized()
+        q = y.rotation_difference(target.normalized()); R = q.to_matrix() @ M.to_3x3()
+        out[nm] = _M(R.normalized(), M.translation, M.col[1].to_3d().length)
+    for b in FING:
+        put(b)
+    if k > 0 or tk > 0:
+        ym = out[f'f_middle.01.{sd}'].col[1].to_3d().normalized()
+        for f in ('f_index', 'f_ring', 'f_pinky'):
+            if k <= 0: break
+            b = f'{f}.01'; y = out[f'{b}.{sd}'].col[1].to_3d().normalized()
+            turn(b, y + hz * (k * (ym.dot(hz) - y.dot(hz))))
+            put(f'{f}.02'); put(f'{f}.03')
+        if tk > 0:
+            yi = out[f'f_index.01.{sd}'].col[1].to_3d().normalized(); yt = out[f'thumb.01.{sd}'].col[1].to_3d().normalized()
+            turn('thumb.01', yt.lerp(yi, tk)); put('thumb.02'); put('thumb.03')
 
 
 def _clear(G, sd, S, E, W, Lu, Lf):
@@ -487,7 +608,7 @@ def _solve(kr, G, st, sd, q, mode, cur, t):
         zmin = None
         if _is_desk(q):
             Lp, Fp, Up = _person_axes(G.p); dk = _desk_top(kr, G, cur['spine.003'].translation, Fp, Up)
-            if dk is not None: zmin = dk[0] + 0.075      # palm centre above the desk top (heads_hg ARMC_DESK_UP)
+            if dk is not None: zmin = dk[0] + BELLY_DESK_UP   # palm centre above the desk top
         r = _belly(kr, G, st, sd, cur, t, s, both, zmin)
         if r is None: mode = 'ik'
         else:
@@ -543,6 +664,13 @@ def _apply_person(kr, ra, G, qa, qb, w, modes, t):
     # parents are gone (heads_hg unparents every mapped bone), so the order does not matter
     for nm, Mw in res.items(): rig.pose.bones[nm].matrix = Ri @ Mw
     if os.environ.get('KW_HG_MOTION_DBG'):
+        bpy.context.view_layer.update()
+        for sd in 'LR':
+            if f'f_index.01.{sd}' not in res: continue
+            Hw = rig.matrix_world @ rig.pose.bones[f'hand.{sd}'].matrix; hz = (Hw.to_3x3().normalized() @ st.ax[sd]).normalized()
+            print('hg_motion spread after write', sd, {f: round((rig.matrix_world.to_3x3() @ rig.pose.bones[f'{f}.01.{sd}'].matrix.to_3x3().col[1]).normalized().dot(hz), 3) for f in ('f_index', 'f_middle', 'f_ring', 'f_pinky')},
+                  'cons', [(c.name, c.type, c.mute, round(c.influence, 2)) for c in rig.pose.bones[f'f_ring.01.{sd}'].constraints])
+    if os.environ.get('KW_HG_MOTION_DBG'):
         print('hg_motion', G.p.name, round(t, 2), {sd: modes[sd] for sd in 'LR'}, 'w', round(w, 2))
     return True
 
@@ -597,6 +725,39 @@ def gate(kr, shot, t):
         print(f'HG_GATE {G.p.name} t={t:.2f} base={qb.base} at={qb.at} modes={[mode_of(qb, s_) for s_ in "LR"]} '
               f'clip={round(worst, 4)} {"PASS" if worst <= 0.05 or qb.base != "sit" else "FAIL"} cloth={ {k: round(v, 4) for k, v in cf.items() if isinstance(v, float)} } '
               f'tip_above_desk_mm={tips}', flush=True)
+    if os.environ.get('KW_HG_PROBE_PX'): _probe_px(kr)
+
+
+def _probe_px(kr):
+    """debug: KW_HG_PROBE_PX='u,v[;u,v]' (0..1 from the top-left): what the camera sees there, and for a masked-jeans
+    candidate the rest / seated tee tests of the nearest jeans vertex"""
+    import numpy as np
+    from mathutils.bvhtree import BVHTree
+    sc = bpy.context.scene; cam = sc.camera; dg = bpy.context.evaluated_depsgraph_get()
+    fr = cam.data.view_frame(scene=sc); tr, br, bl, tl = fr; o = cam.matrix_world.translation
+    for it in os.environ['KW_HG_PROBE_PX'].split(';'):
+        u, v = (float(x) for x in it.split(','))
+        p = cam.matrix_world @ (tl + (tr - tl) * u + (bl - tl) * v); d = (p - o).normalized()
+        hit, loc, nrm, idx, ob, M = sc.ray_cast(dg, o, d)
+        print(f'HG_PROBE {u},{v}: hit={hit} obj={getattr(ob, "name", None)} loc={tuple(round(x, 3) for x in loc)}', flush=True)
+        if not hit: continue
+        for ra in kr.actors.values():
+            G = getattr(ra.p, 'hg', None)
+            if G is None or ob not in G.meshes: continue
+            tee = next((x for x in G.meshes if any(k in x.name.upper() for k in ('SHIRT', 'TOP', 'SWEATER', 'BLOUSE'))), None)
+            jeans = next((x for x in G.meshes if any(k in x.name.upper() for k in ('JEANS', 'TROUSER', 'PANTS'))), None)
+            if tee is None or jeans is None: continue
+            E = _eval_np([tee, jeans]); tw, _ = E[tee]; jw, jn = E[jeans]
+            bv = BVHTree.FromPolygons([V(x) for x in tw], [list(pl.vertices) for pl in tee.data.polygons])
+            i = int(np.argmin(((jw - np.array(loc)) ** 2).sum(1))); dist = float(np.sqrt(((jw[i] - np.array(loc)) ** 2).sum()))
+            rh = getattr(G, '_jeans_rest_hid', None); vg = jeans.vertex_groups.get('kw_hide_tee'); wv = None
+            if vg is not None:
+                try: wv = vg.weight(i)
+                except RuntimeError: wv = 0.0
+            out = bv.ray_cast(V(jw[i]) - V(jn[i]) * 0.002, V(jn[i]), 0.10); inn = bv.ray_cast(V(jw[i]), -V(jn[i]), 0.10)
+            print(f'HG_PROBE   nearest {jeans.name} v{i} at {1000 * dist:.1f} mm: rest_hid={None if rh is None else bool(rh[i])} '
+                  f'mask_w={wv} out_hit={None if out[0] is None else round(1000 * out[3], 1)}mm '
+                  f'in_hit={None if inn[0] is None else round(1000 * inn[3], 1)}mm', flush=True)
 
 
 # ------------------------------------------------------------------ graft-time cloth fix (seated hips)
