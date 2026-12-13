@@ -293,6 +293,18 @@ class Body:
         arms_, _j, bj_ = L.clamp_arms('x_clamp', cm_, _xf, 0.16)
         for o in [bj_] + [q for v in arms_.values() for q in v]: self.add('clamp', o, 'spine05')
         self.set_anchor('clamp', 'spine05', cc)
+        # NEW10: rectum (colon end down to the pelvic floor, centre-back) + a ~4 cm fish bone whose tip has pierced its lower wall
+        rcm = self.reg_mat('rectum', organ_mat('kw_rectum', (1.0, 0.5, 0.4), 0.7, 0.3, 0.4, 0.5))
+        rp = [ic + V((0.10, 0, -0.07)), ic + V((0.065, 0.028, -0.098)), ic + V((0.025, 0.048, -0.113)), ic + V((0.0, 0.055, -0.128)), ic + V((0.0, 0.052, -0.14))]
+        self.add('rectum', L.tube('x_rectum', rp, 0.012, rcm, res=4, radii=(1.15, 1.05, 1.0, 0.9, 0.7)), 'spine05')
+        self.set_anchor('rectum', 'spine05', rp[3]); P['rectum'] = rp
+        fbm = self.reg_mat('fishbone', organ_mat('kw_fishbone', (1.0, 0.93, 0.62), 1.6, 0.3, 0.2, 0.5))
+        # 14 Dec test: the bone sat hidden inside the tube -> base inside the lower rectum, tip out through the front-left wall
+        fb0 = ic + V((-0.006, 0.056, -0.136)); fb1 = ic + V((0.004, 0.047, -0.130)); fb2 = ic + V((0.015, 0.037, -0.124)); fb3 = ic + V((0.027, 0.026, -0.116))
+        self.add('fishbone', L.tube('x_fishbone', [fb0, fb1, fb2, fb3], 0.0046, fbm, res=3, radii=(1.0, 0.8, 0.5, 0.12)), 'spine05')
+        for k, d in enumerate((V((-0.008, 0.004, -0.004)), V((-0.004, 0.006, -0.009)))):
+            self.add('fishbone', L.tube(f'x_fishfork{k}', [fb0, fb0 + d * 0.6, fb0 + d], 0.0020, fbm, res=3, radii=(1.0, 0.6, 0.15)), 'spine05')
+        self.set_anchor('fishbone', 'spine05', fb1.lerp(fb2, 0.5)); P['fishtip'] = fb3
         km = self.reg_mat('kidneys', organ_mat('kw_kidney', (0.75, 0.12, 0.1), 0.8, 0.3, 0.3, 0.5))
         for sx in (1, -1):
             o = L.sphere(f'x_kidney{sx}', 1, s4 + V((sx * 0.06, -0.02, 0.03)), km, None, 24, 12, (0.022, 0.018, 0.04)); self.add('kidneys', o, 'spine04')

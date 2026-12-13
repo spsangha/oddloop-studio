@@ -13,7 +13,7 @@ import kwlib as L
 
 KINDS = ('tray', 'burger', 'fries', 'salmon', 'wedges', 'salad', 'cup', 'penlight', 'tweezers', 'probe', 'magnifier',
          'paperclip', 'pea', 'ball', 'bulb', 'bench', 'sweet_potato', 'beans', 'ketchup', 'fork', 'bar',
-         'kidney_dish', 'sprout', 'lens_arm', 'xray_screen', 'scope', 'peas', 'tape', 'block', 'tape_case_ph', 'road_section', 'pen', 'airway', 'padlock', 'ferrite', 'massage_gun', 'gallstones', 'gallbladder', 'clamp',
+         'kidney_dish', 'sprout', 'lens_arm', 'xray_screen', 'scope', 'peas', 'tape', 'block', 'tape_case_ph', 'road_section', 'pen', 'airway', 'padlock', 'ferrite', 'massage_gun', 'gallstones', 'gallbladder', 'clamp', 'fishbone', 'hotpot', 'gut_model',
          'card', 'wallet', 'tally_stick', 'clay_tablet', 'timeline', 'vmap', 'noodle_bowl', 'boots', 'crate', 'grain_basket')   # last row: kwwhatif (WHAT IF Shorts)
 HERE = os.path.dirname(os.path.abspath(__file__))
 
@@ -1958,6 +1958,211 @@ def clamp(c, K=None, length=0.16, **_):
         if gone is not None:
             for o in every: _fade_piece(o, gone)
     pr._set = _s; return pr
+
+
+
+# ====================================================================================== NEW10 fish bone (14 Dec 2026)
+def _catmull(pts, n=8):
+    """dense Catmull-Rom points through pts (so tubes and the travelling bone share one smooth centre line)"""
+    P = [V(p) for p in pts]; out = []
+    for i in range(len(P) - 1):
+        p0 = P[i - 1] if i else P[0] * 2 - P[1]; p1, p2 = P[i], P[i + 1]; p3 = P[i + 2] if i + 2 < len(P) else P[-1] * 2 - P[-2]
+        for k in range(n):
+            t = k / n; t2, t3 = t * t, t * t * t
+            out.append(0.5 * ((2 * p1) + (-p0 + p2) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t2 + (-p0 + 3 * p1 - 3 * p2 + p3) * t3))
+    out.append(P[-1]); return out
+
+
+def _poly_at(pts, s):
+    """point + unit tangent at arc fraction s (0..1) of a polyline"""
+    seg = [(pts[i + 1] - pts[i]).length for i in range(len(pts) - 1)]; tot = sum(seg) or 1.0; d = max(0.0, min(1.0, s)) * tot
+    for i, sl in enumerate(seg):
+        if d <= sl or i == len(seg) - 1:
+            u = min(1.0, d / sl) if sl else 0.0; t = (pts[i + 1] - pts[i]); return pts[i].lerp(pts[i + 1], u), (t.normalized() if t.length else V((0, 0, -1)))
+        d -= sl
+
+
+def _bone_mat(name, glow_col=(1.0, 0.86, 0.45)):
+    m = L.mat(name, (0.86, 0.80, 0.62), 0.30, sss=0.35, coat=0.6, emit=glow_col, es=0.0); return m
+
+
+def _bone_objs(name, length, mt, c=None, thick=1.0):
+    """a curved fish bone along local +Z (base z=0 .. tip z=length): tapered curved needle with a forked base (two short
+    arms, like a rib bone torn from the spine), ~1.3 mm * thick at the base"""
+    k = length / 0.04; r0 = 0.0013 * k * thick
+    pts = [V((0.0, 0.0, 0.0)), V((0.0028 * k, 0.0, 0.33 * length)), V((0.0060 * k, 0.0, 0.66 * length)), V((0.0105 * k, 0.0, length))]
+    sh = L.tube(name + '_shaft', pts, r0, mt, c, res=4, radii=[1.0, 0.8, 0.5, 0.1])
+    f1 = L.tube(name + '_fork1', [V((0, 0, 0.0015 * k)), V((-0.0035 * k, 0.0, -0.007 * k)), V((-0.0050 * k, 0.0, -0.0135 * k))], r0 * 0.75, mt, c, res=4, radii=[1.0, 0.6, 0.15])
+    f2 = L.tube(name + '_fork2', [V((0, 0, 0.0015 * k)), V((0.0032 * k, 0.0008 * k, -0.0065 * k)), V((0.0046 * k, 0.0012 * k, -0.0125 * k))], r0 * 0.75, mt, c, res=4, radii=[1.0, 0.6, 0.15])
+    return [sh, f1, f2]
+
+
+def fishbone(c, K=None, length=0.04, **_):
+    """NEW10: one ~4 cm fish bone lying flat on z=0 along X (tip +X, base forked at -X end), ivory, centre at the origin.
+    controls: glow (0..1 warm glow, reads on dark sets), gone (0..1 fade).  points: 'tip', 'base'."""
+    pr = Prop('fishbone', c); m = _bone_mat('kwp_fb_bone'); b = L.bsdf(m); _fadeable(m)
+    piv = bpy.data.objects.new('kwp_fb_piv', None); c.objects.link(piv); pr.add(piv)
+    piv.matrix_basis = Matrix.Translation((-length * 0.5, 0, 0.0009)) @ Matrix.Rotation(math.radians(90), 4, 'Y')
+    objs = _bone_objs('kwp_fb', length, m, c, thick=1.5)
+    for o in objs: pr.add(o); o.parent = piv
+    pr.pts['tip'] = (length * 0.5, 0, 0.001); pr.pts['base'] = (-length * 0.5, 0, 0.001)
+    def _s(glow=None, gone=None, **_):
+        if glow is not None: b.inputs['Emission Strength'].default_value = 2.5 * glow
+        if gone is not None:
+            for o in objs: _fade_piece(o, gone)
+    pr._set = _s; return pr
+
+
+def hotpot(c, K=None, r=0.11, **_):
+    """NEW10: Sichuan fish hotpot - a steel pot (r = rim radius) of red chilli-oil broth with white fish slices, chillies,
+    peppercorns and spring onion; chopsticks across the rim; one fish bone pokes out of a slice (front-right).
+    controls: glow (0..1 the bone glows), bone (0..1 the bone shows).  points: 'top' (broth centre), 'bone' (bone tip)."""
+    pr = Prop('hotpot', c); rnd = random.Random(1212)
+    st = brushed('kwp_hp_steel', (0.80, 0.81, 0.83), 0.22)
+    h = 0.075
+    prof = [(0.0, 0.0), (r * 0.86, 0.0), (r * 0.95, 0.008), (r, h - 0.004), (r + 0.006, h), (r + 0.006, h + 0.004), (r - 0.003, h + 0.002), (r * 0.96 - 0.003, 0.012), (0.0, 0.006)]
+    pr.add(_lathe('kwp_hp_pot', prof, st, 64))
+    for sx in (-1, 1):
+        o = L.prim('torus', f'kwp_hp_handle{sx}', st, None, major_radius=0.018, minor_radius=0.0035, location=(sx * (r + 0.012), 0, h - 0.012), major_segments=24, minor_segments=8)
+        o.rotation_euler = (math.radians(90), 0, math.radians(90)); pr.add(o)
+    broth = L.mat('kwp_hp_broth', (0.42, 0.035, 0.012), 0.06, coat=1.0, emit=(0.45, 0.05, 0.0), es=0.08)
+    zb = h - 0.018
+    pr.add(L.cyl('kwp_hp_broth', r - 0.004, 0.003, (0, 0, zb), broth, None, verts=64))
+    oilm = L.mat('kwp_hp_oil', (0.95, 0.42, 0.02), 0.05, coat=1.0, emit=(0.9, 0.35, 0.0), es=0.3)
+    for k in range(26):
+        a = rnd.uniform(0, 6.28); d = math.sqrt(rnd.random()) * (r - 0.02)
+        pr.add(L.cyl(f'kwp_hp_oil{k}', rnd.uniform(0.004, 0.011), 0.0006, (d * math.cos(a), d * math.sin(a), zb + 0.0017), oilm, None, verts=20))
+    fish = L.mat('kwp_hp_fish', (0.93, 0.86, 0.76), 0.38, sss=0.5, coat=0.5); L.bumpy(fish, 160.0, 0.05)
+    slices = []
+    for k in range(11):
+        a = k * 2.399 + 0.4; d = (0.25 + 0.6 * math.sqrt((k + 0.5) / 11)) * (r - 0.03)
+        x, y = d * math.cos(a), d * math.sin(a)
+        o = L.sphere(f'kwp_hp_fish{k}', 1, (x, y, zb + 0.003), fish, None, 24, 12, (0.022, 0.012, 0.0032)); o.rotation_euler = (rnd.uniform(-0.12, 0.12), rnd.uniform(-0.12, 0.12), rnd.uniform(0, 3.14))
+        for v in o.data.vertices: v.co.z += 1.1 * (v.co.x * v.co.x) - 0.35      # soft curl of a poached slice
+        _noise_disp(o, 0.12, 0.35, f'kwp_hp_fd{k}'); pr.add(o); slices.append((x, y))
+    chm = L.mat('kwp_hp_chilli', (0.55, 0.02, 0.01), 0.25, coat=0.6, sss=0.1)
+    for k in range(18):
+        a = rnd.uniform(0, 6.28); d = math.sqrt(rnd.random()) * (r - 0.018)
+        cx, cy = d * math.cos(a), d * math.sin(a); ra = rnd.uniform(0, 6.28); ln = rnd.uniform(0.028, 0.042); ux, uy = math.cos(ra), math.sin(ra)
+        pp = [V((cx - ux * ln / 2, cy - uy * ln / 2, zb + 0.004)), V((cx - uy * 0.003, cy + ux * 0.003, zb + 0.0045)), V((cx + ux * ln / 2, cy + uy * ln / 2, zb + 0.0035))]
+        pr.add(L.tube(f'kwp_hp_ch{k}', pp, 0.0042, chm, None, res=4, radii=[0.55, 1.0, 0.25]))
+    pcm = L.mat('kwp_hp_pepper', (0.12, 0.03, 0.02), 0.6)
+    for k in range(30):
+        a = rnd.uniform(0, 6.28); d = math.sqrt(rnd.random()) * (r - 0.012)
+        pr.add(L.ico(f'kwp_hp_pc{k}', 0.0022, (d * math.cos(a), d * math.sin(a), zb + 0.0025), pcm, None, sub=1))
+    gm = L.mat('kwp_hp_onion', (0.25, 0.65, 0.12), 0.4, sss=0.2)
+    for k in range(16):
+        a = rnd.uniform(0, 6.28); d = math.sqrt(rnd.random()) * (r - 0.015)
+        o = L.prim('torus', f'kwp_hp_on{k}', gm, None, major_radius=0.0032, minor_radius=0.0009, location=(d * math.cos(a), d * math.sin(a), zb + 0.0028), major_segments=12, minor_segments=6); pr.add(o)
+    wd = L.mat('kwp_hp_wood', (0.45, 0.28, 0.13), 0.5)
+    for k, dy in enumerate((-0.006, 0.006)):
+        o = L.cyl(f'kwp_hp_chop{k}', 0.0028, 0.24, (-0.03, 0.06 + dy, h + 0.007), wd, None, rot=(0, 90, -14 + 4 * k), verts=12); pr.add(o)
+    bm = _bone_mat('kwp_hp_bone'); bb = L.bsdf(bm)
+    bx, by = 0.045, -0.050
+    piv = bpy.data.objects.new('kwp_hp_bpiv', None); c.objects.link(piv); pr.add(piv)
+    piv.matrix_basis = Matrix.Translation((bx, by, zb + 0.004)) @ Matrix.Rotation(math.radians(-35), 4, 'Z') @ Matrix.Rotation(math.radians(62), 4, 'Y')
+    o = L.sphere('kwp_hp_fishb', 1, (bx, by, zb + 0.003), fish, None, 24, 12, (0.022, 0.012, 0.0032)); o.rotation_euler = (0.05, -0.08, 0.6)
+    for v in o.data.vertices: v.co.z += 1.1 * (v.co.x * v.co.x) - 0.35
+    pr.add(o)
+    bobjs = _bone_objs('kwp_hp_b', 0.032, bm, c, thick=1.3)
+    for q in bobjs: pr.add(q); q.parent = piv
+    pr.pts['top'] = (0, 0, zb); tip = piv.matrix_basis @ V((0.0045, 0, 0.032)); pr.pts['bone'] = tuple(tip)
+    def _s(glow=None, bone=None, **_):
+        if glow is not None: bb.inputs['Emission Strength'].default_value = 3.0 * glow
+        if bone is not None:
+            for q in bobjs: _show(q, bone > 0.5)
+    pr._set = _s; return pr
+
+
+GUT_STOPS = ('mouth', 'stomach', 'small', 'colon', 'rectum')
+
+
+def gut_model(c, K=None, **_):
+    """NEW10: see-through teaching model of the whole digestive tract on a black stand (front = -Y, ~0.46 m tall, centre x=y=0):
+    food pipe (top) -> J stomach (her/his left = +X) -> coiled small intestine (middle) -> colon frame -> rectum (bottom centre).
+    A ~3 cm fish bone travels inside it.  controls: bone (0..4 station: 0 top of the food pipe, 1 stomach, 2 end of the small
+    intestine, 3 end of the colon, 4 lower rectum; fractions slide along), pierce (0..1 the tip turns out through the rectum
+    wall), red (0..1 the rectum lining turns red), abscess (0..1 a yellow-red pus pocket swells beside the rectum), glow (bone
+    glow 0..1), trail (0..1 a yellow trail shows the way travelled), gone (0..1 the bone fades).
+    points: 'bone' (live bone centre), 'top', 'stomach', 'small', 'colon', 'rectum', 'abscess'."""
+    pr = Prop('gut_model', c); rnd = random.Random(14)
+    base = plastic('kwp_gm_base', (0.06, 0.06, 0.07), 0.45, 0.4, 0.1)
+    pr.add(L.cyl('kwp_gm_base', 0.09, 0.012, (0, 0.03, 0.006), base, None, verts=48))
+    pr.add(L.cyl('kwp_gm_post', 0.006, 0.44, (0, 0.06, 0.23), base, None, verts=16))
+    def gm(name, col, emit=None, es=0.0, trans=0.0):     # alpha see-through (transmission hid the bone inside, 14 Dec test)
+        m = L.mat(name, col, 0.22, alpha=0.26, trans=trans, coat=0.4, emit=emit or col, es=es); return m
+    eso = gm('kwp_gm_eso', (0.95, 0.30, 0.30), es=0.12); sto = gm('kwp_gm_sto', (0.90, 0.20, 0.22), es=0.12)
+    smi = gm('kwp_gm_small', (1.0, 0.45, 0.30), es=0.12); col = gm('kwp_gm_colon', (0.75, 0.38, 0.20), es=0.12)
+    rec = gm('kwp_gm_rect', (0.90, 0.32, 0.32), es=0.12); recr = L.mat('kwp_gm_rect_red', (0.9, 0.08, 0.05), 0.2, alpha=0.5, trans=0.15, coat=0.5, emit=(1.0, 0.08, 0.04), es=1.2)
+    ZT = 0.465
+    eso_p = _catmull([(0.0, 0.0, ZT), (0.0, 0.004, 0.42), (0.004, 0.006, 0.37), (0.014, 0.004, 0.335), (0.03, 0.0, 0.318)])
+    pr.add(L.tube('kwp_gm_eso', eso_p, 0.0075, eso, None, res=4))
+    # stomach: a J bag left of centre
+    sc_ = V((0.055, 0.0, 0.295))
+    o = L.sphere('kwp_gm_stomach', 1, sc_, sto, None, 40, 20, (0.050, 0.030, 0.036)); o.rotation_euler = (0, math.radians(-28), 0)
+    for v in o.data.vertices:
+        x_, _, z_ = v.co; v.co.z -= 0.25 * x_ * x_ + 0.18 * x_
+    pr.add(o)
+    sto_p = _catmull([(0.03, 0.0, 0.318), (0.06, -0.002, 0.30), (0.075, 0.0, 0.275), (0.045, 0.0, 0.258), (0.012, 0.0, 0.262)], 6)
+    # small intestine: duodenum then a meander filling the middle (x -0.065..0.065, z 0.12..0.235)
+    si = [(0.012, 0.0, 0.262), (-0.012, -0.004, 0.252), (-0.02, -0.006, 0.236)]
+    rows_ = 6
+    for k in range(rows_):
+        z = 0.228 - k * 0.019; xs = (0.062, -0.062) if k % 2 == 0 else (-0.062, 0.062)
+        for j in range(5):
+            x_ = xs[0] + (xs[1] - xs[0]) * j / 4
+            si.append((x_, -0.008 + 0.012 * ((j + k) % 2), z + 0.004 * math.sin(j * 1.7 + k)))
+    si += [(-0.074, -0.004, 0.11)]
+    si_p = _catmull(si, 6)
+    pr.add(L.tube('kwp_gm_small', si_p, 0.0068, smi, None, res=4))
+    co = [(-0.074, -0.004, 0.11), (-0.088, 0.004, 0.115), (-0.094, 0.006, 0.17), (-0.092, 0.004, 0.235), (-0.05, -0.004, 0.252), (0.0, -0.008, 0.255), (0.05, -0.004, 0.25), (0.094, 0.004, 0.235), (0.096, 0.006, 0.17), (0.092, 0.006, 0.11), (0.06, 0.012, 0.085), (0.022, 0.016, 0.082)]
+    co_p = _catmull(co, 6)
+    pr.add(L.tube('kwp_gm_colon', co_p, 0.0115, col, None, res=4))
+    re = [(0.022, 0.016, 0.082), (0.006, 0.018, 0.07), (0.0, 0.016, 0.05), (0.0, 0.012, 0.032)]
+    re_p = _catmull(re, 6)
+    rect = L.tube('kwp_gm_rect', re_p, 0.0115, rec, None, res=4); pr.add(rect)
+    # bone path, station by station
+    hs = len(sto_p) // 2
+    segs = [eso_p + sto_p[1:hs], sto_p[hs:] + si_p[1:], co_p, re_p[:-3]]   # station intervals 0-1, 1-2, 2-3, 3-4; the bone stops a little above the end
+    bm = _bone_mat('kwp_gm_bone', (1.0, 0.72, 0.08)); bb = L.bsdf(bm); _fadeable(bm)
+    piv = bpy.data.objects.new('kwp_gm_bpiv', None); c.objects.link(piv); pr.add(piv)
+    bobjs = _bone_objs('kwp_gm_b', 0.045, bm, c, thick=2.8)
+    for q in bobjs: pr.add(q); q.parent = piv
+    hm = L.mat('kwp_gm_halo', (1.0, 0.8, 0.2), 0.5, emit=(1.0, 0.75, 0.15), es=4.0, alpha=0.18); hb = L.bsdf(hm)
+    halo = L.sphere('kwp_gm_halo', 1, (0, 0, 0), hm, None, 24, 12, (0.009, 0.009, 0.026)); pr.add(halo); halo.parent = piv; halo.location = (0.0, 0.0, 0.022)
+    bobjs_h = bobjs + [halo]
+    trm = L.mat('kwp_gm_trail', (1.0, 0.85, 0.1), 0.3, emit=(1.0, 0.8, 0.05), es=2.2)
+    allp = [p for sg in segs for p in sg]
+    trail = L.tube('kwp_gm_trail', allp, 0.0026, trm, None, res=2); trail.data.bevel_factor_mapping_end = 'SPLINE'; pr.add(trail)
+    seglen = [sum((sg[i + 1] - sg[i]).length for i in range(len(sg) - 1)) for sg in segs]; tot = sum(seglen)
+    abm = L.mat('kwp_gm_abscess', (0.85, 0.80, 0.22), 0.25, trans=0.35, sss=0.5, coat=0.8, emit=(0.9, 0.7, 0.1), es=0.6)
+    AC = V((0.013, 0.006, 0.047))
+    ab = L.sphere('kwp_gm_abscess', 1, AC, abm, None, 32, 16, (0.011, 0.009, 0.010)); _noise_disp(ab, 0.25, 0.4, 'kwp_gm_abdisp'); pr.add(ab)
+    st = {'bone': 0.0, 'pierce': 0.0, 'red': 0.0, 'abscess': 0.0, 'glow': 0.0, 'trail': 0.0, 'gone': 0.0}
+    names = ('top', 'stomach', 'small', 'colon', 'rectum')
+    pr.pts['top'] = tuple(eso_p[0]); pr.pts['stomach'] = tuple(sc_); pr.pts['small'] = tuple(si_p[len(si_p) // 2]); pr.pts['colon'] = tuple(co_p[len(co_p) // 2]); pr.pts['rectum'] = tuple(re_p[-4]); pr.pts['abscess'] = tuple(AC)
+    def _s(**kw):
+        for k_, v_ in kw.items():
+            if k_ in st and v_ is not None: st[k_] = v_
+        b = max(0.0, min(4.0, st['bone'])); i = min(3, int(b)); uu = b - i
+        q, t = _poly_at(segs[i], uu)
+        pc = max(0.0, min(1.0, st['pierce'])); e = pc * pc * (3 - 2 * pc)
+        out = V((0.75, -0.55, -0.25)).normalized()
+        d = (t.lerp(out, 0.85 * e)).normalized()
+        R = d.to_track_quat('Z', 'Y').to_matrix().to_4x4()
+        piv.matrix_basis = Matrix.Translation(q + out * 0.012 * e - d * 0.024) @ R
+        for o in bobjs: _fade_piece(o, st['gone'])
+        g_ = max(0.0, min(1.0, st['glow'])); bb.inputs['Emission Strength'].default_value = 14.0 * g_
+        hb.inputs['Emission Strength'].default_value = 4.0 * g_ * (1.0 - e); _show(halo, g_ > 0.02 and e < 0.98 and st['gone'] < 0.5)
+        done = (sum(seglen[:i]) + seglen[i] * uu) / tot
+        tr = st['trail']; trail.data.bevel_factor_end = max(0.0, min(1.0, done)); _show(trail, tr > 0.02 and done > 0.01)
+        rect.material_slots[0].material = recr if st['red'] > 0.02 else rec
+        recr.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value = 1.2 * max(0.0, min(1.0, st['red']))
+        a = max(0.0, min(1.0, st['abscess'])); ea = a * a * (3 - 2 * a)
+        ab.scale = (0.011 * max(0.02, ea), 0.009 * max(0.02, ea), 0.010 * max(0.02, ea)); _show(ab, a > 0.01)
+        pr.pts['bone'] = tuple(q)
+    pr._set = _s; _s()
+    return pr
 
 
 def make(kind, c, K=None, **params):
