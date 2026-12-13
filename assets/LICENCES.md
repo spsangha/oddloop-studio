@@ -59,3 +59,9 @@ Licence pages read and files downloaded 2026-11-22. No photos of identifiable pe
 | Iris colour (scan mode) | none added; read at render time from the MPFB install, `mpfb/data/eyes/materials/*_eye.png` | MakeHuman / MPFB2 system assets, Copyright (C) 2020 Data Collection AB, per the header of each `eyes/materials/*.mhmat` | CC0 (header: "This asset was explicitly released as CC0 in september 2020") | same CC0 asset pack the kit already uses for bodies, skins and clothes |
 
 Checked 2026-11-22 and NOT usable (nothing downloaded): 3D Scan Store free head sample (https://www.3dscanstore.com/blog/Free-3D-Head-Model, terms https://www.3dscanstore.com/terms-and-conditions-licensing: personal use only, no commercial use of free downloads); Digital Reality Lab "Marcus" head (CC BY 4.0 only via a Sketchfab download that needs a login, which this project does not use; their own site licence forbids redistribution); Digital Emily 2 / Wikihuman (non-commercial); ICT-FaceKit full-model albedo textures (separate USC licence, not MIT). Result: no licensed real albedo exists here for darker or East Asian skin or for women, so all skins stay the CC0 MakeHuman photo skins with Lee Perry-Smith's colour detail on top.
+
+## Animation clips (assets/hg_anim/, committed)
+
+| What | Files | Source URL | Licence |
+|---|---|---|---|
+| 37 body animation clips (sitting, idle, walking, running, interaction, hits, jumps, crouch, dance, T-pose) converted to Human Generator clip JSON (format_version 1) with HG's own `scripts/convert_animation_library.py` | `assets/hg_anim/<Category>/HG_*.json` | Universal Animation Library [Standard] by Quaternius, https://opengameart.org/content/universal-animation-library (`universal_animation_librarystandard.zip`, Godot .glb) | CC0 1.0 (Models by @Quaternius) |
