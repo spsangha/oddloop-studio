@@ -65,3 +65,10 @@
   runpod/hg_slot_pack.py (pack every map, >1024 px down-sized; true-res skin/teeth/aged maps into humgen/tex) before any
   render_kw use. Cast tag hg-12dec is unpacked (do not use); hg-12dec2 is the packed one.
 - `out?n=` on the drop server serves flat names only (no sub-folders).
+
+## 13 Dec 2026 - HG face bones and scale (NEW9 clamp)
+- Human Generator ships jaw, jaw_upper, eyeballs, breasts and toes with inherit_scale NONE. heads_hg fits each HG human to the kit with a global scale; for Ruth (0.877) the teeth and eyes stayed full size, so the incisors sat 11 mm proud and covered her lips in every expression. Fix in heads_hg.graft: all deform bones get inherit_scale FULL after the fit pose (facs_control untouched). Any HG slot with scale far from 1.0 showed it; Howard (1.015) did not.
+- Debug route that found it in 15 min, free: local Blender render of one face frame, KW_FACEDBG=save to dump the posed .blend, then measure incisor front vs lip front in the raw cast blend vs the posed blend.
+- heads_hg belly-touch: when there is no 'SHIRT' mesh use the outermost ray hit over all outfit meshes.
+- kwkit item rz is in degrees. Long thin props (16 cm clamp) read best turned 90 deg with high top-down cams (55-60 deg) in portrait.
+- Red labels go dim on the dark x-ray set; use yellow there. ep.counter_dk = True makes counters follow ep.label_dk.
