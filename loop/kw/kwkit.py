@@ -317,7 +317,7 @@ class Pose:
     lean: degrees forward.  act: KW.act.* or list.  flush: 0..1 red skin.  swell: {'eye_l': 1.0, 'neck': 0.8} (SWELL).
     walk_speed: m/s forward for base='walk'.  Pose.then(t, **changes) blends into a changed pose at local time t."""
     def __init__(self, base='stand', at=None, left=None, right=None, face='neutral', head=(0, 0, 0), look=None, lean=0.0,
-                 act=None, flush=0.0, swell=None, walk_speed=0.0, blink=True, blend=0.35, xray=False, hold=None):
+                 act=None, flush=0.0, swell=None, walk_speed=0.0, blink=True, blend=0.35, xray=False, hold=None, motion=None):
         self.base = _check_name('base pose', base, BASES)
         self.at = at; self.left = _hand_spec(left); self.right = _hand_spec(right)
         self.face = _face_dict(face); self.head = tuple(head) if head is not None else (0, 0, 0); self.look = look; self.lean = float(lean)
@@ -327,6 +327,9 @@ class Pose:
         self.acts = list(acts); self.flush = flush; self.swell = dict(swell or {})
         for k in self.swell: _check_name('swell', k, tuple(SWELL))
         self.walk_speed = walk_speed; self.blink = blink; self.blend = blend
+        # HG people only (loop/kw/hg_motion.py): None = KW_HG_MOTION env decides; 'off' = kit arms; 'lap' | 'desk' |
+        # 'belly' | 'ik' (or {'L': .., 'R': ..}) = HG library / clip arms + IK contacts for this beat
+        self.motion = motion
         self.keys = [(0.0, self)]
     def copy(self, **kw):
         q = Pose.__new__(Pose); q.__dict__.update(self.__dict__)

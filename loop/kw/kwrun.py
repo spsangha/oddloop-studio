@@ -108,6 +108,10 @@ class Runtime:
         if os.environ.get('KW_HEADS') == 'humgen':   # opt-in Human Generator people (heads_hg.py; assets only from the private kw-assets repo)
             import heads_hg as HGH
             for a_, ra_ in self.actors.items(): HGH.graft(self, ra_, dict(a_.role))
+            _hgm_on = os.environ.get('KW_HG_MOTION', '0') not in ('', '0') or any(getattr(q_, 'motion', None) not in (None, 'off', 'kit') for s_ in self.ep.shots for ps_ in s_.cast.values() for _, q_ in ps_.keys)
+            if _hgm_on or os.environ.get('KW_HG_GATE'):
+                import hg_motion      # registered in sys.modules -> update() calls restore / apply (KW_HG_GATE alone: gate only)
+                if _hgm_on: hg_motion.prepare(self)
             Q.LOOP_T = round(max(s_.t + s_.length for s_ in self.ep.shots) * FPS) / FPS    # alive layer loop-locked (addendum H L9)
             bpy.context.view_layer.update()
         for ra in self.actors.values(): self._calibrate(ra)
@@ -1356,6 +1360,8 @@ class Runtime:
             for it_ in os.environ['KW_BITE_SWEEP'].split(','):
                 n_, y_, t_ = it_.split(':')
                 if n_ == shot.name: os.environ['KW_BITE_YAW'] = y_; os.environ['KW_BITE_TURN'] = t_
+        hgm = sys.modules.get('hg_motion')
+        if hgm is not None: hgm.restore(self)      # HG motion: the kit owns the arms again until apply() below
         self.render_budget(shot.set)
         self.prop_lights((0, 0, 0), on=False)
         self.visibility(shot)
@@ -1389,12 +1395,14 @@ class Runtime:
             bpy.context.view_layer.update(); self.solve_hands(shot, u, t, touch_only=True)
         for ra in self.actors.values():
             if getattr(ra.p, 'hg', None) is not None: ra.p.hg.frame(self, shot)
+        if hgm is not None: hgm.apply(self, shot, u, t)     # HG motion: seated arms from HG poses / clips + IK contacts
         pos, tgt, up, lens, fs, foc = self.cam_eval(shot, u, si)
         self.set_cam(pos, tgt, up, lens, fs, foc)
         if V11: self._v11_eyes_to_camera()
         fh = getattr(ep, 'frame_hook', None)        # ep10: last word on the frame (eye targets, own camera, part states)
         if fh: fh(self, t)
         if os.environ.get('KW_REAL'): self._eye_clamp()
+        if hgm is not None and os.environ.get('KW_HG_GATE'): hgm.gate(self, shot, t)
         if os.environ.get('KW_DUMP'):
             for ra in self.actors.values():
                 try: print('KWDUMP', ra.p.name, 'rig', tuple(round(x,3) for x in ra.p.rig.location), 'rot', tuple(round(x,3) for x in ra.p.rig.rotation_euler), *[(b_, tuple(round(x,3) for x in self.bw(ra.p, b_))) for b_ in ('root','pelvis.L','spine05','head','wrist.R','wrist.L') if b_ in ra.p.rig.pose.bones], flush=True)

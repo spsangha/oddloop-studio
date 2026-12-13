@@ -1,0 +1,127 @@
+# HG pose method: seated arms from Human Generator poses / clips + IK contacts
+
+Status 13 Dec 2026. Code: `loop/kw/hg_motion.py` (+ 3 hook lines in `kwrun.py`, `motion=` field on `kwkit.Pose`),
+bake tool `runpod/hg_pose_bake.py`, public pose data `assets/hg_pose/`. Implements plans A+B+C of
+`HUMGEN_FULL_AUDIT.md` section 2 the way Human Generator documents it (https://humgen3d.com/docs/guide/pose):
+**library pose / clip first, then IK only for the contacts**. Plan D (gaze, `heads_hg` step 4) is unchanged.
+
+## Why
+
+Until now every HG person CHILD_OF-followed the MakeHuman arm bone by bone. The MakeHuman arm is shorter / differently
+proportioned and its hand goals were solved for the MakeHuman body, so seated beats broke: elbows splayed on the desk,
+hands knotted on the knees, crossed forearms with the hand cutting into the other forearm, the palm turned up into the
+belly with a torn sleeve at the wrist. ARMC (pole slides) could not fix it because the source arm itself is wrong.
+
+## Switch (opt-in, old episodes unchanged)
+
+| how | effect |
+|---|---|
+| `KW_HG_MOTION=1` | every **seated** HG person gets HG arms (mapping below); standing people keep the kit arm |
+| `KW.pose(..., motion='lap' / 'desk' / 'belly' / 'ik')` or `motion={'L': 'desk', 'R': 'belly'}` | per beat, works without the env switch |
+| `motion='off'` | this beat keeps the kit arm even with `KW_HG_MOTION=1` |
+| `KW_HG_DESK=lap` | desk beats with no hand job use the lap pose instead of the desk rest |
+| `KW_HG_LAP=HG_sitting_straight` + `KW_HG_POSE=<dir>` | lap source = HG library pose (private pack `humgen/pose/`) instead of the CC0 clip |
+| `KW_HG_LAP_RATE` (0.45) | playback rate of the seated idle clip (1.0 = HG speed, loop 1.7 s) |
+| `KW_HG_GATE=1` | print the per-frame gate line `HG_GATE ...` (works with motion on or off, for A/B numbers) |
+| `KW_HG_MOTION_DBG=1` | per-frame mode + joint positions |
+
+Nothing in the add-on is needed at render time: the poses are baked to JSON.
+
+## Mapping: kit pose -> HG source + IK
+
+| kit pose (episode) | mode | HG source | IK / contact |
+|---|---|---|---|
+| `sit` at a bed / chair, hand None, `rest`, `lap` (hands on knees, ep_clamp bed, ep_massagescurvy bed) | `lap` | **HG_Sitting_Idle_Loop** (HG clip, CC0 Quaternius UAL, retargeted by HG's `animation.set`, baked: `assets/hg_pose/HG_Sitting_Idle_Loop.json`), alt. HG library `poses/Sitting/HG_sitting_straight` | hand position + rotation taken relative to the HG **thigh** (scaled by this body's thigh length), elbow pole = clip elbow relative to the chest; 2-bone IK from the kit shoulder; fingers = clip finger rotations |
+| `sit` at `desk`, no hand ("desk rest", "arms resting") | `desk` | own authored desk rest (no HG desk pose exists; HG sitting poses all have the hands on the thighs) | desk top found by a ray in front of the chest; elbow at the near desk edge, 19 cm off the midline (not splayed); forearm 24 deg inward, wrist on the top; palm down, fingers 34 deg inward, 6 deg down; fingers = clip fingers at 40 %, splay closed 60 % toward the middle finger (`KW_HG_CLOSE`) |
+| `clutch_belly` (one hand, desk or bed) | `belly` | palm-flat-on-stomach target (authored), fingers = clip fingers at 20 % (near flat), splay closed 60 % | torso-only ray (heads_hg ARMC probe: no arms in it) at 9 cm above `spine.001` (`KW_HG_BELLY_UP`, stomach not navel); wrist-end and finger-end points give the hand axis along the belly curve; palm centre 1.6 cm + outermost torso cloth (tee / open coat flap / flannel, sleeves excluded by bone weight) + 4 mm off the skin; at a desk the palm centre stays 7.5 cm above the top |
+| `clutch_belly` both hands (ep_gallstones bed) | `belly` | as above, right hand 3.5 cm higher, left 3 cm lower, side by side | same |
+| any other hand job (clipboard / tablet, write, hold, touch face, phone...) | `ik` | kit hand + fingers unchanged (props, finger contacts, clipboard and pen stay exact) | only upper arm + forearm re-solved: 2-bone IK shoulder -> kit wrist, pole out/down/back (elbow close to the body); out-of-reach -> keep the kit arm (never detach a prop) |
+| `stand`, `walk`, `lie`, `drive` | `kit` | unchanged | unchanged |
+
+Shoulders, spine, neck, head (gaze), legs, seat height and the root always stay on the kit follow, so placement, turns,
+cameras, faces, props and gaze are exactly as before. Pose blends (`Pose.then`) blend the two solved arms (slerp/lerp
+per bone) over the kit blend time.
+
+## Step by step (per frame)
+
+1. `kwrun.update` start: `hg_motion.restore()` puts the kit follow (CHILD_OF `kw_follow`) back on the bones it took.
+2. Kit as before: `pose_all` -> props -> `pose_hook` -> `Graft.frame` (finger contacts, props, forearm twist).
+3. `hg_motion.apply()` (after `Graft.frame`, before the camera): read the evaluated kit arm; per side choose the mode
+   from the pose (table); build world matrices:
+   - analytic 2-bone IK (`_ik`): upper arm / forearm lengths = HG bone length x the fitted scale; elbow in the plane
+     (shoulder, wrist, pole);
+   - arm-vs-torso clearance (`_clear`): elbow swung about the shoulder-wrist axis (6..45 deg) until the arm skin
+     (ARMC radius) clears the torso probe by 1 cm (+2 cm over an open coat / flannel); the wrist never moves;
+   - elbow hinge axis = plane normal, sign taken from the HG clip (bent elbow) so the arm never bends backwards;
+   - forearm twist: the forearm carries 65 % of the hand's twist (no twist bones in the HG arm, same rule as heads_hg
+     G6): no candy-wrapper wrist, no sleeve tear;
+   - hand: from the source pose or the authored contact frame; fingers FK from the source local rotations.
+4. Mute `kw_follow` on those bones and write `pose_bone.matrix` (the HG arm bones are unparented by the graft, so
+   order does not matter); corrective-shape probes follow automatically.
+
+Cloth fixes (only with motion on):
+- graft time (`hg_motion.prepare`): jeans masked (`kw_hide_tee`) where the tee covers them in rest, keeping 1.5 cm at
+  the hem (`KW_HG_JEANS_EDGE`); the tee's lower 6 cm band stands 9 mm proud (`kw_hem_out`, `KW_HG_TEE_OUT`);
+- first seated frame (`_seat_mask`): of the jeans verts that were under the tee in REST (the hem margin), those the
+  seated tee still covers, or that poke through it (tee within 5 cm inside them), join the mask. Do NOT test all jeans
+  verts: the seated tee folds over the thighs and outward rays from visible thigh verts hit it -> holes in the jeans
+  (seen on Maya f635);
+- belly hands sit on the OUTERMOST torso cloth (open coat / flannel flap); arm clearance is 2 cm over a coat / flannel.
+
+## Gates (`KW_HG_GATE=1`)
+
+- **Cloth clipping**: HG's own metric (`base_clothing._calc_percentage_clipping_vertices`, re-implemented in
+  `hg_motion.clip_fraction`: share of cloth vertices whose closest body point (body masks off) lies outside them),
+  limit **0.05** on seated poses (HG `CLIPPING_THRESHOLD`). A tee under a lab coat is skipped (pushed in on purpose by
+  heads_hg `kw_layer`, unseen).
+- **Fingertips vs desk**: lowest fingertip minus desk top (mm), printed for desk beats.
+- **Arm vs torso**: `_clear` result (penetration <= 0 after the swing) - inspect with `KW_HG_MOTION_DBG`.
+- Visual: every result image inspected (hands, wrists, elbows, cuffs, arm vs torso / desk, fingers).
+
+## Test results (13 Dec, sandbox CPU, PCT 40, 4 samples)
+
+| frame | person / beat | result |
+|---|---|---|
+| ep_massagescurvy 90, 390 | Maya desk rest | forearms on the desk, elbows close, wrists flat; fixed |
+| ep_massagescurvy 635, cast T17 | Maya bed sit, hands on thighs | hands on thighs, natural; a small (~2 cm) jeans patch still shows through the tee at her left hip (also in the kit-arm render) |
+| ep_gallstones 180 | Sam desk + right hand clutch_belly | left forearm on desk, right hand on the stomach above the desk; reads as pain, fingers a bit fanned |
+| ep_gallstones 225 | Sam bed, both hands on belly | both palms on the stomach; fingers a bit fanned |
+| ep_gallstones 610, 708 | Sam bed sit + Howard (standing, tablet) | Sam hands on thighs; Howard unchanged ('kit', tablet in hand) |
+| ep_clamp 150 | Ruth bed sit + doctor with clipboard | Ruth hands on thighs; doctor unchanged |
+| ep_clamp 408 | Ruth desk + belly | left forearm on desk, right hand on stomach |
+
+Gates: Maya and Ruth PASS (all cloth <= 0.05). Sam chinos 0.052-0.061 FAIL marginally, but 0.052-0.054 with motion OFF
+too: the trouser clip comes from the kit leg/seat pose, not from the arms (other men's jeans 0.07-0.12, same cause).
+
+## Not right yet
+
+- Trouser (jeans/chinos) clip on seated men 0.05-0.12 is from the kit's seated legs; needs a seated HG leg pose or a
+  seated cloth bake, out of scope for the arm fix.
+- Maya bed sit: ~2 cm jeans patch through the tee at the left hip, not removed by the seat mask, TEE_OUT 18 mm or a
+  5 cm poke ray (tried); likely needs a jeans waist shrink-wrap or tee corrective at that hip.
+- Belly hands: fingers keep a slight fan (HG rest hand is splayed); acceptable at Shorts size, not perfect in close-up.
+- Desk forearms are a static rest (no idle motion); the lap pose uses the clip at 0.45 speed.
+
+## Baking more poses / clips (sandbox, ONE Blender)
+
+```
+BLENDER_USER_SCRIPTS=/tmp/hgs HG_CONTENT=/tmp/hg/content /tmp/blender-4.2.3-linux-x64/blender -b \
+  /tmp/kwc/humgen/cast/f_young_hispanic.blend --python runpod/hg_pose_bake.py -- OUTDIR \
+  pose:poses/Sitting/HG_sitting_straight.blend clip:/tmp/osr/assets/hg_anim/Sitting/HG_Sitting_Idle_Loop.json
+```
+The cast blend is never saved. Output: `<name>.json` (per frame per bone rig-space matrix + local quaternion, rest,
+parents) and a Workbench front/side check. **Licence**: HG / DPL library poses are paid content -> bake into the
+private pack (`/tmp/kwc/humgen/pose/` -> kwa `humgen/pose/`), never into this public repo; CC0 clip bakes may go to
+`assets/hg_pose/`.
+
+## GPU pod
+
+`runpod/kw_session_pod.sh` exports `KW_HG_POSE=$W/kwa/humgen/pose` and passes `KW_HG_MOTION` through (default off).
+`runpod/kw_session_run.sh` puts `KW_HG_MOTION` from the sandbox env into the pod env. The private poses must be in
+the cast pack: `tar czf /tmp/kwa_cast.tgz -C /tmp/kwc humgen/cast humgen/tex humgen/drape humgen/pose` (only needed for
+`KW_HG_LAP=HG_sitting_*`; the default CC0 clip ships in the repo). To render with it:
+
+```
+KW_HG_MOTION=1 bash runpod/kw_session_run.sh start      # then drop commands as usual, e.g.
+#   stills ep_gallstones:180,225,610,708;ep_clamp:150,408;ep_massagescurvy:90,390,635
+```

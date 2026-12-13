@@ -39,7 +39,7 @@ fi
 while [ ! -f drop/kwa.tgz.done ]; do sleep 3; done
 mkdir -p kwa && tar xzf drop/kwa.tgz -C kwa && rm -f drop/kwa.tgz drop/kwa.tgz.done
 st "cast ok files=$(ls kwa/humgen/cast | wc -l)"
-export KW_HEADS=humgen KW_HG_LIB=$W/kwa/humgen/cast KW_HG_TEX=$W/kwa/humgen/tex KW_HG_DRAPE=$W/kwa/humgen/drape ZK_TEX=$W/repo/assets/tex
+export KW_HEADS=humgen KW_HG_LIB=$W/kwa/humgen/cast KW_HG_TEX=$W/kwa/humgen/tex KW_HG_DRAPE=$W/kwa/humgen/drape ZK_TEX=$W/repo/assets/tex KW_HG_POSE=$W/kwa/humgen/pose KW_HG_MOTION=${KW_HG_MOTION:-0}
 K=${PAR:-6}; TH=${TH:-3}; G=${RUNPOD_GPU_COUNT:-1}; NS=0
 cd $W/repo
 pull(){ [ $DRY = 1 ] && return; git fetch -q --depth 1 origin "$BRANCH" && git reset -q --hard FETCH_HEAD; st "code $(git rev-parse --short HEAD)"; }

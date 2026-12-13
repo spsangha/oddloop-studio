@@ -58,3 +58,21 @@ sleepwear / nightdress, hospital gown, sportswear (only running shoes exist), th
   The sandbox OOMs with two Blenders. The cast sheet with KW_SHEET_WHO renumbers frames: run `--tiles` with the same WHO.
 - Seated / desk / hand-contact arms from CHILD_OF-following the MakeHuman arm are not fixable by ARMC: replace with HG
   poses/clips + IK (runpod/HG_POSE_METHOD.md).
+
+## 13 Dec lessons (HG pose method, loop/kw/hg_motion.py)
+- Seated HG arms: body pose from HG's own content (CC0 clip `HG_Sitting_Idle_Loop`, baked with finger_curl 0.7 by
+  runpod/hg_pose_bake.py), IK only for real contacts (desk top, belly, held props). Opt-in: KW_HG_MOTION=1 or
+  Pose(motion=...) per beat; default off so old episodes build unchanged. Standing poses stay 'kit'.
+- Clip hand targets are stored RELATIVE to the thigh and scaled by the thigh-length ratio; world-space clip positions
+  put Remy's (199 cm) hands inside his legs.
+- Desk contact: find the top with a scene ray that ignores the person's own meshes; forearm on the top, elbow 3 cm in
+  from the edge and ~19 cm off the midline (elbows close), forearm turned 24 deg inward, fingertip >= 25 mm above the top.
+- Belly contact: aim with torso-only rays (arms excluded), then lift the palm off the OUTERMOST cloth over that point
+  (tee, open coat or flannel flap; sleeves filtered by arm weights, topology modifiers off while sampling). Using a
+  fixed skin offset buried Howard's and Remy's hands inside the coat flap.
+- Fingers on a belly: clip curl x0.2 (near flat); on a desk x0.4; on a thigh the clip's own curl.
+- Jeans/chinos poking through the tee hem when seated: mask jeans verts covered by the tee in the FIRST seated frame
+  (rest-pose masking is not enough) and push the tee hem band 9 mm out over 6 cm.
+- Gate: KW_HG_GATE=1 prints HG's own clip metric per cloth (limit 0.05) and fingertip height over the desk. Residual
+  trouser clip seated comes from the kit leg/seat pose, not the arms: Sam chinos 0.052-0.054 with motion OFF vs
+  0.052-0.061 with motion on (ep_gallstones f225/f610).

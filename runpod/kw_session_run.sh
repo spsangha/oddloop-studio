@@ -37,11 +37,11 @@ start)
   LIMUSD=$(python3 -c "print(round(min($CAP, $BAL - $KEEP), 2))"); log "balance \$$BAL -> cap \$$LIMUSD"
   python3 -c "import sys;sys.exit(0 if $LIMUSD > 0.5 else 1)" || { log "NOT ENOUGH BALANCE"; exit 4; }
   mkreq(){ python3 - "$1" $2 "$(cat /tmp/rp_tok)" $3 "$BR" <<'P'
-import json,sys
+import json,os,sys
 g,v,t,mm,br=sys.argv[1],int(sys.argv[2]),*sys.argv[3:]
 print(json.dumps({"name":"kw-session","cloud":"SECURE","gpu":{"id":g,"count":1,"minVcpuCountPerGpu":v},
  "image":"runpod/pytorch:2.4.0-py3.11-cuda12.4.1-devel-ubuntu22.04","disk":60,"ports":["8000/http"],
- "env":{"DROP_TOKEN":t,"BRANCH":br,"PAR":"8","TH":"4","MAXMIN":mm,"IDLEMIN":"25","SAMPLES":"64","PCT_STILLS":"60","FSAMPLES":"128","NVIDIA_DRIVER_CAPABILITIES":"all"},
+ "env":{"DROP_TOKEN":t,"BRANCH":br,"PAR":"8","TH":"4","MAXMIN":mm,"IDLEMIN":"25","SAMPLES":"64","PCT_STILLS":"60","FSAMPLES":"128","KW_HG_MOTION":os.environ.get("KW_HG_MOTION","0"),"NVIDIA_DRIVER_CAPABILITIES":"all"},
  "cmd":["bash","-c",f"curl -fsSL https://raw.githubusercontent.com/spsangha/oddloop-studio/{br}/runpod/kw_session_pod.sh -o /b.sh && bash /b.sh > /workspace_boot.log 2>&1"]}))
 P
   }
