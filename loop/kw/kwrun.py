@@ -897,9 +897,11 @@ class Runtime:
             tgt, con, pl = ra.ik[side]; ra._tgt = getattr(ra, '_tgt', {}); ra._tgt[side] = D - (Rw @ tl)
             tgt.location = ra._tgt[side]; pl.location = pole; con.influence = 1.0
         bpy.context.view_layer.update()
-        for ra, side, D, tip, shape, Rw, pole, shapes, h in jobs:      # humgen only: closed-loop arm limits on the REAL solved pose
+        for i_, (ra, side, D, tip, shape, Rw, pole, shapes, h) in enumerate(list(jobs)):      # humgen only: closed-loop arm limits on the REAL solved pose
             hg_ = getattr(ra.p, 'hg', None)
-            if hg_ is not None and hasattr(hg_, 'post_ik'): hg_.post_ik(self, ra, side, h, shape)
+            if hg_ is not None and hasattr(hg_, 'post_ik'):
+                off_ = hg_.post_ik(self, ra, side, h, shape)
+                if off_ is not None: jobs[i_] = (ra, side, D + off_, tip, shape, Rw, pole, shapes, h)     # 13 Dec arm clearance: no-contact hand slid out
         for it in range(2):
             for ra, side, D, tip, shape, Rw, pole, shapes, h in jobs: self._set_wrist(ra, side, Rw)
             bpy.context.view_layer.update()

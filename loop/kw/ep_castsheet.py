@@ -10,9 +10,21 @@ import sys, os, json; sys.path.insert(0, os.path.dirname(os.path.abspath(__file_
 import kwkit as KW
 
 SHOT = 0.75     # s per tile (18 frames: the pose blend and the camera settle before the middle frame)
-ep = KW.Episode('ep_castsheet', voice_lines=["Cast master sheet."], duration=2 * 24 * SHOT + 0.1)
-ben = ep.person('Ben', 'civilian', 'eatmore-ben', gender='m', age='young', race='caucasian', hair='short02', tee='teal')
-sci = ep.person('Howard', 'scientist', 'eatmore-sci', gender='m', age='old', race='caucasian', hair='short02', clipboard=True)
+# 13 Dec: every HG cast slot, not only Ben + Howard (KW_SHEET_WHO=Ben,Howard,Maya,Ruth,Sam,Remy; default all six) and
+# three arm tiles (T25-T27) where the 12 Dec arm-through-body faults showed (desk belly clutch, bed two-hand belly, desk rest).
+ROSTER = dict(
+    Ben=dict(role='civilian', look='eatmore-ben', gender='m', age='young', race='caucasian', hair='short02', tee='teal'),
+    Howard=dict(role='scientist', look='eatmore-sci', gender='m', age='old', race='caucasian', hair='short02', clipboard=True),
+    Maya=dict(role='civilian', look='cast-maya', gender='f', age='young', race='hispanic', hair='short02', tee='red'),
+    Ruth=dict(role='civilian', look='cast-ruth', gender='f', age='old', race='caucasian', hair='short02', tee='skyblue'),
+    Sam=dict(role='civilian', look='new8-sam', gender='m', age='old', race='southasian', hair='short02', tee='skyblue'),
+    Remy=dict(role='civilian', look='cast-remy', gender='m', age='young', race='black', hair='short02', tee='skyblue'))
+WHO = [w for w in os.environ.get('KW_SHEET_WHO', ','.join(ROSTER)).split(',') if w in ROSTER]
+NT = 27
+ep = KW.Episode('ep_castsheet', voice_lines=["Cast master sheet."], duration=len(WHO) * NT * SHOT + 0.1)
+PEOPLE = []
+for w in WHO:
+    r = dict(ROSTER[w]); PEOPLE.append(ep.person(w, r.pop('role'), r.pop('look'), **r))
 
 st = lambda **k: KW.pose('stand', at='stand', face=k.pop('face', 'calm'), **k)       # standing, arms relaxed (kit rest hands)
 sc = lambda **k: KW.pose('stand', at='stand', face=k.pop('face', 'calm'), **k)      # street stand: full body clear (room 'stand' is behind the desk, studio is backlit with a stool)
@@ -45,12 +57,15 @@ def tiles(p):
         ('T22', 'light: room', 'room', st(), KW.cam.face(p, side=25, push=0.0), 50),
         ('T23', 'light: studio set (ep05 lab = room set, T22)', 'studio', KW.pose('stand', at='centre', face='calm'), KW.cam.face(p, side=25, push=0.0), 50),
         ('T24', 'light: hospital', 'hospital', KW.pose('sit', at='bed_sit', face='calm'), KW.cam.face(p, side=25, push=0.0), 50),
+        ('T25', 'desk, right hand clutches belly', 'room', KW.pose('sit', at='desk', face='pain', right='clutch_belly'), KW.cam.medium(p, side=15, push=0.08, dist=0.8), 50),
+        ('T26', 'bed, both hands on belly', 'hospital', KW.pose('sit', at='bed_sit', face='pain', right='clutch_belly', left='clutch_belly'), KW.cam.medium(p, side=25, push=0.0), 50),
+        ('T27', 'desk, arms resting (side view)', 'room', KW.pose('sit', at='desk', face='calm'), KW.cam.medium(p, side=70, push=0.0), 50),
     ]
 
 
 MAP = []
 t = 0.0
-for p in (ben, sci):
+for p in PEOPLE:
     for tid, label, set_, pose_, cam_, pct in tiles(p):
         name = f'{p.name}_{tid}'
         ep.shot(round(t, 3), name, set=set_, cast={p: pose_}, cam=cam_)

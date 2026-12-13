@@ -439,6 +439,23 @@ def graft(kr, ra, role):
         bpy.context.view_layer.update(); hw = rig.matrix_world @ eb.head
         e.matrix_world = Matrix.Translation(hw + V((0, -1.5, 0)))
         c = eb.constraints.new('DAMPED_TRACK'); c.target = e; c.track_axis = 'TRACK_Y'
+        for c0 in list(eb.constraints):  # HG's own eyeball track (to eyeball_lookat) is replaced by ours; REMOVED (a muted
+            if c0 is not c and getattr(c0, 'subtarget', '').startswith('eyeball_lookat'): eb.constraints.remove(c0)  # one still makes a depsgraph cycle)
+    # 13 Dec (HG audit #2): HG's gaze rig drives the eyeLook* lid keys from eyeball_lookat.L/R (LOCAL loc, x10). Our aim
+    # bypassed it, so lids never followed the eyes. Drive HG's eyeball_lookat_master from a point fixed to the aimed left
+    # eyeball, so the shipped drivers (and HG's own LIMIT_LOCATION) do the eyelid follow exactly as HG designed.
+    mst = rig.pose.bones.get('eyeball_lookat_master')
+    if mst is not None and rig.pose.bones.get('eyeball.L') is not None and os.environ.get('KW_HG_GAZE', '1') != '0':
+        bpy.context.view_layer.update()
+        gz = bpy.data.objects.new(f'{p.name}_hg_gaze', None); coll.objects.link(gz)
+        gz.parent = rig; gz.parent_type = 'BONE'; gz.parent_bone = 'eyeball.L'
+        for c0 in rig.pose.bones['eyeball.L'].constraints: c0.mute = True      # place at the REST aim
+        bpy.context.view_layer.update(); gz.matrix_world = Matrix.Translation(rig.matrix_world @ mst.head)
+        for c0 in rig.pose.bones['eyeball.L'].constraints: c0.mute = False
+        cl = mst.constraints.new('COPY_LOCATION'); cl.name = 'kw_gaze'; cl.target = gz
+        cl.target_space = 'WORLD'; cl.owner_space = 'WORLD'
+        mst.constraints.move(len(mst.constraints) - 1, 0)       # HG's LIMIT_LOCATION (+-10 cm) still clamps after
+        print(f'humgen {p.name}: HG gaze rig drives eyelids (eyeball_lookat_master)')
     # --- 5. MakeHuman meshes out (glasses / clipboard stay, refitted), HG meshes in; person.body = HG body
     p.mh_body = p.body
     # old face height for the camera face anchor (kit nose method on the MakeHuman mesh, head-local; read before it is hidden)
@@ -1333,6 +1350,8 @@ def _goal(self, kr, ra, side, h, g, u, t):
         S = W @ self.palm[side]
         Ax = nr.cross(V((0, 0, 1))).normalized(); Ax = Ax if ((W @ tl) - pt).dot(Ax) > 0 else -Ax     # toward the hand's own side
         O = pt + V((0, 0, BELLY_UP)) + Ax * BELLY_SIDE + nr * 0.3                   # stomach (above the navel, below the print); from well in front
+        dk_ = _armc_desk(kr) if ARMC_ON else None
+        if dk_ is not None and O.z < dk_[0] + ARMC_DESK_UP: O = V((O.x, O.y, dk_[0] + ARMC_DESK_UP))     # 13 Dec: at a desk the hand holds the stomach ABOVE the desk top (forearm went through the slab)
         shirt = [o for o in self.meshes if 'SHIRT' in o.name.upper()]
         loc = n2 = None; tw = [(0, 0, 0)]
         for tee in (shirt or self.meshes):        # NEW9: HG outfits without a 'SHIRT' mesh (Ruth): the outermost surface hit in front of the belly
@@ -2726,3 +2745,154 @@ def eyes_fix(kr, p, G):
     mk(f'kw_eyecatch_{p.name}', 'DISK', c[0], c[0], c[1], c[2])
     mk(f'kw_eyewet_{p.name}', 'RECTANGLE', w[0], w[1], w[2], w[3])
     print('eyes_fix', p.name, eye.name, 'bone', bn)
+
+
+# ===================================================================================== 13 Dec: arm clearance (all HG cast)
+# HG guide (humgen3d.com/docs/guide/pose): pose on the HG skeleton with IK and move the elbow / hand until nothing clips.
+# The kit IK knows nothing of the (wider) HG torso, so after every solve we measure the REAL HG arm bones against the
+# REAL HG torso (a hidden, unmasked copy of HG_Body deformed by the HG rig) and slide the elbow pole out, then - for hands
+# with no contact (rest / lap / hips / free) - the hand itself, until the sleeve clears the torso by ARMC_GAP.
+ARMC_GAP = 0.010          # m between the skin of the arm and the torso skin (two cloth layers)
+ARMC_POLE = 0.55          # m max pole slide outward
+ARMC_DESK_UP = 0.075     # m: belly hold height above the desk top (palm centre)
+ARMC_WRIST = 0.07        # m of forearm skin kept under a sleeve cuff
+ARMC_HAND = 0.07          # m max hand slide outward (no-contact hands only)
+ARMC_TORSO = ('spine', 'breast', 'pelvis', 'chest', 'hips', 'abdomen')
+ARMC_ON = os.environ.get('KW_ARMC', '1') != '0'
+
+
+def _armc_setup(self):
+    if getattr(self, '_armc', None) is not None: return self._armc
+    body = self.body; me = body.data; vg = {g.index: g.name for g in body.vertex_groups}
+    bones = set(b.name for b in self.rig.data.bones if b.use_deform)
+    n = len(me.vertices); torso = np.zeros(n, bool); armw = np.zeros(n); dom = [None] * n
+    arm_pref = tuple(c for c in ARM_CHAIN) + ('shoulder',)
+    for v in me.vertices:
+        ws = [(vg.get(g.group), g.weight) for g in v.groups if vg.get(g.group) in bones and g.weight > 0.01]
+        if not ws: continue
+        d = max(ws, key=lambda x: x[1])[0]; dom[v.index] = d
+        armw[v.index] = sum(w for nm, w in ws if nm.split('.')[0] in arm_pref)
+        torso[v.index] = d.split('.')[0].lower().startswith(ARMC_TORSO) and armw[v.index] < 0.05
+    polys = [list(p.vertices) for p in me.polygons if all(torso[i] for i in p.vertices)]
+    # wrist skin under long sleeves: HG's mask_arms_* groups hide the forearm skin, so a bent wrist showed an empty cuff
+    # (13 Dec Ruth desk) -> keep the last ARMC_WRIST m of skin before the hand
+    try:
+        Rr = self.rig.matrix_world; Wb_ = body.matrix_world; kept = 0
+        hands = [Rr @ self.rig.data.bones[f'hand.{s_}'].head_local for s_ in 'LR' if self.rig.data.bones.get(f'hand.{s_}')]
+        for g in body.vertex_groups:
+            if not g.name.startswith('mask_arms'): continue
+            rm = [v.index for v in me.vertices if any(x.group == g.index and x.weight > 0 for x in v.groups)
+                  and min(((Wb_ @ v.co) - hh).length for hh in hands) < ARMC_WRIST]
+            if rm: g.remove(rm); kept += len(rm)
+        print(f'ARMC {self.p.name}: wrist skin kept under sleeves, {kept} verts')
+    except Exception as e: print('ARMC wrist skin skipped', repr(e))
+    pr = bpy.data.objects.new(body.name + '_kwarmc', me)
+    for c in body.users_collection: c.objects.link(pr)
+    pr.matrix_world = body.matrix_world.copy(); pr.parent = body.parent; pr.matrix_parent_inverse = body.matrix_parent_inverse.copy()
+    m = pr.modifiers.new('arm', 'ARMATURE'); m.object = self.rig; m.use_vertex_groups = True
+    pr.hide_render = True; pr.display_type = 'BOUNDS'; pr.visible_camera = False; pr.visible_shadow = False
+    try: pr.visible_diffuse = pr.visible_glossy = pr.visible_transmission = pr.visible_volume_scatter = False
+    except Exception: pass
+    # arm radius: skin distance from the bone axis on the POSED probe (all body shape keys + HG rig), 70th percentile
+    bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get(); ev = pr.evaluated_get(dg); me2 = ev.to_mesh()
+    W = ev.matrix_world; co = np.array([tuple(W @ v.co) for v in me2.vertices]); ev.to_mesh_clear()
+    R = self.rig.matrix_world; rad = {}
+    for s in 'LR':
+        for seg in ('upper_arm', 'forearm'):
+            pb = self.rig.pose.bones.get(f'{seg}.{s}')
+            idx = [i for i in range(n) if dom[i] == f'{seg}.{s}']
+            if pb is None or not idx or len(co) != n: rad[(s, seg)] = 0.045 if seg == 'upper_arm' else 0.035; continue
+            h = np.array(R @ pb.head); t = np.array(R @ pb.tail); ax = t - h; L2 = ax.dot(ax)
+            P = co[idx]; u = np.clip((P - h) @ ax / L2, 0, 1); d = np.linalg.norm(P - (h + u[:, None] * ax), axis=1)
+            rad[(s, seg)] = float(min(0.07, np.percentile(d, 70)))
+    self._armc = dict(probe=pr, polys=polys, rad=rad, key=None, bvh=None)
+    if max(rad.values()) >= 0.07: print('ARMC WARN radius capped', self.p.name)
+    print(f'ARMC {self.p.name}: torso polys {len(polys)}, arm radius', {k: round(v, 3) for k, v in rad.items()})
+    return self._armc
+
+
+def _armc_bvh(self):
+    from mathutils.bvhtree import BVHTree
+    A = _armc_setup(self); key = bpy.context.scene.frame_current
+    if A['key'] == key and A['bvh'] is not None: return A['bvh']
+    dg = bpy.context.evaluated_depsgraph_get(); ev = A['probe'].evaluated_get(dg); me = ev.to_mesh()
+    W = ev.matrix_world; vs = [W @ v.co for v in me.vertices]; ev.to_mesh_clear()
+    A['bvh'] = BVHTree.FromPolygons(vs, A['polys']); A['key'] = key
+    return A['bvh']
+
+
+def _armc_desk(kr):
+    """(top z, xmin, xmax, ymin, ymax) of the room desk when the current shot is in the room set, else None"""
+    sh = getattr(kr, '_hshot', None)
+    if sh is None or getattr(sh, 'set', None) != 'room': return None
+    c = getattr(kr, '_armc_desk_c', None)
+    if c is not None: return c
+    st = kr.set_obj.get('room'); top = getattr(st, 'desk_top', None); coll = getattr(kr, 'colls', {}).get('room')
+    if top is None or coll is None: return None
+    pts = [o.matrix_world @ V(b) for o in coll.all_objects if 'woodentable' in o.name.lower() and o.type == 'MESH' for b in o.bound_box]
+    if not pts: return None
+    kr._armc_desk_c = (float(top), min(p.x for p in pts), max(p.x for p in pts), min(p.y for p in pts), max(p.y for p in pts))
+    print('ARMC desk', tuple(round(x, 3) for x in kr._armc_desk_c)); return kr._armc_desk_c
+
+
+def _armc_pen(self, side, touching, kr=None):
+    """deepest arm-into-torso (and into the desk slab) penetration (m, > 0 = clipping) of the HG upper arm (outer 65 %) and forearm"""
+    A = self._armc; bv = _armc_bvh(self); R = self.rig.matrix_world; worst = -1.0; dk = _armc_desk(kr) if kr is not None else None
+    segs = [('upper_arm', 0.35, 1.0), ('forearm', 0.0, 0.35 if touching else 0.9)]     # a touching forearm lies ON the body near the wrist
+    for seg, a, b in segs:
+        pb = self.rig.pose.bones.get(f'{seg}.{side}')
+        if pb is None: continue
+        h = R @ pb.head; t = R @ pb.tail; r = A['rad'][(side, seg)] + ARMC_GAP
+        for k in range(7):
+            q = h.lerp(t, a + (b - a) * k / 6); loc, nr, _, d = bv.find_nearest(q, 0.5)
+            if loc is None: continue
+            sd = (q - loc).dot(nr) if nr is not None else d
+            sd = d if sd >= 0 else -d
+            worst = max(worst, r - sd)
+            if dk is not None and dk[1] - r < q.x < dk[2] + r and dk[3] - r < q.y < dk[4] + r and dk[0] - 0.07 - r < q.z < dk[0] + r:
+                worst = max(worst, dk[0] + r - q.z)
+    return worst
+
+
+def _armc_note(kr, e):
+    print('ARMC fix f', bpy.context.scene.frame_current, *e[0])
+
+
+def _armc_solve(self, kr, ra, side, h, shape):
+    """-> world offset to add to the hand goal (or None); the pole is moved in place"""
+    if not ARMC_ON: return None
+    try: _armc_setup(self)
+    except Exception as e: print('ARMC setup failed', self.p.name, repr(e)); return None
+    contact = h is not None and h.kind not in ('rest', 'lap', 'hips', 'wave', 'point', 'point_fwd')
+    touching = h is not None and h.kind == 'touch'
+    if _armc_pen(self, side, touching, kr) <= 0: return None
+    p = ra.p; Rm = p.rig.matrix_world.to_3x3().normalized(); sg = 1.0 if side == 'L' else -1.0
+    out = Rm @ V((sg, 0, 0)); Fp = Rm @ V((0, -1, 0)); pl = ra.ik[side][2]; P0 = pl.location.copy()
+    dirn = (out + Fp * 0.15).normalized()
+    def at(x): pl.location = P0 + dirn * x; bpy.context.view_layer.update(); return _armc_pen(self, side, touching, kr)
+    if at(ARMC_POLE) <= 0:
+        lo, hi = 0.0, ARMC_POLE
+        for _ in range(8):
+            mid = (lo + hi) / 2
+            if at(mid) > 0: lo = mid
+            else: hi = mid
+        at(hi); _armc_note(kr, [(p.name, side, 'pole', round(hi, 3))]); return None
+    if contact:     # contact hand: keep the hand, keep the best elbow
+        _armc_note(kr, [(p.name, side, 'pole-max', ARMC_POLE)]); return None
+    tg = ra.ik[side][0]; T0 = tg.location.copy(); best = None
+    for k in range(1, 8):
+        x = ARMC_HAND * k / 7; tg.location = T0 + out * x; bpy.context.view_layer.update()
+        if _armc_pen(self, side, touching, kr) <= 0: best = x; break
+    if best is None: best = ARMC_HAND
+    tg.location = T0 + out * best; bpy.context.view_layer.update()
+    _armc_note(kr, [(p.name, side, 'hand', round(best, 3))])
+    return out * best
+
+
+_post_ik_prev = Graft.post_ik
+def _post_ik_armc(self, kr, ra, side, h, shape):
+    _post_ik_prev(self, kr, ra, side, h, shape)
+    sp = h is not None and h.kind == 'hold' and h.prop in ('spoon', 'can') and h.at == 'mouth'     # measured arm solves keep theirs
+    return None if sp else _armc_solve(self, kr, ra, side, h, shape)
+Graft.post_ik = _post_ik_armc
+

@@ -108,8 +108,8 @@ t = T['xray_closed']; ep.shot(t, 'xray_closed', **XR, cast={ruth: st('neutral')}
         fx=[KW.fx.glow(ruth, 'clamp', at=0.1, dur=dd('xray_closed') - 0.2, color='yellow'), lab('CLOSED UP', W(3, 'closed') - t, dd('xray_closed') - (W(3, 'closed') - t) - 0.1)],
         cam=KW.cam.xray(ruth, 'clamp', view='34', push=0.25, orbit=20, dist=0.6))
 # ---- 6: a month of pain, nausea, feared cancer ----------------------------------------------------------------------------
-t = T['desk_month']; ep.shot(t, 'desk_month', set='room', cast={ruth: desk('pain')},   # 13 Dec: no hand-on-belly contact (HG forearm went through the torso/desk); chest-up so hands stay out of frame
-        fx=[lab('1 MONTH', W(4, 'month') - t - 0.1, dd('desk_month') - (W(4, 'month') - t) - 0.05, y=0.42)], cam=KW.cam.medium(ruth, side=15, push=0.04, dist=0.7))
+t = T['desk_month']; ep.shot(t, 'desk_month', set='room', cast={ruth: desk('pain', right='clutch_belly')},   # 13 Dec arm clearance: hand back on the stomach (above the desk), arms clear the HG torso
+        fx=[lab('1 MONTH', W(4, 'month') - t - 0.1, dd('desk_month') - (W(4, 'month') - t) - 0.05)], cam=KW.cam.medium(ruth, side=15, push=0.08, dist=0.8))
 t = T['face_nausea']; ep.shot(t, 'face_nausea', set='room', cast={ruth: desk('pain', right='clutch_belly', act=KW.act.wince(at=0.2))},
         fx=[lab('NAUSEA', 0.15, dd('face_nausea') - 0.25)], cam=KW.cam.face(ruth, side=18, push=0.1))
 # ---- 7: the scan shows it -> steel clamp longer than a pen ----------------------------------------------------------------
