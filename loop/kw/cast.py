@@ -41,6 +41,8 @@ def cast(role=None, seed=0, mp=None):
         rv = tuple(RACE[a][i] * w + RACE[b][i] * (1 - w) for i in range(3)); skin_r = a if w >= 0.5 else b
     elif race == 'southasian':    # HumGen slot m/f_<age>_southasian (NEW8: HG Middle Eastern 'Cole' at 55); fixed MakeHuman proxy blend
         rv = (0.3, 0.15, 0.55); skin_r = 'caucasian'
+    elif race == 'black':         # HumGen slot m/f_<age>_black (HG Black 'Remy'); MakeHuman proxy under it = african
+        rv = RACE['african']; skin_r = 'african'
     elif race == 'hispanic':      # HumGen slot f/m_<age>_hispanic; the MakeHuman proxy under it is a fixed blend
         rv = (0.25, 0.0, 0.75); skin_r = 'caucasian'
     else:

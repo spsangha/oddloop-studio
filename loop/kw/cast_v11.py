@@ -93,10 +93,22 @@ def _norm(d):
     return np.clip(d / max(np.percentile(d[d > 1e-6], 97) if np.any(d > 1e-6) else 1.0, 1e-6), 0, 1)
 
 
+def rest_co(me):
+    """rest-space vertex positions WITH the active shape keys mixed in (HG keeps height/proportions in
+    LIVE_KEY_PERMANENT, so the rig bones match the mix, not the bare Basis; 13 Dec: Remy at 1.99 m)"""
+    n = len(me.vertices); kb = me.shape_keys.key_blocks
+    def g(k): a = np.empty(n * 3); k.data.foreach_get('co', a); return a.reshape(-1, 3)
+    co = g(kb[0])
+    for k in kb[1:]:
+        if k.value > 1e-4 and not k.mute and k.relative_key is not None and k.relative_key != k:
+            co = co + k.value * (g(k) - g(k.relative_key))
+    return co
+
+
 def skin_mask(G):
     """per-vertex (red, lip, face) mask on the HG body, in the body's rest (basis) space"""
     body, rig = G.body, G.rig
-    n = len(body.data.vertices); co = np.empty(n * 3); body.data.shape_keys.key_blocks[0].data.foreach_get('co', co); co = co.reshape(-1, 3)
+    n = len(body.data.vertices); co = rest_co(body.data)
     B2M = body.matrix_world.inverted() @ rig.matrix_world
     bone = lambda nm: np.array(B2M @ rig.data.bones[nm].head_local) if nm in rig.data.bones else None
     eL, eR = bone('eyeball.L'), bone('eyeball.R'); E = (eL + eR) / 2; iod = np.linalg.norm(eL - eR)
@@ -387,7 +399,7 @@ def nails(G):
     and dorsal knuckle creases, from the HG finger bones + vertex groups, rest space"""
     if os.environ.get('KW_NAILS') != '1': return
     body, rig = G.body, G.rig; me = body.data; n = len(me.vertices)
-    co = np.empty(n * 3); me.shape_keys.key_blocks[0].data.foreach_get('co', co); co = co.reshape(-1, 3)
+    co = rest_co(me)
     nr = np.empty(n * 3); me.vertices.foreach_get('normal', nr); nr = nr.reshape(-1, 3)
     B2M = np.array(body.matrix_world.inverted() @ rig.matrix_world)
     P = lambda v: B2M[:3, :3] @ np.array(v) + B2M[:3, 3]
