@@ -15,7 +15,7 @@ Hospital: 遂宁市中医院肛肠科 (Suining Hospital of Traditional Chinese M
 | For almost a week he couldn't sit or sleep, and thought it was just piles. | "患者因肛门持续疼痛近一周来到遂宁市中医院肛肠科就诊"; "患者起初以为是痔疮发作…疼痛越来越重，坐不下也睡不好" (first thought it was piles... pain got worse, he couldn't sit or sleep) |
 | Surgeons found a pocket of pus, and deep inside, the bone. | diagnosis "肛周脓肿" (perianal abscess = a pocket of pus), urgent surgery; "术中，周黎红医生与何炜医生在清理脓腔、顺着感染轨迹细致探查时，从深部组织中找到了一根长达3—4厘米的鱼刺" (while clearing the pus cavity and tracing the infection, they found a 3-4 cm fish bone in the deep tissue) |
 | So eat fish slowly, because sometimes... | doctors' tip "进食宜细嚼慢咽，尤其是吃鱼、带骨食物时更要留意" (chew slowly, especially fish and food with bones); loops into line 1 |
-Not used: patient name/age (not given), TCM after-care, any wound or blood. The "pocket of pus" is shown only as a glowing bubble on a see-through teaching model; the bone is shown clean in a kidney dish. Hotpot callback (he only remembered the hotpot after surgery) is shown in pictures, not words.
+Not used: patient name/age (not given), TCM after-care, any wound or blood. The "pocket of pus" is shown only as a glowing yellow bubble beside his rectum in the x-ray (no wound, no blood); the bone is shown clean in a kidney dish. Hotpot callback (he only remembered the hotpot after surgery) is shown in pictures, not words.
 
 ## Why it won (scores 1-5; total /25)
 | # | Story (first report) | Hook | Hot type match | Wide appeal | Our 3D cast can show it | Proven demand (ytsearch10) | Total |
@@ -40,8 +40,11 @@ Hot types now (channel shelves, views vs channel median): Zack medical/swallowed
 | Name the object and the body part in line 1 ("A fish bone ... his entire gut") | Zack D. Films (Battery, Molten Lead) | line 1 + x-ray hook |
 | "You see," turn that explains the mechanism | Zack D. Films | line 3 |
 | Delayed symptom: days later, pain he blames on something harmless | Zack D. Films / His Story | line 5 (piles) |
-| "Here is the organ" pointer labels on every beat (FOOD PIPE, STOMACH, INTESTINES, LAST STOP) | Professor Of How | model shots 8-12 |
+| "Here is the organ" pointer labels on every beat (FOOD PIPE, STOMACH, INTESTINES, LAST STOP) | Professor Of How | x-ray gut shots 8-12 |
 | Relatable everyday start (dinner with friends) + ticking stake (a week of pain) | His Story | lines 2 and 5, 1→7 DAYS counter |
 | Callback object paid off at the end (the hotpot slice with the bone glowing) | Afrimax English | hotpot_cb shot |
 | Macro object inside 1 s; unfinished last line that loops into line 1 | Zeck Felms | bone-through-the-wall macro at 0.0 s, x-ray at 1.0 s; "because sometimes..." → "A fish bone..." |
 | Big 3D counter in the hook (0→4 CM) and an everyday tip as payoff (eat fish slowly) | NYKentertain | hook counter, last line |
+
+
+Visual sources (14 Dec fix round): real 3D anatomy from BodyParts3D, (c) The Database Center for Life Science, CC BY 4.0 (https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html). Credit line is in the description. The rectal-wall pierce and the pus pocket are placed to match the report (it reached the lower rectum "直肠下段", an abscess, the bone deep in the tissue); the exact side of the wall is not reported, so it is drawn on his right side for the camera.
