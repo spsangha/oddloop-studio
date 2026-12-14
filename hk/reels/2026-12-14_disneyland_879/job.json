@@ -69,7 +69,7 @@
     ]
   },
   "headline": {
-    "en": "Disneyland: 2 visits {HK$879}",
+    "en": "Disneyland:\n2 visits {HK$879}",
     "zh": "迪士尼 入園兩次{$879}",
     "until": 2.6,
     "max_w": 760,
