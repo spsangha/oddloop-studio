@@ -478,8 +478,8 @@ _57 = max(0.6, rel(8, '57', 'rec_57') - 0.15)          # '2010' cuts out, then '
 sky('rec_57', [lab('2010', 0.05, _57 - 0.1), lab('JUST 57', _57, dd('rec_57') - _57 - 0.05, color='green')])
 ep.shot(T['loop_street'], 'loop_street', set='street', cast={maya: mstand('surprise')}, fx=[], cam=KW.cam.loop())
 ep.cap_loop = 0.25
-def _ldk(f):       # 15 Dec stills: in sky shots the 3D labels sat behind near balloons / strings / the chimney -> pin them 7.5 cm in front of the lens (DOF is off there)
-    sh = ep.shot_at(f / 24.0); return 0.075 if sh.name in SKY else None
+def _ldk(f):       # 15 Dec stills: in sky shots the 3D labels sat behind near balloons / strings / the chimney -> pin them 3 m in front of the lens (DOF is off there; 7.5 cm went jagged: float32 steps at x=20 km)
+    sh = ep.shot_at(f / 24.0); return 3.0 if sh.name in SKY else None
 ep.label_dk = _ldk; ep.counter_dk = True
 ep.hook_inside = ['sky_under']      # Wild News has no body: the 'inside' beat is under the 609 balloons at 0.95 s
 ep.waive = {
