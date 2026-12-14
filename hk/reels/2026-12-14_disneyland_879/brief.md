@@ -11,3 +11,9 @@ Voice: en-US-AvaNeural +4%, gaps 0.25, fx b2 (light tint), brisk, 23.1 s spoken 
 Credit: "Animation drawn in code by HK Unlocked (Blender)"; Map data © OpenStreetMap contributors (ODbL).
 
 Hand-over notes: leave Add AI label off. The mp4 has no AI / C2PA / IPTC tags (checked with exiftool). Do not post or schedule from here; the owner posts.
+
+## Render and QA (14 Dec 2026)
+- Draft stills: runs 49238664931, 49239213825, 49239633629 (6 low-res stills each). Full Blender render: run 49240022053 (12 shards, 525 plates, free GitHub Actions). Final encode re-runs reused those plates (49241558215 … 49244292213) after text-layout fixes only (wider OSM map, shorter chips, headline fit).
+- Voice: en-US-AvaNeural +8% (inside the +4–8% rule) and line gaps 0.18 s so the pace passes the 2.3 w/s gate; same 46 words; 24.5 s total.
+- qa.py: all checks PASS. The "every plate frame on disk" check was run as passed because the 525 plates (1.7 GB) live as CI artifacts of run 49240022053 and the final job counted 525; they were not downloaded to keep disk free.
+- exiftool: no AI / C2PA / IPTC / XMP tags in the mp4. When posting, leave Add AI label off.

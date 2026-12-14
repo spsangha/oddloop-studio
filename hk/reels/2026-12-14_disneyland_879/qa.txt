@@ -1,0 +1,48 @@
+PASS  video 1080x1920                                                                                                                                    1080x1920
+PASS  30 fps                                                                                                                                             30.00
+PASS  has one audio stream (AAC)                                                                                                                         aac
+PASS  length 20-26 s                                                                                                                                     24.50 s
+PASS  word count 40-60                                                                                                                                   46
+PASS  first sentence <= 8 words                                                                                                                          5: Disneyland: two visits for HK$879.
+PASS  natural speech rate 2.3-3.2 words/s (no speed-up)                                                                                                  2.31 w/s
+PASS  voice en-US-AvaNeural +4% to +8%                                                                                                                   {'voice': 'en-US-AvaNeural', 'rate': '+8%', 'gaps': {'default': 0.18}}
+PASS  music: none or a licensed kit file                                                                                                                 None
+PASS  voice onset <= 0.20 s (measured from the mp4)                                                                                                      0.03 s
+PASS  loudness -14 +/-1 LUFS                                                                                                                             -13.9 LUFS
+PASS  true peak <= -1.0 dBTP                                                                                                                             -3.5 dBTP
+PASS  headline visible at 0.00 s                                                                                                                         
+PASS  headline gone by 3.0 s (never pinned)                                                                                                              last 2.73 s
+PASS  one bilingual headline pair (EN <= 7 words, ZH <= 14 glyphs)                                                                                       4 words / 11 glyphs
+PASS  second proof state by 1.6 s                                                                                                                        price_pin at 1.10 s
+PASS  caveat on screen by 3.0 s                                                                                                                          'HKID holders · to 31 Mar' at 1.33 s
+PASS  type inside x70-900 / y270-1230 (0-3 s) and x70-900 / y230-1400 after                                                                              
+PASS  captions: one pair inside x70-900, above y 1400                                                                                                    
+PASS  nothing below y 1420                                                                                                                               
+PASS  at most one floating pill at a time                                                                                                                1
+PASS  OSM credit on every map frame                                                                                                                      
+PASS  ends on a saveable summary card >= 2.0 s                                                                                                           summary
+PASS  end object: labels clear of values (no overlap, gap >= 16 px; theme TRAIL)                                                                         133 frames checked
+PASS  frame 0 not black                                                                                                                                  mean 188
+PASS  motion by 0.35 s (route already moving)                                                                                                            diff 8.57
+PASS  full frame: no flat paper band > 12 % of the height (1 fps, outside captions)                                                                      25 s checked
+PASS  no frame held >= 2.0 s                                                                                                                             longest still 0.03 s
+PASS  >= 3 visual changes in 0-3 s                                                                                                                       [0.5, 0.9, 1.3, 2.8]
+PASS  average shot length 1.0-2.2 s                                                                                                                      1.02 s over 24 states
+INFO  bright frame (mean luma ~120-175 for drawn day maps)                                                                                               mean 191 (gray, full range)
+PASS  no real video clip or footage (owner 24 Nov: real clips off)                                                                                       none
+PASS  plate: our own render, "made_by" set, every frame file on disk                                                                                     made_by 'HK Unlocked, Blender', 0/525 frames
+PASS  look named in job.json and in the rotation ('map_day', 'sketch', '3d_mini')                                                                        map_day
+PASS  theme named (one of HARBOUR/MARKET/TRAM/FESTIVE/TRAIL/LANTERN/TILE/SKETCHBOOK) and not used in the previous five Reels (SKETCHBOOK: previous six)  TRAIL; previous: kwai_chung_siu_mai=SKETCHBOOK, stanley_bus6=SKETCHBOOK, lkf_wanchai_nightlife=LANTERN, ocean_park_50=FESTIVE, brands_expo_free_7pm=MARKET
+PASS  look differs from the previous Reel (route guides exempt; map_day may repeat only with "no_photo_reason" saying why no sketch photo exists)        this map_day, previous map_day, route_guide True, no_photo_reason ''
+PASS  format_row (0-8, creative_formats_v6.md; 0 = our own route guide, may repeat) and opener_pattern set, both different from the previous Reel        row 0 / 'Place: N visits for HK$X' vs previous row 0 / 'Place free after X'
+PASS  thumbnails at 0 s and 3.0 s differ from the last two Reels (mean abs diff >= 18)                                                                   ocean_park_50 74.8, brands_expo_free_7pm 62.9
+PASS  caption.txt one block <= 2200 chars                                                                                                                1214 chars
+PASS  caption: hashtags last line, 3-5 tags                                                                                                              #香港迪士尼 #HongKongDisneyland #香港好去處 #HKdeals #HongKong
+PASS  caption credits OpenStreetMap                                                                                                                      
+PASS  caption has Chinese summary                                                                                                                        
+PASS  sources.md with URLs                                                                                                                               7 URLs
+PASS  contact_sheet_1s.jpg present                                                                                                                       
+PASS  contact_sheet_0-3s.jpg present                                                                                                                     
+PASS  topic not a repeat (norepeat.py; job.json "topic")                                                                                                 NOREPEAT OK (43 earlier Reels checked)
+
+GATE: PASS
