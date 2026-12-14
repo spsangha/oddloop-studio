@@ -806,7 +806,7 @@ class Episode:
         return dict(cap_avoid=self.cap_avoid(), duration=self.duration, fps=FPS, vo=[list(v) for v in self.vo], voice=self.voice, rate=self.rate, cues=self.cues_list(),
                     shots=[[s.t, s.name, s.set] for s in self.shots], music_gain=self.music_gain,
                     vo_trim=True, cap_lead0=True, cap_loop=float(getattr(self, 'cap_loop', 0) or 0), cap_y=CAP_Y, say={str(k): v for k, v in (getattr(self, 'tts_say', None) or {}).items()},
-                    hook=dict(injury=self.injury or '', inside=[s.name for s in self.shots if s.set in ('xray', 'macro')], loop=self.shots[-1].name if self.shots else None))
+                    hook=dict(injury=self.injury or '', inside=[s.name for s in self.shots if s.set in ('xray', 'macro') or s.name in (getattr(self, 'hook_inside', None) or ())], loop=self.shots[-1].name if self.shots else None))
 
     # ------------------------------------------------------------------ guard rails
     def check(self, strict=True):
@@ -904,7 +904,7 @@ class Episode:
         R.append(('8-11 words spoken in 0-3 s', 8 <= n03 <= 11, f'{n03} words start before 3.0 s (sentence 1 must end by about 3 s; start sentence 2 after 3.0 s)'))
         st = [s.t for s in self.shots]
         if len(st) > 2:
-            ins = [s.t for s in self.shots if s.set in ('xray', 'macro')]
+            ins = [s.t for s in self.shots if s.set in ('xray', 'macro') or s.name in (getattr(self, 'hook_inside', None) or ())]   # 15 Dec: news slot names its own 'inside the event' shot (ep.hook_inside)
             R.append(('first shot <= 1.1 s', st[1] <= 1.1 + 1e-6, f'first cut at {st[1]:.2f} s'))
             R.append(('>= 2 cuts before 3.0 s', sum(1 for t in st[1:] if t < 3.0) >= 2, f'cuts at {[t for t in st[1:] if t < 3.0]}'))
             R.append(('inside the body (xray/macro) by 1.2 s', bool(ins) and min(ins) <= 1.2 + 1e-6, f'first xray/macro shot at {min(ins) if ins else None}'))
