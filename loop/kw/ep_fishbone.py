@@ -81,7 +81,7 @@ def _anim(name, d):
             'model_pus': [(0.0, dict(PIERCED_A, abscess=0.0)), (0.6, dict(PIERCED_A, abscess=1.0))]}.get(name)
 #  camera: (target 0, offset 0, target 1, offset 1, lens) in Ben's rest axes (x = his left, -y = his front); offsets in metres
 SIDE = lambda k=1.0, z=0.06: (-0.40 * k, -0.40 * k, z * k)       # HG stills: front-right 45 deg (the HG glass back edge read jagged in profile)
-ACAM = {'pierce_hook': ('hook', SIDE(0.85), 'hook', SIDE(0.79), 50),
+ACAM = {'pierce_hook': ('hook', SIDE(0.72), 'hook', SIDE(0.67), 50),
         'xray_hook': ('low+', (0.08, -0.92, 0.08), 'low+', (0.05, -0.84, 0.07), 50),
         'model_hook': ('trunk', (0.12, -1.70, 0.05), 'trunk', (0.08, -1.60, 0.05), 50),
         'xr_throat': ('eso_mid', (-0.50, -0.66, 0.04), 'eso_mid', (-0.42, -0.62, 0.03), 50),
@@ -91,7 +91,7 @@ ACAM = {'pierce_hook': ('hook', SIDE(0.85), 'hook', SIDE(0.79), 50),
         'model_last': ('colon', (0.05, -0.98, 0.05), 'hook', SIDE(1.25), 50),
         'model_pierce': ('hook', SIDE(0.70), 'hook', SIDE(0.63), 50),
         'model_pus': ('wall', (-0.30, -0.34, 0.03), 'wall', (-0.27, -0.30, 0.03), 50),
-        'loop_xray': ('hook', SIDE(0.95), 'hook', SIDE(0.85), 50)}
+        'loop_xray': ('hook', SIDE(0.80), 'hook', SIDE(0.72), 50)}
 AHIDE = {'pierce_hook': ('pelvis',), 'model_last': ('pelvis',), 'model_pierce': ('pelvis',), 'model_pus': ('pelvis',), 'loop_xray': ('pelvis',)}
 def _tp(k):
     A = ANAT['a']
