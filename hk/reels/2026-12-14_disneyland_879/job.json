@@ -67,5 +67,407 @@
    40,
    60
   ]
+ },
+ "headline": {
+  "en": "Disneyland: 2 visits {HK$879}",
+  "zh": "迪士尼 入園兩次{$879}",
+  "until": 2.6,
+  "max_w": 760,
+  "flag": "快訊 NEW"
+ },
+ "proof_at": 1.0,
+ "caveat": {
+  "at": 1.2,
+  "text": "HKID holders · to 31 Mar",
+  "zh": "香港身份證持有人 · 至3月31日",
+  "tag": "caveat",
+  "until": "L2+0.4"
+ },
+ "pill": {
+  "from": 1.0,
+  "until": "L2+0.4",
+  "en": "HKID",
+  "zh": "香港居民專享"
+ },
+ "plate": {
+  "file": "blender/plates/%04d.jpg",
+  "made_by": "HK Unlocked, Blender",
+  "frames": 525,
+  "keys": [
+   [
+    0,
+    0
+   ],
+   [
+    "L2-0.15",
+    110
+   ],
+   [
+    "L3-0.15",
+    220
+   ],
+   [
+    "L4-0.15",
+    310
+   ],
+   [
+    "L5-0.15",
+    445
+   ],
+   [
+    "L6",
+    524
+   ]
+  ],
+  "tags": [
+   {
+    "from": 0.4,
+    "until": 1.05,
+    "kind": "strike",
+    "en": "HK$1,338",
+    "zh": "兩張1日票",
+    "pos": [
+     900,
+     860
+    ],
+    "anchor": "rt"
+   },
+   {
+    "from": "L2+0.1",
+    "until": "L3-0.2",
+    "kind": "chip",
+    "en": "HKID · any 2 days to 31 Mar",
+    "zh": "香港身份證 · 任選兩日 至3月31日"
+   },
+   {
+    "from": "L3+0.1",
+    "until": "L3+1.5",
+    "kind": "chip",
+    "en": "Kids 3-11 / 60+: HK$669",
+    "zh": "3至11歲 / 60歲或以上 兩次$669"
+   },
+   {
+    "from": "L3+1.6",
+    "until": "L4-0.2",
+    "kind": "chip",
+    "en": "Kids: HK birth cert + school handbook",
+    "zh": "小童：香港出生紙＋附相學生手冊"
+   },
+   {
+    "from": "L4+0.1",
+    "until": "L4+2.3",
+    "kind": "chip",
+    "en": "Wed 16 or 30 Dec · from HK$535",
+    "zh": "12月16或30日(三) · $535起"
+   },
+   {
+    "from": "L4+2.4",
+    "until": "L5-0.2",
+    "kind": "chip",
+    "en": "Kids / 60+ Wed: from HK$399",
+    "zh": "小童/長者 星期三 $399起 · 不可改期"
+   },
+   {
+    "from": "L5+0.1",
+    "until": "L6-0.1",
+    "kind": "chip",
+    "en": "HKID + payment card + email",
+    "zh": "出示身份證、付款卡及確認電郵"
+   }
+  ],
+  "blend": false
+ },
+ "scenes": [
+  {
+   "from": 0,
+   "kind": "plate"
+  },
+  {
+   "from": "L6",
+   "kind": "map"
+  },
+  {
+   "from": "L7",
+   "kind": "summary",
+   "title_en": "Disneyland for less",
+   "title_zh": "迪士尼慳錢入園",
+   "rows": [
+    {
+     "en": "HKID: 2 visits, any days to 31 Mar",
+     "zh": "香港居民 任選兩日入園 至3月31日",
+     "value": "$879"
+    },
+    {
+     "en": "Kids 3-11 / 60+: 2 visits",
+     "zh": "小童 / 60歲或以上 入園兩次",
+     "value": "$669"
+    },
+    {
+     "en": "Everyone: Wed 16 or 30 Dec",
+     "zh": "所有人 12月16或30日(星期三)",
+     "value": "$535"
+    },
+    {
+     "en": "Kids / 60+ on those Wednesdays",
+     "zh": "小童 / 長者 星期三",
+     "value": "$399"
+    },
+    {
+     "en": "Normal 1-day ticket from",
+     "zh": "一般1日門票",
+     "value": "$669"
+    },
+    {
+     "en": "Bring HKID + the card you paid with",
+     "zh": "帶身份證及購票付款卡",
+     "value": "ID"
+    },
+    {
+     "en": "MTR Disneyland Resort, walk in",
+     "zh": "港鐵迪士尼站 步行入園",
+     "value": "MTR"
+    }
+   ],
+   "foot": "Checked 14 Dec 2026 · hongkongdisneyland.com · HKET · HKEJ · map: OSM",
+   "cam": [
+    114.0447,
+    22.3143,
+    0.6
+   ]
+  }
+ ],
+ "topic": {
+  "place": "Hong Kong Disneyland, Penny's Bay, Lantau",
+  "angle": "cheapest official ways in this Christmas: HKID Double the Fun 2 visits HK$879 (child/senior HK$669, to 31 Mar 2027), Midweek Getaway Wednesday 20% off from HK$535 (16/30 Dec), normal 1-day from HK$669, proof at gate, MTR Disneyland Resort",
+  "category": "deal",
+  "tags": [
+   "hong kong disneyland",
+   "迪士尼",
+   "double the fun",
+   "雙重暢玩",
+   "hkid",
+   "midweek getaway",
+   "penny's bay"
+  ]
+ },
+ "improve": {
+  "fixes": "owner 14 Dec: famous places first; first Disneyland Reel, drawn as the real park (Main Street, castle, Town Square tree, Main Street Station, turnstiles, MTR Disneyland Resort station)",
+  "new": "two-audience deal split (HKID vs visitors) with proof chips, OSM map Sunny Bay -> Disneyland Resort -> park entrance, luggage-tag cheat sheet",
+  "from": "owner 14 Dec 15:40: go for famous things like Ocean Park, Disneyland, restaurants, hidden gems"
+ },
+ "sameness": "checked vs 2026-12-13_brands_expo_v6 (MARKET night ink), 2026-12-12_ocean_park_50_3d (FESTIVE), 2026-12-07 stanley (HARBOUR), kwai chung (SKETCHBOOK), lkf (LANTERN): first day-lit theme-park ink set, TRAIL luggage tag ending, sky-blue/pastel palette",
+ "palette": [
+  "3f72b5",
+  "efe6d6",
+  "e0b04a",
+  "8fb878",
+  "e276b8"
+ ],
+ "map": {
+  "area": "disney",
+  "view": [
+   114.024,
+   22.309,
+   114.05,
+   22.336
+  ],
+  "mpp": 0.7,
+  "route": [
+   {
+    "mode": "walk",
+    "pts": [
+     [
+      114.04514,
+      22.31534
+     ],
+     [
+      114.04495,
+      22.3147
+     ],
+     [
+      114.0447,
+      22.314
+     ]
+    ]
+   }
+  ],
+  "extra_routes": [
+   {
+    "from": "L6+0.15",
+    "dur": 1.0,
+    "pts": [
+     [
+      114.028913,
+      22.331985
+     ],
+     [
+      114.031337,
+      22.332849
+     ],
+     [
+      114.03535,
+      22.329435
+     ],
+     [
+      114.035119,
+      22.327351
+     ],
+     [
+      114.036562,
+      22.319078
+     ],
+     [
+      114.037743,
+      22.317565
+     ],
+     [
+      114.045548,
+      22.31554
+     ]
+    ]
+   }
+  ],
+  "camera": [
+   [
+    0,
+    114.0372,
+    22.3245,
+    2.3
+   ],
+   [
+    "L6",
+    114.0372,
+    22.3245,
+    2.3
+   ],
+   [
+    "L6+1.25",
+    114.0372,
+    22.3245,
+    2.3
+   ],
+   [
+    "L6+1.9",
+    114.0449,
+    22.3147,
+    0.6
+   ],
+   [
+    "end",
+    114.0447,
+    22.3143,
+    0.6
+   ]
+  ],
+  "progress": [
+   [
+    0,
+    0.0
+   ],
+   [
+    "L6+1.95",
+    0.0
+   ],
+   [
+    "L6+2.9",
+    1.0
+   ],
+   [
+    "end",
+    1.0
+   ]
+  ],
+  "pins": [
+   {
+    "at": [
+     114.028913,
+     22.331985
+    ],
+    "col": "teal",
+    "from": "L6"
+   },
+   {
+    "at": [
+     114.04514,
+     22.315346
+    ],
+    "col": "teal",
+    "from": "L6+0.9"
+   },
+   {
+    "at": [
+     114.0447,
+     22.314
+    ],
+    "col": "gold",
+    "from": "L6+1.9"
+   }
+  ],
+  "labels": [
+   {
+    "en": "Sunny Bay: change here",
+    "zh": "欣澳站轉車",
+    "at": [
+     114.028913,
+     22.331985
+    ],
+    "off": [
+     0,
+     -80
+    ],
+    "anchor": "mb",
+    "size": 42,
+    "from": "L6",
+    "until": "L6+1.3"
+   },
+   {
+    "en": "Disneyland Resort Stn",
+    "zh": "迪士尼站",
+    "at": [
+     114.04514,
+     22.315346
+    ],
+    "off": [
+     0,
+     70
+    ],
+    "anchor": "mt",
+    "size": 42,
+    "from": "L6+0.9",
+    "until": "L6+1.3"
+   },
+   {
+    "en": "Disneyland Resort Stn",
+    "zh": "迪士尼站",
+    "at": [
+     114.04514,
+     22.315346
+    ],
+    "off": [
+     150,
+     -60
+    ],
+    "anchor": "mb",
+    "size": 42,
+    "from": "L6+1.95",
+    "until": "L7"
+   },
+   {
+    "en": "Park entrance",
+    "zh": "樂園入口",
+    "at": [
+     114.0447,
+     22.314
+    ],
+    "off": [
+     0,
+     70
+    ],
+    "anchor": "mt",
+    "size": 42,
+    "from": "L6+2.3",
+    "until": "L7"
+   }
+  ]
  }
 }

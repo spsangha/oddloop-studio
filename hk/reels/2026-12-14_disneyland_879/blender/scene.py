@@ -332,8 +332,8 @@ for yy in range(4, 72, 8):
         prim('cyl', f'glw{yy}{sx}', (x - sx * 0.08, yy, 3.0), (0.32, 0.32, 0.05), toon('wreath', hx('3f7a4a')), seg=12, rot=(0, math.pi / 2, 0))
         prim('box', f'glr{yy}{sx}', (x - sx * 0.16, yy, 2.75), (0.03, 0.12, 0.08), toon('bowred', hx('c8323a')))
 # bunting / garland swags between the facades every 16 m
-for yy in range(10, 70, 16):
-    pts = [(-7.4 + k * 14.8 / 14, yy, 6.4 - 0.9 * math.sin(math.pi * k / 14)) for k in range(15)]
+for yy in range(12, 70, 20):
+    pts = [(-7.4 + k * 14.8 / 14, yy, 7.3 - 0.9 * math.sin(math.pi * k / 14)) for k in range(15)]
     bx = []
     for k in range(14):
         (x0, y0, z0), (x1, y1, z1) = pts[k], pts[k + 1]
@@ -342,7 +342,8 @@ for yy in range(10, 70, 16):
     boxes_obj(f'swag{yy}', bx, [toon('wreath', hx('3f7a4a')), toon('bowred', hx('c8323a')), GOLD, WHITE])
 
 # ---------------- Castle of Magical Dreams at the end of the street ----------------
-CY = 112.0
+CY = 100.0
+CASTLE0 = len(bpy.data.objects)
 CW = toon('castlewall', hx('efe6d6')); CW2 = toon('castlewall2', hx('e2d6c2'))
 CBLUE = toon('castleblue', hx('3f72b5')); CBLUE2 = toon('castleblue2', hx('5f93c9')); CROSE = toon('castlerose', hx('d8a0ae'))
 CGOLD = toon('castlegold', hx('e0b04a'), warm=0.6)
@@ -366,10 +367,15 @@ ctower('ct_b1', -7.5, CY + 4, 1.2, 22, 5, CBLUE); ctower('ct_b2', 7.5, CY + 4, 1
 for k, x in enumerate((-8, -4, 4, 8)):                              # tall arched windows
     prim('box', f'cwin{k}', (x, CY - 5.6, 10.0), (0.5, 0.08, 1.4), toon('castlewin', hx('6a86b0')))
 prim('box', 'cwin_c', (0, CY - 3.1, 16.0), (0.9, 0.08, 1.8), toon('castlewin', hx('6a86b0')))
+CE = empty('castle_scale', (0, CY, 0))
+for o_ in list(bpy.data.objects)[CASTLE0:]:
+    if o_ is CE or o_.parent is not None: continue
+    o_.location = o_.location - CE.location; o_.parent = CE
+CE.scale = (1.45, 1.45, 1.45)
 # castle forecourt: flower beds and the hub trees
 for k in range(10):
     a = k / 10 * 2 * math.pi
-    prim('cyl', f'bed{k}', (math.cos(a) * 9, 90 + math.sin(a) * 6, 0.25), (1.6, 1.0, 0.25), toon('flowerbed', [hx('c8443a'), hx('f0d88e'), hx('e6a6a8')][k % 3], mottle=0.2), seg=12)
+    prim('cyl', f'bed{k}', (math.cos(a) * 9, 74 + math.sin(a) * 5, 0.25), (1.6, 1.0, 0.25), toon('flowerbed', [hx('c8443a'), hx('f0d88e'), hx('e6a6a8')][k % 3], mottle=0.2), seg=12)
 
 # ---------------- Lantau hills behind everything (no sea in the park shots) ----------------
 HILL = [hx('6f9a6a'), hx('7fa878'), hx('5f8a62'), hx('8db384')]
@@ -390,7 +396,7 @@ def tree(x, y, h, seed):
                  (r_, r_, r_ * 0.85), toon(f'leaf{seed % 4}', TREE_C[seed % 4]), rot=(rr.uniform(0, 3), rr.uniform(0, 3), rr.uniform(0, 3)))
         drv(o, 'rotation_euler', 2, f'{o.rotation_euler[2]:.2f}+0.02*sin(frame*0.05+{seed + k})')
 ti = 0
-for x, y_ in [(-16, 84), (16, 84), (-24, 96), (24, 96), (-30, 70), (30, 70), (-30, 40), (30, 40), (-30, 15), (30, 15),
+for x, y_ in [(-20, 80), (20, 80), (-42, 96), (42, 96), (-30, 70), (30, 70), (-30, 40), (30, 40), (-30, 15), (30, 15),
               (-26, -6), (26, -6), (-26, -22), (26, -22), (-34, -58), (34, -58), (-24, -74), (24, -74), (-40, -40), (40, -40)]:
     tree(x, y_, R.uniform(7, 10), 900 + ti); ti += 1
 
@@ -440,7 +446,7 @@ bx += [(0, ST_Y, 5.0, 10, 9, 10.0, 0), (0, ST_Y, 10.4, 11, 9.6, 0.8, 2)]       #
 bx += [(sx * 6.0, ST_Y, 1.6, 2.8, 8.4, 3.2, 3) for sx in (-1, 1)]               # arched tunnel openings (dark)
 bx += [(sx * 14, ST_Y, 7.4, 20.4, 8.4, 0.4, 0) for sx in (-1, 1)]               # stone coping on the wings
 bx += [(sx * (4.5 + k * 2.4), ST_Y + fy * 4.05, 5.0, 1.0, 0.12, 1.6, 4) for sx in (-1, 1) for k in range(1) for fy in (-1, 1)]
-for fy in (-1, 1):
+for fy in (1,):
     for k in range(4):
         bx += [(-3.3 + k * 2.2, ST_Y + fy * 4.55, 6.8, 1.0, 0.12, 1.7, 4), (-3.3 + k * 2.2, ST_Y + fy * 4.6, 7.8, 1.25, 0.15, 0.22, 0)]
 boxes_obj('station', bx, [STW, STW2, WHITE, toon('tunnel', hx('3a3440')), toon('stwin', hx('5f7a86'))])
@@ -457,9 +463,9 @@ for fy in (-1, 1):                                                              
 boxes_obj('rails', [(0, ST_Y + dy, 7.62, 48, 0.08, 0.06, 0) for dy in (-0.7, 0.7)], [toon('rail', hx('5d5d66'))])
 # the name plate over the entrance side (plain painted lettering)
 NAME_M = glow('nameink', (0.62, 0.16, 0.14))
-text('st_name_zh', '香港迪士尼樂園', (0, ST_Y - 4.62, 9.2), 0.95, NAME_M)
-text('st_name_en', 'HONG KONG DISNEYLAND', (0, ST_Y - 4.62, 8.25), 0.55, glow('nameink2', (0.18, 0.30, 0.28)))
-boxes_obj('st_board', [(0, ST_Y - 4.58, 8.8, 9.4, 0.06, 2.2, 0)], [toon('board', hx('f6efdc'), lit=0.5)])
+text('st_name_zh', '香港迪士尼樂園', (0, ST_Y - 4.66, 9.3), 1.25, NAME_M)
+text('st_name_en', 'HONG KONG DISNEYLAND', (0, ST_Y - 4.66, 8.15), 0.6, glow('nameink2', (0.18, 0.30, 0.28)))
+boxes_obj('st_board', [(0, ST_Y - 4.6, 8.75, 9.8, 0.08, 2.6, 0)], [toon('board', hx('f6efdc'), lit=0.5)])
 # flower bed embankment in front of the station (entrance side), red and white
 boxes_obj('st_flowers', [(sx * 14, ST_Y - 5.0, 0.4, 18, 1.6, 0.8, k % 2) for k, sx in enumerate((-1, 1))] +
           [(sx * 14, ST_Y - 4.2, 1.2, 18, 0.4, 1.0, 2) for sx in (-1, 1)],
@@ -488,7 +494,7 @@ boxes_obj('canopy', [(0, GT_Y, 3.6, 28, 3.6, 0.25, 0), (0, GT_Y, 3.85, 27, 3.0, 
 for k in range(-6, 8):                                          # scalloped valance
     prim('cyl', f'scal{k}', (k * 2.0 - 1.0, GT_Y - 1.86, 3.12), (0.95, 0.04, 0.2), toon('valance', hx('d9a441')), rot=(math.pi / 2, 0, 0), seg=16)
 # cast member podiums at two lanes, and an info board
-for x in (-1.0, 3.0):
+for x in (-2.95, 3.6):
     boxes_obj(f'podium{x}', [(x, GT_Y - 2.4, 0.55, 0.6, 0.45, 1.1, 0), (x, GT_Y - 2.4, 1.13, 0.7, 0.55, 0.06, 1)], [toon('podium', hx('6a4a36')), GOLD])
 boxes_obj('entrance_sign', [(-9, GT_Y - 3.0, 1.2, 0.12, 0.12, 2.4, 0), (-7, GT_Y - 3.0, 1.2, 0.12, 0.12, 2.4, 0), (-8, GT_Y - 3.0, 2.0, 2.4, 0.08, 1.2, 1)],
           [DKGREEN, toon('board', hx('f6efdc'), lit=0.5)])
@@ -811,8 +817,8 @@ for sd_, (a1, a2) in ((1, (1.15, 0.45)), (-1, (1.0, 0.6))):
     sh = bpy.data.objects[f'guest_sh{sd_}']; el = bpy.data.objects[f'guest_el{sd_}']
     for o_ in (sh, el): o_.animation_data_clear()
     drv(sh, 'rotation_euler', 0, f'{a1}+0.05*sin(frame*0.08+{sd_})'); el.rotation_euler = (a2, 0, 0)
-prim('box', 'hkid', (0, 0.05, -0.31), (0.06, 0.006, 0.04), toon('hkidcard', hx('b8d4e6'), lit=0.5), parent=bpy.data.objects['guest_el1'])
-prim('box', 'paycard', (0, 0.05, -0.31), (0.06, 0.006, 0.04), toon('paycard', hx('d9a441'), lit=0.3), parent=bpy.data.objects['guest_el-1'])
+prim('box', 'hkid', (0, 0.05, -0.31), (0.075, 0.006, 0.048), toon('hkidcard', hx('cfe4f2'), lit=0.6), parent=bpy.data.objects['guest_el1'])
+prim('box', 'paycard', (0, 0.05, -0.31), (0.075, 0.006, 0.048), toon('paycard', hx('d9a441'), lit=0.3), parent=bpy.data.objects['guest_el-1'])
 gk = person('guestkid', hx('e3b04b'), hx('34374a'), scale=0.58, walk=False, bag='', hair='pony', rr=random.Random(603))
 bpy.data.objects['guestkid_hd'].scale = (1.35, 1.35, 1.35)
 gk.location = (-0.45, -46.6, 0); gk.rotation_euler = (0, 0, math.radians(120))
@@ -855,10 +861,10 @@ def cam(name, keys, lens=24):
 
 # ---------------- cameras ----------------
 C1 = cam('S1', [(0, (0.6, 6.0, 1.75), (0, 112, 13.0)), (109, (0.6, 17.0, 1.75), (0, 112, 12.5))], lens=22)
-C2 = cam('S2', [(110, (10.0, -56.5, 2.0), (0, -40, 4.4)), (219, (7.6, -53.5, 2.0), (-0.5, -40, 4.2))], lens=24)
+C2 = cam('S2', [(110, (9.5, -59.0, 1.9), (0, -41, 3.4)), (219, (7.2, -56.0, 1.9), (-0.5, -41, 3.2))], lens=24)
 C3 = cam('S3', [(220, (4.6, -0.8, 1.5), (0, -14, 6.2)), (309, (3.3, -2.4, 1.5), (0, -14, 6.0))], lens=22)
-C4 = cam('S4', [(310, (SX0 + 1.7, 37.0, 2.85), (SX0 - 3.0, -12, 2.4)), (444, (SX0 + 1.7, 34.6, 2.85), (SX0 - 3.0, -12, 2.3))], lens=24)
-C5 = cam('S5', [(445, (0.9, -50.2, 1.65), (-1.4, -45.9, 1.35)), (524, (0.6, -49.4, 1.6), (-1.4, -45.9, 1.35))], lens=28)
+C4 = cam('S4', [(310, (SX0 + 0.4, 31.0, 2.5), (SX0 - 5.5, -4, 2.7)), (444, (SX0 + 0.4, 28.0, 2.5), (SX0 - 5.5, -4, 2.6))], lens=24)
+C5 = cam('S5', [(445, (0.25, -48.7, 1.55), (-1.5, -45.9, 1.3)), (524, (0.05, -48.2, 1.5), (-1.5, -45.9, 1.3))], lens=32)
 for f, c in ((0, C1), (110, C2), (220, C3), (310, C4), (445, C5)):
     mk = sc.timeline_markers.new(c.name, frame=f); mk.camera = c
 sc.camera = C1
