@@ -463,8 +463,8 @@ for fy in (-1, 1):                                                              
 boxes_obj('rails', [(0, ST_Y + dy, 7.62, 48, 0.08, 0.06, 0) for dy in (-0.7, 0.7)], [toon('rail', hx('5d5d66'))])
 # the name plate over the entrance side (plain painted lettering)
 NAME_M = glow('nameink', (0.62, 0.16, 0.14))
-text('st_name_zh', '香港迪士尼樂園', (0, ST_Y - 4.66, 9.3), 1.25, NAME_M)
-text('st_name_en', 'HONG KONG DISNEYLAND', (0, ST_Y - 4.66, 8.15), 0.6, glow('nameink2', (0.18, 0.30, 0.28)))
+text('st_name_zh', '香港迪士尼樂園', (0, ST_Y - 4.66, 9.35), 2.9, NAME_M)
+text('st_name_en', 'HONG KONG DISNEYLAND', (0, ST_Y - 4.66, 7.95), 1.3, glow('nameink2', (0.18, 0.30, 0.28)))
 boxes_obj('st_board', [(0, ST_Y - 4.6, 8.75, 9.8, 0.08, 2.6, 0)], [toon('board', hx('f6efdc'), lit=0.5)])
 # flower bed embankment in front of the station (entrance side), red and white
 boxes_obj('st_flowers', [(sx * 14, ST_Y - 5.0, 0.4, 18, 1.6, 0.8, k % 2) for k, sx in enumerate((-1, 1))] +
@@ -498,8 +498,8 @@ for x in (-2.95, 3.6):
     boxes_obj(f'podium{x}', [(x, GT_Y - 2.4, 0.55, 0.6, 0.45, 1.1, 0), (x, GT_Y - 2.4, 1.13, 0.7, 0.55, 0.06, 1)], [toon('podium', hx('6a4a36')), GOLD])
 boxes_obj('entrance_sign', [(-9, GT_Y - 3.0, 1.2, 0.12, 0.12, 2.4, 0), (-7, GT_Y - 3.0, 1.2, 0.12, 0.12, 2.4, 0), (-8, GT_Y - 3.0, 2.0, 2.4, 0.08, 1.2, 1)],
           [DKGREEN, toon('board', hx('f6efdc'), lit=0.5)])
-text('es_zh', '入口', (-8, GT_Y - 3.06, 2.25), 0.42, NAME_M, rot=(math.radians(90), 0, 0))
-text('es_en', 'ENTRANCE', (-8, GT_Y - 3.06, 1.75), 0.3, glow('nameink2', (0.18, 0.30, 0.28)), rot=(math.radians(90), 0, 0))
+text('es_zh', '入口', (-8, GT_Y - 3.06, 2.28), 1.0, NAME_M, rot=(math.radians(90), 0, 0))
+text('es_en', 'ENTRANCE', (-8, GT_Y - 3.06, 1.72), 0.62, glow('nameink2', (0.18, 0.30, 0.28)), rot=(math.radians(90), 0, 0))
 # fountain plaza (y -64): round basin, centre column, sprays
 FW = wash('waterwash', (0.85, 0.93, 0.98), 0.55)
 prim('cyl', 'fount_basin', (0, -64, 0.4), (7.0, 7.0, 0.4), toon('basin', hx('d8ccb6')), seg=32)
@@ -526,10 +526,10 @@ for k, (x, y_) in enumerate([(-14, -56), (14, -56), (-18, -70), (18, -70), (-10,
 # STATION SET: MTR Disneyland Resort station (open-air, Victorian canopy), x around SX0
 # =====================================================================================
 SX0 = 420.0
-boxes_obj('drl_platform', [(SX0, 0, 0.55, 7.0, 90, 1.1, 0)], [ground_mat('platform', hx('d4cbbd'), slab=(0.6, 0.6), mortar=0.8)], coll=GROUND)
-boxes_obj('drl_edge', [(SX0 - 3.3, 0, 1.115, 0.35, 90, 0.02, 0), (SX0 - 3.05, 0, 1.115, 0.08, 90, 0.02, 1)],
+boxes_obj('drl_platform', [(SX0, 0, 0.55, 7.0, 130, 1.1, 0)], [ground_mat('platform', hx('d4cbbd'), slab=(0.6, 0.6), mortar=0.8)], coll=GROUND)
+boxes_obj('drl_edge', [(SX0 - 3.3, 0, 1.115, 0.35, 130, 0.02, 0), (SX0 - 3.05, 0, 1.115, 0.08, 130, 0.02, 1)],
           [toon('edgegrey', hx('b9b2a6')), toon('yline', hx('e8c040'))])
-boxes_obj('drl_trackbed', [(SX0 - 6.2, 0, 0.1, 5.0, 90, 0.2, 0)] + [(SX0 - 6.2 + dx, 0, 0.3, 0.1, 90, 0.12, 1) for dx in (-0.72, 0.72)],
+boxes_obj('drl_trackbed', [(SX0 - 6.2, 0, 0.1, 5.0, 200, 0.2, 0)] + [(SX0 - 6.2 + dx, 0, 0.3, 0.1, 200, 0.12, 1) for dx in (-0.72, 0.72)],
           [toon('ballast', hx('9a9286'), mottle=0.2), toon('rail', hx('5d5d66'))])
 boxes_obj('drl_lawn', [(SX0 - 30, 0, 0.0, 40, 200, 0.04, 0), (SX0 + 24, 0, 0.0, 34, 200, 0.04, 0)], [toon('lawn', hx('8fb878'), mottle=0.12)])
 CANW = toon('canopywhite', hx('f4f0e6'), lit=0.35); CANG = toon('canopygreen', hx('5e8f84'))
@@ -549,8 +549,8 @@ for k, yy in enumerate((-22, -2, 18)):
     boxes_obj(f'dsign{k}', [(SX0 + 0.6, yy, 4.0, 3.6, 0.08, 0.9, 0), (SX0 + 0.6, yy + 0.02, 3.62, 3.6, 0.1, 0.14, 1), (SX0 - 0.6, yy, 4.6, 0.04, 0.04, 0.4, 2), (SX0 + 1.8, yy, 4.6, 0.04, 0.04, 0.4, 2)],
               [toon('signwhite', hx('f7f5f0'), lit=0.6), PINK, toon('signrod', hx('5d5d66'))])
     for fy, rz in ((1, 180), (-1, 0)):
-        text(f'dsz{k}{fy}', '迪士尼', (SX0 + 0.6, yy + fy * 0.06, 4.17), 0.4, glow('mtrink', (0.10, 0.10, 0.12)), rot=(math.radians(90), 0, math.radians(rz)))
-        text(f'dse{k}{fy}', 'Disneyland Resort', (SX0 + 0.6, yy + fy * 0.06, 3.86), 0.22, glow('mtrink', (0.10, 0.10, 0.12)), rot=(math.radians(90), 0, math.radians(rz)))
+        text(f'dsz{k}{fy}', '迪士尼', (SX0 + 0.6, yy + fy * 0.06, 4.2), 1.05, glow('mtrink', (0.10, 0.10, 0.12)), rot=(math.radians(90), 0, math.radians(rz)))
+        text(f'dse{k}{fy}', 'Disneyland Resort', (SX0 + 0.6, yy + fy * 0.06, 3.82), 0.5, glow('mtrink', (0.10, 0.10, 0.12)), rot=(math.radians(90), 0, math.radians(rz)))
 for yy in (-10, 12, 30):
     boxes_obj(f'bench{yy}', [(SX0 + 2.6, yy, 1.55, 0.5, 1.8, 0.06, 0), (SX0 + 2.85, yy, 1.85, 0.06, 1.8, 0.5, 0)] + [(SX0 + 2.6, yy + d, 1.33, 0.06, 0.06, 0.45, 1) for d in (-0.8, 0.8)],
               [toon('benchwood', hx('8a6244')), DKGREEN])
@@ -836,8 +836,8 @@ def suitcase(nm, col):
 PZ = 1.1
 for i in range(18):
     rr = random.Random(700 + i); d = -1 if i % 3 else 1
-    x = SX0 + rr.choice([-1.9, -1.2, -0.5, 2.7, 3.0])
-    p = mover(f'dv{i}', rr.choice(CLO), x, rr.uniform(-40, 30), rr.uniform(0.85, 1.2), d, -42.0, 30.0, z=PZ, rr=rr, bag=rr.choice(['back', 'back', 'strap']),
+    x = SX0 + rr.choice([-1.9, -1.2, -0.5, 0.3, 2.9])
+    p = mover(f'dv{i}', rr.choice(CLO), x, rr.uniform(-40, 46), rr.uniform(0.85, 1.2), d, -42.0, 46.0, z=PZ, rr=rr, bag=rr.choice(['back', 'back', 'strap']),
               kid=(i % 7 == 4))
     if i % 3 == 0 and i % 7 != 4: suitcase(f'dv{i}', ['2f5d8a', 'c8443a', 'e8b64a', '4d7a5a'][i % 4])
 # waiting at the platform edge for the train
@@ -863,8 +863,8 @@ def cam(name, keys, lens=24):
 C1 = cam('S1', [(0, (0.6, 6.0, 1.75), (0, 112, 13.0)), (109, (0.6, 17.0, 1.75), (0, 112, 12.5))], lens=22)
 C2 = cam('S2', [(110, (9.5, -59.0, 1.9), (0, -41, 3.4)), (219, (7.2, -56.0, 1.9), (-0.5, -41, 3.2))], lens=24)
 C3 = cam('S3', [(220, (4.6, -0.8, 1.5), (0, -14, 6.2)), (309, (3.3, -2.4, 1.5), (0, -14, 6.0))], lens=22)
-C4 = cam('S4', [(310, (SX0 + 0.4, 31.0, 2.5), (SX0 - 5.5, -4, 2.7)), (444, (SX0 + 0.4, 28.0, 2.5), (SX0 - 5.5, -4, 2.6))], lens=24)
-C5 = cam('S5', [(445, (0.25, -48.7, 1.55), (-1.5, -45.9, 1.3)), (524, (0.05, -48.2, 1.5), (-1.5, -45.9, 1.3))], lens=32)
+C4 = cam('S4', [(310, (SX0 + 1.2, 56.0, 2.7), (SX0 - 3.5, 0, 3.4)), (444, (SX0 + 1.2, 52.0, 2.7), (SX0 - 3.5, 0, 3.3))], lens=26)
+C5 = cam('S5', [(445, (0.7, -49.6, 1.6), (-1.6, -45.9, 1.3)), (524, (0.45, -49.1, 1.55), (-1.6, -45.9, 1.3))], lens=30)
 for f, c in ((0, C1), (110, C2), (220, C3), (310, C4), (445, C5)):
     mk = sc.timeline_markers.new(c.name, frame=f); mk.camera = c
 sc.camera = C1
