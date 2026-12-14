@@ -234,8 +234,9 @@ xs('model_pierce', [lab('PIERCED', 0.2, dd('model_pierce') - 0.3, color='red')],
 ep.sound(T['model_pierce'] + 0.25, 'tick', 1.0)
 # ---- 5: almost a week, couldn't sit or sleep, thought it was piles --------------------------------------------------------------
 t = T['bed_sit']; ep.shot(t, 'bed_sit', set='hospital', cast={ben: bed('pain', act=KW.act.wince(at=0.15))},
-        fx=[KW.fx.counter(1, 7, ' DAYS', at=0.05, dur=rel(4, 'sit', 'bed_sit') - 0.35, pos=(0.5, 0.90), size=1.6, color='red'),
-            lab("CAN'T SIT", rel(4, 'sit', 'bed_sit') - 0.2, dd('bed_sit') - rel(4, 'sit', 'bed_sit') + 0.1, y=0.90, color='red')], cam=KW.cam.medium(ben, side=-18, push=0.08, dist=0.8, aim=(0, 0, 0.14)))
+        fx=[_c7 := KW.fx.counter(1, 7, ' DAYS', at=0.05, dur=rel(4, 'sit', 'bed_sit') - 0.85, pos=(0.5, 0.90), size=1.6, color='red'),
+            lab("CAN'T SIT", rel(4, 'sit', 'bed_sit') - 0.15, dd('bed_sit') - rel(4, 'sit', 'bed_sit') + 0.1, y=0.90, color='red')], cam=KW.cam.medium(ben, side=-18, push=0.08, dist=0.8, aim=(0, 0, 0.14)))
+_c7.o['end'] = rel(4, 'sit', 'bed_sit') - 0.45      # 14 Dec label patch: 7 DAYS out 18.69-18.94 s, CAN'T SIT in at 18.99 s (the two once overlapped)
 t = T['face_piles']; tp = rel(4, 'piles.', 'face_piles'); ep.shot(t, 'face_piles', set='room', cast={ben: desk('surprise')},
         fx=[lab('PILES?', max(0.05, tp - 0.25), dd('face_piles') - max(0.05, tp - 0.25) - 0.05, y=0.90)], cam=KW.cam.face(ben, side=-14, push=0.1, aim=(0, 0, 0.065)))
 # ---- 6: surgeons found a pocket of pus, and deep inside, the bone -----------------------------------------------------------------
