@@ -450,7 +450,7 @@ sky('sky_porch', [lab("PIXAR'S UP", max(0.05, rel(2, "Pixar's", 'sky_porch') - 0
 # 4 "You see," Howard with one balloon: helium is seven times lighter than air -> each balloon is pushed up
 ep.shot(T['howard'], 'howard', set='studio', cast={doc: KW.pose('stand', at='studio.centre', face='focus', left='clipboard', look=(60.62, -0.12, 1.62))},
         fx=[lab('HELIUM', max(0.05, rel(3, 'helium', 'howard') - 0.1), dd('howard') - max(0.05, rel(3, 'helium', 'howard') - 0.1) - 0.05)],
-        cam=KW.cam.medium(doc, side=-20, push=0.08, dist=1.3, aim=(0.25, 0, 0.05)))
+        cam=KW.cam.path([(0.0, (60.05, -1.95, 1.6), (60.3, -0.06, 1.52), 35.0), (dd('howard'), (60.08, -1.8, 1.6), (60.3, -0.06, 1.54), 35.0)], fstop=5.6))
 ep.shot(T['balloon'], 'balloon', set='studio', cast={doc: KW.pose('stand', at='studio.centre', face='focus', left='clipboard', look=(60.62, -0.12, 1.62))}, fx=[lab('7X LIGHTER', 0.05, dd('balloon') - 0.1)],
         cam=KW.cam.path([(0.0, (60.62 - 0.5, -0.12 - 1.5, 1.45), (60.62, -0.12, 1.3), 50.0), (dd('balloon'), (60.62 - 0.45, -0.12 - 1.35, 1.47), (60.62, -0.12, 1.32), 50.0)], fstop=8.0))
 sky('pushed', [lab('PUSHED UP', max(0.05, rel(3, 'pushed', 'pushed') - 0.2), dd('pushed') - max(0.05, rel(3, 'pushed', 'pushed') - 0.2) - 0.05, color='green')])
