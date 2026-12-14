@@ -152,6 +152,7 @@ def frame_hook(rt, t):
             for o in c_.all_objects:
                 if not o.hide_render: o.hide_render = True
     A.show(on)
+    _cloth_glass(rt, on, ben in sh.cast)
     st_ = _state(sh.name, t - sh.t, sh.length) if on else None
     A.set(hide=AHIDE.get(sh.name, ()), **(st_ or {'bone': 0.0}))
     rt.CAM.data.dof.use_dof = not on          # x-ray scans read flat: no blur on the near labels
@@ -161,6 +162,27 @@ def frame_hook(rt, t):
                 M = o.matrix_world; print('PROBE bone', o.name, tuple(round(x, 4) for x in M @ V3((0, 0, 0))), tuple(round(x, 4) for x in M @ V3((0.0105, 0, 0.04))))
     for o in RULER: o.hide_render = sh.name != 'bone_pen'
 ep.frame_hook = frame_hook
+CLOTH = {}
+def _cloth_glass(rt, on, incast=True):
+    """HG stills 14 Dec: the HG cast body has no torso / hips under the tee and trousers (faces removed in the cast file),
+    so in his x-ray the tee and trousers become the glass shell (same scan material as his skin)."""
+    import bpy
+    ra = rt.actors[ben]; p = ra.p
+    if getattr(p, 'hg', None) is None: return
+    bd = rt.FX.bodies.get(ben)
+    if bd is None: return
+    if 'objs' not in CLOTH:
+        skip = ('HG_Body', 'HG_Eye', 'HG_Teeth', 'HG_Tongue')
+        CLOTH['objs'] = [o for o in p.hg.meshes if not o.name.startswith(skip) and not any(k in o.name.lower() for k in ('hair', 'brow', 'lash', 'shoe', 'sock', 'beard'))]
+        CLOTH['mats'] = {o: [sl.material for sl in o.material_slots] for o in CLOTH['objs']}
+        print('CLOTH glass', [o.name for o in CLOTH['objs']])
+    for o in CLOTH['objs']:
+        for i, sl in enumerate(o.material_slots):
+            m = bd.xmat if on else CLOTH['mats'][o][i]
+            if sl.material is not m: sl.material = m
+        if on and o.hide_render: o.hide_render = False; CLOTH.setdefault('forced', set()).add(o)
+        elif not on and o in CLOTH.get('forced', ()):
+            if o.hide_render != (not incast): o.hide_render = not incast
 def cam_fn(rt, t):
     sh = ep.shot_at(t); cf = ACAM.get(sh.name)
     if cf is None:
