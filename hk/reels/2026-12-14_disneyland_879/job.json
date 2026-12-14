@@ -1,0 +1,71 @@
+{
+ "slug": "disneyland_879",
+ "voice": {
+  "voice": "en-US-AvaNeural",
+  "rate": "+4%",
+  "gaps": {
+   "default": 0.25
+  }
+ },
+ "lines": [
+  {
+   "text": "Disneyland: two visits for HK$879.",
+   "zh": "迪士尼 入園兩次只需$879",
+   "say": "Disneyland: two visits for eight seventy-nine dollars."
+  },
+  {
+   "text": "HKID holders, any two days to 31 March.",
+   "zh": "香港居民專享 任選兩日 至3月31日",
+   "say": "HKID holders, any two days to March thirty-first."
+  },
+  {
+   "text": "Kids and over-60s: HK$669.",
+   "zh": "小童及60歲以上 兩次$669",
+   "say": "Kids and over-sixties: six sixty-nine."
+  },
+  {
+   "text": "Visitors: Wednesdays 20% off, from HK$535.",
+   "zh": "旅客：星期三8折 $535起",
+   "say": "Visitors: Wednesdays twenty percent off, from five thirty-five."
+  },
+  {
+   "text": "Bring your HKID and the card you paid with.",
+   "zh": "帶香港身份證及購票信用卡"
+  },
+  {
+   "text": "MTR to Disneyland Resort, then a short walk.",
+   "zh": "港鐵迪士尼站 步行到樂園入口"
+  },
+  {
+   "text": "Who are you taking? Comment below.",
+   "zh": "你會帶邊個去？留言話我知"
+  }
+ ],
+ "date": "2026-12-14",
+ "format": "map",
+ "look": "map_day",
+ "theme": "TRAIL",
+ "category": "deal",
+ "out": "HKUnlocked_disneyland_879.mp4",
+ "format_row": 0,
+ "route_guide": true,
+ "opener_pattern": "Place: N visits for HK$X",
+ "captions_from": 3.0,
+ "tail": 2.4,
+ "music": null,
+ "foley": true,
+ "credits": [
+  "Animation drawn in code by HK Unlocked (Blender)",
+  "Map data © OpenStreetMap contributors (ODbL)"
+ ],
+ "gate": {
+  "dur": [
+   20,
+   26
+  ],
+  "words": [
+   40,
+   60
+  ]
+ }
+}
