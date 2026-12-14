@@ -37,7 +37,7 @@ def pot(**k0):
     k = {'glow': 0.0, 'bone': 1.0}; k.update(k0); return I('hotpot', (PX, 0.0, TZ), rz=0.0, keys=[(0.0, k)])
 RZ = 90.0       # long thin props turned 90 deg so they run up the portrait frame (13 Dec lesson)
 def bone(keys=(), **k0):
-    k = {'glow': 0.0, 'gone': 0.0}; k.update(k0); return I('fishbone', (HX, 0.045, TZ), rz=RZ, keys=[(0.0, k)] + list(keys))
+    k = {'glow': 0.0, 'gone': 0.0}; k.update(k0); return I('fishbone', (HX, 0.045, TZ + 0.0002), rz=RZ, keys=[(0.0, k)] + list(keys))
 def pen(): return I('pen', (HX + 0.014, 0.0, TZ), rz=RZ)
 def dish(): return I('kidney_dish', (DX, DY, TZ), rz=0)
 def model(keys=(), **k0):
@@ -57,7 +57,7 @@ GI0 = CA(MP(0.19, 0.0), 0.44, 50, elev=10); GI1 = CA(MP(0.13, 0.03), 0.42, 50, e
 GR0 = CA(MP(0.08, 0.03), 0.34, 50, elev=12); GR1 = CA(MP(0.055, 0.01), 0.26, 50, elev=12, dx=0.02)
 GP0 = CA(MP(0.05, 0.015), 0.22, 50, elev=14); GP1 = CA(MP(0.05, 0.02), 0.18, 50, elev=14, dx=0.015)
 HC = (HX, 0.0, TZ + 0.003); H0 = CA(HC, 0.20, 50); H1 = CA(HC, 0.17, 50, dx=0.005)
-PC = (HX + 0.006, 0.05, TZ + 0.003); P0 = CA(PC, 0.135, 50); P1 = CA(PC, 0.115, 50, dx=0.003)
+PC = (HX + 0.008, 0.046, TZ + 0.002); P0 = CA(PC, 0.16, 50, elev=72, dx=0.0); P1 = CA(PC, 0.14, 50, elev=72, dx=0.0)
 KC = (PX, 0.0, TZ + 0.06); K0 = CA(KC, 0.50, 50, elev=60); K1 = CA(KC, 0.42, 50, elev=60, dx=0.015)
 KB = (PX + 0.045, -0.05, TZ + 0.07); KB0 = CA(KB, 0.24, 50, elev=55); KB1 = CA(KB, 0.20, 50, elev=55, dx=0.01)
 DC = (DX + 0.004, DY + 0.002, TZ + 0.014); D0 = CA(DC, 0.21, 50); D1 = CA(DC, 0.18, 50, dx=0.004)
@@ -66,6 +66,116 @@ def sshot(t, name, fx, c0, c1, dur=2.2, fs=16.0):
 GH0 = CA(MP(0.055, 0.01), 0.20, 50, elev=12, dx=0.0); GH1 = CA(MP(0.055, 0.01), 0.185, 50, elev=12, dx=0.006)
 DISH_BONE = I('fishbone', (DX + 0.004, DY + 0.002, TZ + 0.012), rz=70.0, keys=[(0.0, {'glow': 0.25, 'gone': 0.0})])
 ep.sound(0.0, 'thud', 1.0); ep.sound(0.05, 'tick', 0.9)
+# ---- 14 Dec fix round: the organs INSIDE Ben (BodyParts3D gut + trunk skeleton, kwanat) -----------------------------------
+ANAT = {}
+PIERCED_A = {'bone': 4.0, 'pierce': 1.0, 'red': 1.0, 'trail': 0.0}
+def _anim(name, d):
+    return {'pierce_hook': [(0.0, PIERCED_A)], 'xray_hook': [(0.0, PIERCED_A)], 'loop_xray': [(0.0, PIERCED_A)],
+            'model_hook': [(0.0, {'bone': 0.0}), (d - 0.1, {'bone': 4.0})],
+            'xr_throat': [(0.0, {'bone': 0.0}), (d, {'bone': 0.3})],
+            'model_eso': [(0.0, {'bone': 0.1}), (d - 0.05, {'bone': 0.9})],
+            'model_sto': [(0.0, {'bone': 0.85}), (d - 0.05, {'bone': 1.12})],
+            'model_int': [(0.0, {'bone': 1.12}), (d - 0.05, {'bone': 2.6})],
+            'model_last': [(0.0, {'bone': 2.6}), (d - 0.05, {'bone': 4.0})],
+            'model_pierce': [(0.0, {'bone': 4.0}), (0.3, {'bone': 4.0, 'pierce': 1.0, 'red': 1.0, 'trail': 0.0})],
+            'model_pus': [(0.0, dict(PIERCED_A, abscess=0.0)), (0.6, dict(PIERCED_A, abscess=1.0))]}.get(name)
+#  camera: (target 0, offset 0, target 1, offset 1, lens) in Ben's rest axes (x = his left, -y = his front); offsets in metres
+SIDE = lambda k=1.0, z=0.05: (-0.46 * k, -0.24 * k, z * k)       # his right side, 28 deg toward the front, a little high
+ACAM = {'pierce_hook': ('hook', SIDE(1.0), 'hook', SIDE(0.93), 50),
+        'xray_hook': ('low+', (0.08, -0.92, 0.08), 'low+', (0.05, -0.84, 0.07), 50),
+        'model_hook': ('trunk', (0.12, -1.70, 0.05), 'trunk', (0.08, -1.60, 0.05), 50),
+        'xr_throat': ('eso_mid', (-0.50, -0.66, 0.04), 'eso_mid', (-0.42, -0.62, 0.03), 50),
+        'model_eso': ('eso_mid', (-0.40, -0.62, 0.0), 'eso_low', (-0.34, -0.60, 0.0), 50),
+        'model_sto': ('sto', (0.10, -0.74, 0.04), 'sto', (0.06, -0.68, 0.04), 50),
+        'model_int': ('small', (0.06, -0.92, 0.03), 'small', (0.04, -0.85, 0.03), 50),
+        'model_last': ('colon', (0.05, -0.98, 0.05), 'hook', SIDE(1.25), 50),
+        'model_pierce': ('hook', SIDE(0.78), 'hook', SIDE(0.70), 50),
+        'model_pus': ('wall', (-0.34, -0.26, 0.02), 'wall', (-0.30, -0.23, 0.02), 50),
+        'loop_xray': ('hook', SIDE(1.10), 'hook', SIDE(1.0), 50)}
+AHIDE = {'pierce_hook': ('pelvis',), 'model_last': ('pelvis',), 'model_pierce': ('pelvis',), 'model_pus': ('pelvis',), 'loop_xray': ('pelvis',)}
+def _tp(k):
+    A = ANAT['a']
+    if k == 'wall': return A.wall
+    if k == 'hook': return A.wall + V3((0.0, -0.02, 0.035))
+    if k == 'low+': return A.P['low'] + V3((0, 0, 0.07))
+    if k == 'trunk': return (A.P['eso_top'] + A.P['low']) / 2
+    if k == 'eso_low': return A.P['eso_mid'].lerp(A.P['sto'], 0.5)
+    return A.P[k]
+def V3(v):
+    from mathutils import Vector; return Vector(v)
+def _ease(x): x = max(0.0, min(1.0, x)); return x * x * (3 - 2 * x)
+def _state(name, u, d):
+    ks = _anim(name, d)
+    if not ks: return None
+    base = {'bone': 0.0, 'pierce': 0.0, 'red': 0.0, 'abscess': 0.0, 'trail': 1.0, 'glow': 1.0}
+    full = []; cur = dict(base)
+    for tk, kv in ks: cur = dict(cur, **kv); full.append((tk, dict(cur)))
+    if u <= full[0][0]: return full[0][1]
+    for (t0, a), (t1, b) in zip(full, full[1:]):
+        if u <= t1:
+            x = _ease((u - t0) / max(1e-6, t1 - t0)); return {k: a[k] + (b[k] - a[k]) * x for k in a}
+    return full[-1][1]
+RULER = []
+def _ruler():
+    import bpy, kwlib as Lb
+    c = Lb.coll('kw_ruler'); y0 = 0.025; x0 = HX + 0.007; w = 0.026; ln = 0.15
+    wood = Lb.mat('ruler_wood', (0.93, 0.89, 0.78), 0.55); Lb.bumpy(wood, 300.0, 0.05, stretch=(1, 40, 1))
+    ink = Lb.mat('ruler_ink', (0.02, 0.02, 0.02), 0.6)
+    RULER.append(Lb.box('ruler', (w, ln, 0.0016), (x0 + w / 2, y0 - 0.008 + ln / 2, TZ + 0.0008), wood, c, bev=0.0004))
+    for mm in range(0, 131):
+        L_ = 0.0065 if mm % 10 == 0 else (0.0045 if mm % 5 == 0 else 0.003)
+        RULER.append(Lb.box(f'tick{mm}', (L_, 0.00028, 0.0002), (x0 + L_ / 2, y0 + mm / 1000.0, TZ + 0.0017), ink, c, bev=0))
+        if mm % 10 == 0:
+            o = Lb.text3d(f'cm{mm}', str(mm // 10), 0.0052, ink, c, extrude=0.02); o.rotation_euler = (0, 0, 0)
+            o.location = (x0 + 0.0115, y0 + mm / 1000.0, TZ + 0.0017); RULER.append(o)
+    import kwprops as KP
+    from mathutils import Matrix as Mx
+    bm_ = KP._bone_mat('ruler_bone_mat'); Lb.bsdf(bm_).inputs['Emission Strength'].default_value = 0.6
+    piv = bpy.data.objects.new('ruler_bone_piv', None); c.objects.link(piv)
+    piv.matrix_world = Mx.Translation((x0 - 0.0045, y0, TZ + 0.0028)) @ Mx.Rotation(math.atan2(0.0105, 0.04), 4, 'Z') @ Mx.Rotation(math.radians(-90), 4, 'X')
+    for o in KP._bone_objs('ruler_bone', 0.04, bm_, c, thick=1.5): o.parent = piv; RULER.append(o)
+    o = Lb.text3d('cm_unit', 'cm', 0.0048, ink, c, extrude=0.02); o.rotation_euler = (0, 0, 0); o.location = (x0 + 0.0195, y0 + 0.005, TZ + 0.0017); RULER.append(o)
+    for o in RULER: o.hide_render = True
+def build(rt):
+    import bpy, kwanat
+    ra = rt.actors[ben]; p = ra.p
+    rt.reset(p); rt.rig_at(p, (0, 0, 0), 0); bpy.context.view_layer.update()
+    ANAT['a'] = kwanat.Anat(rt, ra); rt.reset(p); bpy.context.view_layer.update()
+    _ruler()
+ep.build_hook = build
+def frame_hook(rt, t):
+    import bpy
+    sh = ep.shot_at(t); A = ANAT['a']; on = sh.set == 'xray'
+    if on:
+        c_ = bpy.data.collections.get('kw_xray_Ben')
+        if c_ is not None:
+            for o in c_.all_objects:
+                if not o.hide_render: o.hide_render = True
+    A.show(on)
+    st_ = _state(sh.name, t - sh.t, sh.length) if on else None
+    A.set(hide=AHIDE.get(sh.name, ()), **(st_ or {'bone': 0.0}))
+    rt.CAM.data.dof.use_dof = not on          # x-ray scans read flat: no blur on the near labels
+    if os.environ.get('KW_RPROBE') and sh.name == 'bone_pen':
+        for o in bpy.data.objects:
+            if o.name.startswith('kwp_fb_shaft') and not o.hide_render:
+                M = o.matrix_world; print('PROBE bone', o.name, tuple(round(x, 4) for x in M @ V3((0, 0, 0))), tuple(round(x, 4) for x in M @ V3((0.0105, 0, 0.04))))
+    for o in RULER: o.hide_render = sh.name != 'bone_pen'
+ep.frame_hook = frame_hook
+def cam_fn(rt, t):
+    sh = ep.shot_at(t); cf = ACAM.get(sh.name)
+    if cf is None:
+        ep.cam_fn = None
+        try: return rt.cam_eval(sh, t - sh.t)
+        finally: ep.cam_fn = cam_fn
+    import bpy; bpy.context.view_layer.update()
+    A = ANAT['a']; x = _ease((t - sh.t) / sh.length) * 0.4 + 0.6 * (t - sh.t) / sh.length
+    tg = _tp(cf[0]).lerp(_tp(cf[2]), x); of = V3(cf[1]).lerp(V3(cf[3]), x)
+    F = A.frame(); pos = F @ (tg + of); tw = F @ tg
+    return pos, tw, V3((0, 0, 1)), float(cf[4]), 64.0, tw
+ep.cam_fn = cam_fn
+def xs(name, fx, face='neutral', cam=None):
+    ep.shot(T[name], name, set='xray', xray=ben, organs=['fishbone'], cast={ben: st(face)}, fx=list(fx),
+            cam=cam or KW.cam.xray(ben, 'intestines', view='front', dist=0.6))
 # ---- shot starts from the vo.json word times -----------------------------------------------------------------------------
 T = dict(pierce_hook=0.0, xray_hook=1.0, model_hook=1.9,
          hotpot=L(1) - 0.1, chew_fast=W(1, 'where') - 0.1, bone_pen=W(1, 'swallowed') - 0.1,
@@ -80,37 +190,25 @@ def dd(name): return nx(name) - T[name]
 def rel(i, w, name): return W(i, w) - T[name]
 # ---- 1 HOOK: x-ray, the bone lights up at the bottom of his gut 0 -> 4 CM -> his face -> it races down the whole gut ------
 PIERCED = {'bone': 4.0, 'pierce': 1.0, 'red': 1.0, 'trail': 0.0}
-t = T['pierce_hook']; d = dd('pierce_hook')     # 14 Dec: frame 0 = the 4 cm bone through the model's rectum wall (the HG glass pelvis read jagged and dark)
-sshot(t, 'pierce_hook', [model(**PIERCED), KW.fx.counter(0, 4, ' CM', at=0.0, dur=0.7, pos=(0.5, 0.80), size=1.5, color='yellow')], GH0, GH1, dur=d)
-t = T['xray_hook']; ep.shot(t, 'xray_hook', **XR, cast={ben: st('worry')},
-        fx=[KW.fx.glow(ben, 'intestines', at=0.0, dur=dd('xray_hook'), color='yellow'), KW.fx.glow(ben, 'fishbone', at=0.0, dur=dd('xray_hook'), color='yellow', gain=4.0)],
-        cam=KW.cam.xray(ben, 'intestines', view='front', push=0.15, dist=0.62))
-t = T['model_hook']; d = dd('model_hook')
-sshot(t, 'model_hook', [model([(0.0, {'bone': 0.0}), (d - 0.1, {'bone': 4.0})]), lab('ENTIRE GUT', 0.05, d - 0.15)], GW0, GW1, dur=d)
+# 14 Dec fix round: frame 0 = the 4 cm bone through the wall of HIS rectum (real BodyParts3D gut inside Ben)
+xs('pierce_hook', [KW.fx.counter(0, 4, ' CM', at=0.0, dur=0.7, pos=(0.5, 0.80), size=1.5, color='yellow')])
+xs('xray_hook', [], face='worry')
+xs('model_hook', [lab('ENTIRE GUT', 0.05, dd('model_hook') - 0.15)])
 # ---- 2: a fish hotpot in China; he ate too fast and swallowed an almost 4 cm bone --------------------------------------------
 t = T['hotpot']; d = dd('hotpot'); tc = rel(1, 'china,', 'hotpot')
 sshot(t, 'hotpot', [lab('FISH HOTPOT', 0.05, tc - 0.1), lab('CHINA', tc, d - tc - 0.1)], K0, K1, dur=d)
 t = T['chew_fast']; ep.shot(t, 'chew_fast', set='room', cast={ben: desk('neutral', act=KW.act.chew(at=0.0, until=dd('chew_fast') - 0.1, rate=2.6))},
         fx=[lab('TOO FAST', 0.1, dd('chew_fast') - 0.2, y=0.90)], cam=KW.cam.medium(ben, side=18, push=0.08, dist=0.78, aim=(0, 0, 0.14)))
 t = T['bone_pen']; d = dd('bone_pen')
-sshot(t, 'bone_pen', [bone(glow=0.35), pen(), KW.fx.counter(0, 4, ' CM', at=max(0.05, rel(1, 'almost', 'bone_pen')), dur=0.7, pos=(0.5, 0.80), size=1.4)], P0, P1, dur=d)
+sshot(t, 'bone_pen', [ KW.fx.counter(0, 4, ' CM', at=max(0.05, rel(1, 'almost', 'bone_pen')), dur=0.7, pos=(0.5, 0.80), size=1.4)], P0, P1, dur=d)
 # ---- 3: "You see," it never got stuck: food pipe, stomach, intestines -------------------------------------------------------
-t = T['xr_throat']; tn = rel(2, 'never', 'xr_throat'); ep.shot(t, 'xr_throat', **XR, cast={ben: st('neutral')},
-        fx=[KW.fx.flow(ben, 'food_down', at=0.1, dur=dd('xr_throat') - 0.1, color='yellow', count=1, speed=0.9, stop=0.97, sound=False),
-            KW.fx.glow(ben, 'esophagus', at=0.1, dur=dd('xr_throat') - 0.2, color='green'),
-            lab('NOT STUCK', tn, dd('xr_throat') - tn - 0.1, color='green')],
-        cam=KW.cam.xray(ben, 'esophagus', view='34', push=0.25, orbit=15, dist=0.55))
-t = T['model_eso']; d = dd('model_eso')
-sshot(t, 'model_eso', [model([(0.0, {'bone': 0.1}), (d - 0.05, {'bone': 0.9})]), lab('FOOD PIPE', 0.05, d - 0.15)], GE0, GE1, dur=d)
-t = T['model_sto']; d = dd('model_sto')
-sshot(t, 'model_sto', [model([(0.0, {'bone': 0.85}), (d - 0.05, {'bone': 1.12})]), lab('STOMACH', 0.05, d - 0.15)], GS0, GS1, dur=d)
-t = T['model_int']; d = dd('model_int')
-sshot(t, 'model_int', [model([(0.0, {'bone': 1.12}), (d - 0.05, {'bone': 2.6})]), lab('INTESTINES', 0.05, d - 0.15)], GI0, GI1, dur=d)
+xs('xr_throat', [lab('NOT STUCK', rel(2, 'never', 'xr_throat'), dd('xr_throat') - rel(2, 'never', 'xr_throat') - 0.1)])
+xs('model_eso', [lab('FOOD PIPE', 0.05, dd('model_eso') - 0.15)])
+xs('model_sto', [lab('STOMACH', 0.05, dd('model_sto') - 0.15)])
+xs('model_int', [lab('INTESTINES', 0.05, dd('model_int') - 0.15)])
 # ---- 4: the last stop, it pierced his lower rectum ---------------------------------------------------------------------------
-t = T['model_last']; d = dd('model_last')
-sshot(t, 'model_last', [model([(0.0, {'bone': 2.6}), (d - 0.05, {'bone': 4.0})]), lab('LAST STOP', 0.05, d - 0.15)], GW1, GR0, dur=d)
-t = T['model_pierce']; d = dd('model_pierce')
-sshot(t, 'model_pierce', [model([(0.0, {'bone': 4.0, 'pierce': 0.0}), (0.3, {'pierce': 1.0, 'red': 1.0})], bone=4.0), lab('PIERCED', 0.2, d - 0.3, color='red')], GR0, GR1, dur=d)
+xs('model_last', [lab('LAST STOP', 0.05, dd('model_last') - 0.15)])
+xs('model_pierce', [lab('PIERCED', 0.2, dd('model_pierce') - 0.3, color='red')], face='pain')
 ep.sound(T['model_pierce'] + 0.25, 'tick', 1.0)
 # ---- 5: almost a week, couldn't sit or sleep, thought it was piles --------------------------------------------------------------
 t = T['bed_sit']; ep.shot(t, 'bed_sit', set='hospital', cast={ben: bed('pain', act=KW.act.wince(at=0.15))},
@@ -121,8 +219,7 @@ t = T['face_piles']; tp = rel(4, 'piles.', 'face_piles'); ep.shot(t, 'face_piles
 # ---- 6: surgeons found a pocket of pus, and deep inside, the bone -----------------------------------------------------------------
 t = T['hos_abscess']; ep.shot(t, 'hos_abscess', set='hospital', cast={ben: bed('worry', look=doc), doc: DOC()},
         fx=[lab('SURGERY', 0.05, dd('hos_abscess') - 0.1)], cam=KW.cam.two_shot(ben, doc, side=-12, push=0.06))
-t = T['model_pus']; d = dd('model_pus')
-sshot(t, 'model_pus', [model([(0.0, {'abscess': 0.0}), (0.6, {'abscess': 1.0})], bone=4.0, pierce=1.0, red=1.0, trail=0.0), lab('PUS', 0.1, d - 0.2)], GP0, GP1, dur=d)
+xs('model_pus', [lab('PUS', 0.1, dd('model_pus') - 0.2)])
 t = T['dish_found']; d = dd('dish_found')
 ep.shot(t, 'dish_found', set='studio', fx=[bench(), pot(), dish(), DISH_BONE, lab('FOUND IT', 0.1, d - 0.2, color='green')],
         cam=KW.cam.path([(0.0, *D0), (d, *D1)], fstop=16.0))
@@ -131,7 +228,7 @@ t = T['hotpot_cb']; d = dd('hotpot_cb')
 ep.shot(t, 'hotpot_cb', set='studio', fx=[bench(), dish(), I('hotpot', (PX, 0.0, TZ), keys=[(0.0, {'glow': 0.0, 'bone': 1.0}), (0.4, {'glow': 1.0})]),
                                           lab('EAT SLOWLY', 0.05, d - 0.1, color='green')], cam=KW.cam.path([(0.0, *KB0), (d, *KB1)], fstop=16.0))
 t = T['loop_xray']; D_lp = ep.duration - t     # loop: lands back on the frame-0 picture
-ep.shot(t, 'loop_xray', set='studio', fx=[bench(), pot(), dish(), model(**PIERCED)], cam=KW.cam.loop())
+xs('loop_xray', [], cam=KW.cam.loop())
 ep.cap_loop = 0.25
 def _fd(c):
     fo = c.data.dof.focus_object
@@ -150,9 +247,10 @@ def _ldk(f):     # every label just in front of the focus plane; x-ray labels in
                 if n_.type == 'BSDF_PRINCIPLED':
                     n_.inputs['Emission Color'].default_value = n_.inputs['Base Color'].default_value
                     n_.inputs['Emission Strength'].default_value = 0.8 if xr_ else 0.055      # 0.055 = gfx_kw label default
-    if xr_: return max(0.09, 0.42 * _fd(c))     # 14 Dec: in front of the glass body but near the focus (0.06-0.12 m read blurred in NEW9)
+    if xr_: return 0.075      # fix round: x-ray DOF is off, so the labels sit 7.5 cm from the lens, in front of all glass     # 14 Dec: in front of the glass body but near the focus (0.06-0.12 m read blurred in NEW9)
     d = _fd(c); return d - min(0.05, 0.1 * d)      # 14 Dec stills: HG hair reaches far forward, so person shots frame the head low (aim) and the labels sit above it      # 14 Dec stills: 3 cm lead let his fringe/face cover FISH BONE and 5 DAYS
 ep.label_dk = _ldk
+ep.label_outline = True; ep.label_maxw = 860
 ep.counter_dk = True
-ep.waive = {"HOOK frame-0 shot shows a person": "frame 0 = the 4 cm bone through the gut model's rectum wall (macro look), his x-ray at 1.0 s, his face at 5.2 s"}
+ep.waive = {"HOOK frame-0 shot shows a person": "frame 0 = his x-ray lower torso: the glowing 4 cm bone through the wall of his rectum (the person is a see-through scan, no face)"}
 ep.run()

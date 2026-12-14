@@ -1,0 +1,153 @@
+FJ2563	Esophagus	323
+FJ2564	Stomach	914
+FJ2566	Ascending colon	1812
+FJ2567	Descending colon	3039
+FJ2571	Rectum	1121
+FJ2572	Transverse colon	1923
+FJ2573	Duodenum	977
+FJ2574	Proximal part of ileum	197
+FJ2575	Proximal part of ileum	144
+FJ2576	Middle part of ileum	94
+FJ2577	Middle part of ileum	174
+FJ2578	Middle part of ileum	161
+FJ2579	Middle part of ileum	150
+FJ2580	Middle part of ileum	176
+FJ2581	Middle part of ileum	118
+FJ2582	Middle part of ileum	114
+FJ2583	Middle part of ileum	102
+FJ2584	Middle part of ileum	116
+FJ2585	Proximal part of ileum	158
+FJ2586	Middle part of ileum	143
+FJ2587	Distal part of ileum	117
+FJ2588	Distal part of ileum	142
+FJ2589	Distal part of ileum	168
+FJ2590	Distal part of ileum	97
+FJ2591	Distal part of ileum	118
+FJ2592	Distal part of ileum	129
+FJ2593	Distal part of ileum	134
+FJ2594	Distal part of ileum	113
+FJ2595	Distal part of ileum	139
+FJ2596	Proximal part of ileum	135
+FJ2597	Distal part of ileum	106
+FJ2598	Distal part of ileum	129
+FJ2599	Ileocecal junction	156
+FJ2600	Proximal part of ileum	136
+FJ2601	Proximal part of ileum	125
+FJ2602	Proximal part of ileum	139
+FJ2603	Proximal part of ileum	154
+FJ2604	Proximal part of ileum	114
+FJ2605	Proximal part of ileum	177
+FJ2606	Proximal part of jejunum	207
+FJ2607	Middle part of jejunum	127
+FJ2608	Middle part of jejunum	133
+FJ2609	Middle part of jejunum	98
+FJ2610	Middle part of jejunum	156
+FJ2611	Distal part of jejunum	123
+FJ2612	Distal part of jejunum	134
+FJ2613	Distal part of jejunum	91
+FJ2614	Distal part of jejunum	120
+FJ2615	Distal part of jejunum	147
+FJ2616	Distal part of jejunum	233
+FJ2617	Proximal part of jejunum	135
+FJ2618	Distal part of jejunum	117
+FJ2619	Distal part of jejunum	142
+FJ2620	Distal part of jejunum	154
+FJ2621	Distal part of jejunum	278
+FJ2622	Proximal part of jejunum	99
+FJ2623	Proximal part of jejunum	206
+FJ2624	Proximal part of jejunum	94
+FJ2625	Proximal part of jejunum	79
+FJ2626	Proximal part of jejunum	188
+FJ2627	Proximal part of jejunum	99
+FJ2628	Middle part of jejunum	128
+FJ3152	Right hip bone	1282
+FJ3153	Xiphoid process	495
+FJ3154	Tenth thoracic vertebra	1584
+FJ3155	Eleventh thoracic vertebra	1593
+FJ3156	Twelfth thoracic vertebra	1593
+FJ3157	First lumbar vertebra	1682
+FJ3158	First thoracic vertebra	1078
+FJ3159	Second lumbar vertebra	1875
+FJ3160	Second thoracic vertebra	1161
+FJ3161	Third cervical vertebra	1323
+FJ3162	Third lumbar vertebra	1849
+FJ3163	Third thoracic vertebra	1175
+FJ3164	Fourth cervical vertebra	1469
+FJ3165	Fourth lumbar vertebra	1968
+FJ3166	Fourth thoracic vertebra	1210
+FJ3167	Fifth cervical vertebra	1539
+FJ3168	Fifth lumbar vertebra	2115
+FJ3169	Fifth thoracic vertebra	1321
+FJ3170	Sixth cervical vertebra	1498
+FJ3171	Sixth thoracic vertebra	1353
+FJ3172	Seventh cervical vertebra	1324
+FJ3173	Seventh thoracic vertebra	1478
+FJ3174	Eighth thoracic vertebra	1392
+FJ3175	Ninth thoracic vertebra	1443
+FJ3176	Atlas	1433
+FJ3177	Axis	1540
+FJ3178	Body of sternum	3691
+FJ3202	Intervertebral disk of axis	1941
+FJ3203	Intervertebral disk of fourth thoracic vertebra	1164
+FJ3204	Intervertebral disk of fifth thoracic vertebra	1470
+FJ3205	Intervertebral disk of sixth thoracic vertebra	2106
+FJ3206	Intervertebral disk of seventh thoracic vertebra	2105
+FJ3207	Intervertebral disk of eighth thoracic vertebra	2919
+FJ3208	Intervertebral disk of ninth thoracic vertebra	2876
+FJ3209	Intervertebral disk of tenth thoracic vertebra	2963
+FJ3210	Intervertebral disk of eleventh thoracic vertebra	3353
+FJ3211	Intervertebral disk	4131
+FJ3212	Intervertebral disk of first lumbar vertebra	3874
+FJ3213	Intervertebral disk of third cervical vertebra	608
+FJ3214	Intervertebral disk of second lumbar vertebra	3518
+FJ3215	Intervertebral disk of third lumbar vertebra	4151
+FJ3216	Intervertebral disk of fourth lumbar vertebra	3650
+FJ3217	Intervertebral disk of fifth lumbar vertebra	2582
+FJ3218	Intervertebral disk of fourth cervical vertebra	676
+FJ3219	Intervertebral disk of fifth cervical vertebra	685
+FJ3220	Intervertebral disk of sixth cervical vertebra	888
+FJ3221	Intervertebral disk of seventh cervical vertebra	949
+FJ3222	Intervertebral disk of first thoracic vertebra	1049
+FJ3223	Intervertebral disk of second thoracic vertebra	1237
+FJ3224	Intervertebral disk of third thoracic vertebra	1495
+FJ3225	Left tenth rib	3419
+FJ3226	Left eleventh rib	2435
+FJ3227	Left twelfth rib	1411
+FJ3228	Left first rib	1641
+FJ3229	Left second rib	2862
+FJ3230	Left third rib	3637
+FJ3231	Left fourth rib	4445
+FJ3232	Left fifth rib	4912
+FJ3233	Left sixth rib	5172
+FJ3234	Left seventh rib	5054
+FJ3235	Left eighth rib	4211
+FJ3236	Left ninth rib	3805
+FJ3239	Left first costal cartilage	418
+FJ3242	Left second costal cartilage	330
+FJ3245	Left third costal cartilage	328
+FJ3248	Left fourth costal cartilage	371
+FJ3251	Left fifth costal cartilage	594
+FJ3254	Left sixth costal cartilage	815
+FJ3255	Left seventh costal cartilage	1367
+FJ3288	Left hip bone	1257
+FJ3290	Manubrium	1446
+FJ3330	Right tenth rib	3415
+FJ3331	Right eleventh rib	2437
+FJ3332	Right twelfth rib	1412
+FJ3333	Right first costal cartilage	436
+FJ3334	Right first rib	1642
+FJ3335	Right second costal cartilage	383
+FJ3336	Right second rib	2861
+FJ3337	Right third costal cartilage	386
+FJ3338	Right third rib	3634
+FJ3339	Right fourth costal cartilage	391
+FJ3340	Right fourth rib	4435
+FJ3341	Right fifth costal cartilage	652
+FJ3342	Right fifth rib	4910
+FJ3343	Right sixth costal cartilage	971
+FJ3344	Right sixth rib	5168
+FJ3345	Right seventh costal cartilage	1538
+FJ3346	Right seventh rib	5058
+FJ3347	Right eighth rib	4199
+FJ3348	Right ninth rib	3808
+FJ3393	Sacrum	5293

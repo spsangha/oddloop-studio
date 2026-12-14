@@ -11,3 +11,11 @@
 | Mandible | FJ3289 |
 | Upper and lower gingiva | FJ1252, FJ1253 |
 | 28 individual teeth, no wisdom teeth | FJ1254–FJ1281 |
+
+## trunk/ (14 Dec 2026, NEW10 fish-bone fix round)
+154 OBJ parts (gzipped) from BodyParts3D 4.0 "partof" 99 % reduced set
+(https://dbarchive.biosciencedbc.jp/data/bodyparts3d/LATEST/partof_BP3D_4.0_obj_99.zip): esophagus, stomach,
+duodenum, jejunum and ileum parts, ileocecal junction, ascending / transverse / descending colon, rectum, ribs and
+costal cartilages, sternum, all vertebrae, sacrum, both hip bones. names.tsv = FJ id, English name, vertex count.
+Used by loop/kw/kwanat.py (real anatomy inside a KW person).
+Licence: CC BY 4.0. Credit: "BodyParts3D, (c) The Database Center for Life Science licensed under CC Attribution 4.0 International".
