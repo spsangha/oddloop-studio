@@ -80,7 +80,8 @@ class Anat:
         hl, hr = rt.bw(p, 'upperleg01.L'), rt.bw(p, 'upperleg01.R'); hip = (hl + hr) / 2
         nk = rt.bw(p, 'neck01'); sp = rt.bw(p, 'spine02')
         s = float(os.environ.get('KW_ANAT_S', 0)) or (nk.z - hip.z) / ((c7.z - HIP_Z) / 1000.0)
-        dy = float(os.environ.get('KW_ANAT_DY', 0.0)); dz = float(os.environ.get('KW_ANAT_DZ', 0.0))
+        dy = float(os.environ.get('KW_ANAT_DY', -0.035)); dz = float(os.environ.get('KW_ANAT_DZ', 0.0))
+        # HG stills 14 Dec: at spine02 y the sacrum touched the skin of his back -> 3.5 cm forward
         self.O = V((hip.x, sp.y + dy, hip.z + dz)); self.c_bp = V((0.0, l3.y, HIP_Z)) / 1000.0; self.s = s; self.kxy = float(os.environ.get('KW_ANAT_KXY', 0.93))
         print('ANAT fit s', round(s, 3), 'hip', tuple(round(x, 3) for x in hip), 'neck', tuple(round(x, 3) for x in nk),
               'spine02', tuple(round(x, 3) for x in sp), 'c7', tuple(round(x) for x in c7), 'l3', tuple(round(x) for x in l3))
@@ -146,10 +147,10 @@ class Anat:
         # rectal wall: from the lower-rectum centre line toward the back wall (sacrum side, +Y) and a little down
         rv = [V(v) for v in P['rectum']]; c4 = pts_mm[st[4]]
         near = [v for v in rv if abs(v.z - c4.z) < 12]
-        back = max(near, key=lambda v: v.y - 0.3 * abs(v.x - c4.x)); self.wall_mm = back
+        back = max(near, key=lambda v: -0.8 * (v.x - c4.x) + 0.45 * (v.y - c4.y)); self.wall_mm = back     # his right side wall, a little back: the tip pokes toward a front-right camera's left
         self.out = (self.W(back) - W[st[4]]).normalized(); self.wall = self.W(back)
         # ---- the bone, its halo, the trail, the abscess
-        bm = L.mat('bp_fishbone', (1.0, 0.80, 0.20), 0.35, emit=(1.0, 0.66, 0.06), es=12.0)
+        bm = L.mat('bp_fishbone', (1.0, 0.72, 0.10), 0.35, emit=(1.0, 0.55, 0.02), es=9.0)
         self.bm = L.bsdf(bm)
         import kwprops as KP
         self.piv = bpy.data.objects.new('bp_fb_piv', None); self.c.objects.link(self.piv)
@@ -161,9 +162,9 @@ class Anat:
         tm, self.tem = L.glow('bp_trail', (1.0, 0.78, 0.15), 5.0, alpha=0.7, blend=0.4)
         self.trail = L.tube('bp_trail', L.smooth_path(W, 3), 0.0024, tm, self.c, res=3); self.trail.visible_shadow = False
         self.trail.data.bevel_factor_mapping_end = 'SPLINE'
-        am = L.mat('bp_abscess', (0.96, 0.84, 0.38), 0.3, emit=(0.95, 0.78, 0.25), es=1.6, sss=0.4, alpha=0.9)
+        am = L.mat('bp_abscess', (0.95, 0.86, 0.22), 0.3, emit=(0.95, 0.82, 0.15), es=2.6, sss=0.4, alpha=0.92)
         L.bumpy(am, 140.0, 0.5, dist=0.002)
-        self.abs = L.ico('bp_abscess', 0.011, self.wall, am, self.c, sub=3); self.abs.visible_shadow = False
+        self.abs = L.ico('bp_abscess', 0.015, self.wall, am, self.c, sub=3); self.abs.visible_shadow = False
         dm = self.abs.modifiers.new('d', 'DISPLACE'); tx = bpy.data.textures.new('bp_abs_tx', 'CLOUDS'); tx.noise_scale = 0.4; dm.texture = tx; dm.strength = 0.003
         # parent everything (rest pose now) to one spine bone: the anatomy rides his idle motion rigidly
         for o in list(self.objs.values()) + [self.root, self.piv, self.trail, self.abs]:
@@ -202,8 +203,9 @@ class Anat:
         R = Matrix((x, y, z)).transposed().to_4x4()
         base = pos - tg * 0.02          # the bone's middle rides the path
         self.piv.matrix_world = self.frame() @ (Matrix.Translation(base) @ R)
-        self.bm.inputs['Emission Strength'].default_value = 12.0 * glow
+        self.bm.inputs['Emission Strength'].default_value = 9.0 * glow
         self.hem.inputs['Strength'].default_value = 6.0 * glow
+        k_ = 1.0 + 1.3 * (1.0 - pierce); self.halo.scale = (k_, k_, 3.4 * k_ ** 0.5)     # travel shots: a wider glow so the bone reads among the loops
         self.trail.data.bevel_factor_end = max(0.0, min(1.0, fr)); self.trail.hide_render = (not self.on) or trail <= 0.01 or fr < 0.01
         self.tem.inputs['Strength'].default_value = 5.0 * trail
         bc, ec, es = self.rect_col; c0 = V((0.80, 0.26, 0.24)); c1 = V((0.95, 0.06, 0.05)); c = c0.lerp(c1, red)

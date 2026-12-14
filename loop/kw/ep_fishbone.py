@@ -80,8 +80,8 @@ def _anim(name, d):
             'model_pierce': [(0.0, {'bone': 4.0}), (0.3, {'bone': 4.0, 'pierce': 1.0, 'red': 1.0, 'trail': 0.0})],
             'model_pus': [(0.0, dict(PIERCED_A, abscess=0.0)), (0.6, dict(PIERCED_A, abscess=1.0))]}.get(name)
 #  camera: (target 0, offset 0, target 1, offset 1, lens) in Ben's rest axes (x = his left, -y = his front); offsets in metres
-SIDE = lambda k=1.0, z=0.05: (-0.46 * k, -0.24 * k, z * k)       # his right side, 28 deg toward the front, a little high
-ACAM = {'pierce_hook': ('hook', SIDE(1.0), 'hook', SIDE(0.93), 50),
+SIDE = lambda k=1.0, z=0.06: (-0.40 * k, -0.40 * k, z * k)       # HG stills: front-right 45 deg (the HG glass back edge read jagged in profile)
+ACAM = {'pierce_hook': ('hook', SIDE(0.85), 'hook', SIDE(0.79), 50),
         'xray_hook': ('low+', (0.08, -0.92, 0.08), 'low+', (0.05, -0.84, 0.07), 50),
         'model_hook': ('trunk', (0.12, -1.70, 0.05), 'trunk', (0.08, -1.60, 0.05), 50),
         'xr_throat': ('eso_mid', (-0.50, -0.66, 0.04), 'eso_mid', (-0.42, -0.62, 0.03), 50),
@@ -89,14 +89,14 @@ ACAM = {'pierce_hook': ('hook', SIDE(1.0), 'hook', SIDE(0.93), 50),
         'model_sto': ('sto', (0.10, -0.74, 0.04), 'sto', (0.06, -0.68, 0.04), 50),
         'model_int': ('small', (0.06, -0.92, 0.03), 'small', (0.04, -0.85, 0.03), 50),
         'model_last': ('colon', (0.05, -0.98, 0.05), 'hook', SIDE(1.25), 50),
-        'model_pierce': ('hook', SIDE(0.78), 'hook', SIDE(0.70), 50),
-        'model_pus': ('wall', (-0.34, -0.26, 0.02), 'wall', (-0.30, -0.23, 0.02), 50),
-        'loop_xray': ('hook', SIDE(1.10), 'hook', SIDE(1.0), 50)}
+        'model_pierce': ('hook', SIDE(0.70), 'hook', SIDE(0.63), 50),
+        'model_pus': ('wall', (-0.30, -0.34, 0.03), 'wall', (-0.27, -0.30, 0.03), 50),
+        'loop_xray': ('hook', SIDE(0.95), 'hook', SIDE(0.85), 50)}
 AHIDE = {'pierce_hook': ('pelvis',), 'model_last': ('pelvis',), 'model_pierce': ('pelvis',), 'model_pus': ('pelvis',), 'loop_xray': ('pelvis',)}
 def _tp(k):
     A = ANAT['a']
     if k == 'wall': return A.wall
-    if k == 'hook': return A.wall + V3((0.0, -0.02, 0.035))
+    if k == 'hook': return A.wall + V3((0.005, -0.015, 0.018))
     if k == 'low+': return A.P['low'] + V3((0, 0, 0.07))
     if k == 'trunk': return (A.P['eso_top'] + A.P['low']) / 2
     if k == 'eso_low': return A.P['eso_mid'].lerp(A.P['sto'], 0.5)
@@ -212,7 +212,7 @@ xs('model_pierce', [lab('PIERCED', 0.2, dd('model_pierce') - 0.3, color='red')],
 ep.sound(T['model_pierce'] + 0.25, 'tick', 1.0)
 # ---- 5: almost a week, couldn't sit or sleep, thought it was piles --------------------------------------------------------------
 t = T['bed_sit']; ep.shot(t, 'bed_sit', set='hospital', cast={ben: bed('pain', act=KW.act.wince(at=0.15))},
-        fx=[KW.fx.counter(1, 7, ' DAYS', at=0.05, dur=rel(4, 'sit', 'bed_sit') - 0.35, pos=(0.5, 0.90), size=1.4),
+        fx=[KW.fx.counter(1, 7, ' DAYS', at=0.05, dur=rel(4, 'sit', 'bed_sit') - 0.35, pos=(0.5, 0.90), size=1.6, color='red'),
             lab("CAN'T SIT", rel(4, 'sit', 'bed_sit') - 0.2, dd('bed_sit') - rel(4, 'sit', 'bed_sit') + 0.1, y=0.90, color='red')], cam=KW.cam.medium(ben, side=-18, push=0.08, dist=0.8, aim=(0, 0, 0.14)))
 t = T['face_piles']; tp = rel(4, 'piles.', 'face_piles'); ep.shot(t, 'face_piles', set='room', cast={ben: desk('surprise')},
         fx=[lab('PILES?', max(0.05, tp - 0.25), dd('face_piles') - max(0.05, tp - 0.25) - 0.05, y=0.90)], cam=KW.cam.face(ben, side=-14, push=0.1, aim=(0, 0, 0.065)))
