@@ -90,7 +90,7 @@
   "zh": "香港居民專享"
  },
  "plate": {
-  "file": "blender/plates/%04d.jpg",
+  "file": "blender/plates/%04d.png",
   "made_by": "HK Unlocked, Blender",
   "frames": 525,
   "keys": [
