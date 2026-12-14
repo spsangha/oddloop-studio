@@ -41,7 +41,7 @@ T = dict(hook_street=0.0, sky_under=0.95, sky_house=W(0, 'lifted') - 0.1, sky_cl
          climb=L(5) - 0.1, drift=W(5, 'and') - 0.1,
          salton=L(6) - 0.1, left=W(6, 'it') - 0.1, school=W(6, 'came') - 0.1,
          landed=L(7) - 0.1, popped=W(7, 'with') - 0.1,
-         rec_house=L(8) - 0.1, rec_2010=W(8, 'belongs') - 0.1, rec_57=W(8, 'in 2010') - 0.1, loop_street=W(8, '57') - 0.1)
+         rec_house=L(8) - 0.1, rec_2010=W(8, 'belongs') - 0.1, rec_57=W(8, 'in 2010') - 0.1, loop_street=W(8, 'balloons') + 0.1)
 def nx(name):
     ks = list(T); i = ks.index(name); return T[ks[i + 1]] if i + 1 < len(ks) else ep.duration
 def dd(name): return nx(name) - T[name]
@@ -473,10 +473,14 @@ ep.sound(T['landed'] + 0.05, 'thud', 0.8)
 sky('popped', [lab('POPPED', max(0.05, rel(7, 'popped.', 'popped') - 0.25), dd('popped') - max(0.05, rel(7, 'popped.', 'popped') - 0.25) - 0.05, color='red')])
 # 9 the record still belongs to its pilot: 2010, just 57 balloons -> loop to Maya's street
 sky('rec_house', [lab('NO RECORD', 0.05, dd('rec_house') - 0.1, color='red')])
-sky('rec_2010', [lab('2010', max(0.05, rel(8, 'in 2010', 'rec_2010') - 0.2), dd('rec_2010') - max(0.05, rel(8, 'in 2010', 'rec_2010') - 0.2) - 0.05)])
-sky('rec_57', [lab('JUST 57', max(0.05, rel(8, '57', 'rec_57') - 0.3), dd('rec_57') - max(0.05, rel(8, '57', 'rec_57') - 0.3) - 0.05, color='green')])
+sky('rec_2010', [lab('HIS RECORD', 0.05, dd('rec_2010') - 0.1)])
+_57 = max(0.6, rel(8, '57', 'rec_57') - 0.15)          # '2010' cuts out, then 'JUST 57' pops in: sequential, never both
+sky('rec_57', [lab('2010', 0.05, _57 - 0.1), lab('JUST 57', _57, dd('rec_57') - _57 - 0.05, color='green')])
 ep.shot(T['loop_street'], 'loop_street', set='street', cast={maya: mstand('surprise')}, fx=[], cam=KW.cam.loop())
 ep.cap_loop = 0.25
+def _ldk(f):       # 15 Dec stills: in sky shots the 3D labels sat behind near balloons / strings / the chimney -> pin them 7.5 cm in front of the lens (DOF is off there)
+    sh = ep.shot_at(f / 24.0); return 0.075 if sh.name in SKY else None
+ep.label_dk = _ldk; ep.counter_dk = True
 ep.hook_inside = ['sky_under']      # Wild News has no body: the 'inside' beat is under the 609 balloons at 0.95 s
 ep.waive = {
     'duration': 'owner weekly_plan.md: Tue "Wild News in 3D" runs 35-50 s (this one about 40.7 s)',
