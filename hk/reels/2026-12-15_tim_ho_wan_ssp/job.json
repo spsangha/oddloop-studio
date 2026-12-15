@@ -10,9 +10,9 @@
  },
  "lines": [
   {
-   "text": "Tim Ho Wan dim sum: 10% off on HK$100+.",
-   "zh": "添好運點心 消費滿$100即享9折",
-   "say": "Tim Ho Wan dim sum: ten percent off on a hundred dollars."
+   "text": "Tim Ho Wan: 10% off on HK$100+.",
+   "zh": "添好運 消費滿$100即享9折",
+   "say": "Tim Ho Wan: ten percent off on a hundred dollars."
   },
   {
    "text": "Citi cards from Hong Kong, to 31 December.",
@@ -78,7 +78,7 @@
  },
  "proof_at": 1.0,
  "caveat": {
-  "at": 1.2,
+  "at": 1.6,
   "text": "Citi cards (HK) · to 31 Dec",
   "zh": "香港發行Citi卡 · 至12月31日",
   "tag": "caveat",
@@ -125,7 +125,7 @@
     "from": "L2+0.1",
     "until": "L3-0.2",
     "kind": "chip",
-    "en": "Citi cards issued in HK · to 31 Dec",
+    "en": "HK Citi cards · to 31 Dec",
     "zh": "香港發行Citi卡 · 至12月31日"
    },
    {
