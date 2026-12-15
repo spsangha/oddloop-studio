@@ -347,23 +347,21 @@ TY = (THW_Y0 + THW_Y1) / 2; TL = THW_Y1 - THW_Y0; FX = 6.0
 KAWUI = toon('kawui', hx('d8cdb8')); THW_FRAME = toon('thwframe', hx('f3ecdc'), lit=0.4)
 THW_GREEN = toon('thwgreen', hx('2f6a4f')); THW_WOOD = toon('thwwood', hx('9a6a42'))
 WARM_IN = toon('warmin', hx('f0d9a8'), lit=0.6)
-bx = [(12.0, TY, 13.5, 12.0, TL, 27.0, 0)]                                              # Ka Wui Building block
+bx = [(12.0, TY, 15.45, 12.0, TL, 23.1, 0)]                                             # Ka Wui Building block above the G/F
 for f in range(7):
     z = 8.6 + f * 2.9
     for k in range(4):
         bx += [(FX - 0.03, THW_Y0 + (k + 0.5) * TL / 4, z, 0.1, 1.3, 1.35, 3)]
     bx += [(FX - 0.02, TY, z - 1.25, 0.18, TL, 0.14, 1)]
-bx += [(FX - 0.05, TY, 2.0, 0.12, TL - 0.5, 3.3, 2)]                                     # G/F glass (warm, busy inside)
 bx += [(FX - 0.08, THW_Y0 + 0.35 + k * (TL - 0.7) / 6, 2.0, 0.08, 0.1, 3.3, 1) for k in range(7)]   # glazing mullions
 bx += [(FX - 0.05, TY, 5.9, 0.12, TL - 0.5, 1.6, 2)]                                     # M/F windows
 bx += [(FX - 0.08, THW_Y0 + 0.35 + k * (TL - 0.7) / 8, 5.9, 0.08, 0.1, 1.6, 1) for k in range(9)]
-bx += [(FX - 0.1, TY, 3.75, 0.2, TL, 0.2, 1), (FX - 0.1, TY, 6.85, 0.2, TL, 0.2, 1)]
-bx += [(FX - 0.07, THW_Y1 - 1.4, 1.3, 0.1, 1.6, 2.6, 4)]                                 # door (open, warm)
+bx += [(FX - 0.1, TY, 3.8, 0.2, TL, 0.2, 1), (FX - 0.1, TY, 6.85, 0.2, TL, 0.2, 1)]
 boxes_obj('kawui', bx, [KAWUI, THW_FRAME, WARM_IN, GLASSD, toon('door', hx('e6c890'), lit=0.6)])
 # the big signboard between G/F and M/F: 添好運點心專門店 + TIM HO WAN
-boxes_obj('thw_board', [(FX - 0.25, TY, 4.55, 0.3, TL - 0.2, 1.35, 0), (FX - 0.42, TY, 4.55, 0.06, TL - 0.5, 1.12, 1)], [THW_FRAME, THW_GREEN])
-text('thw_zh', '添好運點心專門店', (FX - 0.47, TY, 4.74), 0.88, glow('thwgold', (0.98, 0.86, 0.52)), rot=(math.radians(90), 0, math.radians(-90)))
-text('thw_en', 'TIM HO WAN  THE DIM-SUM SPECIALISTS', (FX - 0.47, TY, 4.17), 0.27, glow('thwcream', (0.97, 0.95, 0.88)), rot=(math.radians(90), 0, math.radians(-90)))
+boxes_obj('thw_board', [(FX - 0.25, TY, 4.75, 0.3, TL - 0.1, 1.75, 0), (FX - 0.42, TY, 4.75, 0.06, TL - 0.4, 1.52, 1)], [THW_FRAME, THW_GREEN])
+text('thw_zh', '添好運點心專門店', (FX - 0.47, TY, 4.98), 0.92, glow('thwgold', (0.98, 0.86, 0.52)), rot=(math.radians(90), 0, math.radians(-90)))
+text('thw_en', 'TIM HO WAN  THE DIM-SUM SPECIALISTS', (FX - 0.47, TY, 4.28), 0.34, glow('thwcream', (0.97, 0.95, 0.88)), rot=(math.radians(90), 0, math.radians(-90)))
 # vertical blade sign at the corner, readable down the street from both ways
 boxes_obj('thw_blade', [(FX - 1.3, THW_Y0 + 0.4, 8.6, 1.9, 0.16, 4.6, 0), (FX - 1.3, THW_Y0 + 0.4, 8.6, 1.7, 0.2, 4.4, 1), (FX - 0.25, THW_Y0 + 0.4, 8.6, 0.5, 0.1, 0.1, 2)],
           [THW_FRAME, THW_GREEN, STEEL])
@@ -380,7 +378,7 @@ text('thw_menut', '點心\n即叫即蒸', (FX - 1.25, THW_Y1 - 2.6, 0.85), 0.14,
 boxes_obj('qposts', [(FX - 1.9, THW_Y1 + 0.5 + k * 2.2, 0.5, 0.06, 0.06, 1.0, 0) for k in range(5)] +
           [(FX - 1.9, THW_Y1 + 1.6 + k * 2.2, 0.92, 0.03, 2.2, 0.06, 1) for k in range(4)], [STEEL, toon('qtape', hx('2f6a4f'))])
 # street lamps, bollards, a red taxi parked and one moving down the street
-for yy in range(-20, 110, 22):
+for yy in range(-9, 110, 22):
     for sx in (-1, 1):
         prim('cyl', f'lp{yy}{sx}', (sx * 3.85, yy, 4.0), (0.07, 0.07, 4.0), toon('lamppole', hx('8a8f94')), seg=8)
         prim('box', f'lph{yy}{sx}', (sx * 3.2, yy, 7.9), (0.6, 0.14, 0.08), toon('lamppole', hx('8a8f94')))
@@ -433,7 +431,7 @@ boxes_obj('in_stair', [(IX - 6.6, 3.2 + k * 0.32, 0.1 + k * 0.2, 1.4, 0.32, 0.2 
 # dim sum: bamboo steamer, baked BBQ pork buns, har gow, beef balls, tea
 BAMBOO = toon('bamboo', hx('c9a46a')); BAMBOO2 = toon('bamboo2', hx('a8844e'))
 BUN = toon('bun', hx('e2a948'), warm=0.6); BUNTOP = toon('buntop', hx('f0c870'), warm=0.6)
-HARGOW = toon('hargow', hx('f1ebe2'), lit=0.5); HGPINK = toon('hgpink', hx('efc2b0'))
+HARGOW = toon('hargow', hx('f4f0ea'), lit=0.5); HGPINK = toon('hgpink', hx('efc2b0'))
 BEEF = toon('beef', hx('8a5a44')); CRESS = toon('cress', hx('6f9a50'))
 PLATE = toon('plate', hx('f7f5ef'), lit=0.5); TEA = toon('teapot', hx('e9e4da'), lit=0.4); TEAL = toon('tea', hx('a8743a'))
 def steamer(nm, x, y, kind, z=0.8):
@@ -442,7 +440,7 @@ def steamer(nm, x, y, kind, z=0.8):
     if kind == 'hargow':
         for k in range(4):
             a = k / 4 * 2 * math.pi + 0.4
-            o = prim('sph', f'{nm}_hg{k}', (x + math.cos(a) * 0.075, y + math.sin(a) * 0.075, z + 0.15), (0.05, 0.042, 0.04), HARGOW, seg=10)
+            o = prim('sph', f'{nm}_hg{k}', (x + math.cos(a) * 0.075, y + math.sin(a) * 0.075, z + 0.15), (0.058, 0.046, 0.045), HARGOW, seg=10)
             o2 = prim('sph', f'{nm}_hgp{k}', (x + math.cos(a) * 0.075, y + math.sin(a) * 0.075, z + 0.185), (0.022, 0.018, 0.012), HGPINK, seg=8)
             o2['same_idx'] = f'{nm}_hg{k}'
     elif kind == 'beef':
@@ -462,7 +460,7 @@ def table(k, x, y):
     rr = random.Random(900 + k)
     steamer(f'st{k}a', x - 0.2, y + 0.18, 'hargow'); buns(f'bn{k}', x + 0.2, y + 0.18)
     steamer(f'st{k}b', x - 0.18, y - 0.2, 'beef')
-    prim('sph', f'tp{k}', (x + 0.3, y - 0.25, 0.86), (0.08, 0.08, 0.07), TEA, seg=10)
+    prim('sph', f'tp{k}', (x + 0.36, y - 0.3, 0.84), (0.06, 0.06, 0.05), TEA, seg=10)
     for c_ in range(2):
         prim('cyl', f'cup{k}{c_}', (x + 0.05 + c_ * 0.12, y - 0.32, 0.81), (0.03, 0.03, 0.03), TEA, seg=10)
     for sd_ in (-1, 1):
@@ -474,6 +472,15 @@ boxes_obj('cashier', [(IX + 5.0, -5.8, 0.55, 2.6, 0.7, 1.1, 0), (IX + 5.0, -5.8,
           [INWOOD, toon('countertop', hx('f2eee6'), lit=0.4), INGREEN])
 boxes_obj('terminal', [(IX + 4.6, -5.75, 1.2, 0.1, 0.18, 0.09, 0), (IX + 4.6, -5.8, 1.255, 0.07, 0.1, 0.01, 1)], [DARK, toon('termscreen', hx('9fc8d8'), lit=0.6)])
 text('cash_zh', '收銀 CASHIER', (IX + 5.0, -5.43, 0.6), 0.16, glow('thwcream', (0.97, 0.95, 0.88)), rot=(math.radians(90), 0, math.radians(180)))
+
+# ---------------- Tim Ho Wan G/F seen through the open shopfront: tables, steamers and diners inside ----------------
+boxes_obj('gf_floor', [(FX + 2.3, TY, 0.0, 4.6, TL, 0.04, 0)], [FLOOR], coll=GROUND)
+boxes_obj('gf_room', [(FX + 4.7, TY, 1.95, 0.2, TL, 3.9, 0), (FX + 2.3, TY, 3.78, 4.6, TL, 0.08, 1), (FX + 4.58, TY, 0.5, 0.04, TL - 0.2, 1.0, 2),
+                      (FX + 4.57, TY, 2.4, 0.04, TL - 1.0, 0.8, 3)],
+          [INWALL, toon('ceiling', hx('f6f0e2'), lit=0.5), INWOOD, MB])
+text('gf_mb', '酥皮焗叉燒包   晶瑩鮮蝦餃   陳皮牛肉球', (FX + 4.54, TY, 2.4), 0.3, glow('thwgold', (0.98, 0.86, 0.52)), rot=(math.radians(90), 0, math.radians(-90)))
+GF_TABLES = [(FX + 1.4, 23.6), (FX + 1.4, 26.2), (FX + 3.2, 23.6), (FX + 3.2, 26.2), (FX + 3.2, 28.6)]
+for k, (x, y_) in enumerate(GF_TABLES): table(100 + k, x, y_)
 # ---------------- people: real proportions (head ~1/7.5 of height), necks, shoulders, hair, varied clothes ----------------
 HAIRS = ['short', 'short', 'pony', 'cap', 'long', 'short', 'bun']
 TOPS = ['tee', 'tee', 'jacket', 'shirt', 'tee', 'jacket']
@@ -682,8 +689,8 @@ for i, y_ in enumerate((8.0, 19.0, 33.0, 46.0)):
 
 # ---------------- dining room: diners at 6 tables (the back tables stay free: weekday 3 pm), staff with steamer trays ----------------
 OCC = (0, 1, 2, 3, 5, 6)
-for k in OCC:
-    x, y_ = TABLES[k]
+GF = [(100 + k, x - IX, y_) for k, (x, y_) in enumerate(GF_TABLES)]
+for k, x, y_ in [(k, TABLES[k][0], TABLES[k][1]) for k in OCC] + GF:
     for sd_ in (-1, 1):
         rr = random.Random(500 + k * 2 + (sd_ > 0))
         nm = f'd{k}{"r" if sd_ > 0 else "l"}'
@@ -738,11 +745,11 @@ def cam(name, keys, lens=24):
             for kp in fcu.keyframe_points: kp.interpolation = 'LINEAR'
     return c
 # ---------------- cameras ----------------
-C1 = cam('S1', [(0, (-3.2, 21.5, 1.7), (6.0, 26.6, 3.6)), (109, (-3.0, 23.6, 1.7), (6.0, 27.4, 3.6))], lens=22)
+C1 = cam('S1', [(0, (-1.6, 22.6, 1.6), (6.0, 25.8, 3.7)), (109, (-1.4, 24.6, 1.6), (6.0, 26.6, 3.7))], lens=18)
 C2 = cam('S2', [(110, (1.6, 46.0, 1.7), (5.3, 27.0, 3.0)), (219, (1.8, 43.0, 1.7), (5.3, 27.0, 3.0))], lens=24)
-C3 = cam('S3', [(220, (IX + 2.5, -3.3, 1.6), (IX + 4.8, -5.5, 1.15)), (309, (IX + 2.8, -3.6, 1.55), (IX + 4.8, -5.5, 1.15))], lens=28)
-C4 = cam('S4', [(310, (IX - 1.5, -0.95, 1.2), (IX - 1.5, 0.35, 0.78)), (444, (IX - 1.5, -0.7, 1.15), (IX - 1.5, 0.35, 0.78))], lens=22)
-C5 = cam('S5', [(445, (IX - 6.8, -6.4, 1.8), (IX + 3.0, 5.0, 1.05)), (524, (IX - 6.4, -6.0, 1.8), (IX + 3.3, 5.1, 1.05))], lens=20)
+C3 = cam('S3', [(220, (IX + 2.6, -3.5, 1.6), (IX + 4.7, -5.5, 1.2)), (309, (IX + 2.9, -3.8, 1.55), (IX + 4.7, -5.5, 1.2))], lens=32)
+C4 = cam('S4', [(310, (IX - 1.5, -0.42, 1.62), (IX - 1.5, 0.22, 0.8)), (444, (IX - 1.5, -0.3, 1.5), (IX - 1.5, 0.22, 0.8))], lens=26)
+C5 = cam('S5', [(445, (IX - 6.8, -6.4, 1.8), (IX + 3.0, 5.0, 0.7)), (524, (IX - 6.4, -6.0, 1.8), (IX + 3.3, 5.1, 0.7))], lens=20)
 for f, c in ((0, C1), (110, C2), (220, C3), (310, C4), (445, C5)):
     mk = sc.timeline_markers.new(c.name, frame=f); mk.camera = c
 sc.camera = C1
