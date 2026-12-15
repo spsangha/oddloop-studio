@@ -78,14 +78,14 @@
  },
  "proof_at": 1.0,
  "caveat": {
-  "at": 1.6,
+  "at": 1.0,
   "text": "Citi cards (HK) · to 31 Dec",
   "zh": "香港發行Citi卡 · 至12月31日",
   "tag": "caveat",
   "until": "L2+0.4"
  },
  "pill": {
-  "from": 1.0,
+  "from": 1.7,
   "until": "L2+0.4",
   "en": "Citi card",
   "zh": "Citi卡優惠"
@@ -132,14 +132,14 @@
     "from": "L3+0.1",
     "until": "L3+1.4",
     "kind": "chip",
-    "en": "Tell staff first · whole bill by Citi",
+    "en": "Tell staff · pay all by Citi",
     "zh": "埋單前講明 · 全單用Citi卡"
    },
    {
     "from": "L3+1.5",
     "until": "L4-0.2",
     "kind": "chip",
-    "en": "Not for catering · no other offers",
+    "en": "No catering · no other offers",
     "zh": "不適用於到會 · 不可同用其他優惠"
    },
    {
@@ -153,8 +153,8 @@
     "from": "L4+1.7",
     "until": "L5-0.2",
     "kind": "chip",
-    "en": "BBQ pork buns · har gow · beef balls",
-    "zh": "酥皮焗叉燒包 · 蝦餃 · 牛肉球"
+    "en": "BBQ pork buns + har gow",
+    "zh": "酥皮焗叉燒包 · 蝦餃"
    },
    {
     "from": "L5+0.1",
