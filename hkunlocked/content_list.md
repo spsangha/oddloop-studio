@@ -34,7 +34,7 @@ How to use it
 10. Science Museum / Space Museum: free days and the planetarium show price.
 
 ## 2. Famous restaurants and eats (Tue)
-11. Tim Ho Wan: the cheapest Michelin-starred dim sum, what to order.
+11. Tim Ho Wan: the cheapest Michelin-starred dim sum, what to order. USED 2026-12-15 tim_ho_wan_ssp (Citi 10% off, Bib Gourmand; folder hk/reels/2026-12-15_tim_ho_wan_ssp)
 12. Australia Dairy Company: what to order, how the fast service works, price.
 13. Kam's Roast Goose: Michelin roast goose, price and queue tips.
 14. Mak's Noodle or Mak An Kee: wonton noodles, compared.
