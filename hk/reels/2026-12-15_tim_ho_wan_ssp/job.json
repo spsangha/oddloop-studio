@@ -1,432 +1,432 @@
 {
-  "slug": "tim_ho_wan_ssp",
-  "voice": {
-    "voice": "en-US-AvaNeural",
-    "rate": "+4%",
-    "fx": "b2",
-    "gaps": {
-      "default": 0.18
-    }
-  },
-  "lines": [
-    {
-      "text": "Tim Ho Wan dim sum: 10% off on HK$100+.",
-      "zh": "添好運點心 消費滿$100即享9折",
-      "say": "Tim Ho Wan dim sum: ten percent off on a hundred dollars."
-    },
-    {
-      "text": "Citi cards from Hong Kong, to 31 December.",
-      "zh": "香港發行的Citi卡 至12月31日",
-      "say": "Citi cards from Hong Kong, until December thirty-first."
-    },
-    {
-      "text": "Tell staff, then pay all by Citi card.",
-      "zh": "埋單前講明 全單用Citi卡付款"
-    },
-    {
-      "text": "Michelin Bib Gourmand: get the pork buns and har gow.",
-      "zh": "米芝蓮必比登推介 必叫叉燒包、蝦餃"
-    },
-    {
-      "text": "Tip: go on a weekday afternoon.",
-      "zh": "貼士：試試平日下午去"
-    },
-    {
-      "text": "Sham Shui Po Exit B2, then Fuk Wing Street.",
-      "zh": "港鐵深水埗站B2出口 經北河街轉福榮街",
-      "say": "Sham Shui Po, Exit B two, then Fuk Wing Street."
-    },
-    {
-      "text": "What's your first order? Comment below.",
-      "zh": "你第一樣叫咩點心？留言話我知"
-    }
-  ],
-  "date": "2026-12-15",
-  "format": "map",
-  "look": "map_day",
-  "theme": "TILE",
-  "category": "deal",
-  "out": "HKUnlocked_tim_ho_wan_ssp.mp4",
-  "format_row": 0,
-  "route_guide": true,
-  "opener_pattern": "Place: X% off on HK$Y",
-  "captions_from": 3.0,
-  "tail": 2.4,
-  "music": null,
-  "foley": true,
-  "credits": [
-    "Animation drawn in code by HK Unlocked (Blender)",
-    "Map data © OpenStreetMap contributors (ODbL)"
-  ],
-  "gate": {
-    "dur": [
-      20,
-      26
-    ],
-    "words": [
-      40,
-      60
-    ]
-  },
-  "headline": {
-    "en": "Tim Ho Wan {10% OFF}",
-    "zh": "添好運 滿$100{9折}",
-    "until": 2.6,
-    "max_w": 760,
-    "size_en": 72,
-    "width": 830
-  },
-  "proof_at": 1.0,
-  "caveat": {
-    "at": 1.2,
-    "text": "Citi cards (HK) · to 31 Dec",
-    "zh": "香港發行Citi卡 · 至12月31日",
-    "tag": "caveat",
-    "until": "L2+0.4"
-  },
-  "pill": {
-    "from": 1.0,
-    "until": "L2+0.4",
-    "en": "Citi card",
-    "zh": "Citi卡優惠"
-  },
-  "plate": {
-    "file": "blender/plates/%04d.png",
-    "made_by": "HK Unlocked, Blender",
-    "frames": 525,
-    "keys": [
-      [
-        0,
-        0
-      ],
-      [
-        "L2-0.15",
-        110
-      ],
-      [
-        "L3-0.15",
-        220
-      ],
-      [
-        "L4-0.15",
-        310
-      ],
-      [
-        "L5-0.15",
-        445
-      ],
-      [
-        "L6",
-        524
-      ]
-    ],
-    "tags": [
-      {
-        "from": "L2+0.1",
-        "until": "L3-0.2",
-        "kind": "chip",
-        "en": "Citi cards issued in HK · to 31 Dec",
-        "zh": "香港發行Citi卡 · 至12月31日"
-      },
-      {
-        "from": "L3+0.1",
-        "until": "L3+1.4",
-        "kind": "chip",
-        "en": "Tell staff first · whole bill by Citi",
-        "zh": "埋單前講明 · 全單用Citi卡"
-      },
-      {
-        "from": "L3+1.5",
-        "until": "L4-0.2",
-        "kind": "chip",
-        "en": "Not for catering · no other offers",
-        "zh": "不適用於到會 · 不可同用其他優惠"
-      },
-      {
-        "from": "L4+0.1",
-        "until": "L4+1.6",
-        "kind": "chip",
-        "en": "MICHELIN Bib Gourmand 2026",
-        "zh": "2026米芝蓮必比登推介"
-      },
-      {
-        "from": "L4+1.7",
-        "until": "L5-0.2",
-        "kind": "chip",
-        "en": "BBQ pork buns · har gow · beef balls",
-        "zh": "酥皮焗叉燒包 · 蝦餃 · 牛肉球"
-      },
-      {
-        "from": "L5+0.1",
-        "until": "L6-0.1",
-        "kind": "chip",
-        "en": "Tip: weekday mid-afternoon",
-        "zh": "貼士：平日下午 避開午市"
-      }
-    ],
-    "blend": false
-  },
-  "scenes": [
-    {
-      "from": 0,
-      "kind": "plate"
-    },
-    {
-      "from": "L6",
-      "kind": "map"
-    },
-    {
-      "from": "L7",
-      "kind": "summary",
-      "title_en": "Tim Ho Wan for less",
-      "title_zh": "添好運慳錢食點心",
-      "rows": [
-        {
-          "en": "Citi cards (HK): spend HK$100+",
-          "zh": "香港發行Citi卡 消費滿$100",
-          "value": "10%"
-        },
-        {
-          "en": "Offer runs until",
-          "zh": "優惠至",
-          "value": "31 Dec"
-        },
-        {
-          "en": "Tell staff, pay whole bill by Citi",
-          "zh": "埋單前講明 全單用Citi卡",
-          "value": "Citi"
-        },
-        {
-          "en": "Not for catering menu or other offers",
-          "zh": "不適用於到會 / 其他優惠",
-          "value": "T&C"
-        },
-        {
-          "en": "MICHELIN Bib Gourmand 2026",
-          "zh": "2026米芝蓮必比登推介",
-          "value": "Bib"
-        },
-        {
-          "en": "Order: pork buns, har gow, beef balls",
-          "zh": "必叫：叉燒包、蝦餃、牛肉球",
-          "value": "3"
-        },
-        {
-          "en": "9-11 Fuk Wing St, Sham Shui Po",
-          "zh": "深水埗福榮街9-11號",
-          "value": "B2"
-        }
-      ],
-      "foot": "Checked 15 Dec 2026 · Citi World Privileges · MICHELIN Guide · timhowan.com · map: OSM",
-      "cam": [
-        114.165,
-        22.3301,
-        0.45
-      ]
-    }
-  ],
-  "topic": {
-    "place": "Tim Ho Wan, 9-11 Fuk Wing Street, Sham Shui Po",
-    "angle": "Citi HK cards 10% off a la carte on HK$100+ to 31 Dec 2026 (tell staff, pay in full by Citi card, not catering, no stacking); MICHELIN Bib Gourmand 2026 (not starred); must-orders baked BBQ pork buns, har gow, beef balls; weekday afternoon queue tip; MTR Sham Shui Po Exit B2 via Pei Ho St to Fuk Wing St",
-    "category": "eats",
-    "tags": [
-      "tim ho wan",
-      "citi dining",
-      "bib gourmand",
-      "fuk wing street",
-      "dim sum"
-    ]
-  },
-  "improve": {
-    "fixes": "owner 14 Dec: famous restaurants with a deal first; Michelin status checked on the day (Bib Gourmand, not a star), no dish prices without an official source",
-    "new": "first restaurant Reel in the Blender ink method: street shopfront with its real name board, queue and door staff, inside the dining room with steamers, the cashier proof shot, and a 3 pm wall clock for the queue tip",
-    "from": "15 Dec job: Tuesday slot = famous restaurant or eat, item 11 Tim Ho Wan"
-  },
-  "sameness": "checked vs 2026-12-14_disneyland_879 (TRAIL, theme park day), 2026-12-13_brands_expo_v6 (MARKET night), 2026-12-12_ocean_park_50_3d (FESTIVE), 2026-12-07 stanley (HARBOUR), lkf (LANTERN): first restaurant set, first interior dining room, TILE ending, green/cream/gold palette",
-  "palette": [
-    "2f6a4f",
-    "f3ecdc",
-    "e0b04a",
-    "c8443a",
-    "7d7a7e"
-  ],
-  "map": {
-    "area": "ssp",
-    "view": [
-      114.155,
-      22.32,
-      114.178,
-      22.338
-    ],
-    "mpp": 0.7,
-    "route": [
-      {
-        "mode": "walk",
-        "pts": [
-          [
-            114.1633,
-            22.331
-          ],
-          [
-            114.16358,
-            22.33132
-          ],
-          [
-            114.16365,
-            22.33127
-          ],
-          [
-            114.16439,
-            22.33069
-          ],
-          [
-            114.16444,
-            22.33065
-          ],
-          [
-            114.16536,
-            22.32997
-          ],
-          [
-            114.16603,
-            22.32944
-          ],
-          [
-            114.16617,
-            22.32934
-          ],
-          [
-            114.16634,
-            22.32921
-          ]
-        ]
-      }
-    ],
-    "camera": [
-      [
-        0,
-        114.164,
-        22.3305,
-        0.9
-      ],
-      [
-        "L6",
-        114.164,
-        22.3305,
-        0.9
-      ],
-      [
-        "L6+0.9",
-        114.164,
-        22.3305,
-        0.9
-      ],
-      [
-        "L6+1.5",
-        114.165,
-        22.3301,
-        0.45
-      ],
-      [
-        "end",
-        114.165,
-        22.3301,
-        0.45
-      ]
-    ],
-    "progress": [
-      [
-        0,
-        0.0
-      ],
-      [
-        "L6+1.5",
-        0.0
-      ],
-      [
-        "L6+2.8",
-        1.0
-      ],
-      [
-        "end",
-        1.0
-      ]
-    ],
-    "pins": [
-      {
-        "at": [
-          114.16232,
-          22.330725
-        ],
-        "col": "teal",
-        "from": "L6"
-      },
-      {
-        "at": [
-          114.1633,
-          22.331
-        ],
-        "col": "teal",
-        "from": "L6+0.6"
-      },
-      {
-        "at": [
-          114.166338,
-          22.329028
-        ],
-        "col": "gold",
-        "from": "L6+1.5"
-      }
-    ],
-    "labels": [
-      {
-        "en": "Sham Shui Po Stn",
-        "zh": "港鐵深水埗站",
-        "at": [
-          114.16232,
-          22.330725
-        ],
-        "off": [
-          0,
-          80
-        ],
-        "anchor": "mt",
-        "size": 42,
-        "from": "L6",
-        "until": "L6+1.4"
-      },
-      {
-        "en": "Exit B2 · Pei Ho St",
-        "zh": "B2出口 · 北河街",
-        "at": [
-          114.1633,
-          22.331
-        ],
-        "off": [
-          0,
-          -80
-        ],
-        "anchor": "mb",
-        "size": 42,
-        "from": "L6+1.5",
-        "until": "L7"
-      },
-      {
-        "en": "Tim Ho Wan",
-        "zh": "添好運 · 福榮街9-11號",
-        "at": [
-          114.166338,
-          22.329028
-        ],
-        "off": [
-          0,
-          80
-        ],
-        "anchor": "mt",
-        "size": 42,
-        "from": "L6+2.2",
-        "until": "L7"
-      }
-    ]
+ "slug": "tim_ho_wan_ssp",
+ "voice": {
+  "voice": "en-US-AvaNeural",
+  "rate": "+4%",
+  "fx": "b2",
+  "gaps": {
+   "default": 0.18
   }
+ },
+ "lines": [
+  {
+   "text": "Tim Ho Wan dim sum: 10% off on HK$100+.",
+   "zh": "添好運點心 消費滿$100即享9折",
+   "say": "Tim Ho Wan dim sum: ten percent off on a hundred dollars."
+  },
+  {
+   "text": "Citi cards from Hong Kong, to 31 December.",
+   "zh": "香港發行的Citi卡 至12月31日",
+   "say": "Citi cards from Hong Kong, until December thirty-first."
+  },
+  {
+   "text": "Tell staff, then pay all by Citi card.",
+   "zh": "埋單前講明 全單用Citi卡付款"
+  },
+  {
+   "text": "Michelin Bib Gourmand: get the pork buns and har gow.",
+   "zh": "米芝蓮必比登推介 必叫叉燒包、蝦餃"
+  },
+  {
+   "text": "Tip: go on a weekday afternoon.",
+   "zh": "貼士：試試平日下午去"
+  },
+  {
+   "text": "Sham Shui Po Exit B2, then Fuk Wing Street.",
+   "zh": "港鐵深水埗站B2出口 經北河街轉福榮街",
+   "say": "Sham Shui Po, Exit B two, then Fuk Wing Street."
+  },
+  {
+   "text": "What's your first order? Comment below.",
+   "zh": "你第一樣叫咩點心？留言話我知"
+  }
+ ],
+ "date": "2026-12-15",
+ "format": "map",
+ "look": "map_day",
+ "theme": "TILE",
+ "category": "deal",
+ "out": "HKUnlocked_tim_ho_wan_ssp.mp4",
+ "format_row": 0,
+ "route_guide": true,
+ "opener_pattern": "Place: X% off on HK$Y",
+ "captions_from": 3.0,
+ "tail": 2.4,
+ "music": null,
+ "foley": true,
+ "credits": [
+  "Animation drawn in code by HK Unlocked (Blender)",
+  "Map data © OpenStreetMap contributors (ODbL)"
+ ],
+ "gate": {
+  "dur": [
+   20,
+   26
+  ],
+  "words": [
+   40,
+   60
+  ]
+ },
+ "headline": {
+  "en": "Tim Ho Wan {10% OFF}",
+  "zh": "添好運 滿$100{9折}",
+  "until": 2.6,
+  "max_w": 760,
+  "size_en": 72,
+  "width": 830
+ },
+ "proof_at": 1.0,
+ "caveat": {
+  "at": 1.2,
+  "text": "Citi cards (HK) · to 31 Dec",
+  "zh": "香港發行Citi卡 · 至12月31日",
+  "tag": "caveat",
+  "until": "L2+0.4"
+ },
+ "pill": {
+  "from": 1.0,
+  "until": "L2+0.4",
+  "en": "Citi card",
+  "zh": "Citi卡優惠"
+ },
+ "plate": {
+  "file": "blender/plates/%04d.png",
+  "made_by": "HK Unlocked, Blender",
+  "frames": 525,
+  "keys": [
+   [
+    0,
+    0
+   ],
+   [
+    "L2-0.15",
+    110
+   ],
+   [
+    "L3-0.15",
+    220
+   ],
+   [
+    "L4-0.15",
+    310
+   ],
+   [
+    "L5-0.15",
+    445
+   ],
+   [
+    "L6",
+    524
+   ]
+  ],
+  "tags": [
+   {
+    "from": "L2+0.1",
+    "until": "L3-0.2",
+    "kind": "chip",
+    "en": "Citi cards issued in HK · to 31 Dec",
+    "zh": "香港發行Citi卡 · 至12月31日"
+   },
+   {
+    "from": "L3+0.1",
+    "until": "L3+1.4",
+    "kind": "chip",
+    "en": "Tell staff first · whole bill by Citi",
+    "zh": "埋單前講明 · 全單用Citi卡"
+   },
+   {
+    "from": "L3+1.5",
+    "until": "L4-0.2",
+    "kind": "chip",
+    "en": "Not for catering · no other offers",
+    "zh": "不適用於到會 · 不可同用其他優惠"
+   },
+   {
+    "from": "L4+0.1",
+    "until": "L4+1.6",
+    "kind": "chip",
+    "en": "MICHELIN Bib Gourmand 2026",
+    "zh": "2026米芝蓮必比登推介"
+   },
+   {
+    "from": "L4+1.7",
+    "until": "L5-0.2",
+    "kind": "chip",
+    "en": "BBQ pork buns · har gow · beef balls",
+    "zh": "酥皮焗叉燒包 · 蝦餃 · 牛肉球"
+   },
+   {
+    "from": "L5+0.1",
+    "until": "L6-0.1",
+    "kind": "chip",
+    "en": "Tip: weekday mid-afternoon",
+    "zh": "貼士：平日下午 避開午市"
+   }
+  ],
+  "blend": false
+ },
+ "scenes": [
+  {
+   "from": 0,
+   "kind": "plate"
+  },
+  {
+   "from": "L6",
+   "kind": "map"
+  },
+  {
+   "from": "L7",
+   "kind": "summary",
+   "title_en": "Tim Ho Wan for less",
+   "title_zh": "添好運慳錢食點心",
+   "rows": [
+    {
+     "en": "Citi cards (HK): spend HK$100+",
+     "zh": "香港發行Citi卡 消費滿$100",
+     "value": "10%"
+    },
+    {
+     "en": "Offer runs until",
+     "zh": "優惠至",
+     "value": "31 Dec"
+    },
+    {
+     "en": "Tell staff, pay whole bill by Citi",
+     "zh": "埋單前講明 全單用Citi卡",
+     "value": "Citi"
+    },
+    {
+     "en": "Not for catering menu or other offers",
+     "zh": "不適用於到會 / 其他優惠",
+     "value": "T&C"
+    },
+    {
+     "en": "MICHELIN Bib Gourmand 2026",
+     "zh": "2026米芝蓮必比登推介",
+     "value": "Bib"
+    },
+    {
+     "en": "Order: pork buns, har gow, beef balls",
+     "zh": "必叫：叉燒包、蝦餃、牛肉球",
+     "value": "3"
+    },
+    {
+     "en": "9-11 Fuk Wing St, Sham Shui Po",
+     "zh": "深水埗福榮街9-11號",
+     "value": "B2"
+    }
+   ],
+   "foot": "Checked 15 Dec 2026 · Citi · MICHELIN Guide · timhowan.com · OSM",
+   "cam": [
+    114.165,
+    22.3301,
+    0.45
+   ]
+  }
+ ],
+ "topic": {
+  "place": "Tim Ho Wan, 9-11 Fuk Wing Street, Sham Shui Po",
+  "angle": "Citi HK cards 10% off a la carte on HK$100+ to 31 Dec 2026 (tell staff, pay in full by Citi card, not catering, no stacking); MICHELIN Bib Gourmand 2026 (not starred); must-orders baked BBQ pork buns, har gow, beef balls; weekday afternoon queue tip; MTR Sham Shui Po Exit B2 via Pei Ho St to Fuk Wing St",
+  "category": "eats",
+  "tags": [
+   "tim ho wan",
+   "citi dining",
+   "bib gourmand",
+   "fuk wing street",
+   "dim sum"
+  ]
+ },
+ "improve": {
+  "fixes": "owner 14 Dec: famous restaurants with a deal first; Michelin status checked on the day (Bib Gourmand, not a star), no dish prices without an official source",
+  "new": "first restaurant Reel in the Blender ink method: street shopfront with its real name board, queue and door staff, inside the dining room with steamers, the cashier proof shot, and a 3 pm wall clock for the queue tip",
+  "from": "15 Dec job: Tuesday slot = famous restaurant or eat, item 11 Tim Ho Wan"
+ },
+ "sameness": "checked vs 2026-12-14_disneyland_879 (TRAIL, theme park day), 2026-12-13_brands_expo_v6 (MARKET night), 2026-12-12_ocean_park_50_3d (FESTIVE), 2026-12-07 stanley (HARBOUR), lkf (LANTERN): first restaurant set, first interior dining room, TILE ending, green/cream/gold palette",
+ "palette": [
+  "2f6a4f",
+  "f3ecdc",
+  "e0b04a",
+  "c8443a",
+  "7d7a7e"
+ ],
+ "map": {
+  "area": "ssp",
+  "view": [
+   114.155,
+   22.32,
+   114.178,
+   22.338
+  ],
+  "mpp": 0.7,
+  "route": [
+   {
+    "mode": "walk",
+    "pts": [
+     [
+      114.1633,
+      22.331
+     ],
+     [
+      114.16358,
+      22.33132
+     ],
+     [
+      114.16365,
+      22.33127
+     ],
+     [
+      114.16439,
+      22.33069
+     ],
+     [
+      114.16444,
+      22.33065
+     ],
+     [
+      114.16536,
+      22.32997
+     ],
+     [
+      114.16603,
+      22.32944
+     ],
+     [
+      114.16617,
+      22.32934
+     ],
+     [
+      114.16634,
+      22.32921
+     ]
+    ]
+   }
+  ],
+  "camera": [
+   [
+    0,
+    114.164,
+    22.3305,
+    0.9
+   ],
+   [
+    "L6",
+    114.164,
+    22.3305,
+    0.9
+   ],
+   [
+    "L6+0.9",
+    114.164,
+    22.3305,
+    0.9
+   ],
+   [
+    "L6+1.5",
+    114.165,
+    22.3301,
+    0.45
+   ],
+   [
+    "end",
+    114.165,
+    22.3301,
+    0.45
+   ]
+  ],
+  "progress": [
+   [
+    0,
+    0.0
+   ],
+   [
+    "L6+1.5",
+    0.0
+   ],
+   [
+    "L6+2.8",
+    1.0
+   ],
+   [
+    "end",
+    1.0
+   ]
+  ],
+  "pins": [
+   {
+    "at": [
+     114.16232,
+     22.330725
+    ],
+    "col": "teal",
+    "from": "L6"
+   },
+   {
+    "at": [
+     114.1633,
+     22.331
+    ],
+    "col": "teal",
+    "from": "L6+0.6"
+   },
+   {
+    "at": [
+     114.166338,
+     22.329028
+    ],
+    "col": "gold",
+    "from": "L6+1.5"
+   }
+  ],
+  "labels": [
+   {
+    "en": "Sham Shui Po Stn",
+    "zh": "港鐵深水埗站",
+    "at": [
+     114.16232,
+     22.330725
+    ],
+    "off": [
+     0,
+     80
+    ],
+    "anchor": "mt",
+    "size": 42,
+    "from": "L6",
+    "until": "L6+1.4"
+   },
+   {
+    "en": "Exit B2 · Pei Ho St",
+    "zh": "B2出口 · 北河街",
+    "at": [
+     114.1633,
+     22.331
+    ],
+    "off": [
+     0,
+     -80
+    ],
+    "anchor": "mb",
+    "size": 42,
+    "from": "L6+1.5",
+    "until": "L7"
+   },
+   {
+    "en": "Tim Ho Wan",
+    "zh": "添好運 · 福榮街9-11號",
+    "at": [
+     114.166338,
+     22.329028
+    ],
+    "off": [
+     0,
+     80
+    ],
+    "anchor": "mt",
+    "size": 42,
+    "from": "L6+2.2",
+    "until": "L7"
+   }
+  ]
+ }
 }
