@@ -16,3 +16,4 @@ vidIQ YouTube publish: after the owner finishes the YouTube verify link, the vid
 - 2026-12-15 uphouse: Nishita terrain haze must MIX toward the sky colour (Mix Shader), not add emission, and the ground needs skirts out to the horizon (160 km) or a grey band shows.
 - 2026-12-15 uphouse: pack big balloon clusters by relaxation (push overlapping spheres apart inside an ellipsoid), not random points: no intersections, and the cluster looks full.
 - 2026-12-15 uphouse: rel() label times that fall outside their shot never show (the 2010 label was missing). Keep every label time inside its shot and check each one in a still.
+- 2026-12-16 NEW12 dronerescue: kit now accepts any assets/music/<name>.mp3 (ep music=...), finish step reads cues.json music; label review lessons applied (full-size frames at every label change, labels pinned in front of near heads, counters >= size 1.8)
