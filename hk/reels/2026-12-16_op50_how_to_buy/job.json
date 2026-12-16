@@ -46,7 +46,7 @@
  ],
  "date": "2026-12-16",
  "format": "plate",
- "look": "3d_mini",
+ "look": "sketch",
  "theme": "LANTERN",
  "category": "deal",
  "out": "HKUnlocked_op50_how_to_buy.mp4",
@@ -185,8 +185,7 @@
     "zh": "貼士：4點前登入App"
    }
   ],
-  "blend": false,
-  "vignette": 0.22
+  "blend": false
  },
  "scenes": [
   {
@@ -260,10 +259,10 @@
  },
  "improve": {
   "fixes": "12 Dec Ocean Park Reel was cut from library loops (now banned) and could only say \"late Dec\"; this one has the confirmed sale time and platforms from the official page",
-  "new": "first step-by-step how-to-buy Reel: a lit table-top miniature with a giant phone showing a generic app (search, calendar with 10 Jan circled, adult/child HK$50, pay), a not-sold-here sign at the ticket office, an HKID check at the turnstile and a clock ticking to 4pm, with a depth-based tilt-shift pass",
+  "new": "v2 (owner 7:32pm): rebuilt in the Temple Street / Nan Lian sketch-motion method: ink outlines, watercolour toon fills, cream paper grain, no depth of field. Drawn Ocean Park entrance plaza with the 海洋公園 sign, gates and turnstiles, the Ocean Park MTR station forecourt with a train passing, ticket windows with a painted HK$50-not-sold-here board, a family showing cards at the turnstiles, a plaza clock ticking to 4pm, bunting and flags moving, 30+ faceless walkers with families, and rides in motion: cable cars, a Ferris wheel and a looping seaside coaster. One short hand-held sketched phone beat (search, 10 Jan).",
   "from": "owner extra job 16 Dec: How to get Ocean Park HK$50 tickets"
  },
- "sameness": "checked vs 2026-12-16 nan_lian_free (HARBOUR, garden ink), 2026-12-15 tim_ho_wan (TILE), 2026-12-14 disneyland_879 (TRAIL), 2026-12-13 brands_expo (MARKET), 2026-12-12 ocean_park_50_3d (FESTIVE, library loops): first lit miniature with tilt-shift, first phone-UI how-to, LANTERN ending",
+ "sameness": "checked vs 2026-12-16 nan_lian_free (HARBOUR, garden ink), 2026-12-15 tim_ho_wan (TILE), 2026-12-14 disneyland_879 (TRAIL), 2026-12-13 brands_expo (MARKET), 2026-12-12 ocean_park_50_3d (FESTIVE, library loops): same brand ink look as Nan Lian/Disneyland by owner order, new place set (Ocean Park plaza, MTR forecourt, rides), first hand-held phone how-to beat, LANTERN ending",
  "palette": [
   "1f7fc2",
   "e2b13c",

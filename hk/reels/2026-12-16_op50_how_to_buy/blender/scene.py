@@ -1,4 +1,4 @@
-# Ocean Park HK$50 how-to-buy, 3D miniature diorama (lit, tilt-shift in ink.py) - by day. Adapted from the Temple Street / Tim Ho Wan v6 ink scenes (HK Unlocked, Blender 4.2)
+# Ocean Park HK$50 how-to-buy, sketch-motion ink look (Temple Street / Nan Lian v6 method) - by day. HK Unlocked, Blender 4.2
 # run: blender -b -y --factory-startup -P scene.py -- <out.blend>
 import bpy, bmesh, math, random, sys
 from mathutils import Vector
@@ -12,11 +12,11 @@ sc = bpy.context.scene
 sc.render.fps = FPS; sc.frame_start = 0; sc.frame_end = 23 * FPS
 sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage = 1080, 1920, 100
 sc.render.engine = 'CYCLES'
-sc.cycles.device = 'CPU'; sc.cycles.samples = 20; sc.cycles.use_denoising = True; sc.cycles.denoiser = 'OPENIMAGEDENOISE'
-sc.cycles.max_bounces = 3; sc.cycles.diffuse_bounces = 2; sc.cycles.glossy_bounces = 1
+sc.cycles.device = 'CPU'; sc.cycles.samples = 6; sc.cycles.use_denoising = False
+sc.cycles.max_bounces = 0; sc.cycles.diffuse_bounces = 0; sc.cycles.glossy_bounces = 0
 sc.cycles.transmission_bounces = 0; sc.cycles.transparent_max_bounces = 8
 sc.cycles.pixel_filter_width = 1.2
-sc.view_settings.view_transform = 'Filmic'; sc.view_settings.look = 'None'
+sc.view_settings.view_transform = 'Standard'; sc.view_settings.look = 'None'
 sc.render.film_transparent = False
 
 INK = bpy.data.collections.new('Ink'); sc.collection.children.link(INK)
@@ -247,49 +247,303 @@ def ground_mat(name, base, slab=(0.9, 0.45), mortar=0.72, shadow=False):
     n.links.new(last, em.inputs['Color']); n.links.new(em.outputs[0], o.inputs['Surface'])
     _mats[name] = mt; return mt
 
-# ---------------- 3D miniature look: real light on painted-plastic models (overrides the flat ink fills) ----------------
-def toon(name, col, bands=None, warm=0.0, mottle=0.04, lit=0.0, rough=0.5):
-    if name in _mats: return _mats[name]
-    mt = bpy.data.materials.new(name); mt.use_nodes = True; n = mt.node_tree; n.nodes.clear()
-    b = n.nodes.new('ShaderNodeBsdfPrincipled'); o = n.nodes.new('ShaderNodeOutputMaterial')
-    nz = n.nodes.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 3.0
-    mr = n.nodes.new('ShaderNodeMapRange'); mr.inputs['To Min'].default_value = 1 - mottle; mr.inputs['To Max'].default_value = 1 + mottle
-    mx = n.nodes.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.blend_type = 'MULTIPLY'; mx.inputs['Factor'].default_value = 1
-    mx.inputs['A'].default_value = tuple(col[:3]) + (1,)
-    n.links.new(nz.outputs['Fac'], mr.inputs['Value']); n.links.new(mr.outputs['Result'], mx.inputs['B'])
-    n.links.new(mx.outputs['Result'], b.inputs['Base Color'])
-    b.inputs['Roughness'].default_value = rough
-    b.inputs['Coat Weight'].default_value = 0.15; b.inputs['Coat Roughness'].default_value = 0.25    # painted-model sheen
-    n.links.new(b.outputs[0], o.inputs['Surface'])
-    _mats[name] = mt; return mt
+# ---------------- sets: Ocean Park main entrance plaza as a table-top miniature ----------------
+GROUND = bpy.data.collections.new('Ground'); sc.collection.children.link(GROUND)
+SHADOW_M = None
+PATH_C = hx('d9d0bf')
+def contact_shadow(name, parent, rx=0.42, ry=0.32, z=0.012, loc=(0, 0, 0)):
+    global SHADOW_M
+    if SHADOW_M is None: SHADOW_M = ground_mat('shadow', PATH_C, slab=(0.5, 0.5), mortar=0.85, shadow=True)
+    return prim('cyl', name, (loc[0], loc[1], z), (rx, ry, 0.002), SHADOW_M, coll=GROUND, seg=16, parent=parent)
+def screen(name, col, strength=1.0): return toon(name, col, mottle=0.02)
+def vis(obs, f_on, f_off=None):
+    """show objects only from f_on to f_off (hide_render keys are constant)"""
+    for ob in obs:
+        ob.hide_render = True; ob.keyframe_insert('hide_render', frame=0)
+        ob.hide_render = False; ob.keyframe_insert('hide_render', frame=f_on)
+        if f_off is not None:
+            ob.hide_render = True; ob.keyframe_insert('hide_render', frame=f_off)
+        ob.hide_render = f_on > 0
+def ext_text(name, body, loc, size, mat, extrude=0.0, rot=(math.radians(90), 0, 0), align='CENTER', coll=INK):
+    ob = text(name, body, loc, size, mat, rot=rot, coll=coll); ob.data.extrude = extrude; ob.data.align_x = align
+    return ob
 
-def ground_mat(name, base, slab=(1.2, 1.2), mortar=0.8, shadow=False):
-    """paving slabs (brick texture) with real light"""
-    if name in _mats: return _mats[name]
-    mt = bpy.data.materials.new(name); mt.use_nodes = True; n = mt.node_tree; n.nodes.clear()
-    b = n.nodes.new('ShaderNodeBsdfPrincipled'); o = n.nodes.new('ShaderNodeOutputMaterial')
-    tc = n.nodes.new('ShaderNodeTexCoord'); br = n.nodes.new('ShaderNodeTexBrick')
-    br.inputs['Scale'].default_value = 1.0 / slab[0]; br.inputs['Mortar Size'].default_value = 0.012
-    br.offset = 0.5; br.squash = 1.0
-    br.inputs['Color1'].default_value = tuple(base) + (1,); br.inputs['Color2'].default_value = tuple(c * 0.93 for c in base) + (1,)
-    br.inputs['Mortar'].default_value = tuple(c * mortar for c in base) + (1,)
-    n.links.new(tc.outputs['Object'], br.inputs['Vector']); n.links.new(br.outputs['Color'], b.inputs['Base Color'])
-    b.inputs['Roughness'].default_value = 0.8
-    n.links.new(b.outputs[0], o.inputs['Surface'])
-    _mats[name] = mt; return mt
+PAVE = ground_mat('pave', hx('bdb4a5'), slab=(1.0, 1.0)); GRASS = ground_mat('grass', hx('a3bd7c'), slab=(7.0, 7.0), mortar=0.97)
+prim('plane', 'plaza', (0, 0, 0), (90, 90, 1), PAVE, coll=GROUND)
+# lawns either side of the plaza
+for sx in (-1, 1):
+    prim('box', f'lawn{sx}', (sx * 30, -6, 0.03), (8, 18, 0.03), GRASS, coll=GROUND)
 
-def contact_shadow(*a, **k): return None        # real shadows now
+# --- main entrance building: white base, glass band, big blue wave canopy, name letters on top ---
+WHITE = toon('white', hx('f1efe9')); GLASS = toon('glass', hx('5e7f96')); BLUE = toon('opblue', hx('1f7fc2'))
+NAVY = toon('navy', hx('17406b')); GOLD = toon('gold', hx('e2b13c')); RED = toon('red', hx('d8403a'))
+TEAL = toon('teal', hx('2aa8a0')); GREY = toon('grey', hx('8e949b')); DARK = toon('dark', hx('26262c'))
+boxes_obj('ent_base', [(0, 14, 2.2, 40, 6, 4.4, 0), (0, 10.95, 1.5, 34, 0.1, 2.4, 1)], [WHITE, GLASS])
+me = bpy.data.meshes.new('canopy'); bm = bmesh.new()
+NXc, NYc = 48, 6
+vs = [[bm.verts.new((-22 + 44 * i / NXc, 8.5 + 9 * j / NYc, 5.2 + 1.3 * math.sin(i / NXc * 2 * math.pi * 1.5) + 0.25 * j)) for j in range(NYc + 1)] for i in range(NXc + 1)]
+for i in range(NXc):
+    for j in range(NYc): bm.faces.new((vs[i][j], vs[i + 1][j], vs[i + 1][j + 1], vs[i][j + 1]))
+bm.to_mesh(me); bm.free(); can = bpy.data.objects.new('canopy', me); INK.objects.link(can); me.materials.append(BLUE)
+sol = can.modifiers.new('sol', 'SOLIDIFY'); sol.thickness = 0.35
+for p_ in me.polygons: p_.use_smooth = True
+for k in range(9):      # canopy columns
+    x = -20 + 5 * k; prim('cyl', f'col{k}', (x, 9.0, 2.8), (0.22, 0.22, 2.8), WHITE, seg=10)
+# name board above the canopy (text only, no logo)
+boxes_obj('signboard', [(0, 12.6, 9.7, 19, 0.5, 4.2, 0)], [WHITE])
+ext_text('sign_zh', '海洋公園', (0, 12.3, 10.5), 3.4, NAVY, extrude=0.08)
+ext_text('sign_en', 'OCEAN PARK HONG KONG', (0, 12.3, 8.45), 1.35, BLUE, extrude=0.06)
+# 50th birthday banner on the canopy edge
+boxes_obj('banner', [(-13, 8.3, 4.5, 6.4, 0.12, 1.3, 0)], [GOLD])
+ext_text('banner_t', '50周年 · 50 YEARS', (-13, 8.2, 4.5), 0.55, NAVY, extrude=0.02)
 
-def screen(name, col, strength=1.4):
-    return glow(name, col, strength)
+# --- turnstile gates under the canopy ---
+GATES = []
+for k in range(8):
+    x = -6.0 + 1.6 * k
+    boxes_obj(f'gate{k}', [(x, 8.6, 0.55, 0.32, 1.1, 1.1, 0), (x, 8.6, 1.13, 0.36, 1.16, 0.06, 1)], [GREY, DARK])
+    gl = prim('box', f'gate_led{k}', (x, 8.05, 1.0), (0.1, 0.02, 0.06), toon('led', hx('3fd27a')), seg=4)
+    if k < 7: prim('cyl', f'arm{k}', (x + 0.8, 8.6, 0.85), (0.03, 0.03, 0.55), toon('steel', hx('c9cdd2')), rot=(0, math.pi / 2, 0), seg=6)
+    GATES.append(x)
 
-# sun + sky fill: soft late-morning light from the south-east (shadows read as a miniature on a table)
-sd = bpy.data.lights.new('sun', 'SUN'); sd.energy = 2.6; sd.angle = math.radians(6); sd.color = (1.0, 0.96, 0.9)
-so = bpy.data.objects.new('sun', sd); sc.collection.objects.link(so); so.rotation_euler = (math.radians(48), 0, math.radians(32))
-bg.inputs['Strength'].default_value = 0.55
-sc.view_settings.view_transform = 'Standard'; sc.view_settings.look = 'None'
+# --- main entrance ticket office (left) + "not sold here" stand sign ---
+boxes_obj('tix', [(-16, 7.5, 1.7, 7, 3, 3.4, 0), (-16, 5.98, 1.45, 5.8, 0.06, 1.3, 1), (-16, 7.5, 3.55, 7.6, 3.6, 0.3, 2)], [WHITE, GLASS, TEAL])
+for k in range(3): prim('box', f'tixbar{k}', (-18.0 + 2 * k, 5.94, 1.45), (0.06, 0.03, 0.66), WHITE)
+boxes_obj('tix_sign', [(-16, 5.68, 4.4, 5.6, 0.12, 1.1, 0)], [NAVY])
+ext_text('tix_zh', '正門售票處', (-17.5, 5.6, 4.45), 0.6, WHITE, extrude=0.0)
+ext_text('tix_en', 'TICKETS', (-14.2, 5.6, 4.45), 0.55, WHITE, extrude=0.0)
+NS = (-13.6, 3.6)
+prim('cyl', 'ns_post', (NS[0], NS[1] + 0.05, 0.75), (0.05, 0.05, 0.75), GREY, seg=8)
+boxes_obj('ns_board', [(NS[0], NS[1], 1.95, 3.6, 0.06, 2.3, 0)], [toon('board', hx('fbf3df'))])
+ring = prim('cyl', 'ns_ring', (NS[0], NS[1] - 0.05, 2.3), (0.55, 0.55, 0.01), RED, rot=(math.pi / 2, 0, 0), seg=28)
+prim('cyl', 'ns_in', (NS[0], NS[1] - 0.065, 2.3), (0.45, 0.45, 0.01), WHITE, rot=(math.pi / 2, 0, 0), seg=28)
+ext_text('ns_50', '$50', (NS[0], NS[1] - 0.08, 2.3), 0.4, NAVY)
+prim('box', 'ns_slash', (NS[0], NS[1] - 0.09, 2.3), (0.52, 0.01, 0.05), RED, rot=(0, math.radians(-45), 0))
+ext_text('ns_zh', '$50門票 不在此發售', (NS[0], NS[1] - 0.05, 1.32), 0.42, RED)
+ext_text('ns_en', 'HK$50 tickets: not sold here', (NS[0], NS[1] - 0.05, 0.98), 0.27, NAVY)
 
-e.elements[0].color = (0.80, 0.88, 0.95, 1); e.elements[1].color = (0.25, 0.52, 0.86, 1); e.elements[2].color = (0.52, 0.72, 0.92, 1)
+# --- gold "50" sculpture + planters ---
+fifty = ext_text('fifty', '50', (-8.5, -4, 2.3), 4.2, GOLD, extrude=0.45)
+boxes_obj('fifty_base', [(-8.5, -4, 0.2, 5.6, 2.0, 0.4, 0)], [WHITE])
+TREE = toon('tree', hx('4f8f52')); TRUNK = toon('trunk', hx('7a5a40'))
+for k, (x, y) in enumerate([(-24, 2), (-24, -10), (24, 2), (24, -10), (-20, -18), (20, -18), (-30, 6), (30, 6), (14, 4), (-16, -20)]):
+    prim('cyl', f'tr{k}', (x, y, 1.0), (0.18, 0.18, 1.0), TRUNK, seg=8)
+    prim('sph', f'tc{k}', (x, y, 2.9), (1.5, 1.5, 1.35), TREE, seg=12)
+    boxes_obj(f'pl{k}', [(x, y, 0.3, 2.4, 2.4, 0.6, 0)], [WHITE])
+
+# --- hand-held phone (sketched, generic app UI, names as text only); built big, then scaled into the S3 camera's hand ---
+PH = (8.0, -4.0)
+ph = boxes_obj('phone_body', [(PH[0], PH[1], 3.75, 3.5, 0.42, 6.9, 0)], [DARK])
+bv = ph.modifiers.new('bev', 'BEVEL'); bv.width = 0.25; bv.segments = 4
+SY = PH[1] - 0.215; SY1 = SY - 0.012; SY2 = SY - 0.024
+prim('box', 'screen', (PH[0], SY + 0.005, 3.75), (1.55, 0.004, 3.15), screen('scr', hx('f6f7f9'), 1.0))
+UIW = screen('ui_w', hx('ffffff'), 1.0); UIT = screen('ui_teal', hx('16a39b'), 1.0); UID = screen('ui_d', hx('22262e'), 0.9)
+UIG = screen('ui_g', hx('4a525c'), 1.0); UIO = screen('ui_o', hx('ff6a2a'), 1.0); UIR = screen('ui_r', hx('e0433a'), 1.0)
+UIY = screen('ui_y', hx('f2c14a'), 1.0); UIL = screen('ui_l', hx('e8edf2'), 1.0)
+def ui_box(name, x, z, w, h, mat, y=SY1): return prim('box', name, (PH[0] + x, y, z), (w / 2, 0.004, h / 2), mat)
+def ui_txt(name, body, x, z, size, mat, align='CENTER', y=SY2, on='screen'):
+    ob = text(name, body, (PH[0] + x, y, z), size * 1.25, mat); ob.data.align_x = align; ob['same_idx'] = on; return ob
+# status / top bar shared by all states
+TOP = [ui_box('ui_top', 0, 6.7, 3.1, 0.55, UIT), ui_txt('ui_time', '15:58', -1.2, 6.72, 0.17, UIW, 'LEFT')]
+# state A: search (typing) + result card
+A, F_A0, F_A1 = [], 99, 140
+A += [ui_txt('ui_hd', 'Search  搜尋', 0, 6.7, 0.24, UIW)]
+A += [ui_box('ui_sb', 0, 6.0, 2.8, 0.5, UIL)]
+q = 'Ocean Park 50th'; steps = [3, 6, 9, 12, 15]
+for k, n_ in enumerate(steps):
+    ob = ui_txt(f'ui_q{k}', q[:n_] + ('|' if n_ < len(q) else ''), -1.25, 6.0, 0.22, UID, 'LEFT', on='ui_sb')
+    vis([ob], F_A0 + 3 * k, F_A0 + 3 * (k + 1) if k < len(steps) - 1 else F_A1)
+res = [ui_box('ui_card', 0, 4.35, 2.8, 2.3, UIL), ui_box('ui_img', -0.75, 4.75, 1.1, 1.1, UIY),
+       ui_txt('ui_img50', '50', -0.75, 4.72, 0.5, UIW),
+       ui_txt('ui_t1', 'Ocean Park', -0.1, 5.05, 0.2, UID, 'LEFT'), ui_txt('ui_t2', '50th Anniversary', -0.1, 4.78, 0.17, UID, 'LEFT'),
+       ui_txt('ui_t3', '海洋公園50周年', -0.1, 4.52, 0.17, UID, 'LEFT'), ui_txt('ui_t4', 'Special Ticket', -0.1, 4.28, 0.15, UIG, 'LEFT'),
+       ui_txt('ui_price', 'HK$50', -1.2, 3.65, 0.36, UIR, 'LEFT'), ui_box('ui_book', 0.8, 3.65, 1.0, 0.42, UIO),
+       ui_txt('ui_book_t', 'Book', 0.8, 3.64, 0.2, UIW)]
+vis(res, 118, F_A1)
+for k in range(3):
+    ob = ui_box(f'ui_sk{k}', 0, 2.4 - 0.75 * k, 2.8, 0.55, UIL); A.append(ob)
+tap = prim('cyl', 'ui_tap', (PH[0] + 0.8, SY - 0.03, 3.65), (0.28, 0.28, 0.004), screen('ui_tap', hx('ffb48a'), 1.0), rot=(math.pi / 2, 0, 0), seg=24)
+vis([tap], 133, F_A1)
+vis(A, F_A0, F_A1)
+# state B: calendar, 10 Jan circled
+B, F_B0, F_B1 = [], 140, 164
+B += [ui_txt('ui_hdB', 'Select date  揀日子', 0, 6.7, 0.22, UIW), ui_txt('ui_mon', 'January 2027', 0, 6.05, 0.3, UID)]
+for c_, d_ in enumerate('SMTWTFS'): B.append(ui_txt(f'ui_dw{c_}', d_, -1.2 + 0.4 * c_, 5.55, 0.17, UIG))
+for d in range(1, 32):
+    idx = d + 4; r_, c_ = idx // 7, idx % 7       # 1 Jan 2027 = Friday
+    x, z = -1.2 + 0.4 * c_, 5.05 - 0.5 * r_
+    if d == 10:
+        B.append(prim('cyl', 'ui_c10', (PH[0] + x, SY1, z + 0.08), (0.24, 0.24, 0.004), UIR, rot=(math.pi / 2, 0, 0), seg=24))
+        B.append(ui_txt('ui_d10', '10', x, z + 0.02, 0.24, UIW))
+    else: B.append(ui_txt(f'ui_d{d}', str(d), x, z, 0.23, UID))
+B += [ui_box('ui_selB', 0, 2.05, 2.8, 0.55, UIO), ui_txt('ui_selBt', 'Sun 10 Jan · 1月10日', 0, 2.04, 0.2, UIW)]
+vis(B, F_B0, F_B1)
+for nm_, on_ in (('ui_hd', 'ui_top'), ('ui_time', 'ui_top'), ('ui_img50', 'ui_img'), ('ui_book_t', 'ui_book'), ('ui_hdB', 'ui_top'),
+                 ('ui_selBt', 'ui_selB'), ('ui_d10', 'ui_c10')):
+    bpy.data.objects[nm_]['same_idx'] = on_
+vis(TOP + [bpy.data.objects['screen'], ph], 99, 164)
+# the hand holding it (big-scale coords, skin wash) + sleeve
+SKIN_H = toon('hand', hx('e2b28e')); SLEEVE = toon('sleeve', hx('d65a4a'))
+hand = [boxes_obj('ph_palm', [(PH[0] + 0.2, PH[1] + 0.45, 1.3, 3.9, 0.7, 2.8, 0)], [SKIN_H]),
+        boxes_obj('ph_thumb', [(PH[0] - 1.95, PH[1] - 0.15, 2.3, 0.75, 0.6, 2.3, 0)], [SKIN_H]),
+        boxes_obj('ph_fing', [(PH[0] + 1.95, PH[1] - 0.05, 2.0 + 0.75 * k, 0.6, 0.55, 0.62, 0) for k in range(4)], [SKIN_H]),
+        boxes_obj('ph_sleeve', [(PH[0] + 0.6, PH[1] + 0.9, -2.6, 2.6, 2.0, 3.6, 0)], [SLEEVE])]
+vis(hand, 99, 164)
+PHONE_OBS = [o_ for o_ in bpy.data.objects if (o_.name.startswith('ui_') or o_.name.startswith('ph_') or o_.name in ('screen', 'phone_body'))]
+bpy.context.view_layer.update()
+PHONE_E = empty('phone_rig', (PH[0], PH[1], 3.75))
+for o_ in PHONE_OBS:
+    if o_.parent is None:
+        o_.parent = PHONE_E; o_.matrix_parent_inverse = __import__('mathutils').Matrix.Translation((-PH[0], -PH[1], -3.75))
+# --- clock post: 3:59 -> 4:00 pm, "FRI 18 DEC" board ---
+CK = (-4.0, -9.0)
+prim('cyl', 'ck_pole', (CK[0], CK[1], 2.1), (0.12, 0.12, 2.1), NAVY, seg=10)
+prim('cyl', 'ck_rim', (CK[0], CK[1], 4.9), (0.95, 0.95, 0.12), NAVY, rot=(math.pi / 2, 0, 0), seg=40)
+prim('cyl', 'ck_face', (CK[0], CK[1] - 0.06, 4.9), (0.86, 0.86, 0.08), WHITE, rot=(math.pi / 2, 0, 0), seg=40)
+for k in range(12):
+    a = k * math.pi / 6
+    prim('box', f'ck_tick{k}', (CK[0] + 0.72 * math.sin(a), CK[1] - 0.15, 4.9 + 0.72 * math.cos(a)), (0.03, 0.01, 0.09 if k % 3 == 0 else 0.05), DARK, rot=(0, a, 0))
+hh = empty('ck_hh', (CK[0], CK[1] - 0.17, 4.9)); mh = empty('ck_mh', (CK[0], CK[1] - 0.19, 4.9))
+prim('box', 'ck_hhand', (0, 0, 0.22), (0.045, 0.01, 0.24), DARK, parent=hh)
+prim('box', 'ck_mhand', (0, 0, 0.32), (0.03, 0.01, 0.36), RED, parent=mh)
+# minute hand: 3:59 until frame 268, ticks to 4:00 by 273 (sale opens), stays
+drv(mh, 'rotation_euler', 1, '-2*pi/60*(1-min(1,max(0,(frame-268)/5)))')
+hh.rotation_euler = (0, 2 * math.pi * (3 + 59 / 60) / 12, 0)
+boxes_obj('ck_board', [(CK[0], CK[1] - 0.2, 3.4, 2.4, 0.1, 0.95, 0)], [RED])
+ext_text('ck_b1', 'FRI 18 DEC 4PM', (CK[0], CK[1] - 0.27, 3.58), 0.3, toon('cw', hx('ffffff')))
+ext_text('ck_b2', '12月18日(五) 下午4時', (CK[0], CK[1] - 0.27, 3.18), 0.24, toon('cw', hx('ffffff')))
+
+# --- hills with the cable car line behind the park ---
+HILL = toon('hill', hx('5f9a5a')); HILL2 = toon('hill2', hx('4e8a52'))
+for k, (x, y, sx, sy, sz) in enumerate([(-40, 70, 45, 30, 26), (10, 85, 50, 32, 36), (60, 70, 40, 28, 24), (-10, 55, 30, 15, 12), (35, 55, 26, 14, 14)]):
+    prim('sph', f'hill{k}', (x, y, -2), (sx, sy, sz), HILL if k % 2 else HILL2, seg=32)
+prim('plane', 'sea', (0, 140, 0.0), (220, 60, 1), toon('sea', hx('5aa6c8')), coll=GROUND)
+CA, CB = Vector((-36, 26, 9)), Vector((46, 78, 40))
+for o_ in (0, 1):
+    off = Vector((0, 0, 0)) if o_ == 0 else Vector((1.6, -1.0, 0))
+    a, b = CA + off, CB + off; d = b - a
+    cb = prim('cyl', f'cable{o_}', tuple((a + b) / 2), (0.05, 0.05, d.length / 2), DARK, seg=6)
+    cb.rotation_mode = 'QUATERNION'; cb.rotation_quaternion = Vector((0, 0, 1)).rotation_difference(d.normalized())
+    for k in range(9):
+        g = empty(f'gond{o_}_{k}')
+        sp = 0.0016 * (1 if o_ == 0 else -1)
+        t = f'(({k / 9:.3f}+{sp}*frame)%1)'
+        for ax in range(3): drv(g, 'location', ax, f'{a[ax] + off[ax] * 0:.2f}+{d[ax]:.2f}*{t}')
+        prim('box', f'gc{o_}_{k}', (0, 0, -1.3), (0.75, 0.6, 0.6), RED, parent=g)
+        prim('box', f'gw{o_}_{k}', (0, 0, -1.15), (0.77, 0.62, 0.22), GLASS, parent=g)
+        prim('cyl', f'gh{o_}_{k}', (0, 0, -0.4), (0.04, 0.04, 0.4), DARK, parent=g, seg=6)
+for k in range(4):        # pylons
+    t = (k + 0.5) / 4; p_ = CA + (CB - CA) * t
+    prim('cyl', f'pyl{k}', (p_.x + 0.8, p_.y - 0.5, (p_.z - 2) / 2), (0.25, 0.25, max(1, (p_.z - 2) / 2) + 2), GREY, seg=8)
+
+# --- lamp posts ---
+for k, x in enumerate((-16, -9, 9, 16)):
+    prim('cyl', f'lp{k}', (x, -14, 2.0), (0.07, 0.07, 2.0), NAVY, seg=8)
+    prim('sph', f'lb{k}', (x, -14, 4.1), (0.25, 0.25, 0.25), WHITE, seg=10)
+
+# ---------------- rides on the headland (generic shapes, no logos): Ferris wheel, seaside looping coaster ----------------
+YEL = toon('yel', hx('f2c14a')); WHT2 = toon('white2', hx('f4f1ea')); PINK = toon('pink', hx('e8798a')); STEELW = toon('steelw', hx('dfe3e6'))
+# Ferris wheel (right, on the slope)
+FW = Vector((19.0, 34.0, 22.0))
+prim('sph', 'fw_hill', (19.0, 35.0, -2.0), (16.0, 11.0, 10.5), HILL2, seg=32); FR = 10.0
+prim('cyl', 'fw_leg0', (FW.x - 3.0, FW.y + 0.8, (FW.z + 8) / 2), (0.28, 0.28, (FW.z - 8) / 2 + 0.6), STEELW, rot=(0, math.radians(-11), 0), seg=8)
+prim('cyl', 'fw_leg1', (FW.x + 3.0, FW.y + 0.8, (FW.z + 8) / 2), (0.28, 0.28, (FW.z - 8) / 2 + 0.6), STEELW, rot=(0, math.radians(11), 0), seg=8)
+boxes_obj('fw_base', [(FW.x, FW.y + 0.8, 8.3, 9, 4, 1.2, 0)], [WHT2])
+whl = empty('fw_wheel', tuple(FW))
+drv(whl, 'rotation_euler', 1, 'frame*0.012')
+NSEG = 24
+for k in range(NSEG):
+    a0 = 2 * math.pi * k / NSEG; a1 = 2 * math.pi * (k + 1) / NSEG
+    p0 = Vector((FR * math.cos(a0), 0, FR * math.sin(a0))); p1 = Vector((FR * math.cos(a1), 0, FR * math.sin(a1)))
+    m_ = (p0 + p1) / 2; d_ = p1 - p0
+    r_ = prim('cyl', f'fw_rim{k}', tuple(m_), (0.16, 0.16, d_.length / 2 + 0.05), [WHITE, PINK][k % 2], parent=whl, seg=6)
+    r_.rotation_mode = 'QUATERNION'; r_.rotation_quaternion = Vector((0, 0, 1)).rotation_difference(d_.normalized())
+for k in range(12):
+    a0 = 2 * math.pi * k / 12
+    sp_ = prim('cyl', f'fw_sp{k}', (FR / 2 * math.cos(a0), 0, FR / 2 * math.sin(a0)), (0.06, 0.06, FR / 2), STEELW, parent=whl, seg=5)
+    sp_.rotation_euler = (0, math.pi / 2 - a0, 0)
+    sp_.rotation_euler = (0, -a0 + math.pi / 2, 0)
+    # cabins hang level: counter-rotate
+    cab = empty(f'fw_cabE{k}', (FR * math.cos(a0), 0, FR * math.sin(a0)), parent=whl)
+    drv(cab, 'rotation_euler', 1, '-frame*0.012')
+    prim('box', f'fw_cab{k}', (0, 0, -0.9), (0.7, 0.7, 0.75), [RED, YEL, TEAL, BLUE][k % 4], parent=cab)
+    prim('box', f'fw_cabw{k}', (0, 0, -0.75), (0.72, 0.72, 0.26), GLASS, parent=cab)
+prim('cyl', 'fw_hub', (0, 0, 0), (0.9, 0.9, 0.5), WHITE, rot=(math.pi / 2, 0, 0), parent=whl, seg=14)
+
+# Looping coaster by the sea (left): closed track with one vertical loop, a train following it
+CO = Vector((-24.0, 33.0, 0.0))
+L = 28.0
+out_ = [(-L / 2 + L * i / 39, 1.4 if i < 20 else 4.2, 9.0) for i in range(40)]
+loop = [(6 * math.sin(2 * math.pi * i / 36) * 0.9, 1.4 + 2.8 * i / 36, 9.0 + 6 * (1 - math.cos(2 * math.pi * i / 36))) for i in range(1, 36)]
+pts = out_[:20] + loop + out_[20:]
+turn1 = [(L / 2 + 2.1 * math.sin(math.pi * i / 10), 4.2 + 2.1 * (1 - math.cos(math.pi * i / 10)), 9 - 4 * i / 10) for i in range(1, 10)]
+ret = [(L / 2 - L * i / 39, 8.4, 5.0 + 5.0 * math.sin(math.pi * i / 39) ** 2) for i in range(40)]
+turn2 = [(-L / 2 - 3.5 * math.sin(math.pi * i / 10), 8.4 - 3.5 * (1 - math.cos(math.pi * i / 10)), 5 + 4 * i / 10) for i in range(1, 10)]
+allp = pts + turn1 + ret + turn2
+cu = bpy.data.curves.new('coaster', 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = 0.22; cu.bevel_resolution = 1
+spl = cu.splines.new('POLY'); spl.points.add(len(allp) - 1); spl.use_cyclic_u = True
+for i, p in enumerate(allp): spl.points[i].co = (p[0], p[1], p[2], 1)
+trk = bpy.data.objects.new('coaster_track', cu); trk.location = tuple(CO); INK.objects.link(trk); cu.materials.append(YEL)
+cu.path_duration = 1000
+for i, p in enumerate(allp[::5]):        # support columns
+    if p[2] > 1.0: prim('cyl', f'co_sup{i}', (CO.x + p[0], CO.y + p[1], (p[2] - 0.2) / 2), (0.14, 0.14, (p[2] - 0.2) / 2), toon('cosup', hx('3f7fb8')), seg=6)
+for k in range(5):
+    car = empty(f'co_car{k}')
+    fp = car.constraints.new('FOLLOW_PATH'); fp.target = trk; fp.use_curve_follow = True; fp.use_fixed_location = True
+    fp.forward_axis = 'FORWARD_X'; fp.up_axis = 'UP_Z'
+    drv(fp, 'offset_factor', None, f'((frame*0.0042)+{k * 0.0085:.4f})%1')
+    prim('box', f'co_cb{k}', (0, 0, 0.55), (0.7, 0.5, 0.3), [RED, BLUE][k % 2], parent=car)
+    prim('box', f'co_rider{k}', (0, 0, 1.0), (0.25, 0.4, 0.25), WHT2, parent=car)
+
+# ---------------- bunting over the plaza and flags at the entrance (moving in the breeze) ----------------
+FLAGC = [RED, YEL, TEAL, BLUE, WHITE, PINK]
+def flag_tri(nm, mat):
+    me = bpy.data.meshes.new(nm); bm = bmesh.new()
+    v = [bm.verts.new(c_) for c_ in ((-0.28, 0, 0), (0.28, 0, 0), (0, 0, -0.6))]; bm.faces.new(v)
+    bm.to_mesh(me); bm.free(); ob = bpy.data.objects.new(nm, me); INK.objects.link(ob); me.materials.append(mat)
+    ob.modifiers.new('s', 'SOLIDIFY').thickness = 0.02
+    return ob
+fk = 0
+for (xa, xb, y, z) in ((-16, -9, -14, 4.3), (-9, 9, -14, 4.3), (9, 16, -14, 4.3), (-18, 18, 3.2, 5.0), (-16, 16, -26, 4.6)):
+    n_ = int(abs(xb - xa) / 0.9)
+    for i in range(n_ + 1):
+        t = i / n_; x = xa + (xb - xa) * t; zz = z - 0.9 * math.sin(math.pi * t)
+        f_ = flag_tri(f'bunt{fk}', FLAGC[fk % len(FLAGC)]); f_.location = (x, y, zz)
+        drv(f_, 'rotation_euler', 0, f'0.35*sin(frame*0.33+{fk * 0.7:.2f})+0.12'); fk += 1
+    a_, b_ = Vector((xa, y, z)), Vector((xb, y, z))
+    st_ = prim('cyl', f'bstr{fk}', tuple((a_ + b_) / 2 - Vector((0, 0, 0.55))), (0.015, 0.015, (b_ - a_).length / 2), DARK, rot=(0, math.pi / 2, 0), seg=4)
+for k, x in enumerate((-18, 18)):
+    if True:
+        prim('cyl', f'fp{k}', (x, 3.2, 3.0), (0.07, 0.07, 3.0), STEELW, seg=8)
+for k, x in enumerate((-28, -23, 23, 28)):           # tall flags on poles
+    prim('cyl', f'fpole{k}', (x, -3.0, 4.0), (0.08, 0.08, 4.0), STEELW, seg=8)
+    for j in range(4):
+        seg_ = empty(f'flag{k}_{j}', (x + 0.02, -3.0, 7.0))
+        drv(seg_, 'rotation_euler', 2, f'0.25*sin(frame*0.4+{k + 0.9 * j:.2f})')
+        prim('box', f'flagp{k}_{j}', (0.3 + 0.6 * j, 0, 0), (0.3, 0.02, 0.6), [RED, BLUE, YEL, TEAL][k], parent=seg_)
+
+# ---------------- Ocean Park MTR station forecourt (south of the plaza; names as text only, no logo) ----------------
+ST = (0.0, -46.0)
+boxes_obj('stn', [(ST[0], ST[1] - 3, 3.0, 30, 8, 6.0, 0), (ST[0], ST[1] + 1.05, 2.0, 26, 0.1, 3.0, 1), (ST[0], ST[1] + 1.6, 6.3, 32, 3.4, 0.35, 2),
+                  (ST[0], ST[1] - 3, 7.6, 34, 3.2, 1.0, 3)], [WHITE, GLASS, TEAL, GREY])
+for k in range(7): prim('cyl', f'stc{k}', (ST[0] - 15 + 5 * k, ST[1] + 3.1, 3.1), (0.18, 0.18, 3.1), WHITE, seg=10)
+boxes_obj('stn_sign', [(ST[0], ST[1] + 3.35, 5.15, 10.5, 0.15, 1.5, 0)], [NAVY])
+ext_text('stn_zh', '海洋公園站', (ST[0] + 2.4, ST[1] + 3.45, 5.15), 0.85, WHITE, extrude=0.02, rot=(math.radians(90), 0, math.pi))
+ext_text('stn_en', 'OCEAN PARK STATION', (ST[0] - 2.7, ST[1] + 3.45, 5.15), 0.42, WHITE, extrude=0.02, rot=(math.radians(90), 0, math.pi))
+tr = empty('train')
+drv(tr, 'location', 0, '-60+((frame*0.9)%120)'); tr.location = (0, ST[1] - 3, 8.9)
+drv(tr, 'location', 1, f'{ST[1] - 3:.2f}'); drv(tr, 'location', 2, '8.9')
+for k in range(4):
+    prim('box', f'trc{k}', (-9.6 * k, 0, 0), (4.6, 1.4, 1.2), WHT2, parent=tr)
+    prim('box', f'trw{k}', (-9.6 * k, -1.42, 0.25), (4.2, 0.02, 0.4), GLASS, parent=tr)
+    prim('box', f'trs{k}', (-9.6 * k, -1.43, -0.5), (4.5, 0.02, 0.1), RED, parent=tr)
+for k, x in enumerate((-12, -6, 6, 12)):
+    boxes_obj(f'spl{k}', [(x, ST[1] + 8, 0.35, 2.6, 2.6, 0.7, 0)], [WHITE])
+    prim('sph', f'sbush{k}', (x, ST[1] + 8, 1.4), (1.2, 1.2, 0.9), TREE, seg=12)
+# painted lettering shares its board's ink id (no ink ring round every glyph)
+for t_, b_ in (('ck_b1', 'ck_board'), ('ck_b2', 'ck_board'), ('ns_zh', 'ns_board'), ('ns_en', 'ns_board'), ('stn_zh', 'stn_sign'), ('stn_en', 'stn_sign'),
+               ('tix_zh', 'tix_sign'), ('tix_en', 'tix_sign'), ('banner_t', 'banner'), ('sign_zh', 'signboard'), ('sign_en', 'signboard')):
+    bpy.data.objects[t_]['same_idx'] = b_
 # ---------------- people: real proportions (head ~1/7.5 of height), necks, shoulders, hair, varied clothes ----------------
 HAIRS = ['short', 'short', 'pony', 'cap', 'long', 'short', 'bun']
 TOPS = ['tee', 'tee', 'jacket', 'shirt', 'tee', 'jacket']
@@ -425,194 +679,6 @@ def walker(i, x, y0, direction, speed, lo, hi, pause=0.0):
     elif rr.random() < 0.15: phone(f'w{i}')
     return p
 
-# ---------------- sets: Ocean Park main entrance plaza as a table-top miniature ----------------
-GROUND = bpy.data.collections.new('Ground'); sc.collection.children.link(GROUND)
-def vis(obs, f_on, f_off=None):
-    """show objects only from f_on to f_off (hide_render keys are constant)"""
-    for ob in obs:
-        ob.hide_render = True; ob.keyframe_insert('hide_render', frame=0)
-        ob.hide_render = False; ob.keyframe_insert('hide_render', frame=f_on)
-        if f_off is not None:
-            ob.hide_render = True; ob.keyframe_insert('hide_render', frame=f_off)
-        ob.hide_render = f_on > 0
-def ext_text(name, body, loc, size, mat, extrude=0.0, rot=(math.radians(90), 0, 0), align='CENTER', coll=INK):
-    ob = text(name, body, loc, size, mat, rot=rot, coll=coll); ob.data.extrude = extrude; ob.data.align_x = align
-    return ob
-
-PAVE = ground_mat('pave', hx('bdb4a5'), slab=(1.0, 1.0)); GRASS = toon('grass', hx('7fae62'), rough=0.9)
-prim('plane', 'plaza', (0, 0, 0), (90, 90, 1), PAVE, coll=GROUND)
-# lawns either side of the plaza
-for sx in (-1, 1):
-    prim('box', f'lawn{sx}', (sx * 30, -6, 0.06), (8, 18, 0.06), GRASS, coll=GROUND)
-
-# --- main entrance building: white base, glass band, big blue wave canopy, name letters on top ---
-WHITE = toon('white', hx('f1efe9')); GLASS = toon('glass', hx('5e7f96'), rough=0.15); BLUE = toon('opblue', hx('1f7fc2'))
-NAVY = toon('navy', hx('17406b')); GOLD = toon('gold', hx('e2b13c'), rough=0.3); RED = toon('red', hx('d8403a'))
-TEAL = toon('teal', hx('2aa8a0')); GREY = toon('grey', hx('8e949b')); DARK = toon('dark', hx('26262c'), rough=0.3)
-boxes_obj('ent_base', [(0, 14, 2.2, 40, 6, 4.4, 0), (0, 10.95, 1.5, 34, 0.1, 2.4, 1)], [WHITE, GLASS])
-me = bpy.data.meshes.new('canopy'); bm = bmesh.new()
-NXc, NYc = 48, 6
-vs = [[bm.verts.new((-22 + 44 * i / NXc, 8.5 + 9 * j / NYc, 5.2 + 1.3 * math.sin(i / NXc * 2 * math.pi * 1.5) + 0.25 * j)) for j in range(NYc + 1)] for i in range(NXc + 1)]
-for i in range(NXc):
-    for j in range(NYc): bm.faces.new((vs[i][j], vs[i + 1][j], vs[i + 1][j + 1], vs[i][j + 1]))
-bm.to_mesh(me); bm.free(); can = bpy.data.objects.new('canopy', me); INK.objects.link(can); me.materials.append(BLUE)
-sol = can.modifiers.new('sol', 'SOLIDIFY'); sol.thickness = 0.35
-for p_ in me.polygons: p_.use_smooth = True
-for k in range(9):      # canopy columns
-    x = -20 + 5 * k; prim('cyl', f'col{k}', (x, 9.0, 2.8), (0.22, 0.22, 2.8), WHITE, seg=10)
-# name board above the canopy (text only, no logo)
-boxes_obj('signboard', [(0, 12.6, 9.7, 19, 0.5, 4.2, 0)], [WHITE])
-ext_text('sign_zh', '海洋公園', (0, 12.3, 10.5), 3.4, NAVY, extrude=0.08)
-ext_text('sign_en', 'OCEAN PARK HONG KONG', (0, 12.3, 8.45), 1.35, BLUE, extrude=0.06)
-# 50th birthday banner on the canopy edge
-boxes_obj('banner', [(-13, 8.3, 4.5, 6.4, 0.12, 1.3, 0)], [GOLD])
-ext_text('banner_t', '50周年 · 50 YEARS', (-13, 8.2, 4.5), 0.55, NAVY, extrude=0.02)
-
-# --- turnstile gates under the canopy ---
-GATES = []
-for k in range(8):
-    x = -6.0 + 1.6 * k
-    boxes_obj(f'gate{k}', [(x, 8.6, 0.55, 0.32, 1.1, 1.1, 0), (x, 8.6, 1.13, 0.36, 1.16, 0.06, 1)], [GREY, DARK])
-    gl = prim('box', f'gate_led{k}', (x, 8.05, 1.0), (0.1, 0.02, 0.06), glow('led', hx('3fd27a'), 3), seg=4)
-    if k < 7: prim('cyl', f'arm{k}', (x + 0.8, 8.6, 0.85), (0.03, 0.03, 0.55), toon('steel', hx('c9cdd2'), rough=0.25), rot=(0, math.pi / 2, 0), seg=6)
-    GATES.append(x)
-
-# --- main entrance ticket office (left) + "not sold here" stand sign ---
-boxes_obj('tix', [(-16, 7.5, 1.7, 7, 3, 3.4, 0), (-16, 5.98, 1.45, 5.8, 0.06, 1.3, 1), (-16, 7.5, 3.55, 7.6, 3.6, 0.3, 2)], [WHITE, GLASS, TEAL])
-for k in range(3): prim('box', f'tixbar{k}', (-18.0 + 2 * k, 5.94, 1.45), (0.06, 0.03, 0.66), WHITE)
-boxes_obj('tix_sign', [(-16, 5.68, 4.4, 5.6, 0.12, 1.1, 0)], [NAVY])
-ext_text('tix_zh', '正門售票處', (-17.5, 5.6, 4.45), 0.6, WHITE, extrude=0.02)
-ext_text('tix_en', 'TICKETS', (-14.2, 5.6, 4.45), 0.55, WHITE, extrude=0.02)
-NS = (-13.6, 3.6)
-prim('cyl', 'ns_post', (NS[0], NS[1] + 0.05, 0.75), (0.05, 0.05, 0.75), GREY, seg=8)
-boxes_obj('ns_board', [(NS[0], NS[1], 1.8, 2.9, 0.06, 1.8, 0)], [WHITE])
-ring = prim('cyl', 'ns_ring', (NS[0], NS[1] - 0.05, 2.1), (0.42, 0.42, 0.01), RED, rot=(math.pi / 2, 0, 0), seg=28)
-prim('cyl', 'ns_in', (NS[0], NS[1] - 0.065, 2.1), (0.34, 0.34, 0.01), WHITE, rot=(math.pi / 2, 0, 0), seg=28)
-ext_text('ns_50', '$50', (NS[0], NS[1] - 0.08, 2.1), 0.3, NAVY)
-prim('box', 'ns_slash', (NS[0], NS[1] - 0.09, 2.1), (0.4, 0.01, 0.045), RED, rot=(0, math.radians(-45), 0))
-ext_text('ns_zh', '$50門票 不在此發售', (NS[0], NS[1] - 0.05, 1.38), 0.3, RED)
-ext_text('ns_en', 'HK$50 tickets: not sold here', (NS[0], NS[1] - 0.05, 1.05), 0.21, NAVY)
-
-# --- gold "50" sculpture + planters ---
-fifty = ext_text('fifty', '50', (-8.5, -4, 2.3), 4.2, GOLD, extrude=0.45)
-boxes_obj('fifty_base', [(-8.5, -4, 0.2, 5.6, 2.0, 0.4, 0)], [WHITE])
-TREE = toon('tree', hx('4f8f52'), rough=0.9); TRUNK = toon('trunk', hx('7a5a40'))
-for k, (x, y) in enumerate([(-24, 2), (-24, -10), (24, 2), (24, -10), (-20, -18), (20, -18), (-30, 6), (30, 6), (14, 4), (-16, -20)]):
-    prim('cyl', f'tr{k}', (x, y, 1.0), (0.18, 0.18, 1.0), TRUNK, seg=8)
-    prim('sph', f'tc{k}', (x, y, 2.9), (1.5, 1.5, 1.35), TREE, seg=12)
-    boxes_obj(f'pl{k}', [(x, y, 0.3, 2.4, 2.4, 0.6, 0)], [WHITE])
-
-# --- giant phone (generic app UI, no brand logos) ---
-PH = (8.0, -4.0)
-boxes_obj('phone_plinth', [(PH[0], PH[1] + 0.3, 0.15, 4.4, 1.6, 0.3, 0)], [WHITE])
-ph = boxes_obj('phone_body', [(PH[0], PH[1], 3.75, 3.5, 0.42, 6.9, 0)], [DARK])
-bv = ph.modifiers.new('bev', 'BEVEL'); bv.width = 0.25; bv.segments = 4
-SY = PH[1] - 0.215; SY1 = SY - 0.012; SY2 = SY - 0.024
-prim('box', 'screen', (PH[0], SY + 0.005, 3.75), (1.55, 0.004, 3.15), screen('scr', hx('f6f7f9'), 1.0))
-UIW = screen('ui_w', hx('ffffff'), 1.0); UIT = screen('ui_teal', hx('16a39b'), 1.0); UID = screen('ui_d', hx('22262e'), 0.9)
-UIG = screen('ui_g', hx('9aa1ab'), 1.0); UIO = screen('ui_o', hx('ff6a2a'), 1.0); UIR = screen('ui_r', hx('e0433a'), 1.0)
-UIY = screen('ui_y', hx('f2c14a'), 1.0); UIL = screen('ui_l', hx('e8edf2'), 1.0)
-def ui_box(name, x, z, w, h, mat, y=SY1): return prim('box', name, (PH[0] + x, y, z), (w / 2, 0.004, h / 2), mat)
-def ui_txt(name, body, x, z, size, mat, align='CENTER', y=SY2):
-    ob = text(name, body, (PH[0] + x, y, z), size * 1.25, mat); ob.data.align_x = align; return ob
-# status / top bar shared by all states
-TOP = [ui_box('ui_top', 0, 6.7, 3.1, 0.55, UIT), ui_txt('ui_time', '15:58', -1.2, 6.72, 0.17, UIW, 'LEFT')]
-# state A: search (typing) + result card
-A, F_A0, F_A1 = [], 99, 140
-A += [ui_txt('ui_hd', 'Search  搜尋', 0, 6.7, 0.24, UIW)]
-A += [ui_box('ui_sb', 0, 6.0, 2.8, 0.5, UIL)]
-q = 'Ocean Park 50th'; steps = [3, 6, 9, 12, 15]
-for k, n_ in enumerate(steps):
-    ob = ui_txt(f'ui_q{k}', q[:n_] + ('|' if n_ < len(q) else ''), -1.25, 6.0, 0.22, UID, 'LEFT')
-    vis([ob], F_A0 + 3 * k, F_A0 + 3 * (k + 1) if k < len(steps) - 1 else F_A1)
-res = [ui_box('ui_card', 0, 4.35, 2.8, 2.3, UIL), ui_box('ui_img', -0.75, 4.75, 1.1, 1.1, UIY),
-       ui_txt('ui_img50', '50', -0.75, 4.72, 0.5, UIW),
-       ui_txt('ui_t1', 'Ocean Park', -0.1, 5.05, 0.2, UID, 'LEFT'), ui_txt('ui_t2', '50th Anniversary', -0.1, 4.78, 0.17, UID, 'LEFT'),
-       ui_txt('ui_t3', '海洋公園50周年', -0.1, 4.52, 0.17, UID, 'LEFT'), ui_txt('ui_t4', 'Special Ticket', -0.1, 4.28, 0.15, UIG, 'LEFT'),
-       ui_txt('ui_price', 'HK$50', -1.2, 3.65, 0.36, UIR, 'LEFT'), ui_box('ui_book', 0.8, 3.65, 1.0, 0.42, UIO),
-       ui_txt('ui_book_t', 'Book', 0.8, 3.64, 0.2, UIW)]
-vis(res, 118, F_A1)
-for k in range(3):
-    ob = ui_box(f'ui_sk{k}', 0, 2.4 - 0.75 * k, 2.8, 0.55, UIL); A.append(ob)
-tap = prim('cyl', 'ui_tap', (PH[0] + 0.8, SY - 0.03, 3.65), (0.28, 0.28, 0.004), screen('ui_tap', hx('ffb48a'), 1.0), rot=(math.pi / 2, 0, 0), seg=24)
-vis([tap], 133, F_A1)
-vis(A, F_A0, F_A1)
-# state B: calendar, 10 Jan circled
-B, F_B0, F_B1 = [], 140, 164
-B += [ui_txt('ui_hdB', 'Select date  揀日子', 0, 6.7, 0.22, UIW), ui_txt('ui_mon', 'January 2027', 0, 6.05, 0.3, UID)]
-for c_, d_ in enumerate('SMTWTFS'): B.append(ui_txt(f'ui_dw{c_}', d_, -1.2 + 0.4 * c_, 5.55, 0.17, UIG))
-for d in range(1, 32):
-    idx = d + 4; r_, c_ = idx // 7, idx % 7       # 1 Jan 2027 = Friday
-    x, z = -1.2 + 0.4 * c_, 5.05 - 0.5 * r_
-    if d == 10:
-        B.append(prim('cyl', 'ui_c10', (PH[0] + x, SY1, z + 0.08), (0.2, 0.2, 0.004), UIR, rot=(math.pi / 2, 0, 0), seg=24))
-        B.append(ui_txt('ui_d10', '10', x, z + 0.02, 0.2, UIW))
-    else: B.append(ui_txt(f'ui_d{d}', str(d), x, z, 0.17, UIG))
-B += [ui_box('ui_selB', 0, 2.05, 2.8, 0.55, UIO), ui_txt('ui_selBt', 'Sun 10 Jan · 1月10日', 0, 2.04, 0.2, UIW)]
-vis(B, F_B0, F_B1)
-# state C: quantity + pay
-C, F_C0, F_C1 = [], 164, 210
-C += [ui_txt('ui_hdC', 'Tickets  門票', 0, 6.7, 0.22, UIW), ui_txt('ui_dateC', 'Sun 10 Jan 2027', -1.3, 6.05, 0.22, UID, 'LEFT')]
-for k, (en, zh) in enumerate([('Adult', '成人'), ('Child', '小童')]):
-    z = 5.2 - 1.05 * k
-    C += [ui_box(f'ui_row{k}', 0, z, 2.8, 0.85, UIL), ui_txt(f'ui_rn{k}', f'{en} {zh}', -1.25, z + 0.15, 0.2, UID, 'LEFT'),
-          ui_txt(f'ui_rp{k}', 'HK$50', -1.25, z - 0.18, 0.2, UIR, 'LEFT'), ui_txt(f'ui_rq{k}', '–  1  +', 0.85, z, 0.22, UID)]
-C += [ui_txt('ui_tot', 'Total  HK$100', -1.25, 2.9, 0.24, UID, 'LEFT'),
-      ui_box('ui_pay', 0, 2.05, 2.8, 0.6, UIO), ui_txt('ui_payt', 'Pay  付款', 0, 2.04, 0.26, UIW)]
-vis(C, F_C0, F_C1)
-# home screen before / after (two generic app tiles: names as text only)
-H = [ui_txt('ui_hdH', 'Apps', 0, 6.7, 0.22, UIW)]
-for k, nm in enumerate(['Klook', 'Trip.com']):
-    x = -0.7 + 1.4 * k
-    H += [ui_box(f'ui_app{k}', x, 5.3, 1.1, 1.1, [UIO, screen('ui_b', hx('2f7de1'), 1.0)][k]), ui_txt(f'ui_appn{k}', nm, x, 4.5, 0.2, UID)]
-vis(H, 0, F_A0)
-
-# --- clock post: 3:59 -> 4:00 pm, "FRI 18 DEC" board ---
-CK = (-4.0, -9.0)
-prim('cyl', 'ck_pole', (CK[0], CK[1], 2.1), (0.12, 0.12, 2.1), NAVY, seg=10)
-prim('cyl', 'ck_rim', (CK[0], CK[1], 4.9), (0.95, 0.95, 0.12), NAVY, rot=(math.pi / 2, 0, 0), seg=40)
-prim('cyl', 'ck_face', (CK[0], CK[1] - 0.06, 4.9), (0.86, 0.86, 0.08), WHITE, rot=(math.pi / 2, 0, 0), seg=40)
-for k in range(12):
-    a = k * math.pi / 6
-    prim('box', f'ck_tick{k}', (CK[0] + 0.72 * math.sin(a), CK[1] - 0.15, 4.9 + 0.72 * math.cos(a)), (0.03, 0.01, 0.09 if k % 3 == 0 else 0.05), DARK, rot=(0, a, 0))
-hh = empty('ck_hh', (CK[0], CK[1] - 0.17, 4.9)); mh = empty('ck_mh', (CK[0], CK[1] - 0.19, 4.9))
-prim('box', 'ck_hhand', (0, 0, 0.22), (0.045, 0.01, 0.24), DARK, parent=hh)
-prim('box', 'ck_mhand', (0, 0, 0.32), (0.03, 0.01, 0.36), RED, parent=mh)
-# minute hand: 3:59 until frame 268, ticks to 4:00 by 273 (sale opens), stays
-drv(mh, 'rotation_euler', 1, '-2*pi/60*(1-min(1,max(0,(frame-268)/5)))')
-hh.rotation_euler = (0, 2 * math.pi * (3 + 59 / 60) / 12, 0)
-boxes_obj('ck_board', [(CK[0], CK[1] - 0.2, 3.4, 2.4, 0.1, 0.95, 0)], [RED])
-ext_text('ck_b1', 'FRI 18 DEC 4PM', (CK[0], CK[1] - 0.27, 3.58), 0.3, toon('cw', hx('ffffff')))
-ext_text('ck_b2', '12月18日(五) 下午4時', (CK[0], CK[1] - 0.27, 3.18), 0.24, toon('cw', hx('ffffff')))
-
-# --- hills with the cable car line behind the park ---
-HILL = toon('hill', hx('5f9a5a'), rough=0.95); HILL2 = toon('hill2', hx('4e8a52'), rough=0.95)
-for k, (x, y, sx, sy, sz) in enumerate([(-40, 70, 45, 30, 26), (10, 85, 50, 32, 36), (60, 70, 40, 28, 24), (-10, 55, 30, 15, 12), (35, 55, 26, 14, 14)]):
-    prim('sph', f'hill{k}', (x, y, -2), (sx, sy, sz), HILL if k % 2 else HILL2, seg=32)
-prim('plane', 'sea', (0, 140, 0.0), (220, 60, 1), toon('sea', hx('5aa6c8'), rough=0.2), coll=GROUND)
-CA, CB = Vector((-36, 26, 9)), Vector((46, 78, 40))
-for o_ in (0, 1):
-    off = Vector((0, 0, 0)) if o_ == 0 else Vector((1.6, -1.0, 0))
-    a, b = CA + off, CB + off; d = b - a
-    cb = prim('cyl', f'cable{o_}', tuple((a + b) / 2), (0.05, 0.05, d.length / 2), DARK, seg=6)
-    cb.rotation_mode = 'QUATERNION'; cb.rotation_quaternion = Vector((0, 0, 1)).rotation_difference(d.normalized())
-    for k in range(9):
-        g = empty(f'gond{o_}_{k}')
-        sp = 0.0016 * (1 if o_ == 0 else -1)
-        t = f'(({k / 9:.3f}+{sp}*frame)%1)'
-        for ax in range(3): drv(g, 'location', ax, f'{a[ax] + off[ax] * 0:.2f}+{d[ax]:.2f}*{t}')
-        prim('box', f'gc{o_}_{k}', (0, 0, -1.3), (0.75, 0.6, 0.6), RED, parent=g)
-        prim('box', f'gw{o_}_{k}', (0, 0, -1.15), (0.77, 0.62, 0.22), GLASS, parent=g)
-        prim('cyl', f'gh{o_}_{k}', (0, 0, -0.4), (0.04, 0.04, 0.4), DARK, parent=g, seg=6)
-for k in range(4):        # pylons
-    t = (k + 0.5) / 4; p_ = CA + (CB - CA) * t
-    prim('cyl', f'pyl{k}', (p_.x + 0.8, p_.y - 0.5, (p_.z - 2) / 2), (0.25, 0.25, max(1, (p_.z - 2) / 2) + 2), GREY, seg=8)
-
-# --- lamp posts ---
-for k, x in enumerate((-14, -4, 4, 14)):
-    prim('cyl', f'lp{k}', (x, -14, 2.0), (0.07, 0.07, 2.0), NAVY, seg=8)
-    prim('sph', f'lb{k}', (x, -14, 4.1), (0.25, 0.25, 0.25), WHITE, seg=10)
-
 # ---------------- figurines: visitors in motion, staff at the gates, the hero buyer ----------------
 CLO = P['cloth'] + [hx('e3a83a'), hx('8fb2d8'), hx('d65a4a'), hx('f0e6d0'), hx('6f8fb8')]
 STAFF = hx('1f7fc2')
@@ -632,46 +698,82 @@ k = 0
 for x, y0, d, sp in [(-21, -20, 1, 1.0), (-18.5, -4, -1, 0.9), (-12.5, -22, 1, 1.1), (-1.0, -18, 1, 1.0), (1.8, -6, 1, 0.9),
                      (3.6, -24, 1, 1.05), (12.0, -10, -1, 0.95), (16.0, -20, 1, 1.0), (19.5, -2, -1, 0.9), (-15.5, -12, -1, 1.0),
                      (0.4, -12, -1, 0.85), (13.5, -26, 1, 1.1)]:
-    line_walker(k, x, y0, d, sp, -30.0, 5.5); k += 1
-for x, y0 in [(-1.4, -14), (16.6, -22), (-20.3, -10)]:       # kids walking with the families
-    line_walker(k, x, y0, 1, 1.0, -30.0, 5.5, kid=True); k += 1
+    line_walker(k, x, y0, d, sp, -42.0, 5.5); k += 1
+# families: an adult and a kid walking side by side (same pace) from the station to the gates
+for x, y0, sp in [(-1.4, -14, 0.9), (16.6, -22, 0.95), (-20.3, -10, 0.9), (9.0, -34, 0.9), (-8.0, -30, 0.95)]:
+    line_walker(k, x, y0, 1, sp, -42.0, 5.5); k += 1
+    line_walker(k, x + 0.72, y0 + 0.1, 1, sp, -42.0, 5.5, kid=True); k += 1
 # through the turnstiles (lanes between gates), slow
 for j, x in enumerate((-5.2, -3.6, 1.6, 3.2, 4.8)):
     line_walker(k, x, 6.0 + 2.5 * j, 1, 0.7, 5.6, 13.0); k += 1
 # staff behind the gates
 for j, x in enumerate((-4.4, 0.8, 4.0)):
-    s_ = person(f'staff{j}', STAFF, hx('2c2c30'), walk=False, face=True, hair='short', rr=random.Random(60 + j))
+    s_ = person(f'staff{j}', STAFF, hx('2c2c30'), walk=False, face=False, hair='short', rr=random.Random(60 + j))
     s_.location = (x, 10.2, 0); s_.rotation_euler = (0, 0, math.pi + 0.2 * (j - 1))
 # S5 hero: visitor holds a blank ID-style card (no data) up to the staff member
-hero_st = person('hstaff', STAFF, hx('2c2c30'), walk=False, face=True, hair='bun', rr=random.Random(71))
+hero_st = person('hstaff', STAFF, hx('2c2c30'), walk=False, face=False, hair='bun', rr=random.Random(71))
 hero_st.location = (-2.0, 9.9, 0); hero_st.rotation_euler = (0, 0, math.pi)
-hero = person('hero', hx('d65a4a'), hx('34374a'), walk=False, face=True, hair='pony', bag='strap', rr=random.Random(72))
+hero = person('hero', hx('d65a4a'), hx('34374a'), walk=False, face=False, hair='pony', bag='strap', rr=random.Random(72))
 hero.location = (-2.0, 7.3, 0); hero.rotation_euler = (0, 0, 0.35)
 sh = bpy.data.objects['hero_sh1']; el = bpy.data.objects['hero_el1']
 for o_ in (sh, el): o_.animation_data_clear()
 sh.rotation_euler = (0.9, 0, 0.15); el.rotation_euler = (0.9, 0, 0)
 cd = empty('hero_card', (0, 0.02, -0.33), parent=el); cd.rotation_euler = (-1.8, 0, -0.9)
-prim('box', 'card', (0, 0, 0), (0.12, 0.004, 0.077), toon('card', hx('bfe0f2'), rough=0.3), parent=cd)
+prim('box', 'card', (0, 0, 0), (0.12, 0.004, 0.077), toon('card', hx('bfe0f2')), parent=cd)
 prim('box', 'card_ph', (-0.07, -0.005, 0.0), (0.03, 0.002, 0.04), toon('cardph', hx('8fa8b8')), parent=cd)
 for r_ in range(3): prim('box', f'card_l{r_}', (0.035, -0.005, 0.03 - 0.025 * r_), (0.06, 0.002, 0.006), toon('cardl', hx('6f8fa8')), parent=cd)
 drv(bpy.data.objects['hstaff_hd'], 'rotation_euler', 0, '0.25')        # staff looks down at the card
+kidc = person('herokid', hx('e3a83a'), hx('3f5f8f'), scale=0.62, walk=False, face=False, hair='pony', bag='', rr=random.Random(73))
+bpy.data.objects['herokid_hd'].scale = (1.3, 1.3, 1.3)
+kidc.location = (-1.25, 7.55, 0); kidc.rotation_euler = (0, 0, 0.15)
+ksh = bpy.data.objects['herokid_sh1']; kel = bpy.data.objects['herokid_el1']
+for o_ in (ksh, kel): o_.animation_data_clear()
+ksh.rotation_euler = (1.2, 0, 0.1); kel.rotation_euler = (0.7, 0, 0)
+kcd = empty('kid_card', (0, 0.02, -0.33), parent=kel); kcd.rotation_euler = (-1.8, 0, -0.6)
+prim('box', 'kcard', (0, 0, 0), (0.12, 0.004, 0.077), toon('card', hx('bfe0f2')), parent=kcd)
+prim('box', 'kcard_ph', (-0.07, -0.005, 0.0), (0.03, 0.002, 0.04), toon('cardph', hx('8fa8b8')), parent=kcd)
+# second staff member checks the kid's card
+st2 = person('hstaff2', STAFF, hx('2c2c30'), walk=False, face=False, hair='short', rr=random.Random(74))
+st2.location = (-0.6, 9.9, 0); st2.rotation_euler = (0, 0, math.pi + 0.3)
 # S2: a visitor reads the "not sold here" sign, another turns away from the ticket office
 rd = person('reader', hx('4d7a5a'), hx('4b4038'), walk=False, hair='cap', rr=random.Random(81))
 rd.location = (NS[0] + 1.7, NS[1] - 0.9, 0); rd.rotation_euler = (0, 0, 0.6)
 line_walker(k, -16.2, 4.8, -1, 0.8, -12.0, 5.0); k += 1
-# S4: family beside the giant phone (adult + two kids, facing the lens)
-for j, (dx, s_, hr) in enumerate([(0, 1.0, 'short'), (0.75, 0.62, 'pony'), (-0.7, 0.66, 'short')]):
-    f_ = person(f'fam{j}', [hx('3f5f8f'), hx('e3a83a'), hx('d65a4a')][j], P['pants'][j], scale=s_, walk=False, face=True, hair=hr,
-                bag='', rr=random.Random(90 + j))
-    f_.location = (PH[0] - 2.7 + dx, PH[1] - 1.4, 0); f_.rotation_euler = (0, 0, math.pi - 0.35)
-    if s_ < 1: bpy.data.objects[f'fam{j}_hd'].scale = (1.3, 1.3, 1.3)
-phone('fam0')
+# S4: a family of four (two adults, two kids) walking to the gates
+for j, (dx, s_, hr) in enumerate([(0, 1.0, 'short'), (0.7, 0.62, 'pony'), (1.35, 0.98, 'long'), (2.0, 0.66, 'short')]):
+    rr_ = random.Random(90 + j)
+    f_ = person(f'fam{j}', [hx('3f5f8f'), hx('e3a83a'), hx('d65a4a'), hx('4d9a7a')][j], P['pants'][j % len(P['pants'])], scale=s_, speed=0.9,
+                phase=j * 1.3, face=False, hair=hr, bag='', rr=rr_)
+    if s_ < 0.9: bpy.data.objects[f'fam{j}_hd'].scale = (1.3, 1.3, 1.3)
+    drv(f_, 'location', 0, f'{2.0 + dx:.2f}')
+    drv(f_, 'location', 1, '-9.4+0.062*(frame-164)')
+    f_.rotation_euler = (0, 0, 0)
 # S6: a buyer by the clock, phone up, ready before 4
-cb_ = person('ready', hx('7b6a9a'), hx('34374a'), walk=False, face=True, hair='long', rr=random.Random(95))
+cb_ = person('ready', hx('7b6a9a'), hx('34374a'), walk=False, face=False, hair='long', rr=random.Random(95))
 cb_.location = (CK[0] + 1.1, CK[1] - 1.0, 0); cb_.rotation_euler = (0, 0, math.pi - 0.5)
 phone('ready')
+
+def x_walker(i, y, x0, d, sp, lo, hi, kid=False):
+    rr = random.Random(500 + i)
+    p = person(f'xw{i}', rr.choice(CLO), rr.choice(P['pants']), scale=(0.62 if kid else rr.uniform(0.93, 1.04)), speed=sp,
+               phase=rr.uniform(0, 6), rr=rr, bag=('' if kid else None))
+    if kid: bpy.data.objects[f'xw{i}_hd'].scale = (1.3, 1.3, 1.3)
+    T = p['T']
+    drv(p, 'location', 0, f'{lo:.2f}+(({x0 - lo:.2f}+{d * sp:.3f}*{T})%{hi - lo:.2f})')
+    drv(p, 'location', 1, f'{y:.2f}+0.06*sin(frame*0.05+{i})')
+    p.rotation_euler = (0, 0, -math.pi / 2 if d > 0 else math.pi / 2)
+    return p
+for i, (y, x0, d, sp) in enumerate([(2.4, -22, 1, 0.95), (1.6, -12, -1, 0.9), (2.9, -17, 1, 1.0), (0.9, -9, -1, 1.05), (2.0, -20, 1, 0.9)]):
+    x_walker(i, y, x0, d, sp, -26.0, -6.0)
+x_walker(9, 2.0, -19.3, 1, 0.9, -26.0, -6.0, kid=True)
+for j, (x, y0) in enumerate([(-5.6, -15), (-2.8, -13), (-4.6, -17), (-3.2, -19), (-6.2, -12.5)]):
+    line_walker(k, x, y0, 1, 1.05, -24.0, 4.0); k += 1
+# station forecourt: people coming out of the station toward the plaza (short loop so the S1b shot is always busy)
+for j, (x, y0, kid) in enumerate([(-3.0, -44, False), (-2.3, -43.9, True), (1.5, -40, False), (4.2, -37, False), (-5.5, -38, False),
+                                  (0.2, -35, False), (0.9, -34.9, True), (-1.5, -41, False)]):
+    line_walker(k, x, y0, 1, 1.0, -46.5, -31.0, kid=kid); k += 1
 def cam(name, keys, lens=24):
-    cd = bpy.data.cameras.new(name); cd.lens = lens; cd.sensor_width = 36; cd.clip_end = 400
+    cd = bpy.data.cameras.new(name); cd.lens = lens; cd.sensor_width = 36; cd.clip_end = 400; cd.clip_start = 0.05
     c = bpy.data.objects.new(name, cd); sc.collection.objects.link(c)
     tgt = bpy.data.objects.new(name + '_tgt', None); sc.collection.objects.link(tgt)
     con = c.constraints.new('TRACK_TO'); con.target = tgt; con.track_axis = 'TRACK_NEGATIVE_Z'; con.up_axis = 'UP_Y'
@@ -682,17 +784,24 @@ def cam(name, keys, lens=24):
         for fcu in ob.animation_data.action.fcurves:
             for kp in fcu.keyframe_points: kp.interpolation = 'LINEAR'
     return c
-# ---------------- cameras (15 fps plate; miniature = high-ish, slightly looking down) ----------------
-C1 = cam('S1', [(0, (5.0, -23.0, 9.0), (0.0, 9.0, 6.2)), (50, (3.5, -20.0, 8.4), (0.0, 9.0, 6.2))], lens=30)
-C2 = cam('S2', [(51, (-15.4, 0.2, 2.1), (-13.6, 3.6, 1.85)), (98, (-15.0, 0.6, 2.0), (-13.6, 3.6, 1.85))], lens=36)
-C3 = cam('S3', [(99, (8.1, -11.0, 4.7), (8.0, -4.0, 4.7)), (163, (8.1, -11.3, 4.0), (8.0, -4.0, 4.0))], lens=45)
-C4 = cam('S4', [(164, (6.2, -11.0, 3.6), (7.4, -4.0, 3.6)), (205, (6.4, -10.6, 3.6), (7.4, -4.0, 3.6))], lens=38)
-C5 = cam('S5', [(206, (0.6, 4.6, 2.0), (-2.0, 8.6, 1.4)), (248, (0.2, 5.1, 2.0), (-2.0, 8.6, 1.4))], lens=35)
-C6 = cam('S6', [(249, (-5.4, -13.2, 3.4), (-3.9, -9.0, 4.2)), (291, (-5.1, -12.6, 3.5), (-3.9, -9.0, 4.2))], lens=34)
-C7 = cam('S7', [(292, (6.0, -44.0, 22.0), (0.0, 8.0, 4.0)), (359, (3.0, -38.0, 19.0), (0.0, 8.0, 4.0))], lens=30)
-for f, c in ((0, C1), (51, C2), (99, C3), (164, C4), (206, C5), (249, C6), (292, C7)):
+# ---------------- cameras (15 fps plate, 360 frames) ----------------
+C1 = cam('S1', [(0, (7.0, -25.0, 7.0), (2.0, 14.0, 9.0)), (28, (5.6, -23.0, 6.8), (2.0, 14.0, 9.0))], lens=24)          # plaza + sign + rides behind
+C1b = cam('S1b', [(29, (5.0, -32.0, 2.3), (-0.5, -44.5, 4.6)), (50, (4.2, -32.8, 2.3), (-0.5, -44.5, 4.6))], lens=24)  # MTR forecourt, crowd out
+C2 = cam('S2', [(51, (-11.6, -2.2, 2.0), (-15.2, 5.4, 2.1)), (98, (-12.0, -1.5, 2.0), (-15.2, 5.4, 2.1))], lens=28)    # ticket windows + board
+C3 = cam('S3', [(99, (2.2, -16.0, 1.65), (0.0, 9.0, 4.4)), (163, (1.6, -14.6, 1.65), (0.0, 9.0, 4.4))], lens=30)       # phone over the plaza
+C4 = cam('S4', [(164, (7.4, -13.0, 1.8), (3.0, -8.4, 1.0)), (205, (7.2, -10.5, 1.8), (3.0, -5.9, 1.0))], lens=30)      # family walking in
+C5 = cam('S5', [(206, (1.4, 4.4, 2.0), (-1.6, 8.6, 1.3)), (248, (1.0, 4.9, 2.0), (-1.6, 8.6, 1.3))], lens=32)          # HKID at the turnstiles
+C6 = cam('S6', [(249, (-4.9, -14.6, 2.6), (-2.6, -9.0, 4.6)), (291, (-4.7, -14.0, 2.6), (-2.6, -9.0, 4.6))], lens=24)  # clock + crowd + rides
+C7 = cam('S7', [(292, (8.0, -46.0, 24.0), (0.0, 10.0, 5.0)), (359, (4.0, -40.0, 21.0), (0.0, 10.0, 5.0))], lens=28)
+for f, c in ((0, C1), (29, C1b), (51, C2), (99, C3), (164, C4), (206, C5), (249, C6), (292, C7)):
     mk = sc.timeline_markers.new(c.name, frame=f); mk.camera = c
 sc.camera = C1
+# the phone sits in the S3 camera's hand: screen to the lens, lower right, slight hand sway
+PHONE_E.parent = C3; PHONE_E.matrix_parent_inverse.identity()
+PHONE_E.location = (0.045, -0.07, -0.5); PHONE_E.scale = (0.04, 0.04, 0.04)
+PHONE_E.rotation_euler = (math.radians(-90 + 8), math.radians(-6), 0)
+drv(PHONE_E, 'rotation_euler', 1, f'{math.radians(-6):.4f}+0.03*sin(frame*0.21)')
+drv(PHONE_E, 'location', 2, '-0.5+0.004*sin(frame*0.17)')
 # ---------------- 15 fps plate: person gait drivers were written for frame/30 ----------------
 nd = 0
 for ob in bpy.data.objects:
@@ -702,20 +811,52 @@ for ob in bpy.data.objects:
         e = fc.driver.expression
         if 'frame/30' in e: fc.driver.expression = e.replace('frame/30', 'frame/15'); nd += 1
 print('DRIVERS', nd)
-# ---------------- passes for the miniature (tilt-shift) post in ink.py: image + depth ----------------
-vl = sc.view_layers[0]; vl.use_pass_z = True
+sc.frame_end = 359
+# ---------------- bake the light pools into the ground texture ----------------
+gx = GX0 + (np.arange(GW) + 0.5) * GRES; gy = GY0 + (np.arange(GH) + 0.5) * GRES
+acc = np.zeros((GH, GW), np.float32)
+for (px, py, sx, sy, st) in POOLS:
+    x0, x1 = np.searchsorted(gx, px - 3 * sx), np.searchsorted(gx, px + 3 * sx)
+    y0, y1 = np.searchsorted(gy, py - 3 * sy), np.searchsorted(gy, py + 3 * sy)
+    if x1 <= x0 or y1 <= y0: continue
+    ex = np.exp(-0.5 * ((gx[x0:x1] - px) / sx) ** 2); ey = np.exp(-0.5 * ((gy[y0:y1] - py) / sy) ** 2)
+    acc[y0:y1, x0:x1] += st * np.outer(ey, ex)
+acc = 1 - np.exp(-1.1 * acc)            # soft saturation
+px_ = np.repeat(acc[..., None], 4, axis=2); px_[..., 3] = 1
+POOL_IMG.pixels.foreach_set(px_.astype(np.float32).ravel()); POOL_IMG.pack()
+print('POOLS', len(POOLS), float(acc.mean()))
+# ---------------- passes for our own ink pass (Freestyle is 138 s/frame on this box) ----------------
+sc.render.use_freestyle = False
+vl = sc.view_layers[0]; vl.use_pass_z = True; vl.use_pass_normal = True; vl.use_pass_object_index = True
+k = 3
+for ob in bpy.data.objects:
+    if ob.type in ('MESH', 'FONT', 'CURVE'):
+        cn = [c_.name for c_ in ob.users_collection]
+        if 'NoInk' in cn: ob.pass_index = 1
+        elif 'Ground' in cn: ob.pass_index = 2          # road, pavements and contact shadows share one id: no lines between them
+        else: ob.pass_index = k; k += 1
+for ob in bpy.data.objects:           # face details / highlights share their parent's id, so no ink ring round them
+    if 'same_idx' in ob and ob['same_idx'] in bpy.data.objects:
+        ob.pass_index = bpy.data.objects[ob['same_idx']].pass_index
+print('INDEXED', k)
 sc.use_nodes = True; ct = sc.node_tree; ct.nodes.clear()
 rl = ct.nodes.new('CompositorNodeRLayers'); comp = ct.nodes.new('CompositorNodeComposite')
 ct.links.new(rl.outputs['Image'], comp.inputs['Image'])
 fo = ct.nodes.new('CompositorNodeOutputFile'); fo.base_path = '//pass/'
 fo.format.file_format = 'PNG'; fo.format.color_depth = '16'; fo.format.color_mode = 'RGB'
 fo.format.color_management = 'OVERRIDE'; fo.format.view_settings.view_transform = 'Raw'
-fo.file_slots.clear(); fo.file_slots.new('dep_')
+fo.file_slots.clear()
+for nm in ('nrm_', 'dep_', 'idx_'): fo.file_slots.new(nm)
+a1 = ct.nodes.new('CompositorNodeMixRGB'); a1.blend_type = 'ADD'; a1.inputs[0].default_value = 1; a1.inputs[2].default_value = (1, 1, 1, 1)
+a2 = ct.nodes.new('CompositorNodeMixRGB'); a2.blend_type = 'MULTIPLY'; a2.inputs[0].default_value = 1; a2.inputs[2].default_value = (0.5, 0.5, 0.5, 1)
+ct.links.new(rl.outputs['Normal'], a1.inputs[1]); ct.links.new(a1.outputs[0], a2.inputs[1]); ct.links.new(a2.outputs[0], fo.inputs['nrm_'])
 dd = ct.nodes.new('CompositorNodeMath'); dd.operation = 'DIVIDE'; dd.inputs[1].default_value = 300; dd.use_clamp = True
 ct.links.new(rl.outputs['Depth'], dd.inputs[0]); ct.links.new(dd.outputs[0], fo.inputs['dep_'])
+di = ct.nodes.new('CompositorNodeMath'); di.operation = 'DIVIDE'; di.inputs[1].default_value = 65535
+ct.links.new(rl.outputs['IndexOB'], di.inputs[0]); ct.links.new(di.outputs[0], fo.inputs['idx_'])
 sc.render.image_settings.file_format = 'PNG'; sc.render.image_settings.color_depth = '8'
 sc.render.filepath = '//pass/img_'
-print('INDEXED 0')
+
 sc.frame_end = 359
 out = sys.argv[sys.argv.index('--') + 1]
 bpy.ops.wm.save_as_mainfile(filepath=out)
