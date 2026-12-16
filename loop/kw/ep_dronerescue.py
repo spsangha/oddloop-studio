@@ -536,7 +536,7 @@ def build_room():
     for o in c.all_objects: o.hide_render = True
 # ================================================================================ per frame
 def _st(sh):
-    return ST.get(sh.name if sh.name != 'loop' else 'hook_hang') if sh.name not in ROOM else None
+    return ST.get(sh.name) if sh.name not in ROOM else None      # 'loop' has its own state (world 214 -> 222, camera back to frame 0's)
 def _wr_place(s, u, L_):
     """-> (WR location, rz rad) so that the WR-local point under Ben (s p0->p1, height h0->h1) sits at O"""
     from mathutils import Vector as V, Matrix
