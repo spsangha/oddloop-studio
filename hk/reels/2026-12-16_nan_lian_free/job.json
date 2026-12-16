@@ -221,7 +221,7 @@
  "topic": {
   "place": "Nan Lian Garden and Chi Lin Nunnery, 60 Fung Tak Road, Diamond Hill",
   "angle": "Free entry for everyone: Nan Lian Garden daily 7am-9pm (LCSD), Chi Lin Nunnery daily 9am-4:30pm (chilin.org); Golden Pavilion of Absolute Perfection with red bridges; cypress wooden halls built with no nails (HKTB); keep quiet and no photos inside the halls; no wedding/graduation gowns (LCSD FAQ); MTR Diamond Hill Exit C2 along Fung Tak Road",
-  "category": "hidden gem",
+  "category": "free",
   "tags": [
    "nan lian garden",
    "chi lin nunnery",
@@ -246,10 +246,10 @@
  "map": {
   "area": "dih",
   "view": [
-   114.196,
-   22.334,
-   114.212,
-   22.346
+   114.1905,
+   22.3285,
+   114.2165,
+   22.3495
   ],
   "mpp": 0.7,
   "route": [
