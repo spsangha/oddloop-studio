@@ -146,13 +146,13 @@
  {
   "item": "frame 0 not black",
   "ok": true,
-  "detail": "mean 155",
+  "detail": "mean 182",
   "level": "FAIL"
  },
  {
   "item": "motion by 0.35 s (route already moving)",
   "ok": true,
-  "detail": "diff 2.28",
+  "detail": "diff 5.71",
   "level": "FAIL"
  },
  {
@@ -182,7 +182,7 @@
  {
   "item": "night look / dark theme: mean luma >= 34",
   "ok": true,
-  "detail": "mean 175 (gray, full range)",
+  "detail": "mean 189 (gray, full range)",
   "level": "INFO"
  },
  {
@@ -200,7 +200,7 @@
  {
   "item": "look named in job.json and in the rotation ('map_day', 'sketch', '3d_mini')",
   "ok": true,
-  "detail": "3d_mini",
+  "detail": "map_day",
   "level": "FAIL"
  },
  {
@@ -212,7 +212,7 @@
  {
   "item": "look differs from the previous Reel (route guides exempt; map_day may repeat only with \"no_photo_reason\" saying why no sketch photo exists)",
   "ok": true,
-  "detail": "this 3d_mini, previous map_day, route_guide False, no_photo_reason ''",
+  "detail": "this map_day, previous map_day, route_guide False, no_photo_reason 'owner rule: no real photos; Ocean Park p'",
   "level": "FAIL"
  },
  {
@@ -224,7 +224,7 @@
  {
   "item": "thumbnails at 0 s and 3.0 s differ from the last two Reels (mean abs diff >= 18)",
   "ok": true,
-  "detail": "disneyland_879 53.6, tim_ho_wan_ssp 48.6",
+  "detail": "disneyland_879 37.2, tim_ho_wan_ssp 49.7",
   "level": "FAIL"
  },
  {
