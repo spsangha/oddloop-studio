@@ -46,7 +46,7 @@
  ],
  "date": "2026-12-16",
  "format": "plate",
- "look": "sketch",
+ "look": "map_day",
  "theme": "LANTERN",
  "category": "deal",
  "out": "HKUnlocked_op50_how_to_buy.mp4",
@@ -269,5 +269,6 @@
   "d8403a",
   "2aa8a0",
   "f1efe9"
- ]
+ ],
+ "no_photo_reason": "owner rule: no real photos; Ocean Park plaza, MTR forecourt and rides are drawn in Blender ink (Temple Street / Nan Lian method, same as the 16 Dec Nan Lian Reel)"
 }
