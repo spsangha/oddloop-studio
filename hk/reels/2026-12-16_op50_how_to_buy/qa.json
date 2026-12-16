@@ -1,0 +1,278 @@
+[
+ {
+  "item": "video 1080x1920",
+  "ok": true,
+  "detail": "1080x1920",
+  "level": "FAIL"
+ },
+ {
+  "item": "30 fps",
+  "ok": true,
+  "detail": "30.00",
+  "level": "FAIL"
+ },
+ {
+  "item": "has one audio stream (AAC)",
+  "ok": true,
+  "detail": "aac",
+  "level": "FAIL"
+ },
+ {
+  "item": "length 20-26 s",
+  "ok": true,
+  "detail": "24.00 s",
+  "level": "FAIL"
+ },
+ {
+  "item": "word count 40-60",
+  "ok": true,
+  "detail": "53",
+  "level": "FAIL"
+ },
+ {
+  "item": "first sentence <= 8 words",
+  "ok": true,
+  "detail": "8: Ocean Park HK$50 tickets drop Friday at 4pm.",
+  "level": "FAIL"
+ },
+ {
+  "item": "natural speech rate 2.3-3.2 words/s (no speed-up)",
+  "ok": true,
+  "detail": "2.78 w/s",
+  "level": "FAIL"
+ },
+ {
+  "item": "voice en-US-AvaNeural +4% to +8%",
+  "ok": true,
+  "detail": "{'voice': 'en-US-AvaNeural', 'rate': '+4%', 'fx': 'b2', 'gaps': {'default': 0.18}}",
+  "level": "FAIL"
+ },
+ {
+  "item": "music: none or a licensed kit file",
+  "ok": true,
+  "detail": "None",
+  "level": "FAIL"
+ },
+ {
+  "item": "voice onset <= 0.20 s (measured from the mp4)",
+  "ok": true,
+  "detail": "0.03 s",
+  "level": "FAIL"
+ },
+ {
+  "item": "loudness -14 +/-1 LUFS",
+  "ok": true,
+  "detail": "-14.0 LUFS",
+  "level": "FAIL"
+ },
+ {
+  "item": "true peak <= -1.0 dBTP",
+  "ok": true,
+  "detail": "-3.2 dBTP",
+  "level": "FAIL"
+ },
+ {
+  "item": "headline visible at 0.00 s",
+  "ok": true,
+  "detail": "",
+  "level": "FAIL"
+ },
+ {
+  "item": "headline gone by 3.0 s (never pinned)",
+  "ok": true,
+  "detail": "last 2.73 s",
+  "level": "FAIL"
+ },
+ {
+  "item": "one bilingual headline pair (EN <= 7 words, ZH <= 14 glyphs)",
+  "ok": true,
+  "detail": "3 words / 9 glyphs",
+  "level": "FAIL"
+ },
+ {
+  "item": "second proof state by 1.6 s",
+  "ok": true,
+  "detail": "price_pin at 1.50 s",
+  "level": "FAIL"
+ },
+ {
+  "item": "caveat on screen by 3.0 s",
+  "ok": true,
+  "detail": "'FRI 18 DEC 4PM \u00b7 Klook / Trip.com' at 0.63 s",
+  "level": "FAIL"
+ },
+ {
+  "item": "type inside x70-900 / y270-1230 (0-3 s) and x70-900 / y230-1400 after",
+  "ok": true,
+  "detail": "",
+  "level": "FAIL"
+ },
+ {
+  "item": "captions: one pair inside x70-900, above y 1400",
+  "ok": true,
+  "detail": "",
+  "level": "FAIL"
+ },
+ {
+  "item": "nothing below y 1420",
+  "ok": true,
+  "detail": "",
+  "level": "FAIL"
+ },
+ {
+  "item": "at most one floating pill at a time",
+  "ok": true,
+  "detail": "1",
+  "level": "FAIL"
+ },
+ {
+  "item": "OSM credit on every map frame",
+  "ok": true,
+  "detail": "",
+  "level": "FAIL"
+ },
+ {
+  "item": "ends on a saveable summary card >= 2.0 s",
+  "ok": true,
+  "detail": "summary",
+  "level": "FAIL"
+ },
+ {
+  "item": "end object: labels clear of values (no overlap, gap >= 16 px; theme LANTERN)",
+  "ok": true,
+  "detail": "135 frames checked",
+  "level": "FAIL"
+ },
+ {
+  "item": "frame 0 not black",
+  "ok": true,
+  "detail": "mean 155",
+  "level": "FAIL"
+ },
+ {
+  "item": "motion by 0.35 s (route already moving)",
+  "ok": true,
+  "detail": "diff 2.28",
+  "level": "FAIL"
+ },
+ {
+  "item": "full frame: no flat paper band > 12 % of the height (1 fps, outside captions)",
+  "ok": true,
+  "detail": "24 s checked",
+  "level": "FAIL"
+ },
+ {
+  "item": "no frame held >= 2.0 s",
+  "ok": true,
+  "detail": "longest still 0.07 s",
+  "level": "FAIL"
+ },
+ {
+  "item": ">= 3 visual changes in 0-3 s",
+  "ok": true,
+  "detail": "[0.6, 1.5, 2.8]",
+  "level": "FAIL"
+ },
+ {
+  "item": "average shot length 1.0-2.2 s",
+  "ok": false,
+  "detail": "0.86 s over 28 states",
+  "level": "INFO"
+ },
+ {
+  "item": "night look / dark theme: mean luma >= 34",
+  "ok": true,
+  "detail": "mean 175 (gray, full range)",
+  "level": "INFO"
+ },
+ {
+  "item": "no real video clip or footage (owner 24 Nov: real clips off)",
+  "ok": true,
+  "detail": "none",
+  "level": "FAIL"
+ },
+ {
+  "item": "plate: our own render, \"made_by\" set, every frame file on disk",
+  "ok": true,
+  "detail": "made_by 'HK Unlocked, Blender', 0/360 frames",
+  "level": "FAIL"
+ },
+ {
+  "item": "look named in job.json and in the rotation ('map_day', 'sketch', '3d_mini')",
+  "ok": true,
+  "detail": "3d_mini",
+  "level": "FAIL"
+ },
+ {
+  "item": "theme named (one of HARBOUR/MARKET/TRAM/FESTIVE/TRAIL/LANTERN/TILE/SKETCHBOOK) and not used in the previous five Reels (SKETCHBOOK: previous six)",
+  "ok": true,
+  "detail": "LANTERN; previous: ocean_park_50=FESTIVE, brands_expo_free_7pm=MARKET, disneyland_879=TRAIL, tim_ho_wan_ssp=TILE, nan_lian_free=HARBOUR",
+  "level": "FAIL"
+ },
+ {
+  "item": "look differs from the previous Reel (route guides exempt; map_day may repeat only with \"no_photo_reason\" saying why no sketch photo exists)",
+  "ok": true,
+  "detail": "this 3d_mini, previous map_day, route_guide False, no_photo_reason ''",
+  "level": "FAIL"
+ },
+ {
+  "item": "format_row (0-8, creative_formats_v6.md; 0 = our own route guide, may repeat) and opener_pattern set, both different from the previous Reel",
+  "ok": true,
+  "detail": "row 8 / 'Deal: day + time, where to buy' vs previous row 0 / 'Place: X% off on HK$Y'",
+  "level": "FAIL"
+ },
+ {
+  "item": "thumbnails at 0 s and 3.0 s differ from the last two Reels (mean abs diff >= 18)",
+  "ok": true,
+  "detail": "disneyland_879 53.6, tim_ho_wan_ssp 48.6",
+  "level": "FAIL"
+ },
+ {
+  "item": "caption.txt one block <= 2200 chars",
+  "ok": true,
+  "detail": "1313 chars",
+  "level": "FAIL"
+ },
+ {
+  "item": "caption: hashtags last line, 3-5 tags",
+  "ok": true,
+  "detail": "#\u6d77\u6d0b\u516c\u5712 #OceanPark #\u6d77\u6d0b\u516c\u571250\u5468\u5e74 #\u9999\u6e2f\u597d\u53bb\u8655 #HKUnlocked",
+  "level": "FAIL"
+ },
+ {
+  "item": "caption credits OpenStreetMap",
+  "ok": true,
+  "detail": "",
+  "level": "FAIL"
+ },
+ {
+  "item": "caption has Chinese summary",
+  "ok": true,
+  "detail": "",
+  "level": "FAIL"
+ },
+ {
+  "item": "sources.md with URLs",
+  "ok": true,
+  "detail": "7 URLs",
+  "level": "FAIL"
+ },
+ {
+  "item": "contact_sheet_1s.jpg present",
+  "ok": true,
+  "detail": "",
+  "level": "FAIL"
+ },
+ {
+  "item": "contact_sheet_0-3s.jpg present",
+  "ok": true,
+  "detail": "",
+  "level": "FAIL"
+ },
+ {
+  "item": "topic not a repeat (norepeat.py; job.json \"topic\")",
+  "ok": true,
+  "detail": "NOREPEAT OK (owner remake: owner extra 16 Dec: follow-up to 2026-12-12 ocean_park_50 now that the sale date and platforms are confirmed)",
+  "level": "FAIL"
+ }
+]
