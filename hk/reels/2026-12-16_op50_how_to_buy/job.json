@@ -1,0 +1,254 @@
+{
+ "slug": "op50_how_to_buy",
+ "voice": {
+  "voice": "en-US-AvaNeural",
+  "rate": "+4%",
+  "fx": "b2",
+  "gaps": {
+   "default": 0.18
+  }
+ },
+ "lines": [
+  {
+   "text": "Ocean Park HK$50 tickets drop Friday at 4pm.",
+   "zh": "海洋公園$50門票 星期五下午4時開賣",
+   "say": "Ocean Park fifty-dollar tickets drop Friday at four p.m."
+  },
+  {
+   "text": "Only on Klook or Trip.com, not at the gate.",
+   "zh": "只限Klook或Trip.com 正門唔賣",
+   "say": "Only on Klook or Trip dot com, not at the gate."
+  },
+  {
+   "text": "Open the app, search Ocean Park 50th, pick 10 January.",
+   "zh": "開App 搜尋海洋公園50周年 揀1月10日",
+   "say": "Open the app, search Ocean Park fiftieth, pick January tenth."
+  },
+  {
+   "text": "Adults and kids: same HK$50.",
+   "zh": "大人小朋友 一樣$50",
+   "say": "Adults and kids: same fifty dollars."
+  },
+  {
+   "text": "Pay, then show your HKID at the gate.",
+   "zh": "俾錢 入場時出示香港身份證",
+   "say": "Pay, then show your H K I D at the gate."
+  },
+  {
+   "text": "Limited, first come: log in before 4.",
+   "zh": "名額有限 先到先得 4點前登入",
+   "say": "Limited, first come: log in before four."
+  },
+  {
+   "text": "Who are you taking? Comment below.",
+   "zh": "你會同邊個去？留言話我知"
+  }
+ ],
+ "date": "2026-12-16",
+ "format": "plate",
+ "look": "3d_mini",
+ "theme": "LANTERN",
+ "category": "deal",
+ "out": "HKUnlocked_op50_how_to_buy.mp4",
+ "format_row": 8,
+ "opener_pattern": "Deal: day + time, where to buy",
+ "captions_from": 3.0,
+ "tail": 2.4,
+ "music": null,
+ "foley": true,
+ "credits": [
+  "Animation drawn in code by HK Unlocked (Blender)"
+ ],
+ "gate": {
+  "dur": [
+   20,
+   26
+  ],
+  "words": [
+   40,
+   60
+  ]
+ },
+ "headline": {
+  "en": "Ocean Park {HK$50}",
+  "zh": "海洋公園{$50}門票",
+  "until": 2.6,
+  "max_w": 760,
+  "size_en": 72,
+  "width": 830,
+  "flag": "快訊 NEW"
+ },
+ "proof_at": 0.5,
+ "caveat": {
+  "at": 0.5,
+  "text": "FRI 18 DEC 4PM · Klook / Trip.com",
+  "zh": "12月18日(五)下午4時 · Klook / Trip.com",
+  "tag": "caveat",
+  "until": "L2+0.4"
+ },
+ "pill": {
+  "from": 1.4,
+  "until": "L2+0.4",
+  "en": "How to buy",
+  "zh": "搶飛教學"
+ },
+ "plate": {
+  "file": "blender/plates/%04d.png",
+  "made_by": "HK Unlocked, Blender",
+  "frames": 360,
+  "keys": [
+   [
+    0,
+    0
+   ],
+   [
+    24.0,
+    360
+   ]
+  ],
+  "tags": [
+   {
+    "from": "L2+0.1",
+    "until": "L2+1.5",
+    "kind": "chip",
+    "en": "Klook / Trip.com only",
+    "zh": "只限 Klook / Trip.com"
+   },
+   {
+    "from": "L2+1.6",
+    "until": "L3-0.2",
+    "kind": "chip",
+    "en": "NOT at gate / official site",
+    "zh": "正門及官網都唔賣"
+   },
+   {
+    "from": "L3+0.1",
+    "until": 9.2,
+    "kind": "chip",
+    "en": "1  Open app · search",
+    "zh": "① 開App 搜尋「海洋公園50周年」"
+   },
+   {
+    "from": 9.3,
+    "until": "L4-0.2",
+    "kind": "chip",
+    "en": "2  Pick Sun 10 Jan",
+    "zh": "② 揀1月10日(日)"
+   },
+   {
+    "from": "L4+0.1",
+    "until": "L5-0.2",
+    "kind": "chip",
+    "en": "3  Adult or child HK$50",
+    "zh": "③ 成人小童劃一$50"
+   },
+   {
+    "from": "L5+0.1",
+    "until": 15.2,
+    "kind": "chip",
+    "en": "4  Pay · show HKID",
+    "zh": "④ 付款 · 入場出示身份證"
+   },
+   {
+    "from": 15.3,
+    "until": "L6-0.1",
+    "kind": "chip",
+    "en": "No HKID = pay difference",
+    "zh": "冇身份證要補差價"
+   },
+   {
+    "from": "L6+0.1",
+    "until": 18.0,
+    "kind": "chip",
+    "en": "Limited · first come",
+    "zh": "名額有限 · 先到先得"
+   },
+   {
+    "from": 18.1,
+    "until": "L7-0.1",
+    "kind": "chip",
+    "en": "Tip: log in before 4pm",
+    "zh": "貼士：4點前登入App"
+   }
+  ],
+  "blend": false
+ },
+ "scenes": [
+  {
+   "from": 0,
+   "kind": "plate"
+  },
+  {
+   "from": "L7",
+   "kind": "summary",
+   "on_plate": true,
+   "y": 330,
+   "title_en": "Ocean Park HK$50: how to buy",
+   "title_zh": "海洋公園$50搶飛",
+   "rows": [
+    {
+     "en": "Sale opens Fri 18 Dec",
+     "zh": "12月18日(五)開賣",
+     "value": "4pm"
+    },
+    {
+     "en": "Klook or Trip.com only",
+     "zh": "只限 Klook / Trip.com",
+     "value": "App"
+    },
+    {
+     "en": "Not at the gate or official site",
+     "zh": "正門及官網不設發售",
+     "value": "No"
+    },
+    {
+     "en": "Entry Sun 10 Jan 2027 only",
+     "zh": "只限2027年1月10日入場",
+     "value": "10 Jan"
+    },
+    {
+     "en": "Adult or child, same price",
+     "zh": "成人小童劃一",
+     "value": "HK$50"
+    },
+    {
+     "en": "Show valid HKID at entry",
+     "zh": "入場出示有效香港身份證",
+     "value": "HKID"
+    },
+    {
+     "en": "No transfer, refund or resale",
+     "zh": "不可轉讓、退款或轉售",
+     "value": "Final"
+    }
+   ],
+   "foot": "Checked 16 Dec 2026 · oceanpark.com.hk · Sing Tao · DotDotNews"
+  }
+ ],
+ "topic": {
+  "place": "Ocean Park",
+  "angle": "how to buy the HK$50 50th-anniversary ticket: sale Fri 18 Dec 4pm on Klook and Trip.com only (not gate or official site), entry 10 Jan 2027, adult and child same price, show HKID",
+  "category": "tips",
+  "tags": [
+   "ocean park",
+   "hk$50 ticket",
+   "klook",
+   "trip.com",
+   "how to buy"
+  ],
+  "repeat_ok": "owner extra 16 Dec: follow-up to 2026-12-12 ocean_park_50 now that the sale date and platforms are confirmed"
+ },
+ "improve": {
+  "fixes": "12 Dec Ocean Park Reel was cut from library loops (now banned) and could only say \"late Dec\"; this one has the confirmed sale time and platforms from the official page",
+  "new": "first step-by-step how-to-buy Reel: a lit table-top miniature with a giant phone showing a generic app (search, calendar with 10 Jan circled, adult/child HK$50, pay), a not-sold-here sign at the ticket office, an HKID check at the turnstile and a clock ticking to 4pm, with a depth-based tilt-shift pass",
+  "from": "owner extra job 16 Dec: How to get Ocean Park HK$50 tickets"
+ },
+ "sameness": "checked vs 2026-12-16 nan_lian_free (HARBOUR, garden ink), 2026-12-15 tim_ho_wan (TILE), 2026-12-14 disneyland_879 (TRAIL), 2026-12-13 brands_expo (MARKET), 2026-12-12 ocean_park_50_3d (FESTIVE, library loops): first lit miniature with tilt-shift, first phone-UI how-to, LANTERN ending",
+ "palette": [
+  "1f7fc2",
+  "e2b13c",
+  "d8403a",
+  "2aa8a0",
+  "f1efe9"
+ ]
+}
