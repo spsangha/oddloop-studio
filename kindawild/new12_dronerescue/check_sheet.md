@@ -17,3 +17,9 @@ Runs (GitHub Actions only, no RunPod spend): stills 49694906969; full 4969728442
 | Props | proper built hexacopter (6 arms, motors, 2-blade props, batteries, winch, gimbal), no plastic-on-pole props; no body interior shown, so no anatomy assets needed |
 | Music | "Ice Flow" Kevin MacLeod, CC BY 4.0, credited in description |
 | Known limits | cast has no winter coat: Ben wears a tee at -11 °C (mitigated by wide, thermal and night shots); houses are simple village models; counter yellow is a little dull against the sky but readable |
+
+## Owner fix round (16 Dec)
+- 2.0-3.4 s "giant drone": re-framed drone-only from a low side angle; Denys is now fully below frame (full-size bottom strip checked at 6 fps, no head or body pokes in). Patch run 49763625757 (frames 48-84), finish in the same run.
+- 32.5-33.6 s "-11°C": label now white with the dark stroke, same size (1.1) as the other big labels; readable on the sky at full size. Patch run 49749617160 (775-811).
+- 2.3 s dash at the top: confirmed it is the GIANT DRONE label scaling in on its first frame, not a stray glyph.
+- Preflight unchanged (PASS except length 50.6 s, Thu slot 40-60 s; planned thermal LOOK).
