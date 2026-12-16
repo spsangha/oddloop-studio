@@ -92,7 +92,8 @@ ST = {
     'rise': dict(mode='ground', p0=P_PICK, p1=P_PICK, h0=0, h1=6.5, cam=((P_PICK[0] + 2.2, P_PICK[1] - 6.0, 0.5), (P_PICK[0], P_PICK[1], 2.6), (P_PICK[0] + 2.0, P_PICK[1] - 5.6, 0.6), (P_PICK[0], P_PICK[1], 5.6), 24), space='world'),
     'landed': dict(mode='ground', p0=P_LAND, p1=P_LAND, h0=3.2, h1=0.0, land=True, torches=True,
                    cam=((P_LAND[0] - 2.6, P_LAND[1] - 5.4, 1.2), (P_LAND[0], P_LAND[1], 2.6), (P_LAND[0] - 2.4, P_LAND[1] - 5.0, 1.2), (P_LAND[0], P_LAND[1], 1.4), 26), space='world'),
-    'free': dict(mode='ground', p0=P_LAND, p1=P_LAND, h0=0, h1=0, torches=True, cam=None),
+    'free': dict(mode='ground', p0=P_LAND, p1=P_LAND, h0=0, h1=0, torches=True, nodrone=True, cam=None),
+    'cold': dict(mode='ground', p0=P_LAND, p1=P_LAND, h0=0, h1=0, torches=True, nodrone=True, cam=None),
     'joining': dict(mode='ground', p0=P_BANK, p1=P_BANK, h0=0, h1=0, rz=180, nodrone=True, cam=(B(-1.1, -2.9, 1.5), B(0.2, 3.0, 1.45), B(-1.0, -2.7, 1.5), B(0.2, 3.0, 1.45), 30), space='ben'),
     'flash': dict(mode='ground', p0=P_PICK, p1=P_PICK, h0=0, h1=0, thermal=True, nodrone=True, flash=True,
                   cam=((P_PICK[0] - 3.0, P_PICK[1] - 11.0, 13.0), (P_PICK[0], P_PICK[1] + 1.0, 0.9), (P_PICK[0] - 2.6, P_PICK[1] - 9.5, 11.5), (P_PICK[0], P_PICK[1] + 1.0, 0.9), 55), space='world'),
@@ -633,11 +634,11 @@ def frame_hook(rt, t):
                 for k, q in enumerate(R['quads']):
                     a = t * 0.6 + k * 1.57; q.location = V(O) + V((7.0 * math.cos(a) + (k - 1.5) * 3, -6.0 + 3.0 * math.sin(a), 6.0 + 2.5 * k)); q.rotation_euler = (0.2, 0.1, a)
                     q.hide_render = False; [setattr(ch, 'hide_render', False) for ch in q.children]
-            if s.get('torches'):
-                for k, b in enumerate(R['beams']):
-                    off = (V((-4.5, -6.0, 1.3)), V((4.0, -5.0, 1.4)), V((1.2, -7.5, 1.5)))[k]
-                    b.location = V(O) + off + V((0.25 * math.sin(t * 2.0 + k), 0.0, 0.1 * math.sin(t * 2.7 + k)))
-                    b.rotation_euler = (V((O[0], O[1], 1.2)) - b.location).to_track_quat('-Z', 'Y').to_euler()
+    if s.get('torches'):
+        for k, b in enumerate(R['beams']):
+            off = (V((-4.5, -6.0, 1.3)), V((4.0, -5.0, 1.4)), V((1.2, -7.5, 1.5)))[k]
+            b.location = V(O) + off + V((0.25 * math.sin(t * 2.0 + k), 0.0, 0.1 * math.sin(t * 2.7 + k)))
+            b.rotation_euler = (V((O[0], O[1], 1.2)) - b.location).to_track_quat('-Z', 'Y').to_euler()
     if s.get('flash'):
         on = (int(u * 3.2) % 2) == 0
         R['torch'].location = chest + V((0.3, -0.25, 0.2)); R['torch']['kwT'] = 1.6 if on else 0.3
