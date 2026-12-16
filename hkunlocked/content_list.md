@@ -48,7 +48,7 @@ How to use it
 20. Sing Heung Yuen: tomato noodles at a dai pai dong.
 
 ## 3. Hidden gems near famous spots (Wed)
-21. Chi Lin Nunnery and Nan Lian Garden: free, next to Diamond Hill MTR.
+21. Chi Lin Nunnery and Nan Lian Garden: free, next to Diamond Hill MTR. USED 2026-12-16 nan_lian_free (free entry, hours, Golden Pavilion, no-nail halls, Exit C2)
 22. Tai Kwun: free heritage site in Central, with free tours.
 23. Choi Hung Estate: the famous rainbow photo spot, how to shoot it.
 24. Monster Building (Quarry Bay): the photo spot and its rules.
