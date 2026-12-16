@@ -1,5 +1,7 @@
 # HK Unlocked content list (made 14 Dec 2026)
 
+RULE (owner 16 Dec 2026): no card-only deals. A deal that needs a specific bank or credit card does not qualify; use a list topic instead.
+
 Owner: "For Hkunlocked we need to go for famous things like ocean park Disneyland, restaurants, hidden gems etc" and "we need to post about Guangdong and Macau as well".
 
 How to use it
