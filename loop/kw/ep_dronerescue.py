@@ -91,7 +91,7 @@ ST = {
     'clip': dict(mode='ground', p0=P_PICK, p1=P_PICK, h0=0, h1=0, drop=(1.0, 0.0), cam=(B(1.2, -3.2, 1.25), B(0, 0, 1.9), B(1.05, -2.9, 1.3), B(0, 0, 2.0), 28), space='ben'),
     'rise': dict(mode='ground', p0=P_PICK, p1=P_PICK, h0=0, h1=6.5, cam=((P_PICK[0] + 2.2, P_PICK[1] - 6.0, 0.5), (P_PICK[0], P_PICK[1], 2.6), (P_PICK[0] + 2.0, P_PICK[1] - 5.6, 0.6), (P_PICK[0], P_PICK[1], 5.6), 24), space='world'),
     'landed': dict(mode='ground', p0=P_LAND, p1=P_LAND, h0=3.2, h1=0.0, land=True, torches=True,
-                   cam=((P_LAND[0] - 2.6, P_LAND[1] - 5.4, 1.2), (P_LAND[0], P_LAND[1], 2.6), (P_LAND[0] - 2.4, P_LAND[1] - 5.0, 1.2), (P_LAND[0], P_LAND[1], 1.4), 26), space='world'),
+                   cam=((P_LAND[0] - 4.4, P_LAND[1] - 8.6, 1.0), (P_LAND[0], P_LAND[1], 4.6), (P_LAND[0] - 4.1, P_LAND[1] - 8.1, 1.0), (P_LAND[0], P_LAND[1], 3.6), 24), space='world'),     # 16 Dec: wider so the drone sits under the KHERSON label
     'free': dict(mode='ground', p0=P_LAND, p1=P_LAND, h0=0, h1=0, torches=True, nodrone=True, cam=None),
     'cold': dict(mode='ground', p0=P_LAND, p1=P_LAND, h0=0, h1=0, torches=True, nodrone=True, cam=None),
     'joining': dict(mode='ground', p0=P_BANK, p1=P_BANK, h0=0, h1=0, rz=180, nodrone=True, cam=(B(-1.1, -2.9, 1.5), B(0.2, 3.0, 1.45), B(-1.0, -2.7, 1.5), B(0.2, 3.0, 1.45), 30), space='ben'),
@@ -757,7 +757,7 @@ withben('rooftops', hang('focus', look=(60.0, -6.0, 0.6)), [lab('ROOFTOPS', 0.15
 withben('river', hang('focus', look=(60.0, -6.0, 0.4)), [lab('DNIPRO RIVER', max(0.05, rel(9, 'Dnipro,', 'river') - 0.2), dd('river') - max(0.05, rel(9, 'Dnipro,', 'river') - 0.2) - 0.1)])
 withben('cover', hang('worry', look=(57.0, -6.0, 6.0)), [lab('COVER DRONES', max(0.05, rel(9, 'drones', 'cover') - 0.2), dd('cover') - max(0.05, rel(9, 'drones', 'cover') - 0.2) - 0.1, color='white')])
 # 11 twenty minutes; landed in Kherson; cold, arm tired, but free
-withben('minutes', hang('focus'), [KW.fx.counter(0, 20, ' MINUTES', at=0.1, dur=0.8, pos=(0.5, Y), size=1.15, color='yellow')])
+withben('minutes', hang('focus'), [KW.fx.counter(0, 20, ' MINUTES', at=0.1, dur=0.8, pos=(0.5, Y), size=1.85, color='yellow')])
 withben('landed', hang('relief', look=(60.0, -6.0, 1.0)), [lab('KHERSON', max(0.05, rel(10, 'Kherson,', 'landed') - 0.15), dd('landed') - max(0.05, rel(10, 'Kherson,', 'landed') - 0.15) - 0.1, color='white')])
 ep.sound(T['landed'] + 0.75, 'thud', 0.7)
 withben('cold', stand('relief', look=(60.6, -3.0, 1.5), head=(12, 0, 0), right='clutch_chest'), [lab('ARM TIRED', max(0.05, rel(10, 'arm', 'cold') - 0.15), dd('cold') - max(0.05, rel(10, 'arm', 'cold') - 0.15) - 0.1, color='white')], cam=KW.cam.medium(ben, side=-25, push=0.05))
