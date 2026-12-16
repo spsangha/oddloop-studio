@@ -141,7 +141,8 @@ jobs:
       - name: Finish
         run: |
           ls frames | wc -l
-          python loop/kw/post_kw.py frames cues.json assets/music/sneaky_snitch.mp3 "${{ github.event.inputs.out }}"
+          MUSIC=$(python -c "import json; print(json.load(open('cues.json')).get('music') or 'sneaky_snitch')")
+          python loop/kw/post_kw.py frames cues.json "assets/music/$MUSIC.mp3" "${{ github.event.inputs.out }}"
           ffmpeg -hide_banner -nostats -i "${{ github.event.inputs.out }}" -af ebur128=peak=true -f null - 2>&1 | tail -6 || true
       - uses: actions/upload-artifact@v4
         with: {name: kindawild, path: '${{ github.event.inputs.out }}*', retention-days: 30}

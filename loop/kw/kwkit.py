@@ -696,7 +696,9 @@ class Episode:
     def __init__(self, name, voice_lines, injury=None, music='sneaky_snitch', duration=None, voice='en-US-ChristopherNeural', rate='+6%', music_gain=0.42, gap=0.32):
         """injury: the words of sentence 1 that name the injury, e.g. 'tore a hole' (hook gate: within the first 12 words)."""
         self.name = name; self.voice, self.rate, self.music_gain = voice, rate, music_gain; self.injury = injury
-        if music != 'sneaky_snitch': raise ValueError("music must be 'sneaky_snitch' (the workflow uses assets/music/sneaky_snitch.mp3, Kevin MacLeod, CC BY 4.0)")
+        # NEW12: any CC BY track listed in assets/music/CREDITS.md (the workflow reads cues.json 'music'); default Sneaky Snitch
+        if not os.path.isfile(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'assets', 'music', music + '.mp3')):
+            raise ValueError(f"music {music!r}: no assets/music/{music}.mp3 (add it with its CC BY line in assets/music/CREDITS.md)")
         self.music = music
         lines = [l if isinstance(l, (list, tuple)) else (None, l) for l in voice_lines]
         self.lines_text = [str(l[1]).strip() for l in lines]
@@ -804,7 +806,7 @@ class Episode:
         return out
     def cues(self):
         return dict(cap_avoid=self.cap_avoid(), duration=self.duration, fps=FPS, vo=[list(v) for v in self.vo], voice=self.voice, rate=self.rate, cues=self.cues_list(),
-                    shots=[[s.t, s.name, s.set] for s in self.shots], music_gain=self.music_gain,
+                    shots=[[s.t, s.name, s.set] for s in self.shots], music_gain=self.music_gain, music=self.music,
                     vo_trim=True, cap_lead0=True, cap_loop=float(getattr(self, 'cap_loop', 0) or 0), cap_y=CAP_Y, say={str(k): v for k, v in (getattr(self, 'tts_say', None) or {}).items()},
                     hook=dict(injury=self.injury or '', inside=[s.name for s in self.shots if s.set in ('xray', 'macro') or s.name in (getattr(self, 'hook_inside', None) or ())], loop=self.shots[-1].name if self.shots else None))
 
