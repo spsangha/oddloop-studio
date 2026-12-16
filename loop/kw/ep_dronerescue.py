@@ -87,7 +87,7 @@ ST = {
     'river': FLY((0, 40), (0, 20), 22, 22, (B(8, 6.5, 2.2), B(0, 0, 1.0), B(7.2, 5.8, 2.2), B(0, -1, 0.8), 24)),
     'cover': FLY((0, 0), (0, -14), 28, 28, (B(-6, -12, -1.5), B(0, 0, 3.5), B(-5.5, -11, -1.2), B(0, 0, 3.6), 24), cover=True),
     'minutes': FLY((0, -96), (0, -122), 24, 20, (B(10, -13, 4.5), B(0, 0, 1.8), B(9, -12, 4.0), B(0, 0, 1.6), 26)),
-    'loop': FLY((0, 206), (0, 214), 18, 18, None),
+    'loop': FLY((0, 214), (0, 222), 18, 18, None),       # ends on frame 0's world point
     'clip': dict(mode='ground', p0=P_PICK, p1=P_PICK, h0=0, h1=0, drop=(1.0, 0.0), cam=(B(1.2, -3.2, 1.25), B(0, 0, 1.9), B(1.05, -2.9, 1.3), B(0, 0, 2.0), 28), space='ben'),
     'rise': dict(mode='ground', p0=P_PICK, p1=P_PICK, h0=0, h1=6.5, cam=((P_PICK[0] + 2.2, P_PICK[1] - 6.0, 0.5), (P_PICK[0], P_PICK[1], 2.6), (P_PICK[0] + 2.0, P_PICK[1] - 5.6, 0.6), (P_PICK[0], P_PICK[1], 5.6), 24), space='world'),
     'landed': dict(mode='ground', p0=P_LAND, p1=P_LAND, h0=3.2, h1=0.0, land=True, torches=True,
@@ -108,7 +108,7 @@ ST = {
     'test_load': dict(mode='world', cam=((P_TEST[0] - 10, P_TEST[1] - 12, 2.2), (P_TEST[0], P_TEST[1], 4.0), (P_TEST[0] - 9, P_TEST[1] - 11, 2.4), (P_TEST[0], P_TEST[1], 5.0), 28), drone_at=(P_TEST[0], P_TEST[1], 6.5), lift=(0.0, 1.5), load=True),
     'test_wind': dict(mode='world', cam=((P_TEST[0] + 10, P_TEST[1] - 11, 3.0), (P_TEST[0], P_TEST[1], 5.5), (P_TEST[0] + 9, P_TEST[1] - 10, 3.2), (P_TEST[0], P_TEST[1], 5.6), 28), drone_at=(P_TEST[0], P_TEST[1], 8.0), load=True, wind=True),
     'you_see': dict(mode='world', cam=((P_TEST[0] + 5, P_TEST[1] - 7, 1.4), (P_TEST[0], P_TEST[1], 1.5), (P_TEST[0] + 4.5, P_TEST[1] - 6.4, 1.5), (P_TEST[0], P_TEST[1], 2.4), 24), drone_at=(P_TEST[0], P_TEST[1], 0.0), lift=(0.4, 1.6), load=True),
-    'minus11': dict(mode='world', cam=((P_PICK[0] + 3, P_PICK[1] - 9, 0.6), (P_PICK[0] - 1, P_PICK[1] + 10, 2.5), (P_PICK[0] + 2.6, P_PICK[1] - 8.5, 0.7), (P_PICK[0] - 1, P_PICK[1] + 10, 2.6), 26), moon=True),
+    'minus11': dict(mode='world', cam=((P_PICK[0] + 3, P_PICK[1] - 3.5, 0.7), (P_PICK[0] - 1, P_PICK[1] + 12, 3.0), (P_PICK[0] + 2.6, P_PICK[1] - 3.0, 0.8), (P_PICK[0] - 1, P_PICK[1] + 12, 3.1), 24), moon=True),     # inside the garden (the fence filled the frame from outside)
     'dec7': dict(mode='world', cam=((30, 120, 14), (-5, 240, 5), (26, 122, 14.5), (-6, 242, 5), 24), moon=True),
     'still_there': dict(mode='world', cam=((-46, -112, 1.4), (-20, 200, 4), (-46, -112, 1.4), (-26, 200, 4), 85)),
 }
@@ -769,7 +769,7 @@ world('still_there', [lab('MANY STILL THERE', max(0.05, rel(11, 'many', 'still_t
 withben('loop', hang('focus', look=(60.0, -6.0, 1.2)), [], cam=KW.cam.loop())
 ep.cap_loop = 0.25
 def _ldk(f):       # labels 3 m in front of the lens outdoors (the drone, its line and props are close to the lens)
-    sh = ep.shot_at(f / 24.0); return None if sh.name in ROOM else 3.0
+    sh = ep.shot_at(f / 24.0); return None if sh.name in ROOM + ('cold', 'free') else 3.0     # 16 Dec: in cold/free Ben's head is nearer than 3 m and hid ARM TIRED
 ep.label_dk = _ldk; ep.counter_dk = True
 ep.hook_inside = ['hook_wide']     # True Story: the 'inside the event' beat is the wide over the river at 0.95 s
 ep.waive = {
