@@ -137,17 +137,24 @@
    },
    {
     "from": "L4+0.1",
-    "until": "L5-0.2",
+    "until": 12.4,
     "kind": "chip",
     "en": "3  Adult or child HK$50",
     "zh": "③ 成人小童劃一$50"
    },
    {
+    "from": 12.5,
+    "until": "L5-0.2",
+    "kind": "chip",
+    "en": "Kids 11 & under: with 15+",
+    "zh": "11歲或以下須由15歲+陪同"
+   },
+   {
     "from": "L5+0.1",
     "until": 15.2,
     "kind": "chip",
-    "en": "4  Pay · show HKID",
-    "zh": "④ 付款 · 入場出示身份證"
+    "en": "4  Pay · everyone shows HKID",
+    "zh": "④ 付款 · 每人入場出示身份證"
    },
    {
     "from": 15.3,
@@ -158,13 +165,20 @@
    },
    {
     "from": "L6+0.1",
-    "until": 18.0,
+    "until": 17.4,
     "kind": "chip",
     "en": "Limited · first come",
     "zh": "名額有限 · 先到先得"
    },
    {
-    "from": 18.1,
+    "from": 17.5,
+    "until": 18.6,
+    "kind": "chip",
+    "en": "No refunds · no resale",
+    "zh": "不設退款 · 不可轉售"
+   },
+   {
+    "from": 18.7,
     "until": "L7-0.1",
     "kind": "chip",
     "en": "Tip: log in before 4pm",
@@ -212,17 +226,22 @@
      "value": "HK$50"
     },
     {
-     "en": "Show valid HKID at entry",
-     "zh": "入場出示有效香港身份證",
+     "en": "Every person shows HKID",
+     "zh": "每位入場人士出示香港身份證",
      "value": "HKID"
     },
     {
-     "en": "No transfer, refund or resale",
-     "zh": "不可轉讓、退款或轉售",
+     "en": "Kids 11 & under with a 15+ holder",
+     "zh": "11歲或以下須由15歲+持票人陪同",
+     "value": "15+"
+    },
+    {
+     "en": "No refund, transfer or resale",
+     "zh": "不設退款、轉讓或轉售",
      "value": "Final"
     }
    ],
-   "foot": "Checked 16 Dec 2026 · oceanpark.com.hk · Sing Tao · DotDotNews"
+   "foot": "Checked 16 Dec 2026 · oceanpark.com.hk · The Standard · Sing Tao · DotDotNews"
   }
  ],
  "topic": {
