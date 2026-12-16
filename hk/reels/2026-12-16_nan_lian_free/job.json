@@ -1,0 +1,429 @@
+{
+ "slug": "nan_lian_free",
+ "voice": {
+  "voice": "en-US-AvaNeural",
+  "rate": "+4%",
+  "fx": "b2",
+  "gaps": {
+   "default": 0.18
+  }
+ },
+ "lines": [
+  {
+   "text": "Nan Lian Garden: free entry, 7am to 9pm.",
+   "zh": "南蓮園池 免費入場 早上7時至晚上9時",
+   "say": "Nan Lian Garden: free entry, seven a.m. to nine p.m."
+  },
+  {
+   "text": "Chi Lin Nunnery next door: free, 9 to 4:30.",
+   "zh": "隔離志蓮淨苑 同樣免費 9am至4:30pm",
+   "say": "Chi Lin Nunnery next door is free, nine to four-thirty."
+  },
+  {
+   "text": "Find the Golden Pavilion and its red bridges.",
+   "zh": "睇池中金色圓滿閣同紅橋"
+  },
+  {
+   "text": "The wooden halls use no nails.",
+   "zh": "木殿堂 一口釘都冇用"
+  },
+  {
+   "text": "Keep quiet, and no photos inside the halls.",
+   "zh": "保持安靜 殿內不可拍照"
+  },
+  {
+   "text": "Diamond Hill Exit C2, along Fung Tak Road.",
+   "zh": "港鐵鑽石山站C2出口 沿鳳德道行",
+   "say": "Diamond Hill, Exit C two, along Fung Tak Road."
+  },
+  {
+   "text": "Pavilion or halls first? Comment below.",
+   "zh": "你會先去金閣定木殿？留言話我知"
+  }
+ ],
+ "date": "2026-12-16",
+ "format": "map",
+ "look": "map_day",
+ "theme": "HARBOUR",
+ "category": "deal",
+ "out": "HKUnlocked_nan_lian_free.mp4",
+ "format_row": 0,
+ "route_guide": true,
+ "opener_pattern": "Place: free, open hours",
+ "captions_from": 3.0,
+ "tail": 2.4,
+ "music": null,
+ "foley": true,
+ "credits": [
+  "Animation drawn in code by HK Unlocked (Blender)",
+  "Map data © OpenStreetMap contributors (ODbL)"
+ ],
+ "gate": {
+  "dur": [
+   20,
+   26
+  ],
+  "words": [
+   40,
+   60
+  ]
+ },
+ "headline": {
+  "en": "Nan Lian Garden {FREE}",
+  "zh": "南蓮園池 {免費入場}",
+  "until": 2.6,
+  "max_w": 760,
+  "size_en": 72,
+  "width": 830
+ },
+ "proof_at": 1.0,
+ "caveat": {
+  "at": 1.0,
+  "text": "Daily 7am–9pm · no ticket",
+  "zh": "每日早上7時至晚上9時 · 免門票",
+  "tag": "caveat",
+  "until": "L2+0.4"
+ },
+ "pill": {
+  "from": 1.4,
+  "until": "L2+0.4",
+  "en": "Free entry",
+  "zh": "免費入場"
+ },
+ "plate": {
+  "file": "blender/plates/%04d.png",
+  "made_by": "HK Unlocked, Blender",
+  "frames": 525,
+  "keys": [
+   [
+    0,
+    0
+   ],
+   [
+    "L2-0.15",
+    130
+   ],
+   [
+    "L3-0.15",
+    248
+   ],
+   [
+    "L4-0.15",
+    338
+   ],
+   [
+    "L5-0.15",
+    407
+   ],
+   [
+    "L6",
+    524
+   ]
+  ],
+  "tags": [
+   {
+    "from": "L2+0.1",
+    "until": "L3-0.2",
+    "kind": "chip",
+    "en": "Nunnery 9am–4:30pm · free",
+    "zh": "志蓮淨苑 9am至4:30pm · 免費"
+   },
+   {
+    "from": "L3+0.1",
+    "until": "L4-0.2",
+    "kind": "chip",
+    "en": "Golden Pavilion · red bridges",
+    "zh": "圓滿閣 · 紅橋"
+   },
+   {
+    "from": "L4+0.1",
+    "until": "L5-0.2",
+    "kind": "chip",
+    "en": "Cypress halls · no nails",
+    "zh": "柏木殿堂 · 不用一口釘"
+   },
+   {
+    "from": "L5+0.1",
+    "until": "L5+1.8",
+    "kind": "chip",
+    "en": "No photos in halls",
+    "zh": "殿內請勿拍照"
+   },
+   {
+    "from": "L5+1.9",
+    "until": "L6-0.1",
+    "kind": "chip",
+    "en": "No wedding/grad gowns",
+    "zh": "不可穿婚紗或畢業袍"
+   }
+  ],
+  "blend": false
+ },
+ "scenes": [
+  {
+   "from": 0,
+   "kind": "plate"
+  },
+  {
+   "from": "L6",
+   "kind": "map"
+  },
+  {
+   "from": "L7",
+   "kind": "summary",
+   "title_en": "Nan Lian for free",
+   "title_zh": "南蓮園池免費遊",
+   "rows": [
+    {
+     "en": "Nan Lian Garden, daily",
+     "zh": "南蓮園池 每日開放",
+     "value": "7–9pm"
+    },
+    {
+     "en": "Entry for everyone",
+     "zh": "所有人免費入場",
+     "value": "Free"
+    },
+    {
+     "en": "Chi Lin Nunnery, daily",
+     "zh": "志蓮淨苑 每日開放",
+     "value": "9–4:30"
+    },
+    {
+     "en": "Golden Pavilion + red bridges",
+     "zh": "金色圓滿閣 + 紅橋",
+     "value": "Pond"
+    },
+    {
+     "en": "Quiet; no photos inside halls",
+     "zh": "保持安靜 殿內不可拍照",
+     "value": "Halls"
+    },
+    {
+     "en": "No wedding or graduation gowns",
+     "zh": "不可穿婚紗或畢業袍",
+     "value": "Rule"
+    },
+    {
+     "en": "Diamond Hill, via Fung Tak Rd",
+     "zh": "鑽石山站 經鳳德道",
+     "value": "C2"
+    }
+   ],
+   "foot": "Checked 16 Dec 2026 · LCSD · Chi Lin · HKTB · MTR · OSM",
+   "cam": [
+    114.2037,
+    22.3399,
+    0.45
+   ]
+  }
+ ],
+ "topic": {
+  "place": "Nan Lian Garden and Chi Lin Nunnery, 60 Fung Tak Road, Diamond Hill",
+  "angle": "Free entry for everyone: Nan Lian Garden daily 7am-9pm (LCSD), Chi Lin Nunnery daily 9am-4:30pm (chilin.org); Golden Pavilion of Absolute Perfection with red bridges; cypress wooden halls built with no nails (HKTB); keep quiet and no photos inside the halls; no wedding/graduation gowns (LCSD FAQ); MTR Diamond Hill Exit C2 along Fung Tak Road",
+  "category": "hidden gem",
+  "tags": [
+   "nan lian garden",
+   "chi lin nunnery",
+   "golden pavilion",
+   "diamond hill",
+   "free garden"
+  ]
+ },
+ "improve": {
+  "fixes": "owner 16 Dec: no card-only deals; free entry open to everyone used instead; opening hours from LCSD and Chi Lin official pages on the day",
+  "new": "first temple and garden set in the Blender ink method: gold pavilion on the lotus pond with red bridges, Tang-style wooden halls with bracket close-up, one-way garden loop walkers, and a no-photos sign at the hall door",
+  "from": "16 Dec job: Wednesday slot = hidden gem near a famous spot, item 21"
+ },
+ "sameness": "checked vs 2026-12-15 tim_ho_wan (TILE, street shopfront), 2026-12-14_disneyland_879 (TRAIL), 2026-12-13_brands_expo_v6 (MARKET night), 2026-12-12_ocean_park_50_3d (FESTIVE), lkf (LANTERN): first temple/garden set, first daytime pond scene, HARBOUR ending, gold/vermilion/pine palette",
+ "palette": [
+  "e0b04a",
+  "c8443a",
+  "3f6b4a",
+  "f3ecdc",
+  "5a5f66"
+ ],
+ "map": {
+  "area": "dih",
+  "view": [
+   114.196,
+   22.334,
+   114.212,
+   22.346
+  ],
+  "mpp": 0.7,
+  "route": [
+   {
+    "mode": "walk",
+    "pts": [
+     [
+      114.20255,
+      22.34018
+     ],
+     [
+      114.20244,
+      22.33994
+     ],
+     [
+      114.20269,
+      22.33988
+     ],
+     [
+      114.2029,
+      22.33991
+     ],
+     [
+      114.20325,
+      22.34008
+     ],
+     [
+      114.20351,
+      22.3404
+     ],
+     [
+      114.20359,
+      22.34055
+     ],
+     [
+      114.20445,
+      22.34003
+     ],
+     [
+      114.20498,
+      22.33976
+     ],
+     [
+      114.2047,
+      22.33971
+     ]
+    ]
+   }
+  ],
+  "camera": [
+   [
+    0,
+    114.2025,
+    22.3402,
+    0.9
+   ],
+   [
+    "L6",
+    114.2025,
+    22.3402,
+    0.9
+   ],
+   [
+    "L6+0.9",
+    114.2025,
+    22.3402,
+    0.9
+   ],
+   [
+    "L6+1.5",
+    114.2037,
+    22.3399,
+    0.45
+   ],
+   [
+    "end",
+    114.2037,
+    22.3399,
+    0.45
+   ]
+  ],
+  "progress": [
+   [
+    0,
+    0.0
+   ],
+   [
+    "L6+1.5",
+    0.0
+   ],
+   [
+    "L6+2.8",
+    1.0
+   ],
+   [
+    "end",
+    1.0
+   ]
+  ],
+  "pins": [
+   {
+    "at": [
+     114.20165,
+     22.34009
+    ],
+    "col": "teal",
+    "from": "L6"
+   },
+   {
+    "at": [
+     114.20255,
+     22.34018
+    ],
+    "col": "teal",
+    "from": "L6+0.6"
+   },
+   {
+    "at": [
+     114.2047,
+     22.33971
+    ],
+    "col": "gold",
+    "from": "L6+1.5"
+   }
+  ],
+  "labels": [
+   {
+    "en": "Diamond Hill Stn",
+    "zh": "港鐵鑽石山站",
+    "at": [
+     114.20165,
+     22.34009
+    ],
+    "off": [
+     0,
+     80
+    ],
+    "anchor": "mt",
+    "size": 44,
+    "from": "L6",
+    "until": "L6+1.4"
+   },
+   {
+    "en": "Exit C2 · Fung Tak Rd",
+    "zh": "C2出口 · 鳳德道",
+    "at": [
+     114.20255,
+     22.34018
+    ],
+    "off": [
+     0,
+     -80
+    ],
+    "anchor": "mb",
+    "size": 44,
+    "from": "L6+1.5",
+    "until": "L7"
+   },
+   {
+    "en": "Nan Lian Garden",
+    "zh": "南蓮園池 · 免費",
+    "at": [
+     114.2047,
+     22.33971
+    ],
+    "off": [
+     0,
+     80
+    ],
+    "anchor": "mt",
+    "size": 44,
+    "from": "L6+2.2",
+    "until": "L7"
+   }
+  ]
+ }
+}
