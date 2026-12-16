@@ -86,7 +86,7 @@ ST = {
     'rooftops': FLY((0, 205), (0, 180), 16, 18, (B(-10, -9, 3), B(0, 0, 1.0), B(-9, -8, 3.5), B(0, -2, 1.2), 28)),
     'river': FLY((0, 40), (0, 20), 22, 22, (B(8, 6.5, 2.2), B(0, 0, 1.0), B(7.2, 5.8, 2.2), B(0, -1, 0.8), 24)),
     'cover': FLY((0, 0), (0, -14), 28, 28, (B(-6, -12, -1.5), B(0, 0, 3.5), B(-5.5, -11, -1.2), B(0, 0, 3.6), 24), cover=True),
-    'minutes': FLY((0, -100), (0, -130), 30, 26, (B(30, -40, 22), B(0, 0, 0), B(26, -36, 18), B(0, 0, 0), 30)),
+    'minutes': FLY((0, -96), (0, -122), 24, 20, (B(10, -13, 4.5), B(0, 0, 1.8), B(9, -12, 4.0), B(0, 0, 1.6), 26)),
     'loop': FLY((0, 206), (0, 214), 18, 18, None),
     'clip': dict(mode='ground', p0=P_PICK, p1=P_PICK, h0=0, h1=0, drop=(1.0, 0.0), cam=(B(1.2, -3.2, 1.25), B(0, 0, 1.9), B(1.05, -2.9, 1.3), B(0, 0, 2.0), 28), space='ben'),
     'rise': dict(mode='ground', p0=P_PICK, p1=P_PICK, h0=0, h1=6.5, cam=((P_PICK[0] + 2.2, P_PICK[1] - 6.0, 0.5), (P_PICK[0], P_PICK[1], 2.6), (P_PICK[0] + 2.0, P_PICK[1] - 5.6, 0.6), (P_PICK[0], P_PICK[1], 5.6), 24), space='world'),
@@ -645,6 +645,8 @@ def frame_hook(rt, t):
     if s.get('thermal'):
         S.view_layers[0].material_override = R['thermal']; S.world = R['tworld']; S.view_settings.exposure = -0.9
         for o in _ben_objs(rt): o['kwT'] = 1.0
+        for o in bpy.data.objects:          # HG body / hair / clothes are not all rig children: anything untagged is the warm body
+            if o.type == 'MESH' and 'kwT' not in o.keys(): o['kwT'] = 1.0
     rt.CAM.data.dof.use_dof = False
 def _label_glow(es):
     import bpy      # the kit labels are lit lacquer: at night they went olive / grey -> a little self-glow outdoors
