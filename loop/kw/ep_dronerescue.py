@@ -82,7 +82,7 @@ B = lambda dx, dy, dz: (O[0] + dx, O[1] + dy, O[2] + dz)
 ST = {
     'hook_hang': FLY((0, 222), (0, 214), 18, 18, (B(2.0, -4.6, 2.6), B(0, 0, 1.2), B(1.8, -4.2, 2.5), B(0, 0, 1.3), 18)),
     'hook_wide': FLY((10, 190), (10, 178), 20, 20, (B(8, -11, 3.5), B(0, 0, 1.6), B(7, -10, 3.8), B(0, -1, 1.8), 26)),
-    'hook_drone': FLY((10, 175), (10, 168), 20, 20, (B(0.7, -1.1, 0.9), B(0, 0.1, 4.6), B(0.6, -1.0, 0.95), B(0, 0.1, 4.7), 18)),
+    'hook_drone': FLY((10, 175), (10, 168), 20, 20, (B(4.4, -1.6, 1.2), B(0, 0, 3.0), B(4.2, -1.5, 1.25), B(0, 0, 3.05), 27)),     # 16 Dec owner fix: waist-up, line clearly meets the chest clip
     'rooftops': FLY((0, 205), (0, 180), 16, 18, (B(-10, -9, 3), B(0, 0, 1.0), B(-9, -8, 3.5), B(0, -2, 1.2), 28)),
     'river': FLY((0, 40), (0, 20), 22, 22, (B(8, 6.5, 2.2), B(0, 0, 1.0), B(7.2, 5.8, 2.2), B(0, -1, 0.8), 24)),
     'cover': FLY((0, 0), (0, -14), 28, 28, (B(-6, -12, -1.5), B(0, 0, 3.5), B(-5.5, -11, -1.2), B(0, 0, 3.6), 24), cover=True),
@@ -747,7 +747,7 @@ world('test_load', [lab('WEEKS OF TESTS', max(0.05, rel(7, 'weeks', 'test_load')
 world('test_wind', [lab('STRONG WIND', max(0.05, rel(7, 'strong', 'test_wind') - 0.15), dd('test_wind') - max(0.05, rel(7, 'strong', 'test_wind') - 0.15) - 0.1, color='white')])
 # 9 7 December, minus 11: the flashlight signal (thermal), the harness, he rises
 world('dec7', [lab('DEC 7', 0.05, dd('dec7') - 0.1)])
-world('minus11', [lab('-11°C', 0.05, dd('minus11') - 0.1, color='blue')])
+world('minus11', [lab('-11°C', 0.05, dd('minus11') - 0.1, color='white')])
 withben('flash', stand('focus', look=(60.0, -8.0, 4.0)), [])
 withben('clip', stand('focus', look=(60.0, -0.1, 3.6), head=(-25, 0, 0), right='clutch_chest', left='clutch_belly'), [lab('HARNESS', max(0.05, rel(8, 'harness,', 'clip') - 0.2), dd('clip') - max(0.05, rel(8, 'harness,', 'clip') - 0.2) - 0.1)])
 withben('rise', hang('focus', look=(60.0, -6.0, 1.0)), [])
