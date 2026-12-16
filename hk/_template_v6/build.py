@@ -644,6 +644,11 @@ class Reel:
                     a = a * (1 - w * k) + a * amb * 1.75 * w * k + w * 0.10 * amb * lum ** 0.6
                     a = a * ((1 - w) * np.array([0.92, 0.98, 1.08], np.float32) + w)
                     im = Image.fromarray((np.clip(a, 0, 1) * 255).astype(np.uint8))
+                vg = pl.get('vignette')                      # opt-in lens falloff for 3D-miniature plates (0-0.3)
+                if vg:
+                    xx = np.linspace(-1, 1, W)[None, :]; yv = np.linspace(-1, 1, H)[:, None]
+                    m = 1 - vg * np.clip(xx ** 2 + 0.3 * yv ** 2, 0, 1.3) ** 1.5
+                    im = Image.fromarray(np.clip(np.asarray(im).astype(np.float32) * m[:, :, None], 0, 255).astype(np.uint8))
                 cache[n] = im
             return cache[n]
         im = load(a)

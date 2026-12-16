@@ -185,7 +185,8 @@
     "zh": "貼士：4點前登入App"
    }
   ],
-  "blend": false
+  "blend": false,
+  "vignette": 0.22
  },
  "scenes": [
   {
@@ -196,7 +197,7 @@
    "from": "L7",
    "kind": "summary",
    "on_plate": true,
-   "y": 330,
+   "y": 300,
    "title_en": "HK$50 tickets",
    "title_zh": "海洋公園$50搶飛",
    "rows": [
