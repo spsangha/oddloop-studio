@@ -533,8 +533,8 @@ for i in range(160):
     rp = prim('box', f'rip{i}', (x, y, 0.03), (rs.uniform(1.5, 5), 0.06, 0.01), toon('ripple', hx('a9cbd8'), mottle=0.0), coll=NOINK)
     drv(rp, 'location', 0, f'{x:.1f}+2*sin(frame*0.05+{i})')
 RIPL = toon('ripple2', hx('c4dde5'), mottle=0.0)
-for i in range(460):
-    if i < 260: x, y = rs.uniform(-85, 35), rs.uniform(-46, -18)
+for i in range(560):
+    if i < 360: x, y = rs.uniform(-85, 35), rs.uniform(-46, -13)
     else: x, y = rs.uniform(-150, 110), rs.uniform(-250, -150)
     rp = prim('box', f'ripn{i}', (x, y, 0.04), (rs.uniform(0.5, 1.8), rs.uniform(0.06, 0.12), 0.01), RIPL, coll=NOINK, rot=(0, 0, rs.uniform(-0.25, 0.25)))
     drv(rp, 'location', 0, f'{x:.1f}+1.2*sin(frame*0.06+{i})')
@@ -869,7 +869,7 @@ fr.location = (HX_ + 1.7, HY_ - 1.5, 0); fr.rotation_euler = (0, 0, math.pi / 2 
 
 # ---------------- cameras (15 fps plate, 290 frames) ----------------
 bx_ = lambda f: -62 + 1.30 * f
-C1 = cam('S1', [(0, (bx_(0) + 10, SY - 34, 19.0), (bx_(0) + 2, SY - 9, 15.6)), (58, (bx_(58) - 2, SY - 33, 19.5), (bx_(58) + 1, SY - 9, 15.6))], lens=26)       # bridge bus over the sea
+C1 = cam('S1', [(0, (bx_(0) + 10, SY - 34, 19.0), (bx_(0) + 2, SY - 9, 9.6)), (58, (bx_(58) - 2, SY - 33, 19.5), (bx_(58) + 1, SY - 9, 9.8))], lens=26)       # bridge bus over the sea
 fx_ = lambda f: -100 + 1.05 * f
 C2 = cam('S2', [(59, (fx_(59) - 58, SY - 196, 10.0), (fx_(59) - 8, SY - 158, 3.5)), (116, (fx_(116) - 62, SY - 194, 10.5), (fx_(116) - 8, SY - 158, 3.5))], lens=26)  # ferry + wake, bridge behind
 C3 = cam('S3', [(117, (BX - 1.2, -12.5, 1.7), (BX + 0.4, 2.0, 1.9)), (176, (BX - 0.2, -11.6, 1.7), (BX + 0.6, 2.0, 1.9))], lens=22)          # tap Octopus at the bus gates
