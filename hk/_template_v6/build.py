@@ -956,6 +956,7 @@ def voice(D):
     words = align(texts, spoken)
     gp = v.get('gaps')                                   # optional: shorten silent pauses between lines (silence only, words untouched)
     if gp: words = trim_gaps(D, job, words, gp)
+    if v.get('max_silence'): words = cap_silence(D, words, v['max_silence'], v.get('silence_rms', 0.006))
     json.dump(words, open(f'{D}/words.json', 'w')); print('voice ok', VOICE, RATE, 'words', len(words), 'end', words[-1][2])
 
 
@@ -965,13 +966,15 @@ def trim_gaps(D, job, words, gp):
     a = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', f'{D}/vo.wav', '-f', 'f32le', '-'], capture_output=True).stdout, np.float32).copy()
     sr = 48000; ends, i = [], 0
     for ln in job['lines']: i += len(ln['text'].split()); ends.append(i)
-    cuts = []
-    for k, e in enumerate(ends[:-1]):
-        g0, g1 = words[e - 1][2], words[e][1]; want = gp.get(f'L{k + 1}', gp.get('default', 99))
+    cuts = []; inner = gp.get('inner')                 # optional "inner": also cap silent pauses INSIDE a line (e.g. after a '?')
+    pairs = [(e, gp.get(f'L{k + 1}', gp.get('default', 99)), 'L%d' % (k + 1)) for k, e in enumerate(ends[:-1])]
+    if inner: pairs += [(e, inner, 'inside') for e in range(1, len(words)) if e not in ends]
+    for e, want, nm in sorted(pairs):
+        g0, g1 = words[e - 1][2], words[e][1]
         if g1 - g0 > want + 0.01:
             rm = g1 - g0 - want; m = (g0 + g1) / 2; c0, c1 = int((m - rm / 2) * sr), int((m + rm / 2) * sr)
             if np.sqrt(np.mean(a[c0:c1] ** 2)) < 0.01: cuts.append((c0, c1, rm, g1))
-            else: print('gap after L%d not silent, kept' % (k + 1))
+            else: print('gap after %s word %d not silent, kept' % (nm, e))
     for c0, c1, rm, g1 in reversed(cuts):
         x = np.arange(240) / 240.0; a[c0 - 240:c0] *= 1 - x; a[c1:c1 + 240] *= x   # 5 ms fades at the seam
         a = np.concatenate([a[:c0], a[c1:]])
@@ -979,6 +982,31 @@ def trim_gaps(D, job, words, gp):
     a.tofile(f'{D}/vo.raw')
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', '48000', '-ac', '1', '-i', f'{D}/vo.raw', f'{D}/vo.wav'], check=True); os.remove(f'{D}/vo.raw')
     print('gaps trimmed', len(cuts), 'saved', round(sum(c[2] for c in cuts), 2), 's'); return words
+
+
+def cap_silence(D, words, mx, thr=0.006):
+    """opt-in voice "max_silence": every silent stretch in vo.wav (10 ms RMS < silence_rms, default 0.006, after the first word) longer than mx s
+    is cut from its middle down to mx s; word times after each cut move earlier. Catches pauses inside lines ('?', ':')."""
+    a = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', f'{D}/vo.wav', '-f', 'f32le', '-'], capture_output=True).stdout, np.float32).copy()
+    sr = 48000; hop = 480; n = len(a) // hop
+    q = np.sqrt(np.mean(a[:n * hop].reshape(n, hop) ** 2, 1)) < thr
+    runs, i0 = [], None
+    for i in range(n):
+        if q[i] and i0 is None: i0 = i
+        if (not q[i] or i == n - 1) and i0 is not None:
+            if i0 * hop / sr > words[0][2] and i * hop / sr < words[-1][1] and (i - i0) * hop / sr > mx: runs.append((i0 * hop, i * hop))
+            i0 = None
+    cuts = []
+    for r0, r1 in runs:
+        rm = (r1 - r0) / sr - mx; m = (r0 + r1) / 2; cuts.append((int(m - rm * sr / 2), int(m + rm * sr / 2)))
+    for c0, c1 in reversed(cuts):
+        x = np.arange(240) / 240.0; a[c0 - 240:c0] *= 1 - x; a[c1:c1 + 240] *= x
+        a = np.concatenate([a[:c0], a[c1:]]); t0, t1 = c0 / sr, c1 / sr; rm = t1 - t0
+        sh = lambda t: round(t - rm, 3) if t >= t1 else (round(t0, 3) if t > t0 else t)
+        words = [[w, sh(s0), sh(e0)] for w, s0, e0 in words]
+    a.tofile(f'{D}/vo.raw')
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', '48000', '-ac', '1', '-i', f'{D}/vo.raw', f'{D}/vo.wav'], check=True); os.remove(f'{D}/vo.raw')
+    print('silences capped', len(cuts), 'saved', round(sum((c1 - c0) / sr for c0, c1 in cuts), 2), 's'); return words
 
 
 def align(texts, spoken):

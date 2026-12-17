@@ -5,8 +5,11 @@
   "rate": "+4%",
   "fx": "b2",
   "gaps": {
-   "default": 0.18
-  }
+   "default": 0.25,
+   "inner": 0.3
+  },
+  "max_silence": 0.28,
+  "silence_rms": 0.03
  },
  "lines": [
   {
@@ -15,29 +18,29 @@
    "say": "Hong Kong to Macau for sixty-five dollars? Take the bridge bus."
   },
   {
-   "text": "The ferry from Sheung Wan: HK$192 and up.",
+   "text": "The Sheung Wan ferry: HK$192 and up.",
    "zh": "上環坐船去澳門 $192起",
-   "say": "The ferry from Sheung Wan: a hundred and ninety-two and up."
+   "say": "The Shurng Wan ferry: a hundred and ninety-two dollars and up."
   },
   {
-   "text": "Bridge bus: tap Octopus at the gate, 24 hours.",
+   "text": "Tap Octopus at the gate. It runs 24 hours.",
    "zh": "金巴：閘機拍八達通 24小時開",
-   "say": "Bridge bus: tap Octopus at the gate, twenty-four hours."
+   "say": "Tap Octopus at the gate. It runs twenty-four hours."
   },
   {
-   "text": "Permanent residents: HKID. Visitors: a passport.",
+   "text": "Permanent residents need their HKID. Visitors bring a passport.",
    "zh": "香港永久居民帶身份證 旅客帶護照",
-   "say": "Permanent residents: H K I D. Visitors: a passport."
+   "say": "Permanent residents need their H K I D. Visitors bring a passport."
   },
   {
-   "text": "HK dollars work; change may be in patacas.",
+   "text": "HK dollars work; change may come in Macau patacas.",
    "zh": "澳門收港幣 找續或會用澳門元",
-   "say": "Hong Kong dollars work; change may be in patacas."
+   "say": "Hong Kong dollars work; change may come in Macau patacas."
   },
   {
    "text": "Take bus A11 or A21 to the bridge port.",
    "zh": "搭A11或A21去港珠澳大橋香港口岸",
-   "say": "Take bus A eleven or A twenty-one to the bridge port."
+   "say": "Take bus A-eleven or A-twenty-one to the bridge port."
   },
   {
    "text": "Bus or ferry? Comment below.",
