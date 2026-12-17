@@ -1,0 +1,543 @@
+{
+ "slug": "macau_bridge_vs_ferry",
+ "voice": {
+  "voice": "en-US-AvaNeural",
+  "rate": "+4%",
+  "fx": "b2",
+  "gaps": {
+   "default": 0.18
+  }
+ },
+ "lines": [
+  {
+   "text": "HK to Macau for HK$65: take the bridge bus.",
+   "zh": "香港去澳門 $65：搭港珠澳大橋金巴",
+   "say": "Hong Kong to Macau for sixty-five dollars: take the bridge bus."
+  },
+  {
+   "text": "The ferry from Sheung Wan: HK$192 and up.",
+   "zh": "上環坐船去澳門 $192起",
+   "say": "The ferry from Sheung Wan: a hundred and ninety-two and up."
+  },
+  {
+   "text": "Bridge bus: tap Octopus at the gate, 24 hours.",
+   "zh": "金巴：閘機拍八達通 24小時開",
+   "say": "Bridge bus: tap Octopus at the gate, twenty-four hours."
+  },
+  {
+   "text": "Permanent residents: HKID. Visitors: a passport.",
+   "zh": "香港永久居民帶身份證 旅客帶護照",
+   "say": "Permanent residents: H K I D. Visitors: a passport."
+  },
+  {
+   "text": "HK dollars work; change may be in patacas.",
+   "zh": "澳門收港幣 找續或會用澳門元",
+   "say": "Hong Kong dollars work; change may be in patacas."
+  },
+  {
+   "text": "Take bus A11 or A21 to the bridge port.",
+   "zh": "搭A11或A21去港珠澳大橋香港口岸",
+   "say": "Take bus A eleven or A twenty-one to the bridge port."
+  },
+  {
+   "text": "Bus or ferry? Comment below.",
+   "zh": "你會搭金巴定坐船？留言話我知"
+  }
+ ],
+ "date": "2026-12-17",
+ "format": "map",
+ "look": "map_day",
+ "theme": "TRAM",
+ "category": "guide",
+ "out": "HKUnlocked_macau_bridge_vs_ferry.mp4",
+ "format_row": 0,
+ "route_guide": true,
+ "opener_pattern": "Place to place for HK$X: the cheapest way",
+ "no_photo_reason": "owner rule: no real photos or video and no AI images; the whole Reel is drawn in code in Blender (sketch-motion ink method) with an OSM map beat",
+ "captions_from": 3.0,
+ "tail": 1.0,
+ "music": null,
+ "foley": true,
+ "credits": [
+  "Animation drawn in code by HK Unlocked (Blender)",
+  "Map data © OpenStreetMap contributors (ODbL)"
+ ],
+ "gate": {
+  "dur": [
+   20,
+   26
+  ],
+  "words": [
+   40,
+   62
+  ]
+ },
+ "headline": {
+  "en": "HK → Macau {HK$65}",
+  "zh": "香港去澳門 {金巴$65}",
+  "until": 2.6,
+  "max_w": 760,
+  "size_en": 72,
+  "width": 830
+ },
+ "proof_at": 0.5,
+ "caveat": {
+  "at": 0.5,
+  "text": "HZMB bridge bus · day fare",
+  "zh": "港珠澳大橋穿梭巴士 · 日間票價",
+  "tag": "caveat",
+  "until": "L2+0.4"
+ },
+ "pill": {
+  "from": 1.4,
+  "until": "L2+0.4",
+  "en": "Night $70",
+  "zh": "夜間 00:00–05:59 $70"
+ },
+ "plate": {
+  "file": "blender/plates/%04d.png",
+  "made_by": "HK Unlocked, Blender",
+  "frames": 290,
+  "keys": [
+   [
+    0,
+    0
+   ],
+   [
+    "L6",
+    289
+   ]
+  ],
+  "tags": [
+   {
+    "from": "L2+0.1",
+    "until": "L2+1.9",
+    "kind": "chip",
+    "en": "Ferry: Sheung Wan, about 1 hour",
+    "zh": "上環港澳碼頭開船 約1小時"
+   },
+   {
+    "from": "L2+2.0",
+    "until": "L3-0.2",
+    "kind": "chip",
+    "en": "Cotai $192 · TurboJET $194",
+    "zh": "金光飛航$192 · 噴射飛航$194 平日日航"
+   },
+   {
+    "from": "L3+0.1",
+    "until": "L3+1.9",
+    "kind": "chip",
+    "en": "Adults: Octopus, WeChat, Alipay",
+    "zh": "成人：八達通、微信、支付寶 拍卡"
+   },
+   {
+    "from": "L3+2.0",
+    "until": "L4-0.2",
+    "kind": "chip",
+    "en": "Kids <12, 65+, disabled: $33",
+    "zh": "12歲以下、65+、殘疾人士 櫃位$33 帶證明"
+   },
+   {
+    "from": "L4+0.1",
+    "until": "L4+2.0",
+    "kind": "chip",
+    "en": "HK permanent ID: no passport",
+    "zh": "香港永久性居民身份證 即可入境"
+   },
+   {
+    "from": "L4+2.1",
+    "until": "L5-0.2",
+    "kind": "chip",
+    "en": "Visitors: check visa-free rules",
+    "zh": "旅客：先查澳門治安警察局免簽規定"
+   },
+   {
+    "from": "L5+0.1",
+    "until": "L5+1.7",
+    "kind": "chip",
+    "en": "MOP 103.2 = HK$100",
+    "zh": "澳門元103.2 = 港幣100"
+   },
+   {
+    "from": "L5+1.8",
+    "until": "L6-0.1",
+    "kind": "chip",
+    "en": "Patacas don't work in HK",
+    "zh": "澳門元喺香港用唔到"
+   }
+  ],
+  "vignette": 0.22
+ },
+ "scenes": [
+  {
+   "from": 0,
+   "kind": "plate"
+  },
+  {
+   "from": "L6",
+   "kind": "map"
+  },
+  {
+   "from": "L7",
+   "kind": "summary",
+   "title_en": "Cheapest to Macau",
+   "title_zh": "去澳門最平方法",
+   "rows": [
+    {
+     "en": "Bridge bus, 06:00–23:59",
+     "zh": "港珠澳大橋金巴 日間",
+     "value": "$65"
+    },
+    {
+     "en": "Bridge bus, 00:00–05:59",
+     "zh": "金巴 夜間",
+     "value": "$70"
+    },
+    {
+     "en": "Kids <12, 65+, disabled",
+     "zh": "12歲以下、65+、殘疾人士",
+     "value": "$33"
+    },
+    {
+     "en": "Bus to port: A11 · A21 · B4",
+     "zh": "去口岸：A11、A21、B4",
+     "value": "Bus"
+    },
+    {
+     "en": "Ferry from Sheung Wan, ~1 hr",
+     "zh": "上環開船 約1小時",
+     "value": "$192+"
+    },
+    {
+     "en": "No Macau ferries from TST now",
+     "zh": "尖沙咀暫無船去澳門",
+     "value": "Note"
+    },
+    {
+     "en": "HK permanent ID or passport",
+     "zh": "永久性居民身份證 或 護照",
+     "value": "ID"
+    },
+    {
+     "en": "HK$ accepted, change in MOP",
+     "zh": "收港幣 找續或用澳門元",
+     "value": "HK$"
+    }
+   ],
+   "foot": "Checked 17 Dec 2026 · HZMB · TD · TurboJET · Cotai Water Jet · MGTO · PSP · OSM",
+   "cam": [
+    113.74,
+    22.23,
+    40
+   ]
+  }
+ ],
+ "topic": {
+  "place": "Hong Kong to Macau: HZMB shuttle bus (HZMB Hong Kong Port, Lantau) vs ferry (Hong Kong-Macau Ferry Terminal, Shun Tak Centre, Sheung Wan)",
+  "angle": "Cheapest way: HZMB shuttle bus HK$65 day (06:00-23:59) / HK$70 night (00:00-05:59), concession HK$33/35 for children under 12 or under 1.2 m, people with disabilities and 65+ (counter), under-3s/95 cm without a seat free; 24 hours, every 5-10 min by day; adults tap Octopus / WeChat Pay / Alipay at the HK Port gates; reach the port by A11 (Central, HK$41.9), A21 (Hung Hom, HK$34.6), B4 (airport, HK$9.8), B6 / B5 (Tung Chung); ferry from Sheung Wan about 1 hour, Cotai Water Jet Cotai Class HK$192 weekday day to Taipa, TurboJET Economy HK$194 weekday day to the Outer Harbour; no Macau sailings from TST China Ferry Terminal now; HK permanent ID card holders enter without a passport, visitors check the PSP visa-free list; MOP 103.20 = HK$100, HK$ accepted in Macau, change may be in patacas",
+  "category": "crossborder",
+  "tags": [
+   "macau",
+   "hzmb",
+   "bridge bus",
+   "ferry",
+   "day trip"
+  ]
+ },
+ "improve": {
+  "fixes": "owner 17 Dec: no card-only deals; who pays the concession fare and the proof needed are on screen; TST ferry corrected (no Macau sailings now); ONE full render after 6 checked stills",
+  "new": "first sea-crossing set in the Blender ink method: golden bridge bus on the HZMB viaduct with the cable-stayed pylon, fast ferry with a white wake, the bus gates at HK Port, Macao arrival e-channels, Ruins of St Paul's with the stairs and the almond-cookie street",
+  "from": "17 Dec /root job (B): Thursday Macau, content_list item 31"
+ },
+ "sameness": "checked vs 2026-12-17 aia_carnival (FESTIVE, dusk funfair), 2026-12-16 op50_how_to_buy (LANTERN), 2026-12-16 nan_lian_free (HARBOUR), 2026-12-15 tim_ho_wan (TILE), 2026-12-14 disneyland (TRAIL): first daytime sea crossing, first bridge/ferry/border hall sets, first Macau landmark, TRAM enamel ending not used in the last five",
+ "palette": [
+  "dda12c",
+  "6f9fb5",
+  "c4b296",
+  "3f7a5c",
+  "c8443a"
+ ],
+ "map": {
+  "area": "hkmacau",
+  "view": [
+   113.45,
+   21.95,
+   114.25,
+   22.55
+  ],
+  "mpp": 40,
+  "route": [],
+  "extra_routes": [
+   {
+    "from": "L6+0.9",
+    "dur": 1.5,
+    "pts": [
+     [
+      113.944,
+      22.297
+     ],
+     [
+      113.915,
+      22.2905
+     ],
+     [
+      113.88,
+      22.2759
+     ],
+     [
+      113.86,
+      22.2755
+     ],
+     [
+      113.84,
+      22.2824
+     ],
+     [
+      113.78,
+      22.2831
+     ],
+     [
+      113.72,
+      22.2827
+     ],
+     [
+      113.7,
+      22.2753
+     ],
+     [
+      113.68,
+      22.2626
+     ],
+     [
+      113.66,
+      22.2525
+     ],
+     [
+      113.64,
+      22.2448
+     ],
+     [
+      113.62,
+      22.238
+     ],
+     [
+      113.6,
+      22.2205
+     ],
+     [
+      113.584,
+      22.2125
+     ]
+    ]
+   },
+   {
+    "from": "L6+1.0",
+    "dur": 1.6,
+    "pts": [
+     [
+      114.1525,
+      22.2885
+     ],
+     [
+      114.12,
+      22.284
+     ],
+     [
+      114.07,
+      22.262
+     ],
+     [
+      114.0,
+      22.232
+     ],
+     [
+      113.92,
+      22.205
+     ],
+     [
+      113.82,
+      22.185
+     ],
+     [
+      113.72,
+      22.175
+     ],
+     [
+      113.62,
+      22.182
+     ],
+     [
+      113.5615,
+      22.196
+     ]
+    ]
+   }
+  ],
+  "camera": [
+   [
+    0,
+    113.99,
+    22.25,
+    36
+   ],
+   [
+    "L6",
+    113.99,
+    22.25,
+    36
+   ],
+   [
+    "L6+1.0",
+    113.97,
+    22.25,
+    36
+   ],
+   [
+    "L6+2.3",
+    113.71,
+    22.22,
+    36
+   ],
+   [
+    "end",
+    113.71,
+    22.22,
+    34
+   ]
+  ],
+  "progress": [
+   [
+    0,
+    0.0
+   ],
+   [
+    "end",
+    0.0
+   ]
+  ],
+  "pins": [
+   {
+    "at": [
+     114.158,
+     22.283
+    ],
+    "col": "teal",
+    "from": "L6"
+   },
+   {
+    "at": [
+     113.944,
+     22.297
+    ],
+    "col": "teal",
+    "from": "L6+0.9"
+   },
+   {
+    "at": [
+     114.1525,
+     22.2885
+    ],
+    "col": "teal",
+    "from": "L6+0.9"
+   },
+   {
+    "at": [
+     113.584,
+     22.2125
+    ],
+    "col": "gold",
+    "from": "L6+2.2"
+   },
+   {
+    "at": [
+     113.5409,
+     22.1975
+    ],
+    "col": "gold",
+    "from": "L6+2.4"
+   }
+  ],
+  "labels": [
+   {
+    "en": "Bus A11 Central · A21 Hung Hom",
+    "zh": "中環A11 · 紅磡A21",
+    "at": [
+     114.158,
+     22.283
+    ],
+    "off": [
+     -20,
+     -80
+    ],
+    "anchor": "rb",
+    "size": 44,
+    "from": "L6",
+    "until": "L6+0.9"
+   },
+   {
+    "en": "HZMB HK Port",
+    "zh": "港珠澳大橋香港口岸",
+    "at": [
+     113.944,
+     22.297
+    ],
+    "off": [
+     0,
+     -80
+    ],
+    "anchor": "mb",
+    "size": 44,
+    "from": "L6+0.9",
+    "until": "L6+2.0"
+   },
+   {
+    "en": "Ferry: Sheung Wan",
+    "zh": "上環港澳碼頭",
+    "at": [
+     114.1525,
+     22.2885
+    ],
+    "off": [
+     -20,
+     80
+    ],
+    "anchor": "rt",
+    "size": 44,
+    "from": "L6+0.9",
+    "until": "L6+1.9"
+   },
+   {
+    "en": "Macao Port",
+    "zh": "澳門口岸",
+    "at": [
+     113.584,
+     22.2125
+    ],
+    "off": [
+     0,
+     -80
+    ],
+    "anchor": "mb",
+    "size": 44,
+    "from": "L6+2.2",
+    "until": "L7"
+   },
+   {
+    "en": "Ruins of St Paul's",
+    "zh": "大三巴牌坊",
+    "at": [
+     113.5409,
+     22.1975
+    ],
+    "off": [
+     20,
+     80
+    ],
+    "anchor": "lt",
+    "size": 44,
+    "from": "L6+2.4",
+    "until": "L7"
+   }
+  ]
+ }
+}
