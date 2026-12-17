@@ -112,6 +112,16 @@ def build(rt):
     light('skull_key', sL + V((0.6, -0.5, 0.5)), 10, 0.5, cs, sL); light('skull_rim', sL + V((-0.3, 0.6, 0.4)), 7, 0.5, cs, sL)
     _box(c=Lb.coll('kw_box'))
     _ben_swab(Lb.coll('kw_benswab'))
+    # the kit's 'hold at ear' puts the palm ~12 cm off the ear; a swab is ~7.5 cm, so bring the hand in to ~6 cm
+    _hg0 = rt.hand_goal
+    def _hand_goal(ra, side, h, u, t):
+        r = _hg0(ra, side, h, u, t)
+        if h is not None and h.kind == 'hold' and getattr(h, 'at', None) == 'ear':
+            pt, nr = rt.part_world(ra, 'ear_l' if side == 'L' else 'ear_r')
+            D = pt + nr * 0.058 - V((0, 0, 0.025))
+            r = (D,) + tuple(r[1:])
+        return r
+    rt.hand_goal = _hand_goal
 ep.build_hook = build
 
 BOX = {}
@@ -213,12 +223,12 @@ def bshot(name, face='neutral', act=None, fx=(), cam=None, swab=True, **k):
     if swab: kw_['right'] = SWAB
     if act is not None: kw_['act'] = act
     ep.shot(T[name], name, set='room', cast={ben: desk(**kw_)}, fx=list(fx),
-            cam=cam or KW.cam.medium(ben, side=-28, push=0.06, dist=0.70, aim=(0, 0, 0.12)))
+            cam=cam or KW.cam.medium(ben, side=-42, push=0.06, dist=0.70, aim=(0, 0, 0.12)))
 SWAB_SHOTS = {'hook_ben', 'ben_push', 'ben_again', 'ben_cough', 'loop_ben'}
 
 # ---- 1 HOOK: Ben with a swab at his ear -> NEVER; 1.0 s the cut-open canal: the swab rams the wax in -> BACKFIRES -----------
 bshot('hook_ben', face='focus', fx=[lab('NEVER', 0.05, dd('hook_ben') - 0.05, color='red', y=0.86)],
-      cam=KW.cam.face(ben, side=-34, push=0.06, aim=(0, 0, 0.065)))
+      cam=KW.cam.medium(ben, side=-46, push=0.05, dist=0.60, aim=(0, 0, 0.13)))
 mshot('canal_hook', [lab('EAR CANAL', 0.08, dd('canal_hook') - 0.12, y=0.84)])
 mshot('canal_opp', [lab('BACKFIRES', max(0.05, rel(0, 'backfires.', 'canal_opp') - 0.1), dd('canal_opp') - max(0.05, rel(0, 'backfires.', 'canal_opp') - 0.1) - 0.05, color='red', y=0.84)])
 ep.sound(T['canal_hook'] + 0.4, 'pressure', 0.6)
