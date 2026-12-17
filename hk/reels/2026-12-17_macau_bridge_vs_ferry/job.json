@@ -13,19 +13,19 @@
  },
  "lines": [
   {
-   "text": "HK to Macau for HK$65? Take the bridge bus.",
-   "zh": "香港去澳門 $65：搭港珠澳大橋金巴",
-   "say": "Hong Kong to Macau for sixty-five dollars? Take the bridge bus."
+   "text": "HK to Macau for HK$65 by day? Take the bridge bus.",
+   "zh": "香港去澳門 日間$65：搭港珠澳大橋金巴",
+   "say": "Hong Kong to Macau for sixty-five dollars by day? Take the bridge bus."
   },
   {
-   "text": "The Sheung Wan ferry: HK$192 and up.",
-   "zh": "上環坐船去澳門 $192起",
-   "say": "The Sheung Wan ferry: a hundred and ninety-two dollars and up."
+   "text": "Ferry: Cotai HK$192 · TurboJET HK$194",
+   "zh": "上環坐船：金光飛航$192 · 噴射飛航$194",
+   "say": "Sheung Wan ferry: Cotai, one-ninety-two dollars. TurboJET, one-ninety-four."
   },
   {
-   "text": "Tap Octopus at the gate. It runs 24 hours.",
+   "text": "Tap Octopus. It runs 24 hours.",
    "zh": "金巴：閘機拍八達通 24小時開",
-   "say": "Tap Octopus at the gate. It runs twenty-four hours."
+   "say": "Tap Octopus. It runs twenty-four hours."
   },
   {
    "text": "Permanent residents need their HKID. Visitors bring a passport.",
@@ -58,7 +58,7 @@
  "opener_pattern": "Place to place for HK$X: the cheapest way",
  "no_photo_reason": "owner rule: no real photos or video and no AI images; the whole Reel is drawn in code in Blender (sketch-motion ink method) with an OSM map beat",
  "captions_from": 3.0,
- "tail": 1.0,
+ "tail": 0.85,
  "music": null,
  "foley": true,
  "credits": [
@@ -91,12 +91,6 @@
   "tag": "caveat",
   "until": "L2+0.4"
  },
- "pill": {
-  "from": 1.4,
-  "until": "L2+0.4",
-  "en": "Night $70",
-  "zh": "夜間 00:00–05:59 $70"
- },
  "plate": {
   "file": "blender/plates/%04d.png",
   "made_by": "HK Unlocked, Blender",
@@ -113,60 +107,60 @@
   ],
   "tags": [
    {
-    "from": "L2+0.1",
-    "until": "L2+1.9",
+    "from": 4.36,
+    "until": 5.29,
     "kind": "chip",
-    "en": "Ferry: Sheung Wan, ~1 hour",
-    "zh": "上環港澳碼頭開船 約1小時"
+    "en": "Ferry: Sheung Wan",
+    "zh": "上環港澳碼頭開船"
    },
    {
-    "from": "L2+2.0",
-    "until": "L3-0.2",
+    "from": 5.36,
+    "until": 9.13,
     "kind": "chip",
     "en": "Cotai $192 · TurboJET $194",
     "zh": "金光飛航$192 · 噴射飛航$194"
    },
    {
-    "from": "L3+0.1",
-    "until": "L3+1.9",
+    "from": 9.23,
+    "until": 10.34,
     "kind": "chip",
-    "en": "Adult: Octopus/WeChat/Alipay",
-    "zh": "成人：八達通、微信、支付寶 拍卡"
+    "en": "Bridge bus: tap Octopus",
+    "zh": "金巴：閘機拍八達通"
    },
    {
-    "from": "L3+2.0",
-    "until": "L4-0.2",
+    "from": 10.41,
+    "until": 12.0,
     "kind": "chip",
-    "en": "Kids, 65+, disabled: $33",
-    "zh": "小童、65+、殘疾人士 $33 帶證明"
+    "en": "Open 24 hours",
+    "zh": "24小時開"
    },
    {
-    "from": "L4+0.1",
-    "until": "L4+2.0",
+    "from": 12.1,
+    "until": 14.62,
     "kind": "chip",
-    "en": "HK permanent ID: no passport",
-    "zh": "香港永久性居民身份證 即可入境"
+    "en": "HK permanent residents: HKID",
+    "zh": "香港永久性居民：身份證"
    },
    {
-    "from": "L4+2.1",
-    "until": "L5-0.2",
+    "from": 14.69,
+    "until": 15.9,
     "kind": "chip",
-    "en": "Visitors: check visa-free rules",
-    "zh": "旅客：先查澳門治安警察局免簽規定"
+    "en": "Visitors: bring a passport",
+    "zh": "旅客：帶護照"
    },
    {
-    "from": "L5+0.1",
-    "until": "L5+1.7",
+    "from": 16.0,
+    "until": 17.51,
     "kind": "chip",
-    "en": "MOP 103.2 = HK$100",
-    "zh": "澳門元103.2 = 港幣100"
+    "en": "HK dollars accepted",
+    "zh": "澳門收港幣"
    },
    {
-    "from": "L5+1.8",
-    "until": "L6-0.1",
+    "from": 17.58,
+    "until": 19.41,
     "kind": "chip",
-    "en": "Patacas don't work in HK",
-    "zh": "澳門元喺香港用唔到"
+    "en": "Change may come in patacas",
+    "zh": "找續或會用澳門元"
    }
   ],
   "vignette": 0.22
@@ -457,8 +451,8 @@
   ],
   "labels": [
    {
-    "en": "Bus A11 Central · A21 Hung Hom",
-    "zh": "中環A11 · 紅磡A21",
+    "en": "Bus A11 · A21",
+    "zh": "A11 · A21 巴士",
     "at": [
      114.158,
      22.283
