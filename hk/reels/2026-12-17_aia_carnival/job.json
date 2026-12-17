@@ -113,7 +113,7 @@
     "from": "L2+0.1",
     "until": "L3-0.2",
     "kind": "chip",
-    "en": "Adult: online $140 · gate $160",
+    "en": "Off-peak adult: $140 · gate $160",
     "zh": "非高峰成人：網上$140 · 現場$160"
    },
    {
@@ -134,8 +134,8 @@
     "from": "L4+0.1",
     "until": "L5-0.2",
     "kind": "chip",
-    "en": "Kids 3–11: $95 + 7 tokens",
-    "zh": "3至11歲小童 $95 連7個代幣"
+    "en": "Kids 3–11: from $95 + 7 tokens",
+    "zh": "3至11歲小童 $95起 連7個代幣"
    },
    {
     "from": "L5+0.1",
@@ -171,13 +171,13 @@
    "title_zh": "友邦嘉年華慳錢攻略",
    "rows": [
     {
-     "en": "Adult online (gate $160) + 10 tokens",
-     "zh": "成人網上票（現場$160）連10個代幣",
+     "en": "Off-peak adult online (gate $160)",
+     "zh": "非高峰成人網上票（現場$160）",
      "value": "$140"
     },
     {
-     "en": "Child 3–11 + 7 tokens",
-     "zh": "3至11歲小童連7個代幣",
+     "en": "Off-peak child 3–11 online",
+     "zh": "非高峰3至11歲小童網上票",
      "value": "$95"
     },
     {
