@@ -137,7 +137,7 @@ def _box(c):
             Lb.box('box_band', (w + 0.0008, d_ + 0.0008, 0.020), (x0, y0, TZ + h - 0.010), blue, c, bev=0.0015),
             Lb.box('box_warn', (w * 0.94, 0.0012, 0.028), (x0, y0 - d_ / 2 - 0.0003, TZ + 0.021), red, c, bev=0.0004)]
     def txt(name, body, size, mt, z, y=None):
-        o = Lb.text3d(name, body, size, mt, c, extrude=0.02); o.location = (x0, (y if y is not None else y0 - d_ / 2 - 0.0012), z); return o
+        o = Lb.text3d(name, body, size, mt, c, extrude=0.02); o.data.bevel_depth = 0.0; o.data.extrude = 0.00025; o.location = (x0, (y if y is not None else y0 - d_ / 2 - 0.0012), z); return o
     objs += [txt('box_t1', 'COTTON SWABS', 0.0118, ink, TZ + h - 0.036),
              txt('box_t2', '100 % COTTON TIPS', 0.0062, ink, TZ + h - 0.050),
              txt('box_t0', 'SOFT  .  GENTLE', 0.0060, wink, TZ + h - 0.010, y=y0 - d_ / 2 - 0.0012),
