@@ -210,8 +210,13 @@ def cam_fn(rt, t):
     elif sh.name == 'skull_where': pos, tw, lens = skcam(u, sh.length)
     else:
         ep.cam_fn = None
-        try: return rt.cam_eval(sh, u)
+        try: r = rt.cam_eval(sh, u)
         finally: ep.cam_fn = cam_fn
+        if sh.name in SWAB_SHOTS and r is not None:    # slide the frame toward his right hand so the whole hand + swab show
+            pos, tw, up = V(r[0]), V(r[1]), V(r[2]); rgt = (tw - pos).cross(up).normalized()
+            off = -rgt * 0.045
+            r = (pos + off, tw + off) + tuple(r[2:])
+        return r
     return pos, tw, V((0, 0, 1)), lens, 64.0, tw
 ep.cam_fn = cam_fn
 
