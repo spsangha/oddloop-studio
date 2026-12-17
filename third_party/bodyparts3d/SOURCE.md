@@ -19,3 +19,10 @@ duodenum, jejunum and ileum parts, ileocecal junction, ascending / transverse / 
 costal cartilages, sternum, all vertebrae, sacrum, both hip bones. names.tsv = FJ id, English name, vertex count.
 Used by loop/kw/kwanat.py (real anatomy inside a KW person).
 Licence: CC BY 4.0. Credit: "BodyParts3D, (c) The Database Center for Life Science licensed under CC Attribution 4.0 International".
+
+## skull/ (17 Dec 2026, NEW13 ear-swab Short)
+11 OBJ parts (gzipped) from the same BodyParts3D 4.0 "partof" 99 % reduced set
+(https://dbarchive.biosciencedbc.jp/data/bodyparts3d/LATEST/partof_BP3D_4.0_obj_99.zip): cranial and facial bones
+FJ3200, FJ3309, FJ3394, FJ3386, FJ3281 (temporal), FJ3380, FJ3274, FJ3392, FJ3287, FJ3375, FJ3269. Used with obj/FJ3289
+(mandible) and the 28 teeth by loop/kw/kwear.py (Skull class: the ear opening on a real skull).
+Licence: CC BY 4.0. Credit: "BodyParts3D, (c) The Database Center for Life Science licensed under CC Attribution 4.0 International".
