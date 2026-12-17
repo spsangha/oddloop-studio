@@ -31,7 +31,7 @@ def CA(look, dist, lens, elev=30.0, dx=0.0):
 ep.sound(0.0, 'thud', 1.0); ep.sound(0.05, 'tick', 0.9)
 
 # ---- shot starts (vo.json word times) ---------------------------------------------------------------------------------------
-T = dict(hook_ben=0.0, canal_hook=1.0, canal_opp=2.2,
+T = dict(hook_ben=0.0, canal_hook=1.0, canal_opp=1.95,
          skull_where=L(1) - 0.1, canal_belt=W(1, 'the') - 0.1, canal_belt2=W(1, 'belt') - 0.1,
          ben_push=L(2) - 0.1, canal_push=W(2, 'that') - 0.1, canal_pack=W(2, 'packing') - 0.1,
          canal_wipe=L(3) - 0.1, canal_dry=W(3, 'skin') - 0.1, ben_again=W(3, 'so') - 0.1,
@@ -47,7 +47,7 @@ def rel(i, w, name): return W(i, w) - T[name]
 EAR = {}
 def ease(x): x = max(0.0, min(1.0, x)); return x * x * (3 - 2 * x)
 EKEYS = {
-    'canal_hook': [(0.0, dict(swab=0.15, push=1.0)), (1.1, dict(swab=0.62, push=1.0))],
+    'canal_hook': [(0.0, dict(swab=0.15, push=1.0)), (0.95, dict(swab=0.62, push=1.0))],
     'canal_opp': [(0.0, dict(swab=0.62, push=1.0, plug=0.2)), (0.9, dict(swab=0.80, push=1.0, plug=0.9))],
     'canal_belt': [(0.0, dict(flow=0.0)), (2.0, dict(flow=4.5))],
     'canal_belt2': [(0.0, dict(flow=4.5)), (1.8, dict(flow=8.5))],
@@ -233,7 +233,7 @@ SWAB_SHOTS = {'hook_ben', 'ben_push', 'ben_again', 'ben_cough', 'loop_ben'}
 
 # ---- 1 HOOK: Ben with a swab at his ear -> NEVER; 1.0 s the cut-open canal: the swab rams the wax in -> BACKFIRES -----------
 bshot('hook_ben', face='focus', fx=[lab('NEVER', 0.05, dd('hook_ben') - 0.05, color='red', y=0.86)],
-      cam=KW.cam.medium(ben, side=-46, push=0.05, dist=0.60, aim=(0, 0, 0.13)))
+      cam=KW.cam.medium(ben, side=-46, push=0.12, dist=0.60, aim=(0, 0, 0.13)))
 mshot('canal_hook', [lab('EAR CANAL', 0.08, dd('canal_hook') - 0.12, y=0.84)])
 mshot('canal_opp', [lab('BACKFIRES', max(0.05, rel(0, 'backfires.', 'canal_opp') - 0.1), dd('canal_opp') - max(0.05, rel(0, 'backfires.', 'canal_opp') - 0.1) - 0.05, color='red', y=0.84)])
 ep.sound(T['canal_hook'] + 0.4, 'pressure', 0.6)
