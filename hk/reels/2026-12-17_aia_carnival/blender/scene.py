@@ -837,7 +837,7 @@ for ob in bpy.data.objects:
         e = fc.driver.expression
         if 'frame/30' in e: fc.driver.expression = e.replace('frame/30', 'frame/15'); nd += 1
 print('DRIVERS', nd)
-sc.frame_end = FEND
+sc.frame_end = 273
 # ---------------- bake the light pools into the ground texture ----------------
 gx = GX0 + (np.arange(GW) + 0.5) * GRES; gy = GY0 + (np.arange(GH) + 0.5) * GRES
 acc = np.zeros((GH, GW), np.float32)
@@ -883,7 +883,7 @@ ct.links.new(rl.outputs['IndexOB'], di.inputs[0]); ct.links.new(di.outputs[0], f
 sc.render.image_settings.file_format = 'PNG'; sc.render.image_settings.color_depth = '8'
 sc.render.filepath = '//pass/img_'
 
-sc.frame_end = FEND
+sc.frame_end = 273
 out = sys.argv[sys.argv.index('--') + 1]
 bpy.ops.wm.save_as_mainfile(filepath=out)
 print('SAVED', out, len(bpy.data.objects), 'objects')
