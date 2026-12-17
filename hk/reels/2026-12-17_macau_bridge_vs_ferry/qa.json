@@ -20,7 +20,7 @@
  {
   "item": "length 20-26 s",
   "ok": true,
-  "detail": "24.58 s",
+  "detail": "24.67 s",
   "level": "FAIL"
  },
  {
@@ -38,7 +38,7 @@
  {
   "item": "natural speech rate 2.3-3.2 words/s (no speed-up)",
   "ok": true,
-  "detail": "2.84 w/s",
+  "detail": "2.83 w/s",
   "level": "FAIL"
  },
  {
@@ -140,7 +140,7 @@
  {
   "item": "end object: labels clear of values (no overlap, gap >= 16 px; theme TRAM)",
   "ok": true,
-  "detail": "98 frames checked",
+  "detail": "99 frames checked",
   "level": "FAIL"
  },
  {
@@ -152,7 +152,7 @@
  {
   "item": "motion by 0.35 s (route already moving)",
   "ok": true,
-  "detail": "diff 3.30",
+  "detail": "diff 3.31",
   "level": "FAIL"
  },
  {
@@ -164,7 +164,7 @@
  {
   "item": "no frame held >= 2.0 s",
   "ok": true,
-  "detail": "longest still 0.03 s",
+  "detail": "longest still 0.00 s",
   "level": "FAIL"
  },
  {
@@ -224,7 +224,7 @@
  {
   "item": "thumbnails at 0 s and 3.0 s differ from the last two Reels (mean abs diff >= 18)",
   "ok": true,
-  "detail": "nan_lian_free 34.0, op50_how_to_buy 33.2",
+  "detail": "nan_lian_free 33.8, op50_how_to_buy 33.0",
   "level": "FAIL"
  },
  {
