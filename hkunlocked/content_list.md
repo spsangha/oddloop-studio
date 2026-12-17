@@ -60,7 +60,7 @@ How to use it
 30. Sham Shui Po fabric and gadget streets: what to buy cheaply.
 
 ## 4. Macau (Thu)
-31. HK to Macau the cheapest way: bridge bus vs ferry, with prices and times.
+31. HK to Macau the cheapest way: bridge bus vs ferry, with prices and times. USED 2026-12-17 macau_bridge_vs_ferry (HZMB bus $65/$70, concession $33, ferry from $192, HKID/passport, HK$ in Macau, A11/A21)
 32. Ruins of St Paul's and Senado Square: a free walking route.
 33. Lord Stow's and Margaret's egg tarts: the original Macau egg tart.
 34. Taipa Village food street: what to eat under MOP 100.
@@ -86,6 +86,7 @@ How to use it
 50. Lunar New Year flower markets (Victoria Park and others): dates, what to buy.
 51. Lunar New Year parade and fireworks: free spots, timing.
 52. Ocean Park HK$50 tickets: the follow-up Reel once the sale platforms are announced (a separate check is already watching for this).
+- Note: AIA Carnival 2026-27 (Central Harbourfront, from 22 Dec) USED 2026-12-17 aia_carnival (owner-ordered extra; how to pay less: online vs gate, off-peak days, free groups)
 
 ## 7. Families and transport hacks (Sun)
 53. Free or cheap kids' playgrounds and parks with a view.
