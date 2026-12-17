@@ -10,9 +10,9 @@
  },
  "lines": [
   {
-   "text": "HK to Macau for HK$65: take the bridge bus.",
+   "text": "HK to Macau for HK$65? Take the bridge bus.",
    "zh": "香港去澳門 $65：搭港珠澳大橋金巴",
-   "say": "Hong Kong to Macau for sixty-five dollars: take the bridge bus."
+   "say": "Hong Kong to Macau for sixty-five dollars? Take the bridge bus."
   },
   {
    "text": "The ferry from Sheung Wan: HK$192 and up.",
@@ -222,8 +222,8 @@
    "foot": "Checked 17 Dec 2026 · HZMB · TD · TurboJET · Cotai Water Jet · MGTO · PSP · OSM",
    "cam": [
     113.74,
-    22.23,
-    40
+    22.31,
+    34
    ]
   }
  ],
@@ -372,31 +372,31 @@
    [
     0,
     113.99,
-    22.25,
+    22.32,
     36
    ],
    [
     "L6",
     113.99,
-    22.25,
+    22.32,
     36
    ],
    [
     "L6+1.0",
     113.97,
-    22.25,
+    22.32,
     36
    ],
    [
     "L6+2.3",
     113.71,
-    22.22,
+    22.32,
     36
    ],
    [
     "end",
     113.71,
-    22.22,
+    22.32,
     34
    ]
   ],
@@ -533,6 +533,7 @@
     "from": "L6+2.4",
     "until": "L7"
    }
-  ]
+  ],
+  "waves": 1.0
  }
 }

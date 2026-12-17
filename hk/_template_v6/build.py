@@ -219,12 +219,12 @@ class Frame:
 
 # ---- base map (rendered once from the OSM cache) ---------------------------------------------------------------------
 class BaseMap:
-    def __init__(self, area, view, mpp=0.85):
+    def __init__(self, area, view, mpp=0.85, waves=0.0):
         self.data = json.load(open(f'{T5}/osm/cache/{area}.json'))
         w, s, e, n = view; self.x0, self.y0 = mx(w), my(n); self.x1, self.y1 = mx(e), my(s)
         self.ppu = M_PER_UNIT / mpp                                 # pixels per mercator unit in the base image
         self.Wb = int((self.x1 - self.x0) * self.ppu); self.Hb = int((self.y1 - self.y0) * self.ppu)
-        cache = f'{T5}/osm/cache/{area}_{w}_{s}_{e}_{n}_{mpp}_{STYLE}.png'
+        cache = f'{T5}/osm/cache/{area}_{w}_{s}_{e}_{n}_{mpp}_{STYLE}' + (f'_wv{waves}' if waves else '') + '.png'
         if os.path.exists(cache): self.surf = cairo.ImageSurface.create_from_png(cache); return
         sf = cairo.ImageSurface(cairo.FORMAT_RGB24, self.Wb, self.Hb); cr = cairo.Context(sf)
         cr.set_source_rgba(*rgb(C['land'])); cr.paint()
@@ -237,6 +237,24 @@ class BaseMap:
             cr.fill()
         for r in self.data['park']: poly(r, C['park'])
         for r in self.data['water']: poly(r, C['water'])
+        if waves:                                                   # opt-in (map "waves": 0-1): drawn sea texture for maps that are mostly open water
+            import random; rn = random.Random(7); cr.save(); cr.set_fill_rule(cairo.FILL_RULE_WINDING)
+            for r in self.data['water']:
+                for ring in r:
+                    for i, (x, y) in enumerate(map(P, ring)): (cr.move_to if i == 0 else cr.line_to)(x, y)
+                    cr.close_path()
+            cr.clip()
+            lt = tuple(min(255, int(v + (255 - v) * 0.35)) for v in C['water']); dk = tuple(int(v * 0.8) for v in C['water'])
+            for i in range(int(self.Wb * self.Hb / 9000)):           # soft light/dark mottling
+                x, y, rr = rn.uniform(0, self.Wb), rn.uniform(0, self.Hb), rn.uniform(40, 120); c = lt if i % 2 else dk
+                g = cairo.RadialGradient(x, y, 0, x, y, rr); g.add_color_stop_rgba(0, *rgb(c, 0.22 * waves)); g.add_color_stop_rgba(1, *rgb(c, 0))
+                cr.set_source(g); cr.arc(x, y, rr, 0, 2 * math.pi); cr.fill()
+            cr.set_line_cap(cairo.LINE_CAP_ROUND); cr.set_line_width(2.4)
+            for i in range(int(self.Wb * self.Hb / 700)):            # short hand-drawn wave strokes
+                x, y, L = rn.uniform(0, self.Wb), rn.uniform(0, self.Hb), rn.uniform(10, 28)
+                cr.move_to(x, y); cr.curve_to(x + L / 3, y - 4, x + 2 * L / 3, y + 4, x + L, y)
+                cr.set_source_rgba(*rgb(lt, 0.42 * waves)); cr.stroke()
+            cr.restore()
         for r in self.data['building']: poly(r, C['build'])
         for rd in self.data['roads']:
             if rd['c'] == 'pier_area': poly([rd['pts']], C['pier'])
@@ -400,7 +418,7 @@ class Reel:
         self.dur = round(self.words[-1][2] + self.job.get('tail', 1.4), 2)
         self.T = Clock(self.lines_t, self.dur)
         j = self.job; m = j.get('map')
-        self.map = BaseMap(m['area'], m['view'], m.get('mpp', 0.85)) if m else None
+        self.map = BaseMap(m['area'], m['view'], m.get('mpp', 0.85), m.get('waves', 0.0)) if m else None
         if m:
             self.route = [dict(mode=s.get('mode', 'walk'), pts=s['pts']) for s in m['route']]
             self.cam_keys = [(self.T(k[0]), (k[1], k[2], k[3])) for k in m['camera']]
