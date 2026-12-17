@@ -20,13 +20,13 @@
  {
   "item": "length 20-26 s",
   "ok": true,
-  "detail": "26.00 s",
+  "detail": "24.58 s",
   "level": "FAIL"
  },
  {
   "item": "word count 40-62",
   "ok": true,
-  "detail": "54",
+  "detail": "57",
   "level": "FAIL"
  },
  {
@@ -38,13 +38,13 @@
  {
   "item": "natural speech rate 2.3-3.2 words/s (no speed-up)",
   "ok": true,
-  "detail": "2.60 w/s",
+  "detail": "2.84 w/s",
   "level": "FAIL"
  },
  {
   "item": "voice en-US-AvaNeural +4% to +8%",
   "ok": true,
-  "detail": "{'voice': 'en-US-AvaNeural', 'rate': '+4%', 'fx': 'b2', 'gaps': {'default': 0.18}}",
+  "detail": "{'voice': 'en-US-AvaNeural', 'rate': '+4%', 'fx': 'b2', 'gaps': {'default': 0.25, 'inner': 0.3}, 'max_silence': 0.28, 'silence_rms': 0.03}",
   "level": "FAIL"
  },
  {
@@ -68,7 +68,7 @@
  {
   "item": "true peak <= -1.0 dBTP",
   "ok": true,
-  "detail": "-3.1 dBTP",
+  "detail": "-3.4 dBTP",
   "level": "FAIL"
  },
  {
@@ -140,7 +140,7 @@
  {
   "item": "end object: labels clear of values (no overlap, gap >= 16 px; theme TRAM)",
   "ok": true,
-  "detail": "103 frames checked",
+  "detail": "98 frames checked",
   "level": "FAIL"
  },
  {
@@ -152,19 +152,19 @@
  {
   "item": "motion by 0.35 s (route already moving)",
   "ok": true,
-  "detail": "diff 3.32",
+  "detail": "diff 3.30",
   "level": "FAIL"
  },
  {
   "item": "full frame: no flat paper band > 12 % of the height (1 fps, outside captions)",
   "ok": true,
-  "detail": "26 s checked",
+  "detail": "25 s checked",
   "level": "FAIL"
  },
  {
   "item": "no frame held >= 2.0 s",
   "ok": true,
-  "detail": "longest still 0.00 s",
+  "detail": "longest still 0.03 s",
   "level": "FAIL"
  },
  {
@@ -176,13 +176,13 @@
  {
   "item": "average shot length 1.0-2.2 s",
   "ok": false,
-  "detail": "0.90 s over 29 states",
+  "detail": "0.85 s over 29 states",
   "level": "INFO"
  },
  {
   "item": "night look / dark theme: mean luma >= 34",
   "ok": true,
-  "detail": "mean 148 (gray, full range)",
+  "detail": "mean 147 (gray, full range)",
   "level": "INFO"
  },
  {
@@ -224,7 +224,7 @@
  {
   "item": "thumbnails at 0 s and 3.0 s differ from the last two Reels (mean abs diff >= 18)",
   "ok": true,
-  "detail": "nan_lian_free 34.1, op50_how_to_buy 33.1",
+  "detail": "nan_lian_free 34.0, op50_how_to_buy 33.2",
   "level": "FAIL"
  },
  {
