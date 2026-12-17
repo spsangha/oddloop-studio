@@ -785,7 +785,7 @@ class Reel:
                 fr.put(_sc[key], 474, 1266, 1.0, anchor='mt', tag='caption'); return
 
     def build_phrases(self):
-        """caption chunks of at most 8 English words (split long lines once, at a comma or near the middle, never after a
+        """caption chunks of at most 8 English words (split long lines once, at a sentence end, a comma or near the middle, never after a
         small joining word); each chunk carries its line's Traditional Chinese (job lines[i].zh)"""
         SMALL = {'a', 'an', 'the', 'of', 'or', 'and', 'on', 'at', 'for', 'to', 'in', 'is', 'your', 'about'}
         ws = []; i = 0
@@ -793,7 +793,7 @@ class Reel:
             toks = ln['text'].split(); seg = self.words[i:i + len(toks)]; i += len(toks); zh = ln.get('zh', '')
             cuts = [len(toks)]
             if len(toks) > 8 or (len(toks) >= 6 and len(ln['text']) > 44):        # long words: split by width too
-                best = min(range(3, len(toks) - 2), key=lambda k: abs(k - len(toks) / 2) - (3 if toks[k - 1][-1] in ',;' else 0) + (4 if toks[k - 1].lower() in SMALL else 0))
+                best = min(range(3, len(toks) - 2), key=lambda k: abs(k - len(toks) / 2) - (6 if toks[k - 1][-1] in '.?!' else 3 if toks[k - 1][-1] in ',;:' else 0) + (4 if toks[k - 1].lower() in SMALL else 0))
                 cuts = [best, len(toks)]
             a0 = 0
             for c in cuts:
