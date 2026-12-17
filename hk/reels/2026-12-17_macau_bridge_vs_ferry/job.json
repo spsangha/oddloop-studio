@@ -113,7 +113,7 @@
     "from": "L2+0.1",
     "until": "L2+1.9",
     "kind": "chip",
-    "en": "Ferry: Sheung Wan, about 1 hour",
+    "en": "Ferry: Sheung Wan, ~1 hour",
     "zh": "上環港澳碼頭開船 約1小時"
    },
    {
@@ -121,21 +121,21 @@
     "until": "L3-0.2",
     "kind": "chip",
     "en": "Cotai $192 · TurboJET $194",
-    "zh": "金光飛航$192 · 噴射飛航$194 平日日航"
+    "zh": "金光飛航$192 · 噴射飛航$194"
    },
    {
     "from": "L3+0.1",
     "until": "L3+1.9",
     "kind": "chip",
-    "en": "Adults: Octopus, WeChat, Alipay",
+    "en": "Adult: Octopus/WeChat/Alipay",
     "zh": "成人：八達通、微信、支付寶 拍卡"
    },
    {
     "from": "L3+2.0",
     "until": "L4-0.2",
     "kind": "chip",
-    "en": "Kids <12, 65+, disabled: $33",
-    "zh": "12歲以下、65+、殘疾人士 櫃位$33 帶證明"
+    "en": "Kids, 65+, disabled: $33",
+    "zh": "小童、65+、殘疾人士 $33 帶證明"
    },
    {
     "from": "L4+0.1",
@@ -184,14 +184,9 @@
    "title_zh": "去澳門最平方法",
    "rows": [
     {
-     "en": "Bridge bus, 06:00–23:59",
-     "zh": "港珠澳大橋金巴 日間",
+     "en": "Bridge bus, day (night $70)",
+     "zh": "金巴 日間（夜間$70）",
      "value": "$65"
-    },
-    {
-     "en": "Bridge bus, 00:00–05:59",
-     "zh": "金巴 夜間",
-     "value": "$70"
     },
     {
      "en": "Kids <12, 65+, disabled",
