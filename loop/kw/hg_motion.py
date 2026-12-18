@@ -531,6 +531,7 @@ def _chain(G, st, sd, S, W, H, P, Lu, Lf, s, fq, cur, tw_lo=None, ftw=None):
     W0 = W.copy()
     E, W = _ik(S, W, Lu, Lf, P)
     E, W = _clear(G, sd, S, E, W, Lu, Lf)
+    E = _swing_limit(st, sd, S, E, W)
     if os.environ.get('KW_HG_MOTION_DBG'):
         Lp, Fp, Up = _person_axes(G.p); C = cur['spine.003'].translation
         loc = lambda x: tuple(round(100 * (x - C).dot(a), 1) for a in (Lp, Fp, Up))
@@ -683,7 +684,33 @@ def apply(kr, shot, u, t):
     if any_: bpy.context.view_layer.update()
 
 
+SWING_MAX = math.radians(float(os.environ.get('KW_HG_SWING_MAX', '3.5')))   # elbow swing about the shoulder-wrist line per frame
+
+
+def _swing_limit(st, sd, S, E, W):
+    """the elbow's free swing about the shoulder-wrist line (IK pole, torso clearance, shrugs) may change at most
+    SWING_MAX per frame vs the previous frame of the same solve (gate: 9-10 deg upper-arm steps); the wrist and every
+    contact stay exactly where they are. First frame of a shard / a new solve: no limit."""
+    try:
+        f = bpy.context.scene.frame_current; key = (sd, getattr(st, '_tag', None))
+        pv = getattr(st, 'swing', None)
+        if pv is None: pv = st.swing = {}
+        ax = (W - S).normalized(); foot = S + ax * (E - S).dot(ax); o = E - foot
+        prev = pv.get(key)
+        if prev is not None and prev[0] == f - 1 and o.length > 1e-6:
+            op = prev[1] - ax * prev[1].dot(ax)
+            if op.length > 1e-6:
+                a = op.normalized().angle(o.normalized()); sg = 1.0 if op.cross(o).dot(ax) >= 0 else -1.0
+                if a > SWING_MAX:
+                    o = Matrix.Rotation(-sg * (a - SWING_MAX), 3, ax) @ o; E = foot + o
+        if prev is None or prev[0] != f: pv[key] = (f, o.copy())
+    except Exception as e:
+        print('hg_motion swing', repr(e), flush=True)
+    return E
+
+
 def _solve(kr, G, st, sd, q, mode, cur, t):
+    st._tag = mode
     if mode == 'kit': return None
     s = _rot_scale(cur[f'upper_arm.{sd}'])
     Lu = G.rig.data.bones[f'upper_arm.{sd}'].length * s
