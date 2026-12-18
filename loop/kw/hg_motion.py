@@ -620,9 +620,9 @@ def _clear(G, sd, S, E, W, Lu, Lf):
     gp = GAP + (OUTER_GAP if any(any(k in o.name.upper() for k in OUTER) for o, _, _ in _cloth_torso(G)) else 0.0)
     ru = A['rad'][(sd, 'upper_arm')] + gp; rf = A['rad'][(sd, 'forearm')] + gp
 
-    def pen(Ec):
+    def pen(Ec, extra=0.0):
         worst = -1.0
-        for a, b, r, lo, hi in ((S, Ec, ru, 0.35, 1.0), (Ec, W, rf, 0.0, 0.55)):
+        for a, b, r, lo, hi in ((S, Ec, ru + extra, 0.35, 1.0), (Ec, W, rf + extra, 0.0, 0.55)):
             for i in range(6):
                 x = lo + (hi - lo) * i / 5; q = a.lerp(b, x)
                 nr = bv.find_nearest(q)
@@ -631,27 +631,29 @@ def _clear(G, sd, S, E, W, Lu, Lf):
                 d = -dv.length if inside else dv.length
                 worst = max(worst, r - d)
         return worst
-    p0 = pen(E)
-    if p0 <= 0: return E, W
-    # one swing direction only (the elbow moves AWAY from the torso centre line) and the smallest clearing angle
-    # (1 deg scan + bisection): the elbow moves smoothly from frame to frame (the old 6/-6/12.. list jumped 57 deg)
+    # one swing direction only (the elbow moves AWAY from the torso centre line), smallest clearing angle (1 deg scan +
+    # bisection), averaged with the angle for a 2.5 cm wider clearance: the swing starts earlier and grows at half the
+    # rate, so the elbow never jumps (old 6/-6/12.. list: 57 deg in one frame; plain smallest angle: 9 deg)
     ax = (W - S).normalized(); Lp, Fp, Up = _person_axes(G.p); sg = 1.0 if sd == 'L' else -1.0
     rot = lambda deg: S + Matrix.Rotation(math.radians(deg), 3, ax) @ (E - S)
-    out_dir = Lp * sg
-    sgn = 1.0 if (rot(5.0) - E).dot(out_dir) >= 0 else -1.0
-    best = (p0, E); lo = 0.0
-    for k in range(1, 61):
-        Ec = rot(sgn * k); pc = pen(Ec)
-        if pc < best[0]: best = (pc, Ec)
-        if pc <= 0:
-            hi = float(k)
-            for _ in range(5):
-                mid = 0.5 * (lo + hi)
-                if pen(rot(sgn * mid)) <= 0: hi = mid
-                else: lo = mid
-            return rot(sgn * hi), W
-        lo = float(k)
-    return best[1], W
+    sgn = 1.0 if (rot(5.0) - E).dot(Lp * sg) >= 0 else -1.0
+    def need(extra):
+        if pen(E, extra) <= 0: return 0.0
+        lo = 0.0
+        for k in range(1, 61):
+            if pen(rot(sgn * k), extra) <= 0:
+                hi = float(k)
+                for _ in range(5):
+                    mid = 0.5 * (lo + hi)
+                    if pen(rot(sgn * mid), extra) <= 0: hi = mid
+                    else: lo = mid
+                return hi
+            lo = float(k)
+        return 60.0
+    a1 = need(0.0)
+    if a1 == 0.0 and pen(E, 0.025) <= 0: return E, W
+    a = 0.5 * (a1 + need(0.025))
+    return rot(sgn * max(a, a1)), W
 
 
 # ------------------------------------------------------------------ frame hooks
@@ -746,9 +748,51 @@ def _mouth(G, st, sd, cur, S, Lu, Lf, s):
     if (W2 - W).length > 0.003: return None
     out[f'hand.{sd}'] = _M(H, W, s)
     for b in FING: out[f'{b}.{sd}'] = R4 @ cur[f'{b}.{sd}']
+    _thumb_to_can(G, sd, out, s)
     if os.environ.get('KW_HG_MOTION_DBG'):
         u = (E - S).normalized(); print(f'hg_motion mouth {G.p.name} {sd}: upper arm {math.degrees(math.asin(max(-1, min(1, -u.dot(Up))))):.0f} deg below horizontal, fwd {u.dot(Fp):.2f}')
     return out
+
+
+THUMB_PAD = float(os.environ.get('KW_HG_THUMB_PAD', '0.0099'))   # m thumb bone line -> skin (8.4 mm, gate) + 1.5 mm gap
+
+
+def _thumb_to_can(G, sd, out, s):
+    """the mouth hand turns about the index tip, so the kit thumb ends ~10 mm off the bottle (gate, real skin): swing
+    the whole thumb about its base toward the bottle axis until the pad sits THUMB_PAD (bone line) off the wall"""
+    try:
+        import heads_hg as HH
+        ob = bpy.context.scene.objects.get('kw_prop_can') if False else None
+        for o in bpy.data.objects:
+            if o.get('kw_hg_can'): ob = o; break
+        if ob is None: return
+        r = HH.GRIP['can'][0]; M = ob.matrix_world; c0 = M.translation; az = M.to_3x3().col[2].normalized()
+        b1, b3 = f'thumb.01.{sd}', f'thumb.03.{sd}'
+        if b1 not in out or b3 not in out: return
+        piv = out[b1].translation.copy(); ln = G.rig.data.bones[b3].length * s
+        def pad(o_): m = o_[b3]; return m.translation + m.col[1].to_3d().normalized() * ln * 0.5
+        def radial(p_): v = p_ - c0; return (v - az * v.dot(az)).length
+        p0 = pad(out); r0 = radial(p0); goal = r + THUMB_PAD * s / 0.873
+        if r0 <= goal + 0.001: return
+        v = p0 - c0; foot = c0 + az * v.dot(az); n = (p0 - piv).cross(foot - p0)
+        if n.length < 1e-9: return
+        n.normalize()
+        def rotd(a): return Matrix.Translation(piv) @ Matrix.Rotation(a, 4, n) @ Matrix.Translation(-piv)
+        lo, hi = 0.0, math.radians(40)
+        if radial(rotd(hi) @ p0) > goal: a = hi
+        else:
+            for _ in range(14):
+                mid = 0.5 * (lo + hi)
+                if radial(rotd(mid) @ p0) > goal: lo = mid
+                else: hi = mid
+            a = hi
+        Rm = rotd(a)
+        for k in (1, 2, 3):
+            nm = f'thumb.0{k}.{sd}'
+            if nm in out: out[nm] = Rm @ out[nm]
+        if os.environ.get('KW_HG_MOTION_DBG'): print(f'hg_motion thumb {sd}: {1000 * (r0 - r):.1f} -> {1000 * (goal - r):.1f} mm off the axis wall, swing {math.degrees(a):.1f} deg')
+    except Exception as e:
+        print('hg_motion thumb', repr(e), flush=True)
 
 
 def _rot_scale(M): return M.to_3x3().col[1].length
@@ -783,7 +827,7 @@ def _apply_person(kr, ra, G, qa, qb, w, modes, t):
         try: res.update(_legs_on_floor(kr, G, cur))
         except Exception as e: print('hg_motion legs', repr(e), flush=True)
     if not res: return False
-    _carry_props(kr, G, cur, res)
+    if CARRY: _carry_props(kr, G, cur, res)
     if st.snap is None: st.snap = {}
     for nm in res:
         pb = rig.pose.bones[nm]
@@ -804,8 +848,9 @@ def _apply_person(kr, ra, G, qa, qb, w, modes, t):
     return True
 
 
+CARRY = os.environ.get('KW_HG_CARRY', '') == '1'          # off: heads_hg's can grip already matches the mouth hand (gate: carry broke the grip)
 LEG_FIX = os.environ.get('KW_HG_LEGS', '1') == '1'      # seated: soles onto the floor (body check 18 Dec: Sam 12-45 mm into it)
-SOLE_UP = 0.002                                           # m sole above the floor after the fix
+SOLE_UP = -0.001                                          # m sole above the floor after the fix
 
 
 def _soles(kr, G):
