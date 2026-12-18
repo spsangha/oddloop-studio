@@ -124,7 +124,17 @@ def _poke(G):
             if top_g[kd.find(q)[1]].startswith(('hand.', 'palm.', 'thumb.', 'f_')): hand_v.add(j_)
     except Exception as e:
         print('KW_GATE_ERR poke hands', repr(e), flush=True)
-    n = 0; deep = 0.0; hits = []; hand_in = 0.0
+    n = 0; deep = 0.0; hits = []; hand_in = 0.0; hidden_n = [0]
+    cam = bpy.context.scene.camera; C0 = cam.matrix_world.translation.copy() if cam else None
+    def _seen(q):
+        # on screen and not covered: the first surface on the camera ray is this skin point (within 3 mm)
+        if C0 is None: return True
+        from bpy_extras.object_utils import world_to_camera_view
+        uv = world_to_camera_view(bpy.context.scene, cam, q)
+        if not (0.0 <= uv.x <= 1.0 and 0.0 <= uv.y <= 1.0 and uv.z > 0): return False
+        d_ = q - C0; L_ = d_.length
+        hit_ = bpy.context.scene.ray_cast(dg, C0, d_ / L_, distance=L_ + 0.01)
+        return bool(hit_[0]) and (hit_[1] - q).length < 0.003
     for o in G.meshes:
         if o is G.body or o.hide_render: continue
         nm = o.name.upper()
@@ -152,7 +162,10 @@ def _poke(G):
             if hit[0] is None: continue
             h = hit[3] + 0.0002
             if h > 0.0015 and bvx and kdb.find(hit[0])[2] < 0.006: continue
-            if h > 0.0015: n += 1; deep = max(deep, h); hits.append((idx, o.name))
+            if h > 0.0015:
+                hidden_n[0] += 1
+                if not _seen(q): continue          # inside the armpit / under the desk: never on screen
+                n += 1; deep = max(deep, h); hits.append((idx, o.name))
     # where: the strongest deform group of each showing vertex (nearest mask-free vertex)
     where = {}
     try:
@@ -160,7 +173,7 @@ def _poke(G):
             k_ = f'{top_g[kd.find(P[i_][0])[1]]}|{on[:14]}'; where[k_] = where.get(k_, 0) + 1
     except Exception: pass
     POKE_WHERE.clear(); POKE_WHERE.update(dict(sorted(where.items(), key=lambda kv: -kv[1])[:4]))
-    POKE_WHERE['_hand_in_cloth_mm'] = round(1000 * hand_in, 1)
+    POKE_WHERE['_hand_in_cloth_mm'] = round(1000 * hand_in, 1); POKE_WHERE['_all_n'] = hidden_n[0]
     return [n, round(1000 * deep, 1)]
 
 
@@ -284,7 +297,7 @@ def frame(kr, shot, t, cloth=None, tips=None, only=None, cloth_each=None):
                 if h is not None: rec[f'sole_{sd}_mm'] = round(1000 * (zmin - h[0].z), 1)
         except Exception as e:
             import traceback; rec['skin_err'] = repr(e)[:120]; traceback.print_exc()
-        try: rec['poke_n'], rec['poke_mm'] = _poke(G); rec['poke_where'] = dict(POKE_WHERE); rec['hand_in_cloth_mm'] = rec['poke_where'].pop('_hand_in_cloth_mm', 0.0)
+        try: rec['poke_n'], rec['poke_mm'] = _poke(G); rec['poke_where'] = dict(POKE_WHERE); rec['hand_in_cloth_mm'] = rec['poke_where'].pop('_hand_in_cloth_mm', 0.0); rec['poke_all_n'] = rec['poke_where'].pop('_all_n', None)
         except Exception as e: rec['poke_err'] = repr(e)[:80]
         if cloth is not None: rec['cloth'] = round(cloth, 4)
         if cloth_each: rec['cloth_each'] = cloth_each
@@ -340,10 +353,12 @@ def summary(paths, out=None):
     line('Wrist twist (deg)', 'wrist_twist_deg', LIM['wrist_twist_deg'], cmp=lambda v, l: v < l)
     line('Seated elbow splay (deg)', 'splay_deg', LIM['splay_deg'])
     line('Fingertip bone vs desk top (mm, lowest; skin = bone - 8)', 'tip_desk_mm', 5.0, fn=min, cmp=lambda v, l: v >= l)
-    line('Skin showing through clothes, as rendered (skin vertices)', 'poke_n', 0)
-    line('Skin showing through clothes, deepest (mm)', 'poke_mm', 1.5)
+    line('Skin showing through clothes, on camera (skin vertices)', 'poke_n', 0)
+    line('Skin showing through clothes, on camera, deepest (mm)', 'poke_mm', 1.5)
     line('Hand inside trousers / shirt (mm, cloth above the hand skin)', 'hand_in_cloth_mm', 3.0)
     lines.append('')
+    v, r = worst('poke_all_n')
+    if v is not None: lines.append(f'Info: skin through clothes incl. hidden spots (armpit, under the desk): worst {v} vertices ({r["shot"]}, t={r["t"]}).')
     v, r = worst('cloth')
     if v is not None: lines.append(f'Info: HG clip metric with the skin masks OFF (hidden skin counted): worst {v} ({r["p"]}, {r["shot"]}, t={r["t"]}); the old 0.05 rule.')
     if not rows: ok_all = False
