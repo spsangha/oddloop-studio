@@ -34,6 +34,43 @@ The run follows this table for its date. A bigger verified deal that day may sti
 | Sun 3 Jan | Hike | Tai Mo Shan winter frost and sea of clouds (list 59) |
 Next: Ocean Park HK$50 entry day reminder (entry 10 Jan only) around 8 Jan; Lunar New Year markets and fireworks (7 Feb 2027) from late January.
 
+
+## REEL FORMATS (owner 18 Dec 2026: "I mean type of content")
+Every topic is built in one of these formats. Do not use the same format two days in a row; use at least 5 different formats each week. Log the format in the posted record. All formats keep our rules: sketch art, B2 voice, every price spoken, no real photos or video, no neon, deal first when there is one.
+Research: Blossom data (https://blossai.com/blog/travel-format-benchmarks, https://blossai.com/blog/are-travel-videos-dead), Volume weekly travel formats (https://tryvolume.app/working/travel/2026-11-16), Aubrium budget-travel and travel-tips studies (https://aubrium.com/blog/how-to-go-viral-in-budget-travel, https://aubrium.com/blog/how-to-go-viral-in-travel-tips), Trodly (https://www.trodly.com/blog/article/how-travel-creators-are-going-viral).
+
+| # | Format | What it looks like | Best for |
+|---|---|---|---|
+| F1 | Deal alert | Price first, who can get it, how, the end date | Any deal (our current main format) |
+| F2 | Food hero | The dish fills the screen; price, where, what to order. Food showcases reached the most views of any travel format in Blossom's data | Tue eats |
+| F3 | Skip this, go here | Famous spot vs a lesser-known one nearby that is cheaper or quieter. Volume's top travel format this autumn | Wed hidden gems |
+| F4 | Place reveal | Clues first, name held back until the last seconds | Wed/Sat gems, Guangdong |
+| F5 | 10 spots in 20 seconds | Fast beat-synced highlight, one line per spot, looping end | Districts, Macau, Christmas lights |
+| F6 | A day for HK$X | Stop-by-stop day with times and a running total | Mon attractions, Macau, Shenzhen |
+| F7 | Mistakes to avoid / 3 things I wish I knew | Warning hook, three fixes | Transport, Macau, Shenzhen border, hikes |
+| F8 | This vs that | Two options, price and time side by side, a winner | Transport, tickets, malls |
+| F9 | Guess the price / guess the place | Viewer guesses in comments, answer at the end | Fri or Sun engagement |
+| F10 | Shopping finds with prices | Each item with its price tag | Markets, supermarket, Shenzhen |
+| F11 | POV | "POV: your first night in Hong Kong" told in second person | Visitor basics |
+| F12 | Ranked / tier list | Egg tarts, milk tea, beaches ranked | Food and beaches |
+| F13 | The story behind it | A famous place's history or legend in 30 seconds | Temples, heritage, names |
+| F14 | Locals vs tourists | What each does at the same place | Famous attractions |
+| F15 | This weekend in HK | Friday round-up of 3-5 free or cheap things | Every Friday |
+| F16 | You asked | Answer one real comment question | Whenever a good question comes in |
+| F17 | Say it in Cantonese | One useful phrase plus where to use it (taxi, cha chaan teng) | Sundays |
+| F18 | Then and now | Old sketch vs today | Heritage, Kai Tak, harbour |
+
+Weekly format rotation (topic type from the weekday plan stays the same):
+- Mon attraction: F6, F14 or F1
+- Tue eat: F2 or F12
+- Wed hidden gem: F3 or F4
+- Thu Macau: F6, F7 or F5
+- Fri event: F15 or F1
+- Sat Guangdong: F7, F10 or F4
+- Sun hike/beach/family: F8, F11, F17 or F9
+
+Techniques to use in every format (Blossom technique data, https://blossai.com/blog/travel-tactic-benchmarks): text hook on screen in the first second, talk to "you", fast cuts synced to the beat, a looping ending. The owner can add a trending sound in the Meta app when posting.
+
 ## Weekday plan
 
 | Day | Type |
