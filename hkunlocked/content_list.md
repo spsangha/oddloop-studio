@@ -156,12 +156,133 @@ Hong Kong's free public BBQ pits (AFCD country parks and LCSD beaches) are a cla
 83. Paid BBQ farms and buffets in Yuen Long (all-you-can-eat price per person) vs free pits.
 84. BBQ shopping list: supermarket BBQ packs and what they cost.
 
-## 11. More series ideas (18 Dec 2026, owner: "Suggest me more we can post?")
-Islands: 85. Cheung Chau snacks and bike loop. 86. Peng Chau, the quiet island. 87. Po Toi and its weekend ferry.
-Markets and shopping: 88. Ladies' Market bargaining tips. 89. Sham Shui Po for cheap electronics, fabric and street food. 90. Boxing Day and January sales at outlets (Citygate, Florentia Village). 91. Flower Market Road and the Bird Garden.
-Night views: 92. Free rooftop and harbour viewpoints (not the Peak). 93. Lugard Road at night. 94. Symphony of Lights: best free spot.
-Money and visitor basics: 95. "HK$100 day out" challenge. 96. 24 hours in Hong Kong for first-timers. 97. Arriving at the airport: Octopus, eSIM, cheapest way to town. 98. Free museums and free-admission days.
-Rainy and hot days: 99. Indoor free things when it rains. 100. Best malls with free exhibitions.
-Food series: 101. Famous dessert shops. 102. Michelin Bib Gourmand under HK$100. 103. Cha chaan teng order guide (what to say). 104. Seafood at Lei Yue Mun or Sai Kung: how not to overpay.
-Photo spots: 105. Monster Building (Quarry Bay) the right way. 106. Choi Hung estate courts. 107. Rainbow stairs and colourful walls.
-Seasonal (next 3 months): Lunar New Year fairs, Lantern Festival, Cheung Chau Bun Festival tickets (spring), Hong Kong Arts Festival and Art Basel discounts (March).
+## 11. More series ideas (18 Dec 2026, owner: "Suggest me more we can post?" then "Add everything we are missing")
+Every item is checked against the official source on the day. Duplicates of sections 1-10 were removed.
+
+### 11a. Islands and boats
+85. Cheung Chau: snacks (giant fish balls, mango mochi), the bike loop and the ferry fare.
+86. Po Toi: the weekend ferry from Aberdeen or Stanley, rock shapes and seafood.
+87. Lamma beyond the hike: Sok Kwu Wan seafood and the free ferry deals some restaurants offer.
+88. Aberdeen sampan ride: the price, and the free ferry to Jumbo-area sights.
+89. Sai Kung island hopping by kaito: Sharp Island and Kiu Tsui, the fare and the tide tips.
+90. Harbour cruise: a junk-boat ride vs the Star Ferry harbour tour, which is cheaper.
+91. Kayaking or SUP in Sai Kung: hire prices and beginner spots.
+92. Ma Wan and Park Island: Noah's Ark and the quiet beach under the bridge.
+
+### 11b. Markets and shopping
+93. Ladies' Market: bargaining tips and what is fair to pay.
+94. Flower Market Road and the Yuen Po Street Bird Garden: free, next to Prince Edward.
+95. Goldfish Market (Tung Choi Street): free, the photo spot.
+96. Boxing Day and January sales: outlets (Citygate, Florentia Village) vs malls.
+97. Apliu Street and Golden Computer Centre: cheap tech, what to avoid.
+98. Jade Market and Shanghai Street kitchenware: what tourists buy.
+99. Stanley Market: what is worth buying.
+100. No sales tax in HK: what is actually cheaper here (and what isn't).
+
+### 11c. Night views and nightlife
+101. The best free harbour viewpoints that aren't the Peak.
+102. Symphony of Lights: the time and the best free spot to watch.
+103. Rooftop bars with happy hour under HK$100.
+104. Night markets beyond Temple Street.
+105. Free live music and street performances by night.
+
+### 11d. Visitor basics (evergreen, high-share)
+106. 24 hours in Hong Kong for first-timers, budget version.
+107. HK$100 day-out challenge.
+108. Airport to town: Airport Express vs A-buses vs taxi, prices compared.
+109. eSIM and SIM cards for tourists: cheapest data.
+110. Money: where to change cash at the best rate, and paying by phone.
+111. Taxis: red, green and blue taxis explained, and the fare.
+112. Green minibuses and red minibuses: how to ride without getting lost.
+113. Typhoon signals and black rain explained: what closes, what stays open.
+114. Free Wi-Fi, free toilets and free drinking water across the city.
+115. Public holidays calendar for the year: which days attractions get busy.
+116. Tipping and etiquette: what locals expect.
+117. Luggage storage and late-checkout tricks.
+
+### 11e. Free culture and museums
+118. Free museums: which LCSD museums are free and what is in them.
+119. Hong Kong Museum of Art: free permanent galleries, harbour view.
+120. Hong Kong Heritage Museum (Sha Tin): free, the Bruce Lee exhibition.
+121. Hong Kong Museum of History: free entry, the old street scenes.
+122. Free walking tours (Tai Kwun, Sham Shui Po, Central).
+123. Free public libraries and study spots for students.
+124. Free art in malls: K11 Musea, Harbour City and Pacific Place shows.
+
+### 11f. Temples and heritage
+125. Man Mo Temple (Sheung Wan): the hanging incense coils, free.
+126. Che Kung Temple (Sha Tin): spin the windmill for luck, free.
+127. Tin Hau temples: the famous ones and the Tin Hau festival date.
+128. Ping Shan Heritage Trail (Yuen Long): walled villages, free.
+129. Lai Chi Wo: the Hakka village by ferry on weekends.
+130. Kowloon Walled City Park: free, the history in 60 seconds.
+131. Tai Hang Fire Dragon (Mid-Autumn): the date and where to stand.
+
+### 11g. Nature and parks
+132. Hong Kong Global Geopark: hexagonal columns, sea caves, the tours.
+133. Mai Po wetlands: the birdwatching season and the guided-visit rules.
+134. Hong Kong Park and the free aviary in Central.
+135. Kowloon Park: free pool, aviary and kung fu corner on Sundays.
+136. Cycling Sha Tin to Tai Mei Tuk: bike hire price, the flat route.
+137. Lion Rock Park and Shing Mun's monkeys: what not to do.
+138. Lantau's Nei Lak Shan and the Wisdom Path: free next to Big Buddha.
+139. Spring blossom: where cherry and bauhinia trees flower (Feb-Mar).
+140. Autumn red leaves: Tai Tong sweet gum woods (Nov-Dec).
+
+### 11h. More famous eats (Tue) and food series
+141. Famous dessert shops: mango pomelo sago, tofu pudding, sesame soup.
+142. Michelin Bib Gourmand under HK$100.
+143. How to order at a cha chaan teng: the words to say.
+144. Seafood at Lei Yue Mun or Sai Kung: how the cooking fee works so you don't overpay.
+145. Claypot rice season (winter): famous spots and prices.
+146. Hot pot: the best-value all-you-can-eat.
+147. Pineapple bun with butter: the famous bakeries.
+148. Dai pai dong guide: which ones are left and what to order.
+149. Street snacks: curry fish balls, egg waffles, siu mai, with prices.
+150. Halal and vegetarian eats near famous spots.
+151. Supermarket and 7-Eleven buys tourists love, with prices.
+152. Buffet deals for families (kids eat free days).
+
+### 11i. Families and students
+153. Rainy-day indoor fun for kids: free or cheap.
+154. Free playgrounds with the best views (inclusive playgrounds).
+155. Snoopy's World and other free mall play areas.
+156. Student discounts list: museums, theme parks, cinemas and transport.
+157. Family day passes: which attractions let kids under 3 in free.
+158. Free school-holiday events (Christmas, Easter, summer).
+
+### 11j. More Macau (Thu)
+159. Macau free hotel shuttle buses: how to use them to get around for free.
+160. Macau Giant Panda Pavilion: ticket price and hours.
+161. Macau Grand Prix (November) and the Macau Food Festival (November).
+162. Macau Fisherman's Wharf and the Science Center.
+163. Macau's famous pork chop bun and almond cookies: where locals buy.
+164. Macau day trip itinerary under MOP 300.
+165. Macau's Hac Sa beach and the Coloane walking trails.
+166. Macau public holidays and festivals that tourists can join free.
+
+### 11k. More Guangdong (Sat)
+167. Shenzhen Huaqiangbei: the electronics markets and how to pay.
+168. Shenzhen Dafen Oil Painting Village: cheap art, how to get there.
+169. Shenzhen Dameisha and Xiaomeisha beaches.
+170. Shenzhen famous eats: Chaoshan beef hot pot, Hakka food.
+171. Shenzhen massage and spa: what the price includes.
+172. Guangzhou Chimelong Safari Park: tickets and the route.
+173. Foshan Ancestral Temple and the lion-dance show.
+174. Zhuhai Lovers' Road and Hengqin: a day out.
+175. Zhongshan and Jiangmen (Kaiping Diaolou): the World Heritage towers.
+176. Chaozhou old town: worth the high-speed rail?
+177. Mainland apps to set up before you go: maps, taxis, food delivery.
+
+### 11l. Yearly event calendar (Fri) - post 3-7 days before each
+- Jan: New Year's Day, winter sales, Hong Kong Marathon (Jan-Feb), Hong Kong Trade Fair.
+- Feb: Lunar New Year flower markets, parade, fireworks (7 Feb 2027), Lam Tsuen wishing trees, Lantern Festival.
+- Mar: Art Basel and Art Month, Hong Kong Arts Festival, Rugby Sevens at Kai Tak.
+- Apr: Ching Ming and Easter holidays, Tin Hau festival, Cheung Chau Bun Festival (tickets for the bun scramble).
+- May: Buddha's Birthday, Cheung Chau Bun Festival, Le French May.
+- Jun: Dragon Boat Festival races (Stanley, Tai O water parade).
+- Jul: Book Fair, summer sales, Hong Kong Summer Fun, 1 July fireworks if announced.
+- Aug: Ghost Festival (Yu Lan), summer school holidays.
+- Sep-Oct: Mid-Autumn lanterns and the Tai Hang Fire Dragon, National Day fireworks if announced, Chung Yeung.
+- Oct-Nov: Wine and Dine Festival, Halloween at Ocean Park and Disneyland, Clockenflap, Macau Grand Prix, Cyclothon.
+- Dec: Christmas lights and markets, Winter Food Festival, WinterFest, New Year's Eve countdown.
