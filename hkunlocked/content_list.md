@@ -78,14 +78,21 @@ Research: Blossom data (https://blossai.com/blog/travel-format-benchmarks, https
 | F24 | Route map | Animated map with exits, bus numbers and walking time | Hikes, beaches, border trips |
 | F25 | Weekly compilation (Facebook) | The week's Reels joined into one 3-5 minute guide with chapters | Sunday evening, Facebook only |
 
-Weekly format rotation (topic type from the weekday plan stays the same). Extra every week: one F19 skit, one F25 compilation on Facebook, F23 at month end, F20 whenever news breaks:
-- Mon attraction: F6, F14 or F1
-- Tue eat: F2 or F12
-- Wed hidden gem: F3 or F4
-- Thu Macau: F6, F7 or F5
-- Fri event: F15 or F1
-- Sat Guangdong: F7, F10 or F4
-- Sun hike/beach/family: F8, F11, F17 or F9
+FORMAT CYCLE: EVERY TYPE IS COVERED (owner 18 Dec 2026 13:08 HKT: "All content type must be covered? How many days it will be covered")
+Main Reel types: F1-F8, F10-F14, F16, F18, F21, F24 (17 types). Quick Reel types: F9, F15, F17, F19, F20, F22, F23. Weekly: F25.
+Main Reel, 3-week cycle (Week A from Sat 19 Dec, Week B from Sat 26 Dec, Week C from Sat 2 Jan, then repeat). Every main type appears at least once in 21 days. A verified deal may turn any day into F1 (deal alert); then use the planned type on the next free day.
+| Day | Week A | Week B | Week C |
+|---|---|---|---|
+| Sat (Guangdong) | F7 mistakes to avoid | F10 shopping finds | F8 this vs that |
+| Sun (hike/beach/family) | F24 route map | F11 POV | F24 route map |
+| Mon (attraction) | F6 a day for HK$X | F14 locals vs tourists | F21 is it worth it |
+| Tue (eat) | F2 food hero | F12 ranked | F16 you asked |
+| Wed (hidden gem) | F3 skip this, go here | F4 place reveal | F18 then and now |
+| Thu (Macau) | F5 10 spots in 20 s | F13 story behind it | F7 mistakes to avoid |
+| Fri (event) | F1 deal alert | F8 this vs that | F11 POV |
+Quick Reel, weekly cycle (every quick type within 7 days): Sat F9 guess the price, Sun F17 say it in Cantonese, Mon F22 fact drop, Tue F19 skit, Wed F9 guess the place, Thu F19 skit or F22 fact, Fri F15 this weekend in HK. F23 save-this calendar replaces the quick Reel on the last day of each month (first: Thu 31 Dec). F20 news replaces the quick Reel whenever useful news breaks.
+F25 Facebook compilation every Sunday 20:00.
+Coverage: all quick types by Fri 25 Dec, the calendar on 31 Dec, every main type by Fri 8 Jan 2027 (21 days). Log each day's types in the USED notes; the Sunday review checks nothing was skipped and moves any missed type into the next week.
 
 Techniques to use in every format (Blossom technique data, https://blossai.com/blog/travel-tactic-benchmarks): text hook on screen in the first second, talk to "you", fast cuts synced to the beat, a looping ending. The owner can add a trending sound in the Meta app when posting.
 
