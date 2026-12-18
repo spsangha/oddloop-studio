@@ -32,54 +32,56 @@ desk = lambda face='focus', **k: KW.pose('sit', at='desk', face=face, **dict(dic
 ep.sound(0.0, 'thud', 1.0); ep.sound(0.04, 'tick', 0.8)
 
 # ---- shot starts ---------------------------------------------------------------------------------------------------------
-T = dict(hook_hand=0.0, xray_hook=1.0, fold_demo=W(0, 'fold') - 0.12, knuckle=W(0, 'knuckle') - 0.1,
-         lift_ip=W(1, 'thumb,') - 0.18, remy_now=W(1, 'pinky,') + 0.35,
+T = dict(hook_hand=0.0, xray_hook=1.0, fold_demo=2.35,
+         lift_ip=W(1, 'lift') - 0.05, lift_pinky=W(1, 'pinky,') - 0.12,
          count=W(1, 'three,') - 0.12, try_beat=W(1, 'one!') + 0.42,
          remy_stuck=L(2) - 0.08, xray_stuck=W(2, 'has') - 0.12,
          xray_shared=L(3) - 0.08, xray_bands=W(3, 'and') - 0.08,
          xray_fold=L(4) - 0.08, xray_pin=W(4, 'and') - 0.08,
          xray_own=W(4, 'down.') + 0.05, xray_own2=W(5, 'pinky') - 0.1,
          remy_piano=L(6) - 0.08, xray_cut=W(6, 'had') - 0.1,
-         friend_hand=W(6, 'now') - 0.08)
+         friend_hand=W(6, 'ring') - 0.1)
 def nx(name):
     ks = list(T); i = ks.index(name); return T[ks[i + 1]] if i + 1 < len(ks) else ep.duration
 def dd(name): return nx(name) - T[name]
 def rel(i, w, name): return W(i, w) - T[name]
 F = lambda t: int(round(t * 24))
-ep.blinks = {'Remy': [F(T['remy_now']) + 6, F(T['remy_stuck']) + 14, F(T['remy_piano']) + 20]}
+ep.blinks = {'Remy': [F(T['remy_stuck']) + 14, F(T['remy_piano']) + 20]}
 
 def ease(x): x = max(0.0, min(1.0, x)); return x * x * (3 - 2 * x)
 def pulse(t, t0, up=0.18, hold=0.32, down=0.22):
     """0 -> 1 -> 0 lift of one finger starting at absolute t0"""
     return ease((t - t0) / up) * (1 - ease((t - t0 - up - hold) / down))
 
-HAND_SHOTS = {'hook_hand', 'fold_demo', 'knuckle', 'lift_ip', 'count', 'try_beat', 'friend_hand'}
-XRAY_SHOTS = {'xray_hook', 'xray_stuck', 'xray_shared', 'xray_bands', 'xray_fold', 'xray_pin', 'xray_own', 'xray_own2', 'xray_cut'}
+HAND_SHOTS = {'hook_hand', 'fold_demo', 'knuckle', 'lift_ip', 'lift_pinky', 'count', 'try_beat', 'friend_hand'}
+XRAY_SHOTS = {'xray_free', 'xray_hook', 'xray_stuck', 'xray_shared', 'xray_bands', 'xray_fold', 'xray_pin', 'xray_own', 'xray_own2', 'xray_cut'}
 # camera per hand shot: (view, dist scale at start, at end, lens)
-HCAM = {'hook_hand': ('lowf', 1.0, 0.90, 50), 'fold_demo': ('pov', 1.0, 0.94, 42), 'knuckle': ('low', 1.0, 0.93, 50),
-        'lift_thumb': ('front', 1.02, 0.95, 50), 'lift_ip': ('ftop', 1.0, 0.94, 45), 'count': ('pov', 0.98, 0.90, 42),
-        'try_beat': ('lowf', 0.90, 0.82, 50), 'friend_hand': ('lowf', 1.10, 1.0, 50),
+HCAM = {'hook_hand': ('demo', 1.0, 1.0, 40), 'fold_demo': ('demo', 1.0, 1.0, 40), 'knuckle': ('demo', 1.0, 1.0, 40),
+        'lift_ip': ('demo', 1.0, 1.0, 40), 'lift_pinky': ('demo', 1.0, 1.0, 40), 'count': ('demo', 0.88, 0.88, 40),
+        'try_beat': ('demo', 0.88, 0.88, 40), 'friend_hand': ('demo', 1.0, 1.0, 40),
         'xray_hook': ('xtop', 1.0, 0.92, 40), 'xray_stuck': ('xtop', 0.95, 0.86, 40), 'xray_shared': ('xarm', 1.0, 0.92, 35),
         'xray_bands': ('xknk', 1.0, 0.90, 45), 'xray_fold': ('xside', 1.0, 0.92, 45), 'xray_pin': ('xknk', 0.95, 0.86, 45),
-        'xray_own': ('xtop', 1.0, 0.92, 40), 'xray_own2': ('xside', 1.0, 0.92, 45), 'xray_cut': ('xknk', 1.0, 0.88, 45)}
+        'xray_own': ('xtop', 1.0, 0.92, 40), 'xray_own2': ('xside', 1.0, 0.92, 45), 'xray_cut': ('xknk', 1.0, 0.88, 45), 'xray_free': ('xtop', 1.0, 0.92, 40)}
 
 def lifts(t, sh):
     """finger states at absolute t: dict(fold 0..1, thumb, index, pinky 0..1 lift, ring 0..1 strain, free 0..1 ring lifts)"""
     n = sh.name; u = t - sh.t
     s = dict(fold=1.0, thumb=0.0, index=0.0, pinky=0.0, ring=0.0, free=0.0, cut=0.0)
     if n in ('hook_hand', 'xray_hook', 'friend_hand'): s['ring'] = 1.0
-    if n == 'fold_demo': s['fold'] = ease((t - (W(0, 'fold') + 0.05)) / 0.85)
-    if n in ('knuckle', 'lift_ip'):
-        s['thumb'] = pulse(t, W(1, 'thumb,') - 0.12); s['index'] = pulse(t, W(1, 'index,') - 0.1); s['pinky'] = pulse(t, W(1, 'pinky,') - 0.1)
+    if n == 'fold_demo': s['fold'] = ease((t - (T['fold_demo'] + 0.12)) / 0.6)
+    if n in ('knuckle', 'lift_ip', 'lift_pinky'):
+        s['thumb'] = pulse(t, W(1, 'thumb,') - 0.14, hold=0.42, down=0.2); s['index'] = pulse(t, W(1, 'index,') - 0.12, hold=0.48, down=0.2)
+        s['pinky'] = pulse(t, W(1, 'pinky,') - 0.12, hold=0.5, down=0.2)
     if n == 'count': s['ring'] = ease((t - (W(1, 'one!') + 0.05)) / 0.2)
     if n in ('try_beat', 'remy_stuck', 'xray_stuck', 'xray_pin'): s['ring'] = 1.0
     if n == 'xray_fold':
         s['fold'] = 0.35 + 0.65 * ease((t - (L(4) + 0.1)) / 0.7); s['ring'] = ease((t - (L(4) + 0.8)) / 0.2)
     if n in ('xray_own', 'xray_own2'):
         s['thumb'] = pulse(t, W(5, 'thumb,') - 0.1, hold=0.4); s['index'] = pulse(t, W(5, 'index') - 0.1, hold=0.4); s['pinky'] = pulse(t, W(5, 'pinky') - 0.1, hold=0.9)
+    if n == 'xray_free': s['cut'] = 1.0; s['free'] = ease((t - (W(6, 'freeing') - 0.1)) / 0.4)
     if n == 'xray_cut':
-        s['cut'] = ease((t - (W(6, 'cut;') - 0.05)) / 0.25)
-        s['free'] = ease((t - (W(6, 'cut;') + 0.25)) / 0.35)
+        s['cut'] = ease((t - (W(6, 'cut,') - 0.05)) / 0.25)
+        s['free'] = ease((t - (W(6, 'freeing') - 0.05)) / 0.3)
     return s
 
 R = {}
@@ -178,9 +180,13 @@ def _solve_hand(rt, t, sh):
     if fold < 1.0 and 'f_middle' in mcp: pass
     # lifts (extension at the knuckle) and the ring finger's strain
     wob = math.sin(2 * math.pi * 7.0 * t) * 0.5 + math.sin(2 * math.pi * 11.3 * t) * 0.25
-    lm = 1.55 if sh.name == 'lift_ip' else 1.0
-    mcp['thumb'] -= 30 * lm * S['thumb']; mcp['f_index'] -= 34 * lm * S['index']; mcp['f_pinky'] -= 32 * lm * S['pinky']
-    mcp['f_ring'] -= S['ring'] * (2.6 + 1.6 * wob) + 34 * S['free']
+    if sh.name in HAND_SHOTS:     # demo hand: each lift raises the fingertip ~2-3 cm off the desk; the ring finger only trembles
+        mcp['thumb'] -= 26 * S['thumb']; mcp['f_index'] -= 21 * S['index']; mcp['f_pinky'] -= 25 * S['pinky']
+        mcp['f_ring'] -= S['ring'] * (3.2 + 2.2 * wob)
+    else:
+        lm = 1.55 if sh.name == 'lift_ip' else 1.0
+        mcp['thumb'] -= 30 * lm * S['thumb']; mcp['f_index'] -= 34 * lm * S['index']; mcp['f_pinky'] -= 32 * lm * S['pinky']
+        mcp['f_ring'] -= S['ring'] * (2.6 + 1.6 * wob) + 34 * S['free']
     out, pal = build(tau, mcp)
     return out, pal, G, st, s, zt
 
@@ -356,11 +362,12 @@ def _mk_plan(t, sh):
     n = sh.name; S = lifts(t, sh); o = []
     if n in ('hook_hand', 'count', 'try_beat', 'friend_hand'):
         if n != 'count' or t > W(1, 'three,') - 0.1: o.append(('ring', 'red'))
-    if n == 'fold_demo' and t > W(0, 'fold') + 0.3: o.append(('mid', 'yellow'))
+    if n == 'fold_demo' and t > T['fold_demo'] + 0.5: o.append(('mid', 'yellow'))
     if n == 'knuckle':
         o.append(('mid', 'yellow'))
     if n == 'lift_ip' and S['thumb'] > 0.05: o.append(('thumb', 'green'))
-    if n in ('knuckle', 'lift_ip'):
+    if n == 'lift_pinky' and t > W(1, 'ring') - 0.15: o.append(('ring', 'yellow'))
+    if n in ('lift_ip', 'lift_pinky'):
         if S['index'] > 0.05: o.append(('f_index', 'green'))
         if S['pinky'] > 0.05: o.append(('f_pinky', 'green'))
     return o[:2]
@@ -397,6 +404,23 @@ def _clothes(rt, hide):
     for o in R['cl']:
         if o.hide_render != hide: o.hide_render = hide
 
+def _matte(rt, on):
+    """demo-hand shots: tone down the skin's specular / coat so the knuckles don't flare white"""
+    if 'sp' not in R:
+        R['sp'] = []
+        for sl in _G(rt).body.material_slots:
+            m = sl.material
+            if m is None or not m.node_tree: continue
+            for nd in m.node_tree.nodes:
+                if nd.type != 'BSDF_PRINCIPLED': continue
+                for k in ('Specular IOR Level', 'Coat Weight', 'Roughness'):
+                    i = nd.inputs.get(k)
+                    if i is not None and not i.is_linked: R['sp'].append((i, k, i.default_value))
+        print('ep_ringfinger: matte inputs', len(R['sp']))
+    for i, k, v in R['sp']:
+        i.default_value = (v * 0.35 if k == 'Specular IOR Level' else 0.0 if k == 'Coat Weight' else max(v, 0.6)) if on else v
+    R['matte'] = on
+
 def frame_hook(rt, t):
     import bpy
     sh = ep.shot_at(t)
@@ -406,9 +430,10 @@ def frame_hook(rt, t):
     _mk_place(rt, t, sh, out)
     cam = bpy.context.scene.camera
     if cam is not None and (sh.name in HAND_SHOTS or xr):
-        cam.data.dof.aperture_fstop = max(cam.data.dof.aperture_fstop, 6.3 if not xr else 4.5)
+        cam.data.dof.aperture_fstop = max(cam.data.dof.aperture_fstop, 11.0 if not xr else 4.5)
     _clothes(rt, xr)
     _skin(rt, xr)
+    if sh.name not in XRAY_SHOTS and R.get('matte') != (sh.name in HAND_SHOTS): _matte(rt, sh.name in HAND_SHOTS)
     if R['c'].hide_render == xr: R['c'].hide_render = not xr
     if xr: _xray(rt, t, sh, out, pal)
 ep.frame_hook = frame_hook
@@ -423,9 +448,10 @@ def _hcam(rt, t, sh):
     th = yh.cross(V((0, 0, 1))).normalized()                                          # across the hand
     if (W0 + R0 @ (st.pc['R'] * s) - (W0)).dot(th) < 0: pass
     view, d0, d1, lens = HCAM[sh.name]; u = (t - sh.t) / max(sh.length, 1e-6); d = d0 + (d1 - d0) * (0.6 * u + 0.4 * ease(u))
-    sw = 0.004 * math.sin(t * 1.3)
+    sw = 0.0 if HCAM[sh.name][0] == 'demo' else 0.004 * math.sin(t * 1.3)
     tsd = th if (Lp.dot(th) > 0) else -th        # toward the thumb (person's left for the right hand)
     if view == 'front':  off = yh * 0.30 + tsd * 0.10 + V((0, 0, 0.10)); look = P + V((0, 0, -0.004))
+    elif view == 'demo': off = yh * 0.30 + tsd * 0.07 + V((0, 0, 0.215)); look = P + yh * 0.035 + V((0, 0, -0.018))
     elif view == 'ftop': off = yh * 0.24 + tsd * 0.01 + V((0, 0, 0.14)); look = P + yh * 0.01 + tsd * 0.012
     elif view == 'lowf': off = yh * 0.22 - tsd * 0.13 + V((0, 0, 0.055)); look = P + V((0, 0, -0.012)) + yh * 0.01
     elif view == 'pov':  off = -yh * 0.20 + tsd * 0.05 + V((0, 0, 0.26)); look = P + yh * 0.05
@@ -460,12 +486,13 @@ def lw(t_, i, w, name, color='yellow', lead=0.1, tail=0.05, y=0.84):
 hshot('hook_hand', [lab('TRY THIS', 0.04, dd('hook_hand') - 0.06, color='red')])
 hshot('xray_hook', [lab('LOCKED', 0.08, dd('xray_hook') - 0.12, color='red')])
 # ---- 2: the numbered steps; the viewer does it with us ---------------------------------------------------------------------
-hshot('fold_demo', [lab('1 FOLD MIDDLE FINGER', 0.05, dd('fold_demo') - 0.08)])
-hshot('knuckle', [lab('2 KNUCKLE DOWN', 0.05, dd('knuckle') - 0.08)])
+hshot('fold_demo', [lab('1 FOLD UNDER', 0.05, at_w(0, 'knuckle', 'fold_demo', 0.1) - 0.1, color='green'),
+                    lw('2 KNUCKLE', 0, 'knuckle', 'fold_demo', color='green', lead=0.1)])
 hshot('lift_ip', [lab('3 LIFT THUMB', 0.04, rel(1, 'index,', 'lift_ip') - 0.12 - 0.04, color='green'),
-                  lab('4 INDEX', at_w(1, 'index,', 'lift_ip', 0.05), rel(1, 'pinky,', 'lift_ip') - at_w(1, 'index,', 'lift_ip', 0.05) - 0.12, color='green'),
-                  lw('5 PINKY', 1, 'pinky,', 'lift_ip', color='green', lead=0.12)])
-pshot('remy_now', [lw('6 RING FINGER', 1, 'ring', 'remy_now', lead=0.12)], face='focus', cam=FACE(side=-30, push=0.04))
+                  lab('4 LIFT INDEX', at_w(1, 'index,', 'lift_ip', 0.05), rel(1, 'pinky,', 'lift_ip') - at_w(1, 'index,', 'lift_ip', 0.05) - 0.12, color='green'),
+                  ])
+hshot('lift_pinky', [lab('5 LIFT PINKY', 0.03, rel(1, 'and', 'lift_pinky') - 0.05, color='green'),
+                     lw('6 RING', 1, 'ring', 'lift_pinky', color='green', lead=0.12)])
 hshot('count', [lab('3', at_w(1, 'three,', 'count', 0.06), rel(1, 'two,', 'count') - at_w(1, 'three,', 'count', 0.06) - 0.08, y=0.80, size=1.6),
                 lab('2', at_w(1, 'two,', 'count', 0.06), rel(1, 'one!', 'count') - at_w(1, 'two,', 'count', 0.06) - 0.08, y=0.80, size=1.6),
                 lab('1', at_w(1, 'one!', 'count', 0.06), dd('count') - at_w(1, 'one!', 'count', 0.06) - 0.02, y=0.80, size=1.6)])
@@ -483,10 +510,11 @@ hshot('xray_own', [lw('OWN LIFTERS', 5, 'thumb,', 'xray_own', color='green', lea
 hshot('xray_own2', [lab('OWN LIFTERS', -0.3, dd('xray_own2') - 0.05, color='green')])
 # ---- 4: 1857: a pianist had the bands cut -> the ring finger lifts; try it on a friend -> loop -----------------------------------
 pshot('remy_piano', [lw('1857', 6, 'eighteen', 'remy_piano', lead=0.05)], face='smile', cam=FACE(side=20, push=0.05))
-hshot('xray_cut', [lw('BANDS CUT', 6, 'cut;', 'xray_cut', color='green', lead=0.12)])
-ep.sound(W(6, 'cut;'), 'pinch', 0.8)
+hshot('xray_cut', [lab('BANDS CUT', at_w(6, 'cut,', 'xray_cut', 0.15), rel(6, 'freeing', 'xray_cut') - at_w(6, 'cut,', 'xray_cut', 0.15) - 0.06, color='green'),
+                   lw('RING FREE', 6, 'freeing', 'xray_cut', color='green', lead=0.0, tail=0.03)])
+ep.sound(W(6, 'cut,'), 'pinch', 0.8)
 ep.shot(T['friend_hand'], 'friend_hand', set='room', cast={remy: desk(face='smile')}, cam=KW.cam.loop(),
-        fx=[lab('TRY IT ON A FRIEND', 0.04, dd('friend_hand') - 0.02, color='green')])
+        fx=[lw('TRY IT ON A FRIEND', 6, 'try', 'friend_hand', color='green', lead=0.15, tail=0.02)])
 ep.cap_loop = 0.25
 
 def _fd(c):

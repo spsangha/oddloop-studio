@@ -9,7 +9,7 @@
   "It shares one with your other fingers, and bands tie their tendons together.",
   "Fold the middle finger, and those bands pin the ring finger down.",
   "Your thumb, index and pinky have their own lifters.",
-  "In 1857, a pianist had these bands cut; now try it on a friend."
+  "In 1857, a pianist had the bands cut, freeing his ring finger; try it on a friend."
  ],
  "durations": [
   4.369,
@@ -18,7 +18,7 @@
   3.891,
   3.254,
   3.004,
-  4.634
+  5.564
  ],
  "words": [
   [
@@ -411,77 +411,92 @@
   [
    [
     0.0,
-    0.111,
+    0.11,
     "In"
    ],
    [
-    0.123,
-    0.559,
+    0.122,
+    0.546,
     "eighteen"
    ],
    [
-    0.571,
-    1.267,
+    0.558,
+    1.242,
     "fifty-seven"
    ],
    [
-    1.467,
-    1.526,
+    1.431,
+    1.49,
     "a"
    ],
    [
-    1.538,
-    1.998,
+    1.501,
+    1.961,
     "pianist"
    ],
    [
-    2.01,
-    2.175,
+    1.973,
+    2.126,
     "had"
    ],
    [
-    2.187,
-    2.375,
-    "these"
+    2.138,
+    2.209,
+    "the"
    ],
    [
-    2.387,
-    2.741,
+    2.221,
+    2.575,
     "bands"
    ],
    [
-    2.753,
-    3.048,
-    "cut;"
+    2.586,
+    2.869,
+    "cut,"
    ],
    [
-    3.342,
-    3.567,
-    "now"
+    3.117,
+    3.459,
+    "freeing"
    ],
    [
-    3.578,
-    3.861,
+    3.471,
+    3.636,
+    "his"
+   ],
+   [
+    3.648,
+    3.86,
+    "ring"
+   ],
+   [
+    3.872,
+    4.273,
+    "finger;"
+   ],
+   [
+    4.556,
+    4.803,
     "try"
    ],
    [
-    3.873,
-    3.944,
+    4.815,
+    4.886,
     "it"
    ],
    [
-    3.956,
-    4.074,
+    4.898,
+    5.016,
     "on"
    ],
    [
-    4.085,
-    4.133,
+    5.027,
+    5.063,
     "a"
    ],
    [
-    4.144,
-    4.604,
+    5.075,
+    5.534,
     "friend."
    ]
   ]
