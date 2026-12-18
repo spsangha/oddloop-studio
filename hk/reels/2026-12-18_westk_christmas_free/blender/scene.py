@@ -592,8 +592,8 @@ prim('plane', 'tu_floor', (TU.x + 7.7, TU.y, 0.012), (8.6, 1.6, 1), PAVE, coll=G
 SG = Vector((-36.0, 26.0, 0))
 boxes_obj('stage', [(SG.x, SG.y, 0.6, 12, 6, 1.2, 0), (SG.x, SG.y + 3.0, 4.2, 12, 0.3, 6.0, 1), (SG.x - 6.1, SG.y, 3.6, 0.3, 6.0, 7.2, 2),
                     (SG.x + 6.1, SG.y, 3.6, 0.3, 6.0, 7.2, 2), (SG.x, SG.y, 7.3, 12.5, 6.4, 0.4, 2)], [DARK, NAVY, DARK])
-ext_text('stage_zh', '西九聖誕', (SG.x, SG.y + 2.8, 5.9), 1.0, toon('stgtxt', hx('f7e3a0'), mottle=0.0))
-ext_text('stage_en', 'WESTK CHRISTMAS', (SG.x, SG.y + 2.8, 4.75), 0.7, WHITE)
+ext_text('stage_zh', '西九聖誕', (SG.x, SG.y + 2.75, 5.6), 1.7, glow('signtxt', hx('f7e3a0'), 1.0), coll=NOINK)
+ext_text('stage_en', 'WESTK CHRISTMAS', (SG.x, SG.y + 2.75, 3.95), 0.95, glow('signw', hx('f4f1ea'), 1.0), coll=NOINK)
 for j in range(25): prim('sph', f'stg_b{j}', (SG.x - 6 + j * 0.5, SG.y - 3.25, 7.05), (0.09, 0.09, 0.09), BULBM, coll=NOINK, seg=6)
 for sd_ in (-1, 1):
     boxes_obj(f'spk{sd_}', [(SG.x + sd_ * 7.3, SG.y - 1, 1.6, 1.2, 1.0, 3.2, 0)], [DARK])
@@ -677,8 +677,8 @@ for k in range(5):
 # market arch sign
 for sd_ in (-1, 1): prim('cyl', f'ma_p{sd_}', (15.5, -5 + sd_ * 2.6, 2.3), (0.12, 0.12, 2.3), WOOD, seg=8)
 boxes_obj('ma_board', [(15.5, -5, 4.8, 0.3, 6.0, 1.1, 0)], [toon('maboard', hx('2f5d3a'))])
-t_ = ext_text('ma_zh', '西九聖誕市集', (15.3, -5, 5.0), 0.5, toon('stgtxt', hx('f7e3a0'), mottle=0.0)); t_.rotation_euler = (math.radians(90), 0, -math.pi / 2)
-t_ = ext_text('ma_en', 'CHRISTMAS MARKET', (15.3, -5, 4.5), 0.32, WHITE); t_.rotation_euler = (math.radians(90), 0, -math.pi / 2)
+t_ = ext_text('ma_zh', '西九聖誕市集', (15.25, -5, 5.02), 0.72, glow('signtxt', hx('f7e3a0'), 1.0), coll=NOINK); t_.rotation_euler = (math.radians(90), 0, -math.pi / 2)
+t_ = ext_text('ma_en', 'CHRISTMAS MARKET', (15.25, -5, 4.5), 0.42, glow('signw', hx('f4f1ea'), 1.0), coll=NOINK); t_.rotation_euler = (math.radians(90), 0, -math.pi / 2)
 for j in range(13): prim('sph', f'ma_b{j}', (15.3, -8 + j * 0.5, 5.45), (0.08, 0.08, 0.08), BULBM, coll=NOINK, seg=6)
 
 # ---------------- lamp posts along the promenade ----------------
