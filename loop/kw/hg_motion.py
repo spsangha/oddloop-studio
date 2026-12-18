@@ -772,6 +772,8 @@ def _mouth(G, st, sd, cur, S, Lu, Lf, s):
         R4 = Matrix.Translation(T) @ R.to_4x4() @ Matrix.Translation(-T)
         W = T + R @ v; H = R @ _rot(cur[f'hand.{sd}'])
         P = S + X(c['ua']) * 0.45
+    D = _slide(G)
+    if D is not None: W = W + D; R4 = Matrix.Translation(D) @ R4
     out, E, W2 = _chain(G, st, sd, S, W, H, P, Lu, Lf, s, None, cur, tw_lo=MOUTH_TWLO, ftw=FTW_MOUTH)
     if (W2 - W).length > 0.003:
         if os.environ.get('KW_HG_MOTION_DBG'): print(f'hg_motion mouth {sd}: out of reach by {1000 * (W2 - W).length:.0f} mm -> kit arm')
@@ -783,6 +785,19 @@ def _mouth(G, st, sd, cur, S, Lu, Lf, s):
     if os.environ.get('KW_HG_MOTION_DBG'):
         u = (E - S).normalized(); print(f'hg_motion mouth {G.p.name} {sd}: upper arm {math.degrees(math.asin(max(-1, min(1, -u.dot(Up))))):.0f} deg below horizontal, fwd {u.dot(Fp):.2f}')
     return out
+
+
+MOUTH_SLIDE = float(os.environ.get('KW_HG_MOUTH_SLIDE', '0.04'))   # m: the drinking hand slides down the bottle body
+
+
+def _slide(G):
+    """the kit grip holds the bottle right at its neck, so the fingers cover the lips and nose: slide the whole hand
+    MOUTH_SLIDE along the bottle axis toward its base (the bottle itself stays at the lips); grip radii are unchanged
+    on the straight body"""
+    if MOUTH_SLIDE <= 0: return None
+    ob = next((o for o in bpy.data.objects if o.get('kw_hg_can')), None)
+    if ob is None: return None
+    return -ob.matrix_world.to_3x3().col[2].normalized() * MOUTH_SLIDE
 
 
 THUMB_PAD = float(os.environ.get('KW_HG_THUMB_PAD', '0.0099'))   # m thumb bone line -> skin (8.4 mm, gate) + 1.5 mm gap
