@@ -11,7 +11,7 @@
 | L6 Thumb, index and pinky have their own lifters | "This happens fairly easily in the thumb, index and small fingers, as they all have their own designated extensor muscles." | New Scientist (same) |
 | L6 (index/pinky) | "the index and little finger have an extra, independent extensor muscle" | Leijnse et al., J Neurophysiol - https://journals.physiology.org/doi/full/10.1152/jn.00706.2007 |
 | L6 (thumb) | Thumb is extended by its own extensor pollicis longus and brevis (deep extensor group) | NCBI StatPearls, hand muscles - https://www.ncbi.nlm.nih.gov/sites/books/NBK537229/ |
-| L7 In 1857 a pianist had these bands cut | "In 1857, Mr. J. D., a young musician and a performer on the piano, consulted me" / "At his desire I performed the operation of subcutaneous tenotomy on the tenth day of November of that year." / "The liberation of the ring finger was complete." | Forbes 1884 (same) |
+| L7 In 1857, a pianist had the bands cut, freeing his ring finger | "In 1857, Mr. J. D., a young musician and a performer on the piano, consulted me" / "At his desire I performed the operation of subcutaneous tenotomy on the tenth day of November of that year." / "The liberation of the ring finger was complete." | Forbes 1884 (same) |
 | "Works for most people" | "the third and ring finger linkage is almost universal." | New Scientist (same) |
 
 Safety: no pressure, breath-holding, spinning or strain; the viewer only folds one finger and tries to lift others for a few seconds. On-screen wording never says "never" or "impossible" - the voice says "stuck", and the 1884 paper notes a slight lift is possible.

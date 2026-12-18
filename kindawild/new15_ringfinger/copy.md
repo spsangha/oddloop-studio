@@ -6,7 +6,7 @@ Why Your Ring Finger Won't Lift 🖐️
 Backup: Try Lifting Your Ring Finger Like This 🖐️
 
 ## Description
-Fold your middle finger under, put the knuckle on the table, then try to lift each finger. The ring finger gets stuck. Your ring finger has no lifting muscle of its own: it shares one with the other fingers, and small bands (juncturae tendinum) tie their tendons together. Your thumb, index and pinky have their own extra lifters. In 1857 a young pianist had these bands cut so his ring finger could move freely. Did it work for you? Try it on a friend.
+Fold your middle finger under, put the knuckle on the table, then try to lift each finger. The ring finger gets stuck. Your ring finger has no lifting muscle of its own: it shares one with the other fingers, and small bands (juncturae tendinum) tie their tendons together. Your thumb, index and pinky have their own extra lifters. In 1857 a young pianist had these bands cut, which freed his ring finger. Did it work for you? Try it on a friend.
 
 Sources:
 - New Scientist, Last Word "Finger training": https://www.newscientist.com/article/1884253-finger-training-2/
