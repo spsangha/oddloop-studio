@@ -11,6 +11,29 @@ How to use it
 - Look: drawn 3D (Temple Street method), directions map, B2 voice, no real photos, no neon.
 - Already posted (skip): Ocean Park HK$50, Disneyland HK$879, Brands Expo, Peak by bus 15C, Ngong Ping 360 cabins, Star Ferry HK$4, trams, Mid-Levels Escalator, airport bus A21, Stanley bus 6, Tai Cheong egg tart, HK$1 truffle egg tart, Kung Wo tofu pudding, One Dim Sum, Kwai Chung siu mai, Tai Ping Koon, Temple Street, M+, Kadoorie Farm, Lion Rock, Dragon's Back, Lamma, Turtle Cove, East Dam, Happy Valley races, Peninsula tea, Chiikawa Clinic, Macau light festival, LKF/Wan Chai nights, Kennedy Town court, HKU cheap eats, Pacific Place Christmas.
 
+
+## DATED SCHEDULE 19 Dec 2026 - 3 Jan 2027 (owner 18 Dec 12:54 HKT: "Make a 10-15 days schedule. We don't want to miss anything")
+The run follows this table for its date. A bigger verified deal that day may still win (log the swap and move the planned topic to the next free day of the same type). Verify every date and price on the official source on the day; events ending soon go first.
+| Date | Type | Topic |
+|---|---|---|
+| Sat 19 Dec | Guangdong | Shenzhen famous day trip from HK (MTR to Lok Ma Chau/Lo Wu, documents, Alipay/WeChat Pay HK) |
+| Sun 20 Dec | Hike | Sunset Peak silvergrass, last weeks of the season (list 58) |
+| Mon 21 Dec | Attraction/event | Merry Balloon Hong Kong at Kai Tak Sports Park (18-27 Dec) |
+| Tue 22 Dec | Eat | Winter Solstice (Dongzhi, 22 Dec): tong yuen and famous dessert shops, prices |
+| Wed 23 Dec | Hidden gem | Stanley Plaza Christmas Market by the sea (18-27 Dec) plus Stanley spots not yet posted |
+| Thu 24 Dec | Macau | Christmas Eve in Macau: free Christmas spots, from HK by bridge bus |
+| Fri 25 Dec | Event | Hong Kong Winter Food Festival, HKCEC (24-28 Dec): entry price, best stalls; plus Christmas Day free things |
+| Sat 26 Dec | Guangdong | Holiday trip: Guangzhou dim sum by high-speed rail (list 43) |
+| Sun 27 Dec | Beach + BBQ | Free beach BBQ pits in winter: Shek O / Big Wave Bay (lists 71, 72, 79) |
+| Mon 28 Dec | Attraction | Christmas Village at The Peak (18 Dec-3 Jan) with Peak Tram tips (list 4) |
+| Tue 29 Dec | Eat | Famous local eat from list 2 (winter claypot rice or a famous cha chaan teng) |
+| Wed 30 Dec | Event | New Year's Eve fireworks guide: 15 min from midnight, 50,000+ fireworks, the 8 official viewing spots, MTR and crowd plan (list 49) |
+| Thu 31 Dec | Macau | Macau New Year's Eve countdown, or HK day-of NYE road closures if Macau has no confirmed event |
+| Fri 1 Jan | Event | New Year's Day: Hong Kong Trade Fair at Victoria Park (to 4 Jan) and free things on the holiday |
+| Sat 2 Jan | Guangdong | Zhuhai Chimelong by bridge bus (list 44) or Shenzhen shopping |
+| Sun 3 Jan | Hike | Tai Mo Shan winter frost and sea of clouds (list 59) |
+Next: Ocean Park HK$50 entry day reminder (entry 10 Jan only) around 8 Jan; Lunar New Year markets and fireworks (7 Feb 2027) from late January.
+
 ## Weekday plan
 
 | Day | Type |
