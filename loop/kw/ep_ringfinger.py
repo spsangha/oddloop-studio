@@ -32,7 +32,7 @@ desk = lambda face='focus', **k: KW.pose('sit', at='desk', face=face, **dict(dic
 ep.sound(0.0, 'thud', 1.0); ep.sound(0.04, 'tick', 0.8)
 
 # ---- shot starts ---------------------------------------------------------------------------------------------------------
-T = dict(hook_hand=0.0, xray_hook=1.0, fold_demo=2.35,
+T = dict(hook_hand=0.0, xray_hook=1.0, fold_demo=1.95, knuckle=W(0, 'knuckle') - 0.1,
          lift_ip=W(1, 'lift') - 0.05, lift_pinky=W(1, 'pinky,') - 0.12,
          count=W(1, 'three,') - 0.12, try_beat=W(1, 'one!') + 0.42,
          remy_stuck=L(2) - 0.08, xray_stuck=W(2, 'has') - 0.12,
@@ -56,7 +56,7 @@ def pulse(t, t0, up=0.18, hold=0.32, down=0.22):
 HAND_SHOTS = {'hook_hand', 'fold_demo', 'knuckle', 'lift_ip', 'lift_pinky', 'count', 'try_beat', 'friend_hand'}
 XRAY_SHOTS = {'xray_free', 'xray_hook', 'xray_stuck', 'xray_shared', 'xray_bands', 'xray_fold', 'xray_pin', 'xray_own', 'xray_own2', 'xray_cut'}
 # camera per hand shot: (view, dist scale at start, at end, lens)
-HCAM = {'hook_hand': ('demo', 1.0, 1.0, 40), 'fold_demo': ('demo', 1.0, 1.0, 40), 'knuckle': ('demo', 1.0, 1.0, 40),
+HCAM = {'hook_hand': ('demo', 1.0, 0.9, 40), 'fold_demo': ('demo', 1.0, 1.0, 40), 'knuckle': ('demo', 1.0, 1.0, 40),
         'lift_ip': ('demo', 1.0, 1.0, 40), 'lift_pinky': ('demo', 1.0, 1.0, 40), 'count': ('demo', 0.88, 0.88, 40),
         'try_beat': ('demo', 0.88, 0.88, 40), 'friend_hand': ('demo', 1.0, 1.0, 40),
         'xray_hook': ('xtop', 1.0, 0.92, 40), 'xray_stuck': ('xtop', 0.95, 0.86, 40), 'xray_shared': ('xarm', 1.0, 0.92, 35),
@@ -487,8 +487,8 @@ def lw(t_, i, w, name, color='yellow', lead=0.1, tail=0.05, y=0.84):
 hshot('hook_hand', [lab('TRY THIS', 0.04, dd('hook_hand') - 0.06, color='red')])
 hshot('xray_hook', [lab('LOCKED', 0.08, dd('xray_hook') - 0.12, color='red')])
 # ---- 2: the numbered steps; the viewer does it with us ---------------------------------------------------------------------
-hshot('fold_demo', [lab('1 FOLD UNDER', 0.05, at_w(0, 'knuckle', 'fold_demo', 0.1) - 0.1, color='green'),
-                    lw('2 KNUCKLE', 0, 'knuckle', 'fold_demo', color='green', lead=0.1)])
+hshot('fold_demo', [lab('1 FOLD UNDER', 0.05, dd('fold_demo') - 0.08, color='green')])
+hshot('knuckle', [lab('2 KNUCKLE', 0.03, dd('knuckle') - 0.06, color='green')])
 hshot('lift_ip', [lab('3 LIFT THUMB', 0.04, rel(1, 'index,', 'lift_ip') - 0.12 - 0.04, color='green'),
                   lab('4 LIFT INDEX', at_w(1, 'index,', 'lift_ip', 0.05), rel(1, 'pinky,', 'lift_ip') - at_w(1, 'index,', 'lift_ip', 0.05) - 0.12, color='green'),
                   ])
