@@ -142,7 +142,7 @@ open(os.path.join(OUTD, SLUG + '_settings.json'), 'w').write(json.dumps(LOG, ind
 bpy.ops.wm.save_as_mainfile(filepath=os.path.join(OUTD, SLUG + '.blend'), compress=True)
 print('HGCAST', SLUG, 'checks', json.dumps(chk), flush=True)
 # 18-view named mains: HumGen 1-click expressions and a library walking pose saved as variant files for the render worker
-if any(v in (P.get('views') or []) for v in ('smile', 'surprised', 'walking')):
+if os.environ.get('HG_NOVAR') != '1' and any(v in (P.get('views') or []) for v in ('smile', 'surprised', 'walking')):   # HG_NOVAR=1: main file only (daily fix)
     def zero_expr():
         for k in h.expression.keys: k.value = 0.0
     var = {'smile': ('expr', 'shapekeys/expressions/Happy/happy_smile.npz'), 'surprised': ('expr', 'shapekeys/expressions/Neutral/slight_surprise.npz'),
