@@ -1,0 +1,419 @@
+{
+ "slug": "westk_christmas_free",
+ "voice": {
+  "voice": "en-US-AvaNeural",
+  "rate": "+4%",
+  "fx": "b2",
+  "gaps": {
+   "default": 0.25,
+   "inner": 0.3
+  },
+  "max_silence": 0.28,
+  "silence_rms": 0.03
+ },
+ "lines": [
+  {
+   "text": "WestK Christmas at the Art Park is free this weekend.",
+   "zh": "西九藝術公園聖誕 今個週末免費"
+  },
+  {
+   "text": "A 12-metre tree on the harbour, open noon to 11pm.",
+   "zh": "海旁12米高聖誕樹 中午12時至晚上11時",
+   "say": "A twelve-metre tree on the harbour, open noon to eleven p m."
+  },
+  {
+   "text": "The Christmas market runs 2 to 9pm, with over 100 shows.",
+   "zh": "聖誕市集 下午2時至晚上9時 超過100場表演",
+   "say": "The Christmas market runs two to nine p m, with over a hundred shows."
+  },
+  {
+   "text": "Saturday is Rockin' Night; Sunday is Chill Night.",
+   "zh": "星期六星光搖滾夜 星期日海風休閒夜",
+   "say": "Saturday is Rockin' Night; Sunday is Chill Night."
+  },
+  {
+   "text": "Free for everyone: no ticket needed.",
+   "zh": "人人免費 唔使門票"
+  },
+  {
+   "text": "Kowloon Station Exit C1 or D1, through ELEMENTS, 10 to 15 minutes.",
+   "zh": "九龍站C1或D1出口 經圓方 行10至15分鐘",
+   "say": "Kowloon Station, Exit C-one or D-one, through Elements, ten to fifteen minutes."
+  },
+  {
+   "text": "Which night will you go? Comment below.",
+   "zh": "你揀邊晚去？留言話我知"
+  }
+ ],
+ "date": "2026-12-18",
+ "format": "map",
+ "look": "map_day",
+ "theme": "MARKET",
+ "category": "free",
+ "out": "HKUnlocked_westk_christmas_free.mp4",
+ "format_row": 0,
+ "route_guide": true,
+ "opener_pattern": "Free event: place + FREE in line 1, hours, what is on this weekend, how to get there",
+ "no_photo_reason": "owner rule: no real photos or video and no AI images; the whole Reel is drawn in code in Blender (sketch-motion ink method) with an OSM map beat",
+ "captions_from": 3.0,
+ "tail": 0.9,
+ "music": null,
+ "foley": true,
+ "credits": [
+  "Animation drawn in code by HK Unlocked (Blender)",
+  "Map data © OpenStreetMap contributors (ODbL)"
+ ],
+ "gate": {
+  "dur": [
+   20,
+   26
+  ],
+  "words": [
+   40,
+   62
+  ]
+ },
+ "headline": {
+  "en": "WestK Christmas {FREE}",
+  "zh": "西九聖誕 {免費入場}",
+  "until": 2.6,
+  "max_w": 760,
+  "size_en": 72,
+  "width": 830,
+  "flag": "週末 WEEKEND"
+ },
+ "proof_at": 0.5,
+ "caveat": {
+  "at": 0.5,
+  "text": "Art Park · this weekend",
+  "zh": "西九藝術公園 · 今個週末",
+  "tag": "caveat",
+  "until": "L2+0.2"
+ },
+ "plate": {
+  "file": "blender/plates/%04d.png",
+  "made_by": "HK Unlocked, Blender",
+  "frames": 248,
+  "keys": [
+   [
+    0,
+    0
+   ],
+   [
+    "L6",
+    247
+   ]
+  ],
+  "tags": [
+   {
+    "from": "L2+0.3",
+    "until": "L2+1.9",
+    "kind": "chip",
+    "en": "12-metre tree",
+    "zh": "海旁12米高聖誕樹"
+   },
+   {
+    "from": "L2+1.95",
+    "until": "L3-0.1",
+    "kind": "chip",
+    "en": "Open noon–11pm",
+    "zh": "中午12時至晚上11時"
+   },
+   {
+    "from": "L3+0.6",
+    "until": "L3+2.4",
+    "kind": "chip",
+    "en": "Market 2–9pm",
+    "zh": "聖誕市集 下午2時至晚上9時"
+   },
+   {
+    "from": "L3+2.45",
+    "until": "L4-0.1",
+    "kind": "chip",
+    "en": "Over 100 shows",
+    "zh": "超過100場表演"
+   },
+   {
+    "from": "L4",
+    "until": "L4+1.75",
+    "kind": "chip",
+    "en": "Sat: Rockin' Night",
+    "zh": "星期六：星光搖滾夜"
+   },
+   {
+    "from": "L4+1.8",
+    "until": "L5-0.05",
+    "kind": "chip",
+    "en": "Sun: Chill Night",
+    "zh": "星期日：海風休閒夜"
+   },
+   {
+    "from": "L5",
+    "until": "L6-0.05",
+    "kind": "chip",
+    "en": "Free for everyone · no ticket",
+    "zh": "人人免費 · 唔使門票"
+   }
+  ],
+  "vignette": 0.22
+ },
+ "scenes": [
+  {
+   "from": 0,
+   "kind": "plate"
+  },
+  {
+   "from": "L6",
+   "kind": "map"
+  },
+  {
+   "from": "L7",
+   "kind": "summary",
+   "title_en": "WestK Christmas: free",
+   "title_zh": "西九聖誕 免費入場",
+   "rows": [
+    {
+     "en": "Free for everyone, no ticket",
+     "zh": "人人免費 唔使門票",
+     "value": "Free"
+    },
+    {
+     "en": "12-metre tree on the harbour",
+     "zh": "海旁12米高聖誕樹",
+     "value": "noon–11pm"
+    },
+    {
+     "en": "Christmas market",
+     "zh": "聖誕市集",
+     "value": "2–9pm"
+    },
+    {
+     "en": "Over 100 shows: Sat rock, Sun chill",
+     "zh": "超過100場表演：六搖滾 日休閒",
+     "value": "100+"
+    },
+    {
+     "en": "Kowloon Stn C1 / D1, via ELEMENTS",
+     "zh": "九龍站C1/D1出口 經圓方",
+     "value": "10–15 min"
+    }
+   ],
+   "foot": "Checked 18 Dec 2026 · WestK · HKTB · The Standard · OSM",
+   "cam": [
+    114.1585,
+    22.3015,
+    0.6
+   ]
+  }
+ ],
+ "topic": {
+  "place": "AIA Presents: WestK Christmas 2026, Art Park, West Kowloon Cultural District (Harbourside West Lawn: Christmas Town; Harbourside East Lawn: Christmas Market)",
+  "angle": "Free entry, open to everyone, 4 Dec 2026 - 3 Jan 2027; this weekend 19-20 Dec: Christmas Town with the 12-metre tree noon-11pm (weekends), Christmas Market 2-9pm (18-23 Dec), over 100 shows in the season, Sat 19 Dec Rockin' Night, Sun 20 Dec Chill Night; Kowloon Station Exit C1/D1 through ELEMENTS and the Artist Square Bridge, about 10-15 min",
+  "category": "free",
+  "tags": [
+   "westk",
+   "christmas",
+   "free",
+   "art park",
+   "weekend"
+  ]
+ },
+ "improve": {
+  "fixes": "owner 17 Dec rules: every chip number spoken and matched to caption; pauses under 0.35 s; tail 0.9 s; 'dollars' n/a (free); no card-only or platform-voucher perks",
+  "new": "first Christmas-tree set in the Blender ink method: 12 m tree with a twinkling bulb spiral, wishing bell, lighthouse with a turning lamp, Harbour of Light Walk bulb-arch tunnel, wooden market huts, rock-night band on the waterfront stage, Star Ferry crossing",
+  "from": "18 Dec /root job: Friday weekend free thing, content_list item 48"
+ },
+ "sameness": "checked vs 2026-12-17 macau_bridge_vs_ferry (TRAM), 2026-12-17 aia_carnival (FESTIVE, dusk funfair), 2026-12-16 op50_how_to_buy (LANTERN), 2026-12-16 nan_lian_free (HARBOUR), 2026-12-15 tim_ho_wan (TILE): first Christmas tree/market huts/light tunnel/stage sets, MARKET ending not used in the last five",
+ "palette": [
+  "2f6b4a",
+  "d9a441",
+  "c8443a",
+  "2c3e66",
+  "f0e2c4"
+ ],
+ "map": {
+  "area": "hkcore2",
+  "view": [
+   114.15,
+   22.294,
+   114.168,
+   22.31
+  ],
+  "mpp": 0.4,
+  "route": [
+   {
+    "mode": "walk",
+    "pts": [
+     [
+      114.1616,
+      22.3049
+     ],
+     [
+      114.161,
+      22.3044
+     ],
+     [
+      114.1605,
+      22.3037
+     ],
+     [
+      114.1602,
+      22.3028
+     ],
+     [
+      114.16,
+      22.302
+     ],
+     [
+      114.1594,
+      22.3012
+     ],
+     [
+      114.1585,
+      22.3004
+     ],
+     [
+      114.1572,
+      22.2998
+     ],
+     [
+      114.1558,
+      22.2994
+     ]
+    ]
+   }
+  ],
+  "camera": [
+   [
+    0,
+    114.159,
+    22.302,
+    0.9
+   ],
+   [
+    "L6",
+    114.159,
+    22.302,
+    0.9
+   ],
+   [
+    "L6+1.0",
+    114.159,
+    22.302,
+    0.9
+   ],
+   [
+    "L6+3.0",
+    114.1588,
+    22.302,
+    0.65
+   ],
+   [
+    "end",
+    114.1588,
+    22.302,
+    0.65
+   ]
+  ],
+  "progress": [
+   [
+    0,
+    0.0
+   ],
+   [
+    "L6+1.0",
+    0.0
+   ],
+   [
+    "L6+4.0",
+    1.0
+   ],
+   [
+    "end",
+    1.0
+   ]
+  ],
+  "pins": [
+   {
+    "at": [
+     114.1616,
+     22.3049
+    ],
+    "col": "teal",
+    "from": "L6"
+   },
+   {
+    "at": [
+     114.1605,
+     22.3037
+    ],
+    "col": "teal",
+    "from": "L6+3.2"
+   },
+   {
+    "at": [
+     114.1558,
+     22.2994
+    ],
+    "col": "gold",
+    "from": "L6+3.9"
+   }
+  ],
+  "labels": [
+   {
+    "en": "Kowloon Stn Exit C1 / D1",
+    "zh": "九龍站 C1 / D1 出口",
+    "at": [
+     114.1616,
+     22.3049
+    ],
+    "off": [
+     0,
+     -80
+    ],
+    "anchor": "mb",
+    "size": 44,
+    "from": "L6",
+    "until": "L6+3.2"
+   },
+   {
+    "en": "Through ELEMENTS",
+    "zh": "經圓方商場",
+    "at": [
+     114.1605,
+     22.3037
+    ],
+    "off": [
+     0,
+     -80
+    ],
+    "anchor": "mb",
+    "size": 44,
+    "from": "L6+3.25",
+    "until": "L7"
+   },
+   {
+    "en": "WestK Art Park · 10–15 min",
+    "zh": "西九藝術公園 · 步行10至15分鐘",
+    "at": [
+     114.1558,
+     22.2994
+    ],
+    "off": [
+     0,
+     80
+    ],
+    "anchor": "mt",
+    "size": 44,
+    "from": "L6+3.95",
+    "until": "L7"
+   }
+  ]
+ },
+ "pill": {
+  "from": 1.4,
+  "until": "L2+0.2",
+  "en": "Free this weekend",
+  "zh": "今個週末免費"
+ }
+}
