@@ -451,7 +451,7 @@ def _hcam(rt, t, sh):
     sw = 0.0 if HCAM[sh.name][0] == 'demo' else 0.004 * math.sin(t * 1.3)
     tsd = th if (Lp.dot(th) > 0) else -th        # toward the thumb (person's left for the right hand)
     if view == 'front':  off = yh * 0.30 + tsd * 0.10 + V((0, 0, 0.10)); look = P + V((0, 0, -0.004))
-    elif view == 'demo': off = yh * 0.25 - tsd * 0.15 + V((0, 0, 0.225)); look = P + yh * 0.03 - tsd * 0.008 + V((0, 0, -0.018))
+    elif view == 'demo': off = yh * 0.27 - tsd * 0.06 + V((0, 0, 0.215)); look = P - yh * 0.005 + V((0, 0, -0.02))
     elif view == 'ftop': off = yh * 0.24 + tsd * 0.01 + V((0, 0, 0.14)); look = P + yh * 0.01 + tsd * 0.012
     elif view == 'lowf': off = yh * 0.22 - tsd * 0.13 + V((0, 0, 0.055)); look = P + V((0, 0, -0.012)) + yh * 0.01
     elif view == 'pov':  off = -yh * 0.20 + tsd * 0.05 + V((0, 0, 0.26)); look = P + yh * 0.05
@@ -475,6 +475,7 @@ ep.cam_fn = cam_fn
 FACE = lambda **k: KW.cam.face(remy, **dict(dict(side=-22, push=0.08, aim=(0, 0, 0.02)), **k))
 MED = lambda **k: KW.cam.medium(remy, **dict(dict(side=-35, push=0.06, dist=0.80, aim=(0, 0, 0.05)), **k))
 def hshot(name, fx=(), face='focus', **pk):
+    if name in HAND_SHOTS: pk.setdefault('motion', {'L': 'lap', 'R': 'desk'})      # demo-hand shots: the other hand rests in the lap, out of frame
     ep.shot(T[name], name, set='room', cast={remy: desk(face=face, **pk)}, fx=list(fx), cam=FACE())
 def pshot(name, fx=(), face='focus', cam=None, **pk):
     ep.shot(T[name], name, set='room', cast={remy: desk(face=face, **pk)}, fx=list(fx), cam=cam or FACE())
@@ -513,7 +514,7 @@ pshot('remy_piano', [lw('1857', 6, 'eighteen', 'remy_piano', lead=0.05)], face='
 hshot('xray_cut', [lab('BANDS CUT', at_w(6, 'cut,', 'xray_cut', 0.15), rel(6, 'freeing', 'xray_cut') - at_w(6, 'cut,', 'xray_cut', 0.15) - 0.06, color='green'),
                    lw('RING FREE', 6, 'freeing', 'xray_cut', color='green', lead=0.0, tail=0.03)])
 ep.sound(W(6, 'cut,'), 'pinch', 0.8)
-ep.shot(T['friend_hand'], 'friend_hand', set='room', cast={remy: desk(face='smile')}, cam=KW.cam.loop(),
+ep.shot(T['friend_hand'], 'friend_hand', set='room', cast={remy: desk(face='smile', motion={'L': 'lap', 'R': 'desk'})}, cam=KW.cam.loop(),
         fx=[lw('TRY IT ON A FRIEND', 6, 'try', 'friend_hand', color='green', lead=0.15, tail=0.02)])
 ep.cap_loop = 0.25
 
