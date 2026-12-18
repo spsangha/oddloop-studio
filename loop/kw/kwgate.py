@@ -104,10 +104,25 @@ def _poke(G):
     surface first: then the garment runs UNDER that skin and the skin shows. Independent of the garment's face
     normals (HG chinos are not consistently outward). -> (vertex count, deepest mm)"""
     import bpy
+    from mathutils import Vector as V
     from mathutils.bvhtree import BVHTree
     dg = bpy.context.evaluated_depsgraph_get(); ev = G.body.evaluated_get(dg); me = ev.to_mesh(); Wm = ev.matrix_world; N3 = Wm.to_3x3().inverted().transposed()
     P = [(Wm @ v.co, (N3 @ v.normal).normalized()) for v in me.vertices]; ev.to_mesh_clear()
-    n = 0; deep = 0.0; hits = []
+    hand_v = set()
+    try:
+        X_, gi_ = _skin(G)
+        from mathutils.kdtree import KDTree
+        kd0 = KDTree(len(P))
+        for i_, (q, _n) in enumerate(P): kd0.insert(q, i_)
+        kd0.balance()
+        hk = [k for k in gi_ if k.startswith(('hand.', 'palm.', 'thumb.', 'f_'))]
+        for k in hk:
+            for vi in gi_[k]:
+                co, j, d = kd0.find(X_[vi])
+                if d < 1e-5: hand_v.add(j)
+    except Exception as e:
+        print('KW_GATE_ERR poke hands', repr(e), flush=True)
+    n = 0; deep = 0.0; hits = []; hand_in = 0.0
     for o in G.meshes:
         if o is G.body or o.hide_render: continue
         nm = o.name.upper()
@@ -115,7 +130,14 @@ def _poke(G):
         if not any(k in nm for k in ('SHIRT', 'TOP', 'TEE', 'SWEATER', 'BLOUSE', 'JEANS', 'TROUSER', 'PANTS', 'CHINO', 'SKIRT', 'COAT', 'JACKET')): continue
         e2 = o.evaluated_get(dg); m2 = e2.to_mesh(); W2 = e2.matrix_world
         bv = BVHTree.FromPolygons([W2 @ v.co for v in m2.vertices], [list(p.vertices) for p in m2.polygons]); e2.to_mesh_clear()
+        for j in hand_v:
+            q = P[j][0]; hit = bv.ray_cast(q, V((0, 0, 1)), 0.03)
+            if hit[0] is not None:
+                # inside the cloth only if the ray LEAVES it: the hit face's normal (either winding) is checked by a 2nd ray down
+                dn = bv.ray_cast(q, V((0, 0, -1)), 0.03)
+                if dn[0] is not None and hit[3] < 0.02: hand_in = max(hand_in, hit[3])
         for idx, (q, nr) in enumerate(P):
+            if idx in hand_v: continue
             hit = bv.ray_cast(q - nr * 0.0002, -nr, 0.008)
             if hit[0] is None: continue
             h = hit[3] + 0.0002
@@ -134,6 +156,7 @@ def _poke(G):
                 if len(gs): g = max(gs, key=lambda g: g.weight); k_ = f'{names[g.group]}|{on[:14]}'; where[k_] = where.get(k_, 0) + 1
     except Exception: pass
     POKE_WHERE.clear(); POKE_WHERE.update(dict(sorted(where.items(), key=lambda kv: -kv[1])[:4]))
+    POKE_WHERE['_hand_in_cloth_mm'] = round(1000 * hand_in, 1)
     return [n, round(1000 * deep, 1)]
 
 
@@ -257,7 +280,7 @@ def frame(kr, shot, t, cloth=None, tips=None, only=None, cloth_each=None):
                 if h is not None: rec[f'sole_{sd}_mm'] = round(1000 * (zmin - h[0].z), 1)
         except Exception as e:
             import traceback; rec['skin_err'] = repr(e)[:120]; traceback.print_exc()
-        try: rec['poke_n'], rec['poke_mm'] = _poke(G); rec['poke_where'] = dict(POKE_WHERE)
+        try: rec['poke_n'], rec['poke_mm'] = _poke(G); rec['poke_where'] = dict(POKE_WHERE); rec['hand_in_cloth_mm'] = rec['poke_where'].pop('_hand_in_cloth_mm', 0.0)
         except Exception as e: rec['poke_err'] = repr(e)[:80]
         if cloth is not None: rec['cloth'] = round(cloth, 4)
         if cloth_each: rec['cloth_each'] = cloth_each
@@ -315,6 +338,7 @@ def summary(paths, out=None):
     line('Fingertip bone vs desk top (mm, lowest; skin = bone - 8)', 'tip_desk_mm', 5.0, fn=min, cmp=lambda v, l: v >= l)
     line('Skin showing through clothes, as rendered (skin vertices)', 'poke_n', 0)
     line('Skin showing through clothes, deepest (mm)', 'poke_mm', 1.5)
+    line('Hand inside trousers / shirt (mm, cloth above the hand skin)', 'hand_in_cloth_mm', 3.0)
     lines.append('')
     v, r = worst('cloth')
     if v is not None: lines.append(f'Info: HG clip metric with the skin masks OFF (hidden skin counted): worst {v} ({r["p"]}, {r["shot"]}, t={r["t"]}); the old 0.05 rule.')
