@@ -81,7 +81,7 @@ How to use it
 47. Entry documents: Home Return Permit, visas and visa-free rules for tourist passports.
 
 ## 6. Weekend events (Fri), by date
-48. Christmas (to 25 Dec): free light displays and markets not yet covered.
+48. Christmas (to 25 Dec): free light displays and markets not yet covered. USED 2026-12-18 westk_christmas_free (WestK Christmas at the Art Park: free, 12 m tree noon-11pm weekends, market 2-9pm, Sat Rockin' Night / Sun Chill Night, Kowloon Stn C1/D1 via ELEMENTS)
 49. New Year's Eve countdown fireworks: best free spots, MTR and crowd plan.
 50. Lunar New Year flower markets (Victoria Park and others): dates, what to buy.
 51. Lunar New Year parade and fireworks: free spots, timing.
