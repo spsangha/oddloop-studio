@@ -907,6 +907,13 @@ def _apply_person(kr, ra, G, qa, qb, w, modes, t):
     if qb.base == 'sit' and getattr(G, '_jeans_masked', False) and not getattr(G, '_seat_masked', False): _seat_mask(G)
     st = _state(G); cur = _cur(G); rig = G.rig; Ri = rig.matrix_world.inverted()
     res = {}
+    # legs first: the seated leg fix turns the thighs, and the lap hands ride on the FIXED thighs (gate: thumb / forearm
+    # skin inside the chinos when the hands followed the old thighs)
+    legs = {}
+    if qb.base == 'sit' and LEG_FIX:
+        try: legs = _legs_on_floor(kr, G, cur)
+        except Exception as e: print('hg_motion legs', repr(e), flush=True)
+    if legs: cur = dict(cur, **legs)
     for sd in 'LR':
         ma, mb = modes[sd]
         B = _solve(kr, G, st, sd, qb, mb, cur, t)
@@ -917,9 +924,7 @@ def _apply_person(kr, ra, G, qa, qb, w, modes, t):
             A = dict(kitc, **(A or {})); B = dict(kitc, **(B or {}))
             res.update(_blend(A, B, w))
         elif B is not None: res.update(B)
-    if qb.base == 'sit' and LEG_FIX:
-        try: res.update(_legs_on_floor(kr, G, cur))
-        except Exception as e: print('hg_motion legs', repr(e), flush=True)
+    res.update(legs)
     if not res: return False
     if CARRY: _carry_props(kr, G, cur, res)
     if st.snap is None: st.snap = {}
