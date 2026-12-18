@@ -373,6 +373,7 @@ CMU_MOUTH = {'cmu80_40': dict(vd=(0.34, -0.20, -0.78), ua=(0.39, 0.80, 0.16)),
              'cmu79_38': dict(vd=(0.27, -0.45, -0.70), ua=(0.79, 0.52, -0.20))}
 MOUTH_SRC = os.environ.get('KW_HG_MOUTH_SRC', '')
 _tl = os.environ.get('KW_HG_MOUTH_TWLO', '')
+FTW_MOUTH = float(os.environ.get('KW_HG_FTW_MOUTH', '0.72'))   # forearm share of the hand twist at the mouth (wrist twist < 60 deg)
 MOUTH_TWLO = math.radians(float(_tl)) if _tl else None   # forearm twist branch for the hand at the mouth (no 110 deg flip)
 MOUTH_OUT = float(os.environ.get('KW_HG_MOUTH_OUT', '0.06'))  # m pole outward of the shoulder (elbow stays outside the chest line)
 
@@ -526,7 +527,7 @@ def _body_ray(G, o, d):
 
 
 # ------------------------------------------------------------------ arm build
-def _chain(G, st, sd, S, W, H, P, Lu, Lf, s, fq, cur, tw_lo=None):
+def _chain(G, st, sd, S, W, H, P, Lu, Lf, s, fq, cur, tw_lo=None, ftw=None):
     W0 = W.copy()
     E, W = _ik(S, W, Lu, Lf, P)
     E, W = _clear(G, sd, S, E, W, Lu, Lf)
@@ -546,7 +547,7 @@ def _chain(G, st, sd, S, W, H, P, Lu, Lf, s, fq, cur, tw_lo=None):
     if q_.w < 0: q_.negate()
     tw = _twist_y(q_)                 # (-180, 180]
     if tw_lo is not None: tw = (tw - tw_lo) % math.tau + tw_lo     # one fixed branch (mouth: the twist sits at ~180 deg)
-    Rf = Rf0 @ Matrix.Rotation(FTW_K * tw, 3, 'Y')
+    Rf = Rf0 @ Matrix.Rotation((FTW_K if ftw is None else ftw) * tw, 3, 'Y')
     out[f'forearm.{sd}'] = _M(Rf, E, s)
     if fq is None: return out, E, W
     out[f'hand.{sd}'] = _M(H, W, s)
@@ -632,12 +633,24 @@ def _clear(G, sd, S, E, W, Lu, Lf):
         return worst
     p0 = pen(E)
     if p0 <= 0: return E, W
-    ax = (W - S).normalized(); best = (p0, E)
-    for deg in (6, -6, 12, -12, 18, 24, 30, 36, 45):
-        Ec = S + Matrix.Rotation(math.radians(deg), 3, ax) @ (E - S)
-        pc = pen(Ec)
+    # one swing direction only (the elbow moves AWAY from the torso centre line) and the smallest clearing angle
+    # (1 deg scan + bisection): the elbow moves smoothly from frame to frame (the old 6/-6/12.. list jumped 57 deg)
+    ax = (W - S).normalized(); Lp, Fp, Up = _person_axes(G.p); sg = 1.0 if sd == 'L' else -1.0
+    rot = lambda deg: S + Matrix.Rotation(math.radians(deg), 3, ax) @ (E - S)
+    out_dir = Lp * sg
+    sgn = 1.0 if (rot(5.0) - E).dot(out_dir) >= 0 else -1.0
+    best = (p0, E); lo = 0.0
+    for k in range(1, 61):
+        Ec = rot(sgn * k); pc = pen(Ec)
         if pc < best[0]: best = (pc, Ec)
-        if pc <= 0: break
+        if pc <= 0:
+            hi = float(k)
+            for _ in range(5):
+                mid = 0.5 * (lo + hi)
+                if pen(rot(sgn * mid)) <= 0: hi = mid
+                else: lo = mid
+            return rot(sgn * hi), W
+        lo = float(k)
     return best[1], W
 
 
@@ -729,7 +742,7 @@ def _mouth(G, st, sd, cur, S, Lu, Lf, s):
         R4 = Matrix.Translation(T) @ R.to_4x4() @ Matrix.Translation(-T)
         W = T + R @ v; H = R @ _rot(cur[f'hand.{sd}'])
         P = S + X(c['ua']) * 0.45
-    out, E, W2 = _chain(G, st, sd, S, W, H, P, Lu, Lf, s, None, cur, tw_lo=MOUTH_TWLO)
+    out, E, W2 = _chain(G, st, sd, S, W, H, P, Lu, Lf, s, None, cur, tw_lo=MOUTH_TWLO, ftw=FTW_MOUTH)
     if (W2 - W).length > 0.003: return None
     out[f'hand.{sd}'] = _M(H, W, s)
     for b in FING: out[f'{b}.{sd}'] = R4 @ cur[f'{b}.{sd}']
@@ -766,7 +779,11 @@ def _apply_person(kr, ra, G, qa, qb, w, modes, t):
             A = dict(kitc, **(A or {})); B = dict(kitc, **(B or {}))
             res.update(_blend(A, B, w))
         elif B is not None: res.update(B)
+    if qb.base == 'sit' and LEG_FIX:
+        try: res.update(_legs_on_floor(kr, G, cur))
+        except Exception as e: print('hg_motion legs', repr(e), flush=True)
     if not res: return False
+    _carry_props(kr, G, cur, res)
     if st.snap is None: st.snap = {}
     for nm in res:
         pb = rig.pose.bones[nm]
@@ -785,6 +802,72 @@ def _apply_person(kr, ra, G, qa, qb, w, modes, t):
     if os.environ.get('KW_HG_MOTION_DBG'):
         print('hg_motion', G.p.name, round(t, 2), {sd: modes[sd] for sd in 'LR'}, 'w', round(w, 2))
     return True
+
+
+LEG_FIX = os.environ.get('KW_HG_LEGS', '1') == '1'      # seated: soles onto the floor (body check 18 Dec: Sam 12-45 mm into it)
+SOLE_UP = 0.002                                           # m sole above the floor after the fix
+
+
+def _soles(kr, G):
+    """lowest shoe point per side minus the floor under that foot (m; negative = into the floor), from the evaluated
+    HG shoe meshes in the current (kit) pose"""
+    import numpy as np
+    Lp, Fp, Up = _person_axes(G.p); dg = bpy.context.evaluated_depsgraph_get()
+    C = G.rig.matrix_world @ G.rig.pose.bones['spine'].head; out = {}
+    zs = {'L': [], 'R': []}
+    for o in G.meshes:
+        if o.hide_render or not any(k in o.name.upper() for k in ('SHOE', 'SNEAKER', 'BOOT', 'FOOTWEAR', 'SANDAL', 'LOAFER', 'HEEL')): continue
+        e2 = o.evaluated_get(dg); m2 = e2.to_mesh(); W2 = np.array(e2.matrix_world)
+        c2 = np.empty(len(m2.vertices) * 3); m2.vertices.foreach_get('co', c2); e2.to_mesh_clear()
+        Y = c2.reshape(-1, 3) @ W2[:3, :3].T + W2[:3, 3]; side = (Y - np.array(C)) @ np.array(Lp)
+        for sd, msk in (('L', side > 0), ('R', side <= 0)):
+            if msk.any(): zs[sd].append(float(Y[msk, 2].min()))
+    for sd in 'LR':
+        if not zs[sd]: continue
+        fh = G.rig.matrix_world @ G.rig.pose.bones[f'foot.{sd}'].head
+        h = _ray(kr, G, fh + V((0, 0, 0.05)), V((0, 0, -1)), 0.6, big=0.8)
+        if h is not None: out[sd] = min(zs[sd]) - h[0].z
+    return out
+
+
+def _legs_on_floor(kr, G, cur):
+    """seated legs: two-bone IK (hip fixed, knee kept on its side) moves the ankle up / down so the shoe sole sits
+    SOLE_UP above the floor; foot keeps its orientation, toe / heel bones ride along"""
+    out = {}; so = _soles(kr, G); s = _rot_scale(cur['thigh.L']) if 'thigh.L' in cur else 1.0
+    for sd, z in so.items():
+        dz = SOLE_UP - z
+        if abs(dz) < 0.003: continue
+        H0, K0, A0 = cur[f'thigh.{sd}'].translation, cur[f'shin.{sd}'].translation, cur[f'foot.{sd}'].translation
+        Lu, Lf = (K0 - H0).length, (A0 - K0).length
+        A1 = A0 + V((0, 0, dz)); mid = (H0 + A0) * 0.5; P = K0 + (K0 - mid).normalized() * 0.3
+        E, W = _ik(H0, A1, Lu, Lf, P)
+        qt = (K0 - H0).rotation_difference(E - H0).to_matrix(); qs = (A0 - K0).rotation_difference(W - E).to_matrix()
+        out[f'thigh.{sd}'] = _M(qt @ _rot(cur[f'thigh.{sd}']), H0, s)
+        out[f'shin.{sd}'] = _M(qs @ qt @ _rot(cur[f'shin.{sd}']), E, s)
+        d = W - A0
+        for nm in cur:
+            if nm.endswith(f'.{sd}') and nm.split('.')[0] in ('foot', 'toe', 'heel'):
+                M = cur[nm].copy(); M.translation = M.translation + d; out[nm] = M
+        if os.environ.get('KW_HG_MOTION_DBG'): print(f'hg_motion legs {G.p.name} {sd}: sole {1000 * z:.1f} mm -> ankle {1000 * dz:+.1f} mm, reach {1000 * (W - A1).length:.1f} mm short')
+    return out
+
+
+def _carry_props(kr, G, cur, res):
+    """a prop held by a hand that hg_motion moved follows that hand rigidly (heads_hg placed it on the kit wrist):
+    the grip solved on the real HG skin stays a grip"""
+    fx = getattr(kr, 'FX', None)
+    if fx is None: return
+    for pr, ob in getattr(fx, 'props', {}).items():
+        if ob is None or not (pr == 'can' or pr.startswith('g_')): continue      # hand-carried kit props only (heads_hg re-seats them on the wrist every frame)
+        best = None
+        for sd in 'LR':
+            nm = f'hand.{sd}'
+            if nm not in res: continue
+            d = (ob.matrix_world.translation - cur[nm].translation).length
+            if d < 0.16 and (best is None or d < best[0]): best = (d, sd)
+        if best is None: continue
+        nm = f'hand.{best[1]}'
+        ob.matrix_world = res[nm] @ cur[nm].inverted() @ ob.matrix_world
 
 
 # ------------------------------------------------------------------ gates (test only: KW_HG_GATE=1)
@@ -829,7 +912,7 @@ def gate(kr, shot, t):
         worst = max([v for v in cf.values() if isinstance(v, float)] or [0.0])
         tips = {}
         Lp, Fp, Up = _person_axes(G.p); C = (G.rig.matrix_world @ G.rig.pose.bones['spine.003'].head)
-        dk = _desk_top(kr, G, C, Fp, Up) if _is_desk(qb) else None
+        dk = _desk_top(kr, G, C, Fp, Up) if _is_desk(qb) and DESK_MODE == 'desk' else None
         if dk is not None:
             for sd in 'LR':
                 z = min((G.rig.matrix_world @ G.rig.pose.bones[f'{f}.03.{sd}'].tail).z for f in ('f_index', 'f_middle', 'f_ring', 'f_pinky'))
@@ -838,7 +921,7 @@ def gate(kr, shot, t):
               f'clip={round(worst, 4)} {"PASS" if worst <= 0.05 or qb.base != "sit" else "FAIL"} cloth={ {k: round(v, 4) for k, v in cf.items() if isinstance(v, float)} } '
               f'tip_above_desk_mm={tips}', flush=True)
         try:
-            import kwgate; kwgate.frame(kr, shot, t, cloth=worst, tips=tips, only=G)
+            import kwgate; kwgate.frame(kr, shot, t, cloth=worst, tips=tips, only=G, cloth_each={k: round(v, 4) for k, v in cf.items() if isinstance(v, float)})
         except Exception as e: print('KW_GATE_ERR', repr(e), flush=True)
     if os.environ.get('KW_HG_PROBE_PX'): _probe_px(kr)
 

@@ -95,7 +95,7 @@ def _skin(G):
     return X, gi
 
 
-def frame(kr, shot, t, cloth=None, tips=None, only=None):
+def frame(kr, shot, t, cloth=None, tips=None, only=None, cloth_each=None):
     import bpy
     from mathutils import Vector as V
     import hg_motion as HM
@@ -212,6 +212,7 @@ def frame(kr, shot, t, cloth=None, tips=None, only=None):
         except Exception as e:
             import traceback; rec['skin_err'] = repr(e)[:120]; traceback.print_exc()
         if cloth is not None: rec['cloth'] = round(cloth, 4)
+        if cloth_each: rec['cloth_each'] = cloth_each
         if tips: rec['tip_desk_mm'] = min(tips.values())
         PREV[key] = dict(shot=shot.name, t=t, Q=Q, f0=f0)
         with open(out_path, 'a') as fh: fh.write(json.dumps(rec) + '\n')
