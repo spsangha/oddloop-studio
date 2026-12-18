@@ -720,6 +720,7 @@ def _solve(kr, G, st, sd, q, mode, cur, t):
     else:
         P = S + Lp * sg * 0.20 - Up * 0.50 - Fp * 0.10
     out, E, W2 = _chain(G, st, sd, S, W, None, P, Lu, Lf, s, None, cur)
+    if os.environ.get('KW_HG_MOTION_DBG') and (W2 - W).length > 0.003: print(f'hg_motion ik {sd}: out of reach -> kit arm')
     if (W2 - W).length > 0.003:          # out of reach: keep the kit arm (never detach a held prop from the hand)
         return None
     return out
@@ -745,10 +746,13 @@ def _mouth(G, st, sd, cur, S, Lu, Lf, s):
         W = T + R @ v; H = R @ _rot(cur[f'hand.{sd}'])
         P = S + X(c['ua']) * 0.45
     out, E, W2 = _chain(G, st, sd, S, W, H, P, Lu, Lf, s, None, cur, tw_lo=MOUTH_TWLO, ftw=FTW_MOUTH)
-    if (W2 - W).length > 0.003: return None
+    if (W2 - W).length > 0.003:
+        if os.environ.get('KW_HG_MOTION_DBG'): print(f'hg_motion mouth {sd}: out of reach by {1000 * (W2 - W).length:.0f} mm -> kit arm')
+        return None
     out[f'hand.{sd}'] = _M(H, W, s)
     for b in FING: out[f'{b}.{sd}'] = R4 @ cur[f'{b}.{sd}']
     _thumb_to_can(G, sd, out, s)
+    _fingers_off_can(G, sd, out, s)
     if os.environ.get('KW_HG_MOTION_DBG'):
         u = (E - S).normalized(); print(f'hg_motion mouth {G.p.name} {sd}: upper arm {math.degrees(math.asin(max(-1, min(1, -u.dot(Up))))):.0f} deg below horizontal, fwd {u.dot(Fp):.2f}')
     return out
@@ -762,9 +766,7 @@ def _thumb_to_can(G, sd, out, s):
     the whole thumb about its base toward the bottle axis until the pad sits THUMB_PAD (bone line) off the wall"""
     try:
         import heads_hg as HH
-        ob = bpy.context.scene.objects.get('kw_prop_can') if False else None
-        for o in bpy.data.objects:
-            if o.get('kw_hg_can'): ob = o; break
+        ob = next((o for o in bpy.data.objects if o.get('kw_hg_can')), None)
         if ob is None: return
         r = HH.GRIP['can'][0]; M = ob.matrix_world; c0 = M.translation; az = M.to_3x3().col[2].normalized()
         b1, b3 = f'thumb.01.{sd}', f'thumb.03.{sd}'
@@ -793,6 +795,54 @@ def _thumb_to_can(G, sd, out, s):
         if os.environ.get('KW_HG_MOTION_DBG'): print(f'hg_motion thumb {sd}: {1000 * (r0 - r):.1f} -> {1000 * (goal - r):.1f} mm off the axis wall, swing {math.degrees(a):.1f} deg')
     except Exception as e:
         print('hg_motion thumb', repr(e), flush=True)
+
+
+FING_PAD = float(os.environ.get('KW_HG_FING_PAD', '0.009'))   # m finger bone line -> skin (~8.5 mm) + 0.5 mm
+
+
+def _fingers_off_can(G, sd, out, s):
+    """no finger may sink into the bottle (gate: middle / ring skin 3-7 mm inside the wall): open each finger chain about
+    its base just enough that its .02/.03 bone line stays FING_PAD off the wall"""
+    try:
+        ob = next((o for o in bpy.data.objects if o.get('kw_hg_can')), None)
+        if ob is None: return
+        import heads_hg as HH
+        r = HH.GRIP['can'][0]; M = ob.matrix_world; Mi = M.inverted(); c0 = M.translation; az = M.to_3x3().col[2].normalized()
+        goal = r + FING_PAD * s / 0.873
+        for f in ('f_index', 'f_middle', 'f_ring', 'f_pinky'):
+            nms = [f'{f}.0{k}.{sd}' for k in (1, 2, 3)]
+            if any(n_ not in out for n_ in nms): continue
+            piv = out[nms[0]].translation.copy()
+            def pts(R4=None):
+                ps = []
+                for n_ in nms[1:]:
+                    m = out[n_]; ln = G.rig.data.bones[n_].length * s; h = m.translation; tl = h + m.col[1].to_3d().normalized() * ln
+                    for x in (0.0, 0.5, 1.0): ps.append(h.lerp(tl, x) if R4 is None else R4 @ h.lerp(tl, x))
+                return ps
+            def low(ps):
+                best = None
+                for p_ in ps:
+                    z = (Mi @ p_).z
+                    if z < -0.13 or z > 0.07: continue
+                    v = p_ - c0; rr = (v - az * v.dot(az)).length
+                    if best is None or rr < best[0]: best = (rr, p_)
+                return best
+            b0 = low(pts())
+            if b0 is None or b0[0] >= goal: continue
+            p0 = b0[1]; v = p0 - c0; outd = (v - az * v.dot(az)).normalized(); n = (p0 - piv).cross(outd)
+            if n.length < 1e-9: continue
+            n.normalize()
+            rotd = lambda a: Matrix.Translation(piv) @ Matrix.Rotation(a, 4, n) @ Matrix.Translation(-piv)
+            lo, hi = 0.0, math.radians(35)
+            for _ in range(14):
+                mid = 0.5 * (lo + hi); b = low(pts(rotd(mid)))
+                if b is not None and b[0] < goal: lo = mid
+                else: hi = mid
+            Rm = rotd(hi)
+            for n_ in nms: out[n_] = Rm @ out[n_]
+            if os.environ.get('KW_HG_MOTION_DBG'): print(f'hg_motion finger {f}.{sd}: {1000 * (b0[0] - r):.1f} mm bone line off the wall, opened {math.degrees(hi):.1f} deg')
+    except Exception as e:
+        print('hg_motion fingers', repr(e), flush=True)
 
 
 def _rot_scale(M): return M.to_3x3().col[1].length

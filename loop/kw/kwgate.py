@@ -96,25 +96,26 @@ def _skin(G):
 
 
 def _poke(G):
-    """skin that can actually show through the clothes: HG's clip rule (body surface outside a cloth vertex by > 1.5 mm)
-    but against the body AS RENDERED (HG / heads_hg masks on: skin under the clothes is not drawn) -> worst share"""
+    """skin that actually shows through the clothes: every body vertex AS RENDERED (HG / heads_hg skin masks on, so
+    skin under the clothes is not even drawn) that sits OUTSIDE a garment surface by > 1.5 mm, measured straight
+    through that surface (projection onto a face, not past a cuff or collar edge) -> (vertex count, deepest mm)"""
     import bpy
     from mathutils.bvhtree import BVHTree
     dg = bpy.context.evaluated_depsgraph_get(); ev = G.body.evaluated_get(dg); me = ev.to_mesh(); Wm = ev.matrix_world
-    bv = BVHTree.FromPolygons([Wm @ v.co for v in me.vertices], [list(p.vertices) for p in me.polygons]); ev.to_mesh_clear()
-    worst = 0.0
+    P = [Wm @ v.co for v in me.vertices]; ev.to_mesh_clear()
+    n = 0; deep = 0.0
     for o in G.meshes:
         if o is G.body or o.hide_render: continue
         nm = o.name.upper()
-        if not any(k in nm for k in ('SHIRT', 'TOP', 'SWEATER', 'BLOUSE', 'JEANS', 'TROUSER', 'PANTS', 'CHINO', 'SKIRT', 'COAT', 'JACKET')): continue
-        e2 = o.evaluated_get(dg); m2 = e2.to_mesh(); W2 = e2.matrix_world; n = k = 0
-        for v in m2.vertices:
-            q = W2 @ v.co; loc, nr, _i, d = bv.find_nearest(q, 0.05)
-            if loc is None: continue
-            k += 1
-            if (loc - q).dot(nr) > 0 and d > 0.0015: n += 1
-        e2.to_mesh_clear(); worst = max(worst, n / max(k, 1))
-    return round(worst, 4)
+        if not any(k in nm for k in ('SHIRT', 'TOP', 'TEE', 'SWEATER', 'BLOUSE', 'JEANS', 'TROUSER', 'PANTS', 'CHINO', 'SKIRT', 'COAT', 'JACKET')): continue
+        e2 = o.evaluated_get(dg); m2 = e2.to_mesh(); W2 = e2.matrix_world
+        bv = BVHTree.FromPolygons([W2 @ v.co for v in m2.vertices], [list(p.vertices) for p in m2.polygons]); e2.to_mesh_clear()
+        for q in P:
+            loc, nr, _i, d = bv.find_nearest(q, 0.02)
+            if loc is None or d < 0.0015: continue
+            h = (q - loc).dot(nr)
+            if h > 0.0015 and h > 0.95 * d: n += 1; deep = max(deep, h)
+    return [n, round(1000 * deep, 1)]
 
 
 def frame(kr, shot, t, cloth=None, tips=None, only=None, cloth_each=None):
@@ -196,7 +197,11 @@ def frame(kr, shot, t, cloth=None, tips=None, only=None, cloth_each=None):
                 Mi = np.array(bo.matrix_world.inverted()); best = {}; inside = 0.0
                 for sd in 'LR':
                     Pl = X[hand_ids[sd]] @ Mi[:3, :3].T + Mi[:3, 3]; rad = np.hypot(Pl[:, 0], Pl[:, 1]); zin = (Pl[:, 2] > -0.125) & (Pl[:, 2] < 0.05)
-                    if zin.any(): inside = max(inside, float((r - rad[zin]).max()))
+                    if zin.any():
+                        dd_ = r - rad; dd_[~zin] = -1.0; j_ = int(dd_.argmax())
+                        if dd_[j_] > inside:
+                            inside = float(dd_[j_]); vid = int(hand_ids[sd][j_])
+                            rec['in_prop_part'] = next((f'{k}' for k, v in sorted(gi.items(), key=lambda kv: kv[0].startswith('hand')) if not k.startswith('_') and vid in set(v.tolist())), '?')
                     for b in ('thumb', 'f_index', 'f_middle'):
                         ii = gi.get(f'{b}.03.{sd}')
                         if ii is None or not len(ii): continue
@@ -233,7 +238,7 @@ def frame(kr, shot, t, cloth=None, tips=None, only=None, cloth_each=None):
                 if h is not None: rec[f'sole_{sd}_mm'] = round(1000 * (zmin - h[0].z), 1)
         except Exception as e:
             import traceback; rec['skin_err'] = repr(e)[:120]; traceback.print_exc()
-        try: rec['poke'] = _poke(G)
+        try: rec['poke_n'], rec['poke_mm'] = _poke(G)
         except Exception as e: rec['poke_err'] = repr(e)[:80]
         if cloth is not None: rec['cloth'] = round(cloth, 4)
         if cloth_each: rec['cloth_each'] = cloth_each
@@ -289,7 +294,8 @@ def summary(paths, out=None):
     line('Wrist twist (deg)', 'wrist_twist_deg', LIM['wrist_twist_deg'], cmp=lambda v, l: v < l)
     line('Seated elbow splay (deg)', 'splay_deg', LIM['splay_deg'])
     line('Fingertip bone vs desk top (mm, lowest; skin = bone - 8)', 'tip_desk_mm', 5.0, fn=min, cmp=lambda v, l: v >= l)
-    line('Skin showing through clothes (as rendered, share of cloth verts)', 'poke', 0.005)
+    line('Skin showing through clothes, as rendered (skin vertices)', 'poke_n', 0)
+    line('Skin showing through clothes, deepest (mm)', 'poke_mm', 1.5)
     lines.append('')
     v, r = worst('cloth')
     if v is not None: lines.append(f'Info: HG clip metric with the skin masks OFF (hidden skin counted): worst {v} ({r["p"]}, {r["shot"]}, t={r["t"]}); the old 0.05 rule.')
