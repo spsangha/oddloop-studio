@@ -61,7 +61,8 @@ KKEYS = {'kid_hook': [(0.0, dict(flood=0.6, rate=1.0, fill=0.3, glow=0.6)), (dd(
          'kid_rate': [(0.0, dict(flood=0.9, rate=1.0, fill=0.6, glow=0.8)), (dd('kid_rate'), dict(flood=1.0, rate=1.0, fill=0.8, glow=1.2))],
          'kid_one': [(0.0, dict(flood=1.0, rate=1.0, fill=0.8, glow=1.2)), (dd('kid_one'), dict(flood=1.0, rate=1.0, fill=1.0, glow=1.2))]}
 BB = dict(water=0.0)
-BKEYS = {'blood': [(0.0, dict(water=0.05)), (rel(2, 'waters', 'blood'), dict(water=0.45)), (dd('blood'), dict(water=1.0))]}
+BKEYS = {'blood': [(0.0, dict(water=0.05)), (rel(2, 'waters', 'blood'), dict(water=0.45)), (dd('blood'), dict(water=1.0))],
+         'blood2': [(0.0, dict(water=1.0)), (dd('blood2'), dict(water=1.6))]}
 CB = dict(swell=0.0, inflow=0.0)
 CKEYS = {'cells': [(0.0, dict(inflow=0.3)), (rel(3, 'rushes', 'cells'), dict(inflow=1.0)), (dd('cells'), dict(inflow=1.0, swell=0.2))],
          'cells2': [(0.0, dict(inflow=1.0, swell=0.2)), (rel(3, 'swell', 'cells2') - 0.1, dict(inflow=1.0, swell=0.3)), (dd('cells2'), dict(inflow=1.0, swell=1.0))]}
