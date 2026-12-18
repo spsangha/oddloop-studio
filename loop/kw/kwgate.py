@@ -131,7 +131,15 @@ def _poke(G):
         if 'TEETH' in nm or 'TONGUE' in nm or 'EYE' in nm: continue
         if not any(k in nm for k in ('SHIRT', 'TOP', 'TEE', 'SWEATER', 'BLOUSE', 'JEANS', 'TROUSER', 'PANTS', 'CHINO', 'SKIRT', 'COAT', 'JACKET')): continue
         e2 = o.evaluated_get(dg); m2 = e2.to_mesh(); W2 = e2.matrix_world
-        bv = BVHTree.FromPolygons([W2 @ v.co for v in m2.vertices], [list(p.vertices) for p in m2.polygons]); e2.to_mesh_clear()
+        bv = BVHTree.FromPolygons([W2 @ v.co for v in m2.vertices], [list(p.vertices) for p in m2.polygons])
+        # garment edges (hems, cuffs, collar): skin meets the cloth edge there; a graze within 6 mm of an open edge is not a poke
+        from mathutils.kdtree import KDTree
+        ec = {}
+        for p_ in m2.polygons:
+            for ek in p_.edge_keys: ec[ek] = ec.get(ek, 0) + 1
+        bvx = sorted({i for ek, c_ in ec.items() if c_ == 1 for i in ek}); kdb = KDTree(max(1, len(bvx)))
+        for i_ in bvx: kdb.insert(W2 @ m2.vertices[i_].co, i_)
+        kdb.balance(); e2.to_mesh_clear()
         for j in (hand_v if any(k in nm for k in ('JEANS', 'TROUSER', 'PANTS', 'CHINO', 'SKIRT')) else ()):
             q = P[j][0]; hit = bv.ray_cast(q, V((0, 0, 1)), 0.03)
             if hit[0] is not None:
@@ -143,6 +151,7 @@ def _poke(G):
             hit = bv.ray_cast(q - nr * 0.0002, -nr, 0.008)
             if hit[0] is None: continue
             h = hit[3] + 0.0002
+            if h > 0.0015 and bvx and kdb.find(hit[0])[2] < 0.006: continue
             if h > 0.0015: n += 1; deep = max(deep, h); hits.append((idx, o.name))
     # where: the strongest deform group of each showing vertex (nearest mask-free vertex)
     where = {}

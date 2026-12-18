@@ -26,6 +26,7 @@ LAP_UP = float(os.environ.get('KW_HG_LAP_UP', '0.016'))             # m: lap han
 LAP_RATE = float(os.environ.get('KW_HG_LAP_RATE', '0.45'))           # clip playback rate (1.0 = HG speed; the loop is 1.7 s)
 DESK_MODE = os.environ.get('KW_HG_DESK', 'desk')                     # desk | lap
 FTW_K = 0.65            # forearm share of the hand twist (no twist bones in the HG arm; same value as heads_hg)
+LEG_CLEAR = float(os.environ.get('KW_HG_LEG_CLEAR', '0.004'))   # m forearm skin over the trouser cloth (0 = off)
 GAP = 0.010             # m arm skin -> torso skin
 OUTER = ('COAT', 'FLANNEL', 'JACKET', 'BLAZER', 'CARDIGAN')     # open outer layers stand off the torso
 OUTER_GAP = 0.020       # m extra arm clearance over an outer layer (the forearm passes OVER the coat flap)
@@ -622,9 +623,14 @@ def _clear(G, sd, S, E, W, Lu, Lf):
         print('hg_motion clear skipped', repr(e)); return E, W
     gp = GAP + (OUTER_GAP if any(any(k in o.name.upper() for k in OUTER) for o, _, _ in _cloth_torso(G)) else 0.0)
     ru = A['rad'][(sd, 'upper_arm')] + gp; rf = A['rad'][(sd, 'forearm')] + gp
+    lb = _legs_bvh(G) if LEG_CLEAR else None; rl = A['rad'][(sd, 'forearm')] + LEG_CLEAR
 
     def pen(Ec, extra=0.0):
         worst = -1.0
+        if lb is not None:          # forearm over the thigh: on the trouser cloth, never in it (gate 18 Dec)
+            for i in range(6):
+                q = Ec.lerp(W, 0.15 + 0.7 * i / 5); nr = lb.find_nearest(q, 0.08)
+                if nr[0] is not None: worst = max(worst, rl + extra - nr[3])
         for a, b, r, lo, hi in ((S, Ec, ru + extra, 0.35, 1.0), (Ec, W, rf + extra, 0.0, 0.55)):
             for i in range(6):
                 x = lo + (hi - lo) * i / 5; q = a.lerp(b, x)
