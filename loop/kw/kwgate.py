@@ -96,6 +96,7 @@ def _skin(G):
 
 
 POKE_WHERE = {}
+TOPG = {}
 
 
 def _poke(G):
@@ -108,18 +109,19 @@ def _poke(G):
     from mathutils.bvhtree import BVHTree
     dg = bpy.context.evaluated_depsgraph_get(); ev = G.body.evaluated_get(dg); me = ev.to_mesh(); Wm = ev.matrix_world; N3 = Wm.to_3x3().inverted().transposed()
     P = [(Wm @ v.co, (N3 @ v.normal).normalized()) for v in me.vertices]; ev.to_mesh_clear()
-    hand_v = set()
+    hand_v = set(); top_g = []
     try:
-        X_, gi_ = _skin(G)
+        X_, _gi = _skin(G)
         from mathutils.kdtree import KDTree
-        kd0 = KDTree(len(P))
-        for i_, (q, _n) in enumerate(P): kd0.insert(q, i_)
-        kd0.balance()
-        hk = [k for k in gi_ if k.startswith(('hand.', 'palm.', 'thumb.', 'f_'))]
-        for k in hk:
-            for vi in gi_[k]:
-                co, j, d = kd0.find(X_[vi])
-                if d < 1e-5: hand_v.add(j)
+        names = {g.index: g.name for g in G.body.vertex_groups}
+        top_g = TOPG.get(G.body.name)
+        if top_g is None:
+            top_g = [names[max(v.groups, key=lambda g: g.weight).group] if len(v.groups) else '' for v in G.body.data.vertices]; TOPG[G.body.name] = top_g
+        kd = KDTree(len(X_))
+        for i_, x in enumerate(X_): kd.insert(x, i_)
+        kd.balance()
+        for j_, (q, _n) in enumerate(P):
+            if top_g[kd.find(q)[1]].startswith(('hand.', 'palm.', 'thumb.', 'f_')): hand_v.add(j_)
     except Exception as e:
         print('KW_GATE_ERR poke hands', repr(e), flush=True)
     n = 0; deep = 0.0; hits = []; hand_in = 0.0
@@ -142,18 +144,11 @@ def _poke(G):
             if hit[0] is None: continue
             h = hit[3] + 0.0002
             if h > 0.0015: n += 1; deep = max(deep, h); hits.append((idx, o.name))
-    # where: the strongest deform group of each showing vertex (original body mesh index via the mask-free count)
+    # where: the strongest deform group of each showing vertex (nearest mask-free vertex)
     where = {}
     try:
-        names = {g.index: g.name for g in G.body.vertex_groups}; vs = G.body.data.vertices
-        if hits:
-            from mathutils.kdtree import KDTree
-            X, _gi = _skin(G); kd = KDTree(len(X))
-            for i_, x in enumerate(X): kd.insert(x, i_)
-            kd.balance()
-            for i_, on in hits:
-                gs = vs[kd.find(P[i_][0])[1]].groups
-                if len(gs): g = max(gs, key=lambda g: g.weight); k_ = f'{names[g.group]}|{on[:14]}'; where[k_] = where.get(k_, 0) + 1
+        for i_, on in hits:
+            k_ = f'{top_g[kd.find(P[i_][0])[1]]}|{on[:14]}'; where[k_] = where.get(k_, 0) + 1
     except Exception: pass
     POKE_WHERE.clear(); POKE_WHERE.update(dict(sorted(where.items(), key=lambda kv: -kv[1])[:4]))
     POKE_WHERE['_hand_in_cloth_mm'] = round(1000 * hand_in, 1)
