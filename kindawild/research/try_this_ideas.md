@@ -2,7 +2,7 @@
 Sunday slot, alternating (A) Try This and (B) What Do You See. Every illusion is built by us in 3D or our own audio; never reuse someone else's clip.
 
 ## A. Try This: hand and body tricks (viewer copies the move)
-1. Ring finger lock: fold middle finger under, ring finger won't lift (shared tendon bands).
+1. Ring finger lock: fold middle finger under, ring finger won't lift (shared tendon bands). USED: NEW15, posted 2026-12-18 (kindawild/new15_ringfinger).
 2. Foot and the 6: circle right foot clockwise, draw a 6 in the air, the foot flips (BBC).
 3. Two noses / two balls: cross fingers and touch your nose or a paper ball (Aristotle illusion).
 4. Floating finger sausage: fingertips together in front of your face, look past them.
