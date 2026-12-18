@@ -42,10 +42,9 @@ Evidence: Buffer (2.1M posts) - follower growth rises with every step up to 10+ 
 Every day (Instagram and Facebook, same files):
 1. MAIN REEL (12:30 HKT): the dated-schedule or weekday topic, full build, 30-45 s, one of formats F1-F18.
 2. QUICK REEL (20:30 HKT): 10-20 s, a light format (F9 guess the price, F19 skit, F22 fact drop, F17 Cantonese, F15 weekend list on Fri), built from the MAIN REEL's art and voice where possible so it costs little. Different hook and topic angle; never a re-cut of the same video. On Instagram post it as a Trial Reel when it is a test idea.
-3. STORIES (08:30 HKT): 3 frames - a teaser for today's Reel, a poll or quiz sticker, a countdown sticker for the next big event.
-Each week also: carousels on Mon, Wed and Fri (posted 19:00, from that day's art); one 3-5 minute Facebook compilation on Sunday at 20:00; a save-this calendar on the last day of each month.
-Total: 14 Reels plus 3 carousels a week (17 feed posts), Stories daily.
-Rules: quality first - if the QUICK REEL fails any check, post only the MAIN REEL that day. Review Insights every Sunday: if reach per Reel falls for two weeks in a row, drop to one Reel a day. Each run delivers both Reels, the carousel when due, the Stories frames, one caption block each, and the posting times.
+Each week also: one 3-5 minute Facebook compilation on Sunday at 20:00; a save-this calendar on the last day of each month.
+Total: 14 Reels a week. NO carousels and NO Stories (owner 18 Dec 2026 13:04 HKT: "No carousel and no stories").
+Rules: quality first - if the QUICK REEL fails any check, post only the MAIN REEL that day. Review Insights every Sunday: if reach per Reel falls for two weeks in a row, drop to one Reel a day. Each run delivers both Reels, one caption block each, and the posting times.
 
 ## REEL FORMATS (owner 18 Dec 2026: "I mean type of content")
 Every topic is built in one of these formats. Do not use the same format two days in a row; use at least 5 different formats each week. Log the format in the posted record. All formats keep our rules: sketch art, B2 voice, every price spoken, no real photos or video, no neon, deal first when there is one.
@@ -78,10 +77,8 @@ Research: Blossom data (https://blossai.com/blog/travel-format-benchmarks, https
 | F23 | Save-this calendar | "Your January in HK": every date to plan around | Last days of each month |
 | F24 | Route map | Animated map with exits, bus numbers and walking time | Hikes, beaches, border trips |
 | F25 | Weekly compilation (Facebook) | The week's Reels joined into one 3-5 minute guide with chapters | Sunday evening, Facebook only |
-| F26 | Carousel / photo post | 5-10 sketch slides of the same topic for saves (Instagram and Facebook) | 2-3 times a week alongside the Reel |
-| F27 | Story set | Instagram and Facebook Stories: poll ("Which should we cover next?"), quiz sticker, countdown sticker for big events, link to the Reel | Daily, made from the day's Reel |
 
-Weekly format rotation (topic type from the weekday plan stays the same). Extra every week: one F19 skit, one F25 compilation on Facebook, 2-3 F26 carousels, F27 Stories daily, F23 at month end, F20 whenever news breaks:
+Weekly format rotation (topic type from the weekday plan stays the same). Extra every week: one F19 skit, one F25 compilation on Facebook, F23 at month end, F20 whenever news breaks:
 - Mon attraction: F6, F14 or F1
 - Tue eat: F2 or F12
 - Wed hidden gem: F3 or F4
