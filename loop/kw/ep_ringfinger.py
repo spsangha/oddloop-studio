@@ -33,7 +33,7 @@ ep.sound(0.0, 'thud', 1.0); ep.sound(0.04, 'tick', 0.8)
 
 # ---- shot starts ---------------------------------------------------------------------------------------------------------
 T = dict(hook_hand=0.0, xray_hook=1.0, fold_demo=W(0, 'fold') - 0.12, knuckle=W(0, 'knuckle') - 0.1,
-         lift_ip=W(1, 'index,') - 0.2, remy_now=W(1, 'and') - 0.1,
+         lift_ip=W(1, 'thumb,') - 0.18, remy_now=W(1, 'pinky,') + 0.35,
          count=W(1, 'three,') - 0.12, try_beat=W(1, 'one!') + 0.42,
          remy_stuck=L(2) - 0.08, xray_stuck=W(2, 'has') - 0.12,
          xray_shared=L(3) - 0.08, xray_bands=W(3, 'and') - 0.08,
@@ -57,7 +57,7 @@ HAND_SHOTS = {'hook_hand', 'fold_demo', 'knuckle', 'lift_ip', 'count', 'try_beat
 XRAY_SHOTS = {'xray_hook', 'xray_stuck', 'xray_shared', 'xray_bands', 'xray_fold', 'xray_pin', 'xray_own', 'xray_own2', 'xray_cut'}
 # camera per hand shot: (view, dist scale at start, at end, lens)
 HCAM = {'hook_hand': ('lowf', 1.0, 0.90, 50), 'fold_demo': ('pov', 1.0, 0.94, 42), 'knuckle': ('low', 1.0, 0.93, 50),
-        'lift_thumb': ('front', 1.02, 0.95, 50), 'lift_ip': ('pinky', 1.0, 0.94, 50), 'count': ('pov', 0.98, 0.90, 42),
+        'lift_thumb': ('front', 1.02, 0.95, 50), 'lift_ip': ('ftop', 1.0, 0.94, 45), 'count': ('pov', 0.98, 0.90, 42),
         'try_beat': ('lowf', 0.90, 0.82, 50), 'friend_hand': ('lowf', 1.10, 1.0, 50),
         'xray_hook': ('xtop', 1.0, 0.92, 40), 'xray_stuck': ('xtop', 0.95, 0.86, 40), 'xray_shared': ('xarm', 1.0, 0.92, 35),
         'xray_bands': ('xknk', 1.0, 0.90, 45), 'xray_fold': ('xside', 1.0, 0.92, 45), 'xray_pin': ('xknk', 0.95, 0.86, 45),
@@ -357,8 +357,8 @@ def _mk_plan(t, sh):
         if n != 'count' or t > W(1, 'three,') - 0.1: o.append(('ring', 'red'))
     if n == 'fold_demo' and t > W(0, 'fold') + 0.3: o.append(('mid', 'yellow'))
     if n == 'knuckle':
-        if t < W(1, 'thumb,') - 0.25: o.append(('mid', 'yellow'))
-        elif S['thumb'] > 0.05: o.append(('thumb', 'green'))
+        o.append(('mid', 'yellow'))
+    if n == 'lift_ip' and S['thumb'] > 0.05: o.append(('thumb', 'green'))
     if n in ('knuckle', 'lift_ip'):
         if S['index'] > 0.05: o.append(('f_index', 'green'))
         if S['pinky'] > 0.05: o.append(('f_pinky', 'green'))
@@ -378,7 +378,7 @@ def _mk_place(rt, t, sh, out):
             f = 'f_ring' if nm == 'ring' else nm; b = f + '.03.R'; M = out[b]
             C = M.translation + M.col[1].to_3d() * rig.data.bones[b].length * R['s'] * 0.55
         Mc = cam.matrix_world; P0 = Mc.translation; rx = Mc.col[0].to_3d().normalized(); uy = Mc.col[1].to_3d().normalized()
-        kk = 0.6; Cn = P0 + (C - P0) * kk; dist = (C - P0).length
+        kk = 0.85; Cn = P0 + (C - P0) * kk; dist = (C - P0).length
         r = (0.017 if nm == 'mid' else 0.013) * kk * (1.0 + 0.06 * math.sin(t * 10))
         pts = [Cn + (rx * math.cos(2 * math.pi * j / 40) + uy * math.sin(2 * math.pi * j / 40)) * r for j in range(41)]
         _set(ob, pts, [r * 0.11] * 41)
@@ -425,6 +425,7 @@ def _hcam(rt, t, sh):
     sw = 0.004 * math.sin(t * 1.3)
     tsd = th if (Lp.dot(th) > 0) else -th        # toward the thumb (person's left for the right hand)
     if view == 'front':  off = yh * 0.30 + tsd * 0.10 + V((0, 0, 0.10)); look = P + V((0, 0, -0.004))
+    elif view == 'ftop': off = yh * 0.22 - tsd * 0.04 + V((0, 0, 0.20)); look = P + yh * 0.02
     elif view == 'lowf': off = yh * 0.22 - tsd * 0.13 + V((0, 0, 0.055)); look = P + V((0, 0, -0.012)) + yh * 0.01
     elif view == 'pov':  off = -yh * 0.20 + tsd * 0.05 + V((0, 0, 0.26)); look = P + yh * 0.05
     elif view == 'low':  off = yh * 0.16 - tsd * 0.24 + V((0, 0, 0.045)); look = P + V((0, 0, -0.012)) + yh * 0.02
@@ -459,8 +460,9 @@ hshot('hook_hand', [lab('TRY THIS', 0.04, dd('hook_hand') - 0.06, color='red')])
 hshot('xray_hook', [lab('LOCKED', 0.08, dd('xray_hook') - 0.12, color='red')])
 # ---- 2: the numbered steps; the viewer does it with us ---------------------------------------------------------------------
 hshot('fold_demo', [lab('1 FOLD MIDDLE FINGER', 0.05, dd('fold_demo') - 0.08)])
-hshot('knuckle', [lab('2 KNUCKLE DOWN', 0.05, rel(1, 'thumb,', 'knuckle') - 0.3, ), lw('3 LIFT THUMB', 1, 'thumb,', 'knuckle', color='green', lead=0.15)])
-hshot('lift_ip', [lab('4 INDEX', at_w(1, 'index,', 'lift_ip', 0.05), rel(1, 'pinky,', 'lift_ip') - at_w(1, 'index,', 'lift_ip', 0.05) - 0.12, color='green'),
+hshot('knuckle', [lab('2 KNUCKLE DOWN', 0.05, dd('knuckle') - 0.08)])
+hshot('lift_ip', [lab('3 LIFT THUMB', 0.04, rel(1, 'index,', 'lift_ip') - 0.12 - 0.04, color='green'),
+                  lab('4 INDEX', at_w(1, 'index,', 'lift_ip', 0.05), rel(1, 'pinky,', 'lift_ip') - at_w(1, 'index,', 'lift_ip', 0.05) - 0.12, color='green'),
                   lw('5 PINKY', 1, 'pinky,', 'lift_ip', color='green', lead=0.12)])
 pshot('remy_now', [lw('6 RING FINGER', 1, 'ring', 'remy_now', lead=0.12)], face='focus', cam=FACE(side=-30, push=0.04))
 hshot('count', [lab('3', at_w(1, 'three,', 'count', 0.06), rel(1, 'two,', 'count') - at_w(1, 'three,', 'count', 0.06) - 0.08, y=0.80, size=1.6),
