@@ -21,7 +21,7 @@ How to use it
 | Thu | Macau (from HK: route, price, documents) |
 | Fri | Weekend: this week's event, festival or free thing |
 | Sat | Guangdong (from HK: route, price, documents) |
-| Sun | Families and kids, or a transport hack |
+| Sun | Alternate weeks: famous hike (Dec-Mar is hiking season) / families and kids or a transport hack |
 
 ## 1. Famous attractions (Mon)
 1. Palace Museum (West Kowloon): free-entry days and the cheapest ticket.
@@ -96,3 +96,39 @@ How to use it
 57. Students: student discounts at attractions and cinemas, and what ID they need.
 
 Review after 3 weeks: give more days to the types with the most views, saves and comments, and drop the weakest.
+
+## 8. Famous hikes (Sun, alternate weeks; owner 18 Dec 2026 12:53 HKT: "Hiking and all?")
+Already posted: Lion Rock, Dragon's Back, Lamma, East Dam. Every hike Reel gives: start and end MTR/bus with fare, time and distance, difficulty, toilets/water, best season and time, the view payoff, and the drawn route map. Check AFCD/HKTB trail pages on the day; mention the weather warning and sunset time. Skip dangerous scrambles (Sharp Peak, Suicide Cliff, Kowloon Peak cliffs).
+58. Sunset Peak silvergrass (Lantau): Dec-Jan season, Pak Kung Au start, bus 3M/23.
+59. Tai Mo Shan: HK's highest peak, winter frost and sea of clouds; bus 51 and the road to the top.
+60. Peak Circle Walk (Lugard Road): flat, famous night view, free; bus 15 or Peak Tram.
+61. MacLehose Stage 2 / Tai Long Wan beaches (Sai Kung): the four beaches, minibus 29R or the speedboat.
+62. The Twins and Violet Hill (Stanley): the 1,000 steps and Repulse Bay view.
+63. Lantau Peak sunrise: Ngong Ping or Pak Kung Au, the night start.
+64. Tai Tam Reservoir: dams and bridges, easy family walk.
+65. High Junk Peak (Sai Kung): sea view, short and steep.
+66. Pat Sin Leng (Plover Cove): the eight peaks and Hok Tau reservoir.
+67. Devil's Peak (Lei Yue Mun): old forts, then seafood in Lei Yue Mun.
+68. Ma On Shan country park: Ma On Shan peak and the Sai Kung view.
+69. Tung Ping Chau or Kat O by ferry (Geopark islands): weekend-only ferries.
+
+## 9. Beaches (Sun and Fri; owner 18 Dec 2026 12:54 HKT: "Beaches")
+Already posted: Turtle Cove. Give the bus/minibus from MTR with fare and time, lifeguard season and hours (LCSD), shark nets, showers and changing rooms, food nearby, water quality grade (EPD), and the drawn route map. Winter angle: quiet beaches, sunset, walks; summer angle: swimming.
+70. Repulse Bay: bus 6/6X/260 from Central, the easiest famous beach.
+71. Shek O: bus 9 from Shau Kei Wan, beach plus Thai food and Shek O village.
+72. Big Wave Bay (HK Island): surfing beach, minibus 9 or the Dragon's Back finish.
+73. Tai Long Wan (Sai Kung): HK's most famous beaches, the hard way vs the speedboat.
+74. Pui O / Cheung Sha (Lantau): long sandy beaches, buffalo, bus 1/2/3M.
+75. Cheung Chau Tung Wan: ferry from Central, beach plus snacks.
+76. Clear Water Bay Second Beach: bus 91 from Diamond Hill.
+77. Golden Beach and Cafeteria Old Beach (Tuen Mun): from the West Rail line.
+78. Deep Water Bay: quiet neighbour of Repulse Bay, BBQ pits on the beach.
+
+## 10. BBQ (Sun and Fri; owner 18 Dec 2026 12:54 HKT: "Bbq")
+Hong Kong's free public BBQ pits (AFCD country parks and LCSD beaches) are a classic weekend outing. Every BBQ Reel gives: the site, how to get there, number of pits, first come first served (no booking) or bookable, what to bring (charcoal, forks, fire starter), where to buy supplies nearby with prices, rules (no BBQ on red fire-danger days, take rubbish away), toilets and the drawn map. Check AFCD/LCSD on the day.
+79. Free BBQ at the beach: Deep Water Bay, Shek O, Big Wave Bay or Silverstrand.
+80. Pok Fu Lam / Aberdeen country park BBQ sites near the city.
+81. Sai Kung BBQ sites plus a seafood market for supplies.
+82. Tai Tam / Shing Mun reservoir BBQ with a family walk.
+83. Paid BBQ farms and buffets in Yuen Long (all-you-can-eat price per person) vs free pits.
+84. BBQ shopping list: supermarket BBQ packs and what they cost.
