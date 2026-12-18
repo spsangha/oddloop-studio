@@ -938,8 +938,21 @@ def _hide_under(p, G):
             print(f'humgen collar offset {p.name} {o.name}: {1000 * COLLAR_OFF:+.1f} mm within {100 * COLLAR_R:.0f} cm of the shirt openings')
 
     if coat is not None and tee is not None: _cuff_fix(p, tee, coat)
+    if tee is not None and SLEEVE_OFF > 0 and tee.modifiers.get('kw_sleeve') is None:
+        # gate 19 Dec: a raised drinking arm pushed upper-arm skin up to 8 mm through the tee sleeve -> the sleeve (upper-arm
+        # weighted verts) sits SLEEVE_OFF further out along its normals, faded by that weight (the torso stays put)
+        gi = {g.index for g in tee.vertex_groups if g.name.startswith(('upper_arm', 'shoulder'))}
+        vg = tee.vertex_groups.get('kw_sleeve') or tee.vertex_groups.new(name='kw_sleeve'); n_ = 0
+        for v in tee.data.vertices:
+            wt = min(1.0, sum(g.weight for g in v.groups if g.group in gi) * 1.5)
+            if wt > 0.02: vg.add([v.index], wt, 'REPLACE'); n_ += 1
+        m = tee.modifiers.new('kw_sleeve', 'DISPLACE'); m.direction = 'NORMAL'; m.mid_level = 0.0; m.strength = SLEEVE_OFF; m.vertex_group = 'kw_sleeve'
+        ia = next((i for i, x in enumerate(tee.modifiers) if x.type == 'ARMATURE'), None)
+        if ia is not None: tee.modifiers.move(tee.modifiers.find('kw_sleeve'), ia + 1)
+        print(f'humgen sleeve offset {p.name} {tee.name}: {1000 * SLEEVE_OFF:+.1f} mm on {n_} sleeve verts')
 
 
+SLEEVE_OFF = float(os.environ.get('KW_HG_SLEEVE_OFF', '0.005'))   # m tee sleeve outward (raised-arm skin through the sleeve)
 CUFF_KEEP = 0.3      # A3: share of a coat vert's hand-bone weight kept on the hand (the rest moves to the forearm)
 CUFF_HIDE_W = 0.02   # A3: shirt verts with more hand-bone weight than this are masked (they sit inside the coat cuff)
 
