@@ -25,9 +25,9 @@ def W(i, w):
         k = w if isinstance(w, int) else (ws.index(w.lower()) if w.lower() in ws else len(ws) // 2)
         return round(L(i) + ep.vo_dur[i] * k / len(ws), 2)
 def lab(t, at, dur=1.2, y=0.85, color='yellow', **k): return KW.fx.label(t, at=max(0.0, at), pos=(0.5, y), dur=max(0.4, dur), color=color, **k)
-KW.FACES['stare'] = {'wide': 1.0}
-KW.FACES['stare_worry'] = {'wide': 0.8, 'worry': 0.7}
-KW.FACES['stare_pain'] = {'wide': 0.45, 'worry': 0.9, 'frown': 0.4}
+KW.FACES['stare'] = {'wide': 1.0, 'worry': 0.3}
+KW.FACES['stare_worry'] = {'x_fear': 0.75, 'wide': 0.4}
+KW.FACES['stare_pain'] = {'x_fear': 0.55, 'frown': 0.45, 'wide': 0.3}
 desk = lambda face='stare', **k: KW.pose('sit', at='desk', face=face, **k)
 ep.sound(0.0, 'thud', 1.0); ep.sound(0.05, 'tick', 0.9)
 
@@ -65,11 +65,11 @@ EKEYS = {'eye_hook': [(0.0, dict()), (0.8, dict(dry=0.35, glow=2.0))],
                        (rel(5, 'blink.', 'eye_blink') + 0.05, dict(dry=0.8, glow=1.2, red=0.9, lid=1.0)),
                        (rel(5, 'blink.', 'eye_blink') + 0.2, dict(dry=0.0, glow=2.8, red=0.6, lid=1.0)),
                        (rel(5, 'blink.', 'eye_blink') + 0.4, dict(dry=0.0, glow=2.8, red=0.6, lid=0.0))]}
-SB = dict(dry=0.0, flood=0.0, fluo=0.0, nerve=0.0, sore=0.0, bugs=0.0, cloud=0.0, glow=0.3)
+SB = dict(dry=0.0, flood=0.0, fluo=0.0, nerve=0.0, sore=0.0, bugs=0.0, cloud=0.0, glow=0.15)
 SKEYS = {'film_thin': [(0.0, dict()), (dd('film_thin'), dict(dry=0.22))],
          'fluo_dry': [(0.0, dict(fluo=1.0, glow=0.08, dry=0.12)), (rel(1, 'dry', 'fluo_dry') + 0.3, dict(fluo=1.0, glow=0.08, dry=0.5)), (dd('fluo_dry'), dict(fluo=1.0, glow=0.08, dry=0.55))],
          'nerve_scratch': [(0.0, dict(dry=0.55)), (0.35, dict(dry=0.55, nerve=1.0))],
-         'flood': [(0.0, dict(dry=0.55, nerve=0.6)), (rel(2, 'floods', 'flood') + 0.2, dict(dry=0.0, flood=0.6, nerve=0.2)), (dd('flood'), dict(flood=1.0))],
+         'flood': [(0.0, dict(dry=0.55, nerve=0.6)), (rel(2, 'floods', 'flood') + 0.2, dict(dry=0.0, flood=0.6, nerve=0.2, glow=0.5)), (dd('flood'), dict(flood=1.0, glow=0.6))],
          'film_sharp': [(0.0, dict(dry=0.5)), (rel(3, 'keeps', 'film_sharp'), dict(dry=0.5)), (rel(3, 'sharp.', 'film_sharp'), dict(dry=0.0))],
          'ulcer': [(0.0, dict(dry=0.6)), (rel(4, 'infections', 'ulcer') - 0.15, dict(dry=0.6, sore=1.0)),
                    (rel(4, 'blind', 'ulcer') - 0.1, dict(dry=0.6, sore=1.0, bugs=1.0)), (dd('ulcer'), dict(dry=0.6, sore=1.0, bugs=1.0, cloud=0.85))]}
@@ -78,10 +78,11 @@ ECAM = {'eye_hook': ((9, 0, 1), (-2, -50, 5), (10, 0, 1), (-1, -44, 4), 50),
         'eye_blink': ((6, 0, 0), (0, -66, 4), (6, 0, 0), (0, -60, 3), 50)}
 SCAM = {'film_thin': ((0, 3, -2), (0, -16, 9), (0, 3, -2), (0, -13, 7.5), 50),
         'fluo_dry': ((0, 7, 0), (0, -1.5, 34), (0, 7, 0), (0, -1.2, 28), 50),
-        'nerve_scratch': ((-2, 2, -4), (-2, -15, 6), (-2, 2, -4), (-2, -13, 5), 50),
+        'nerve_scratch': ((-1, 0, -4), (-1, -17, 3), (-1, 0, -4), (-1, -14.5, 2.5), 50),
         'flood': ((0, 3, -1), (0, -16, 9), (0, 3, -1), (0, -14, 8), 50),
         'film_sharp': ((0, 4, -1), (2, -18, 12), (0, 4, -1), (2, -15, 10), 50),
         'ulcer': ((0, 7.5, -1), (0, -14, 16), (0, 7.5, -1), (0, -9, 11), 50)}
+POV_LENS = 32.0
 POV_SHOTS = {'pov_blur', 'pov_sharp', 'pov_shut', 'pov_hidden'}
 EYE_SHOTS = set(ECAM); SURF_SHOTS = set(SCAM)
 R = {}
@@ -100,7 +101,7 @@ def build(rt):
     e0 = R['e'].world((6, 0, 0)); s0 = R['s'].world((0, 7, 0))
     kweye._light('eye_key', e0 + V((-0.35, -0.6, 0.5)), 9, 0.5, ce, e0); kweye._light('eye_fill', e0 + V((0.4, -0.5, 0.1)), 4, 0.5, ce, e0)
     kweye._light('eye_rim', e0 + V((0.3, 0.5, 0.4)), 5, 0.4, ce, e0)
-    R['sl'] = [kweye._light('cs_key', s0 + V((-0.2, -0.5, 0.5)), 6, 0.5, cs, s0), kweye._light('cs_rim', s0 + V((0.3, 0.5, 0.3)), 5, 0.5, cs, s0)]
+    R['sl'] = [kweye._light('cs_key', s0 + V((-0.2, -0.5, 0.5)), 2.5, 0.5, cs, s0), kweye._light('cs_rim', s0 + V((0.3, 0.5, 0.3)), 2.0, 0.5, cs, s0)]
     R['sl_col'] = [(1, 1, 1), (1, 1, 1)]
     # ---- POV wall with an eye chart (what Maya sees)
     cp = Lb.coll('kw_pov'); R['cp'] = cp
@@ -124,13 +125,13 @@ def build(rt):
         a = k * 0.9; Lb.ico(f'pov_leaf{k}', 0.05, tuple(W0 + V((0.72 + 0.05 * math.cos(a), -0.12 + 0.03 * math.sin(a), 0.14 + 0.03 * (k % 3)))), plant, cp, sub=2).scale = (1.0, 0.5, 1.6)
     Lb.box('pov_book1', (0.05, 0.16, 0.20), tuple(W0 + V((0.98, -0.12, 0.06))), Lb.mat('pov_bk1', (0.10, 0.20, 0.45), 0.5), cp, bev=0.003)
     Lb.box('pov_book2', (0.04, 0.16, 0.17), tuple(W0 + V((1.03, -0.12, 0.045))), Lb.mat('pov_bk2', (0.55, 0.12, 0.10), 0.5), cp, bev=0.003)
-    kweye._light('pov_key', W0 + V((-0.6, -1.6, 1.0)), 120, 1.5, cp, W0 + V((0, 0, 0.15)))
-    kweye._light('pov_fill', W0 + V((0.8, -1.8, 0.3)), 50, 1.5, cp, W0 + V((0, 0, 0.15)))
-    R['pov_cam'] = W0 + V((0.05, -1.75, 0.18)); R['pov_look'] = W0 + V((0.0, 0.0, 0.12))
+    kweye._light('pov_key', W0 + V((-0.6, -1.6, 1.0)), 45, 1.5, cp, W0 + V((0, 0, 0.15)))
+    kweye._light('pov_fill', W0 + V((0.8, -1.8, 0.3)), 15, 1.5, cp, W0 + V((0, 0, 0.15)))
+    R['pov_cam'] = W0 + V((0.05, -1.45, 0.18)); R['pov_look'] = W0 + V((0.0, 0.0, 0.12))
     # eyelids seen from inside (POV blink): two dark shapes in front of the lens, edge curved, moved per frame
     lidm = bpy.data.materials.new('pov_lid'); lidm.use_nodes = True; nt = lidm.node_tree; b = nt.nodes['Principled BSDF']
     b.inputs['Base Color'].default_value = (0.012, 0.004, 0.003, 1); b.inputs['Roughness'].default_value = 1.0
-    b.inputs['Emission Color'].default_value = (0.08, 0.01, 0.005, 1); b.inputs['Emission Strength'].default_value = 0.4
+    b.inputs['Emission Color'].default_value = (0.08, 0.01, 0.005, 1); b.inputs['Emission Strength'].default_value = 0.12
     R['lid_alpha'] = b.inputs['Alpha']
     R['lids'] = []
     for sg in (1, -1):
@@ -191,15 +192,15 @@ def frame_hook(rt, t):
     if surf_on:
         st = keyed(SKEYS.get(sh.name, [(0.0, {})]), SB, u); R['s'].set(t=t, **st)
         f = st['fluo']                                        # cobalt-blue light for the fluorescein test
-        for lo in R['sl']: lo.data.color = (1 - 0.75 * f, 1 - 0.65 * f, 1.0); lo.data.energy = (6 if lo.name == 'cs_key' else 5) * (1 + 0.6 * f)
-    if eye_on or surf_on: rt.prop_lights(mm.M0, 1.0, gain=0.10)
+        for lo in R['sl']: lo.data.color = (1 - 0.75 * f, 1 - 0.65 * f, 1.0); lo.data.energy = (2.5 if lo.name == 'cs_key' else 2.0) * (1 + 1.2 * f)
+    if eye_on or surf_on: rt.prop_lights(mm.M0, 1.0, gain=0.10 if eye_on else 0.03)
     if pov_on:
         c, a = _lids(t, sh, u); R['lid_alpha'].default_value = a
         P, Lk = _pov(rt, t); fwd = (Lk - P).normalized(); rgt = fwd.cross(V((0, 0, 1))).normalized(); up = rgt.cross(fwd)
         g = _blur(sh, u); R['glass_rough'].default_value = g
         Mg = Matrix((rgt, fwd, up)).transposed().to_4x4(); Mg.translation = P + fwd * 0.046; R['glass'].matrix_world = Mg
         if R['glass'].hide_render == (g > 0.001): R['glass'].hide_render = not (g > 0.001)
-        d = 0.056; half = d * 18.0 / 26.0                    # lens 26 mm: half the frame height at distance d
+        d = 0.056; half = d * 18.0 / POV_LENS                    # lens 26 mm: half the frame height at distance d
         for o, sg in zip(R['lids'], (1, -1)):
             off = sg * (half * 1.25 * (1 - c) + 0.0004)
             M = Matrix((rgt, fwd, up)).transposed().to_4x4(); M.translation = P + fwd * d + up * off
@@ -239,7 +240,7 @@ def cam_fn(rt, t):
         return pos, tw, up, lens, 64.0, tw
     if sh.name in POV_SHOTS:
         P, Lk = _pov(rt, t)
-        return P, Lk, V((0, 0, 1)), 26.0, 64.0, Lk
+        return P, Lk, V((0, 0, 1)), POV_LENS, 64.0, Lk
     ep.cam_fn = None
     try: return rt.cam_eval(sh, u)
     finally: ep.cam_fn = cam_fn
@@ -262,7 +263,7 @@ def lw(t_, i, w, name, color='yellow', lead=0.1, tail=0.05, y=0.85):
 mshot_p('hook_face', 'stare', fx=[lab('STOP BLINKING', 0.05, dd('hook_face') - 0.05, color='red')], cam=FACE(push=0.10))
 mshot('eye_hook', [lw('EYES OPEN', 0, 'eyes', 'eye_hook', lead=0.25)])
 # ---- 2: ten seconds -> the tear film thins and breaks into dry spots (fluorescein / cobalt-blue view) -------------------------
-mshot_p('maya_count', 'stare', fx=[KW.fx.counter(0, 10, unit='SEC', at=rel(1, 'about', 'maya_count'), dur=rel(1, 'seconds,', 'maya_count') - rel(1, 'about', 'maya_count'), pos=(0.5, 0.84))],
+mshot_p('maya_count', 'stare', fx=[KW.fx.counter(0, 10, unit='SEC', size=1.35, at=rel(1, 'about', 'maya_count'), dur=rel(1, 'seconds,', 'maya_count') - rel(1, 'about', 'maya_count'), pos=(0.5, 0.84))],
         cam=FACE(side=16, push=0.10, aim=(0, 0, 0.025)))
 mshot('film_thin', [lw('TEAR LAYER', 1, 'tear', 'film_thin', lead=0.05)])
 mshot('fluo_dry', [lw('DRY SPOTS', 1, 'dry', 'fluo_dry', color='red')])
@@ -286,7 +287,7 @@ mshot('eye_blink', [lw('BLINK', 5, 'blink.', 'eye_blink', color='green', lead=0.
 # ---- 7: the twist: ~10 % of your waking day with your eyes shut; your brain hides it -> loop ----------------------------------
 mshot_p('maya_twist', 'neutral', fx=[lab('TWIST', 0.05, dd('maya_twist') - 0.1)], cam=MED(side=-20))
 ep.shot(T['pov_shut'], 'pov_shut', fx=[lw('EYES SHUT', 6, 'eyes', 'pov_shut', lead=0.02)], cam=KW.cam.macro(mac, view='wide'), **MS)
-mshot_p('maya_ten', 'neutral', fx=[KW.fx.counter(0, 10, unit='%', at=at_w(6, 'ten', 'maya_ten', 0.3), dur=0.5, pos=(0.5, 0.84))], cam=FACE(side=18, push=0.08))
+mshot_p('maya_ten', 'neutral', fx=[KW.fx.counter(0, 10, unit='%', size=1.35, at=at_w(6, 'ten', 'maya_ten', 0.3), dur=0.5, pos=(0.5, 0.84))], cam=FACE(side=18, push=0.08))
 ep.shot(T['pov_hidden'], 'pov_hidden', fx=[lw('HIDDEN', 6, 'brain', 'pov_hidden', color='green', lead=0.1, tail=-0.3)], cam=KW.cam.macro(mac, view='wide'), **MS)
 mshot_p('loop_maya', 'stare', cam=KW.cam.loop())
 ep.cap_loop = 0.25

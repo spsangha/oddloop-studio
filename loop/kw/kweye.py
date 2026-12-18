@@ -171,7 +171,7 @@ class EyeCut:
         na, ny = 30, 6
         prof = []
         for i in range(na + 1):
-            a = math.radians(52.0 * i / na) * sg
+            a = math.radians(78.0 * i / na) * sg
             prof.append((a, 13.85, 16.2))
         # rounded margin: shrink thickness toward the edge
         for i, (a, ri, ro) in enumerate(prof[:5]):
@@ -309,13 +309,13 @@ class Surface:
         nm_, self.nerve_em = L.glow('cs_nerve', (1.0, 0.85, 0.25), 0.0, alpha=0.95, blend=0.15)
         self.m_nerve = nm_
         self.nerves = []
-        for k, (x, y) in enumerate([(-11, 1.2), (-6.5, 1.0), (-2, 1.4), (3, 1.1), (7.5, 1.3), (12, 1.0), (-9, 6), (5, 8)]):
+        for k, (x, y) in enumerate([(-11, 0.1), (-6.5, 0.1), (-2, 0.1), (3, 0.1), (7.5, 0.1), (12, 0.1), (-9, 6), (5, 8)]):
             z0 = -9.0; top_ = hsurf(x, y) - 1.9
-            pts = [V((x, y, z0)), V((x + 0.6, y + 0.2, (z0 + top_) / 2)), V((x + 1.4, y + 0.1, top_))]
-            o = L.tube(f'cs_nerve{k}', L.smooth_path(pts, 4), 0.16, nm_, c, res=2); self.nerves.append(o)
+            pts = [V((x, y, z0)), V((x + 0.6, y, (z0 + top_) / 2)), V((x + 1.4, y, top_))]
+            o = L.tube(f'cs_nerve{k}', L.smooth_path(pts, 4), 0.22, nm_, c, res=2); self.nerves.append(o)
             for b_ in range(3):
                 dx = rnd.uniform(-2.2, 2.2); q = pts[-1]
-                tip = V((q.x + dx, q.y + rnd.uniform(-0.2, 0.5), hsurf(q.x + dx, q.y) - 0.7))
+                tip = V((q.x + dx, q.y + rnd.uniform(0.0, 0.3), hsurf(q.x + dx, q.y) - 0.7))
                 o = L.tube(f'cs_nerve{k}_{b_}', [q, q.lerp(tip, 0.5) + V((0, 0, -0.3)), tip], 0.07, nm_, c, res=2); self.nerves.append(o)
         # ---- ulcer crater + bacteria
         m_ulc = L.mat('cs_ulcer', (0.86, 0.84, 0.78), 0.75, sss=0.1); L.bumpy(m_ulc, 2.5, 0.6, dist=0.05)
@@ -424,7 +424,7 @@ class Surface:
         self.e_sore.outputs[0].default_value = 3.6 * sore
         self.ulcer.scale = (max(0.02, sore), max(0.02, sore), max(0.02, sore))
         self.ulcer.hide_render = sore < 0.02
-        self.nerve_em.inputs['Strength'].default_value = 6.0 * nerve
+        self.nerve_em.inputs['Strength'].default_value = 9.0 * nerve
         for o in self.nerves:
             h_ = nerve < 0.02
             if o.hide_render != h_: o.hide_render = h_
