@@ -13,8 +13,8 @@
  },
  "lines": [
   {
-   "text": "WestK Christmas at the Art Park is free this weekend.",
-   "zh": "西九藝術公園聖誕 今個週末免費"
+   "text": "WestK Christmas is free this weekend.",
+   "zh": "西九聖誕 今個週末免費入場"
   },
   {
    "text": "A 12-metre tree on the harbour, open noon to 11pm.",
@@ -32,13 +32,13 @@
    "say": "Saturday is Rockin' Night; Sunday is Chill Night."
   },
   {
-   "text": "Free for everyone: no ticket needed.",
+   "text": "Free for everyone, no ticket.",
    "zh": "人人免費 唔使門票"
   },
   {
-   "text": "Kowloon Station Exit C1 or D1, through ELEMENTS, 10 to 15 minutes.",
+   "text": "Kowloon Station Exit C1 or D1, via ELEMENTS, 10 to 15 minutes.",
    "zh": "九龍站C1或D1出口 經圓方 行10至15分鐘",
-   "say": "Kowloon Station, Exit C-one or D-one, through Elements, ten to fifteen minutes."
+   "say": "Kowloon Station, Exit C-one or D-one, via Elements, ten to fifteen minutes."
   },
   {
    "text": "Which night will you go? Comment below.",
@@ -78,15 +78,15 @@
   "zh": "西九聖誕 {免費入場}",
   "until": 2.6,
   "max_w": 760,
-  "size_en": 72,
+  "size_en": 60,
   "width": 830,
   "flag": "週末 WEEKEND"
  },
  "proof_at": 0.5,
  "caveat": {
   "at": 0.5,
-  "text": "Art Park · this weekend",
-  "zh": "西九藝術公園 · 今個週末",
+  "text": "West Kowloon Art Park",
+  "zh": "西九文化區藝術公園",
   "tag": "caveat",
   "until": "L2+0.2"
  },
@@ -200,9 +200,9 @@
    ],
    "foot": "Checked 18 Dec 2026 · WestK · HKTB · The Standard · OSM",
    "cam": [
-    114.1585,
-    22.3015,
-    0.6
+    114.1587,
+    22.3021,
+    0.85
    ]
   }
  ],
@@ -211,11 +211,10 @@
   "angle": "Free entry, open to everyone, 4 Dec 2026 - 3 Jan 2027; this weekend 19-20 Dec: Christmas Town with the 12-metre tree noon-11pm (weekends), Christmas Market 2-9pm (18-23 Dec), over 100 shows in the season, Sat 19 Dec Rockin' Night, Sun 20 Dec Chill Night; Kowloon Station Exit C1/D1 through ELEMENTS and the Artist Square Bridge, about 10-15 min",
   "category": "free",
   "tags": [
-   "westk",
-   "christmas",
-   "free",
-   "art park",
-   "weekend"
+   "westk christmas 2026",
+   "art park christmas town",
+   "12m christmas tree",
+   "themed nights"
   ]
  },
  "improve": {
@@ -234,10 +233,10 @@
  "map": {
   "area": "hkcore2",
   "view": [
-   114.15,
-   22.294,
-   114.168,
-   22.31
+   114.146,
+   22.288,
+   114.172,
+   22.314
   ],
   "mpp": 0.4,
   "route": [
@@ -287,32 +286,32 @@
    [
     0,
     114.159,
-    22.302,
-    0.9
+    22.3024,
+    0.7
    ],
    [
     "L6",
     114.159,
-    22.302,
-    0.9
+    22.3024,
+    0.7
    ],
    [
     "L6+1.0",
     114.159,
-    22.302,
-    0.9
+    22.3024,
+    0.7
    ],
    [
     "L6+3.0",
-    114.1588,
-    22.302,
-    0.65
+    114.1587,
+    22.3021,
+    0.85
    ],
    [
     "end",
-    114.1588,
-    22.302,
-    0.65
+    114.1587,
+    22.3021,
+    0.85
    ]
   ],
   "progress": [
@@ -377,17 +376,17 @@
     "until": "L6+3.2"
    },
    {
-    "en": "Through ELEMENTS",
+    "en": "Via ELEMENTS",
     "zh": "經圓方商場",
     "at": [
      114.1605,
      22.3037
     ],
     "off": [
-     0,
-     -80
+     -40,
+     0
     ],
-    "anchor": "mb",
+    "anchor": "rm",
     "size": 44,
     "from": "L6+3.25",
     "until": "L7"
@@ -408,12 +407,13 @@
     "from": "L6+3.95",
     "until": "L7"
    }
-  ]
+  ],
+  "waves": 2.0
  },
  "pill": {
   "from": 1.4,
   "until": "L2+0.2",
-  "en": "Free this weekend",
-  "zh": "今個週末免費"
+  "en": "Free entry",
+  "zh": "今個週末免費入場"
  }
 }
