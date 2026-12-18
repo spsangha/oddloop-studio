@@ -26,3 +26,10 @@ Licence: CC BY 4.0. Credit: "BodyParts3D, (c) The Database Center for Life Scien
 FJ3200, FJ3309, FJ3394, FJ3386, FJ3281 (temporal), FJ3380, FJ3274, FJ3392, FJ3287, FJ3375, FJ3269. Used with obj/FJ3289
 (mandible) and the 28 teeth by loop/kw/kwear.py (Skull class: the ear opening on a real skull).
 Licence: CC BY 4.0. Credit: "BodyParts3D, (c) The Database Center for Life Science licensed under CC Attribution 4.0 International".
+
+## organs/ (18 Dec 2026, NEW16 water Short)
+64 OBJ parts (gzipped) from the same BodyParts3D 4.0 "partof" 99 % reduced set
+(https://dbarchive.biosciencedbc.jp/data/bodyparts3d/LATEST/partof_BP3D_4.0_obj_99.zip): right / left kidney FJ3147 /
+FJ3145, right / left ureter FJ3146 / FJ3144, urinary bladder FJ3149, and the 59 brain parts listed in brain_ids.txt.
+Used by loop/kw/kwwater.py (Kidneys and Brain classes: real organs inside a KW person).
+Licence: CC BY 4.0. Credit: "BodyParts3D, (c) The Database Center for Life Science licensed under CC Attribution 4.0 International".
