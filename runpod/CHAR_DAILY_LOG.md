@@ -9,8 +9,10 @@ From 19 Dec, movement gaps rank above appearance gaps. First run builds the "Mov
 
 ## MASTER CHECKLIST (owner 18 Dec 19:21 HKT: "Step by step fix the character not in batches and movements also not in batches. Don't miss anything")
 Rules: ONE item per run (one movement, or one part on one character). Movement (M) and position (B) items first, then C, F, H. Never skip an item: an item stays open until its before/after passes; if it fails, it is retried next run with a different single change (log why). Items that cover several characters are done one character per run. New problems found (body check, Short frame checks, owner notes) are added here the same day. Each run: mark the item DONE with date and sheet path.
+B0 comes before every other item (it removes the cause of most B1 rows); do not patch B1 bone-length rows one by one while B0 is open.
 | id | item | status |
 |---|---|---|
+| B0 | FIRST, ONE change (owner 18 Dec 20:13 HKT): stop the kit graft changing HG bone lengths. Body check 18 Dec: the slots match HG exactly (rest bones 0.00 cm, skin 0.0 mm); every big gap comes from the kit graft / MakeHuman follow / CHILD_OF, which stretch HG hand, palm, finger, shoulder and leg bones and cause the wrist twists. Fix: HG bones keep HG lengths; the kit only gives targets, which HG's own IK reaches (as HG_POSE_METHOD: HG pose or clip first, then IK for contacts). Test: re-run hg_bodycheck.py + ep_bodycheck.py on all 3 shots (stand, sit_desk, hand_cup) for the cast; mark every B1 row it closes "DONE via B0", leave the rest open in order. PASS only if no other row gets worse. After B0 the order is: wrist twist (one character per run), feet to the floor, arm through the torso, then the remaining B1 rows in order | open |
 | M1 | movement source: body actions from real recorded motion (HG library, CMU mocap) per action - sit down, stand up, walk, reach, drink, idle | open |
 | M2 | fingers: real-hand motion for lifts, grips, taps | open |
 | M3 | seated elbows not splayed | open |
