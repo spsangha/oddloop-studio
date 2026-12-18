@@ -181,7 +181,7 @@ def _solve_hand(rt, t, sh):
     # lifts (extension at the knuckle) and the ring finger's strain
     wob = math.sin(2 * math.pi * 7.0 * t) * 0.5 + math.sin(2 * math.pi * 11.3 * t) * 0.25
     if sh.name in HAND_SHOTS:     # demo hand: each lift raises the fingertip ~2-3 cm off the desk; the ring finger only trembles
-        mcp['thumb'] -= 26 * S['thumb']; mcp['f_index'] -= 21 * S['index']; mcp['f_pinky'] -= 25 * S['pinky']
+        mcp['thumb'] -= 26 * S['thumb']; mcp['f_index'] -= 32 * S['index']; mcp['f_pinky'] -= 28 * S['pinky']
         mcp['f_ring'] -= S['ring'] * (3.2 + 2.2 * wob)
     else:
         lm = 1.55 if sh.name == 'lift_ip' else 1.0
