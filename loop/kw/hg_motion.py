@@ -824,7 +824,7 @@ def _thumb_to_can(G, sd, out, s):
         print('hg_motion thumb', repr(e), flush=True)
 
 
-FING_PAD = float(os.environ.get('KW_HG_FING_PAD', '0.009'))   # m finger bone line -> skin (~8.5 mm) + 0.5 mm
+FING_PAD = float(os.environ.get('KW_HG_FING_PAD', '0.006'))   # m finger bone line -> skin (~8.5 mm) + 0.5 mm
 
 
 def _fingers_off_can(G, sd, out, s):

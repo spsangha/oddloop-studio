@@ -97,12 +97,13 @@ def _skin(G):
 
 def _poke(G):
     """skin that actually shows through the clothes: every body vertex AS RENDERED (HG / heads_hg skin masks on, so
-    skin under the clothes is not even drawn) that sits OUTSIDE a garment surface by > 1.5 mm, measured straight
-    through that surface (projection onto a face, not past a cuff or collar edge) -> (vertex count, deepest mm)"""
+    skin under the clothes is not even drawn) whose inward ray (minus its own skin normal, up to 8 mm: thinner than any finger) meets a garment
+    surface first: then the garment runs UNDER that skin and the skin shows. Independent of the garment's face
+    normals (HG chinos are not consistently outward). -> (vertex count, deepest mm)"""
     import bpy
     from mathutils.bvhtree import BVHTree
-    dg = bpy.context.evaluated_depsgraph_get(); ev = G.body.evaluated_get(dg); me = ev.to_mesh(); Wm = ev.matrix_world
-    P = [Wm @ v.co for v in me.vertices]; ev.to_mesh_clear()
+    dg = bpy.context.evaluated_depsgraph_get(); ev = G.body.evaluated_get(dg); me = ev.to_mesh(); Wm = ev.matrix_world; N3 = Wm.to_3x3().inverted().transposed()
+    P = [(Wm @ v.co, (N3 @ v.normal).normalized()) for v in me.vertices]; ev.to_mesh_clear()
     n = 0; deep = 0.0
     for o in G.meshes:
         if o is G.body or o.hide_render: continue
@@ -110,11 +111,11 @@ def _poke(G):
         if not any(k in nm for k in ('SHIRT', 'TOP', 'TEE', 'SWEATER', 'BLOUSE', 'JEANS', 'TROUSER', 'PANTS', 'CHINO', 'SKIRT', 'COAT', 'JACKET')): continue
         e2 = o.evaluated_get(dg); m2 = e2.to_mesh(); W2 = e2.matrix_world
         bv = BVHTree.FromPolygons([W2 @ v.co for v in m2.vertices], [list(p.vertices) for p in m2.polygons]); e2.to_mesh_clear()
-        for q in P:
-            loc, nr, _i, d = bv.find_nearest(q, 0.02)
-            if loc is None or d < 0.0015: continue
-            h = (q - loc).dot(nr)
-            if h > 0.0015 and h > 0.95 * d: n += 1; deep = max(deep, h)
+        for q, nr in P:
+            hit = bv.ray_cast(q - nr * 0.0002, -nr, 0.008)
+            if hit[0] is None: continue
+            h = hit[3] + 0.0002
+            if h > 0.0015: n += 1; deep = max(deep, h)
     return [n, round(1000 * deep, 1)]
 
 
