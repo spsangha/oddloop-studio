@@ -14,6 +14,7 @@ on:
       cast: {description: "Private cast tag in kw-assets (v1.2 = the cast of every finished Short; v1.3 = true-res maps + draped tee)", required: false, default: 'v1.2'}
       real: {description: "KW_REAL switches, e.g. '1' (all) or 'face,body' (empty = off, the finished look)", required: false, default: ''}
       motion: {description: "KW_HG_MOTION: '1' = HG clip/pose arms + IK contacts for seated/standing HG cast (empty = off)", required: false, default: ''}
+      gate: {description: "'1' = KW movement gate (G2): per-frame JSON from loop/kw/kwgate.py, uploaded as gate-N artifacts", required: false, default: ''}
       shards: {description: 'Shard count override (default: 20 for a whole Short, 1 per still up to 20, 1 per 15 frames for a range)', required: false, default: ''}
 env:
   BLENDER: blender-4.2.3-linux-x64
@@ -86,15 +87,15 @@ jobs:
           if [ -d "$RUNNER_TEMP/kw-assets/humgen/drape" ]; then echo "KW_HG_DRAPE=$RUNNER_TEMP/kw-assets/humgen/drape" >> "$GITHUB_ENV"; fi
           echo "cast tag $CAST, true-res maps: $(ls "$RUNNER_TEMP/kw-assets/humgen/tex" 2>/dev/null | wc -l)"
       - name: Render shard
-        env: {PCT: '${{ github.event.inputs.pct }}', SAMPLES: '${{ github.event.inputs.samples }}', KW_REAL: '${{ github.event.inputs.real }}', KW_HG_MOTION: '${{ github.event.inputs.motion }}', ZK_TEX: '${{ github.workspace }}/assets/tex'}
+        env: {PCT: '${{ github.event.inputs.pct }}', SAMPLES: '${{ github.event.inputs.samples }}', KW_REAL: '${{ github.event.inputs.real }}', KW_HG_MOTION: '${{ github.event.inputs.motion }}', KW_HG_GATE: '${{ github.event.inputs.gate }}', KW_GATE_OUT: '${{ github.workspace }}/gate/gate-${{ matrix.shard }}.jsonl', ZK_TEX: '${{ github.workspace }}/assets/tex'}
         run: |
-          EP=loop/kw/${{ github.event.inputs.episode }}.py; test -f $EP
+          EP=loop/kw/${{ github.event.inputs.episode }}.py; test -f $EP; mkdir -p gate; touch gate/gate-${{ matrix.shard }}.jsonl
           python3 -m pip install -q --break-system-packages fonttools shapely || true
           ONLY_ALL='${{ github.event.inputs.only }}'
           if [ -n "$ONLY_ALL" ]; then
             S=${{ matrix.shard }}; MINE=$(python3 -c "l='$ONLY_ALL'.split(',');print(','.join(x for i,x in enumerate(l) if i%$SHARDS==$S))")
             mkdir -p frames; if [ -z "$MINE" ]; then echo "no stills for shard $S"; exit 0; fi
-            echo "stills $MINE"; ONLY=$MINE ./$BLENDER/blender -b -P $EP -- frames 0 1 2>&1 | grep -E "Saved|Error|Traceback|line [0-9]|humgen .*(stature|true-res|drape)" | tail -60
+            echo "stills $MINE"; ONLY=$MINE ./$BLENDER/blender -b -P $EP -- frames 0 1 2>&1 | grep -E "Saved|Error|KW_GATE_ERR|Traceback|line [0-9]|humgen .*(stature|true-res|drape)" | tail -60
             ls frames; exit 0
           fi
           ./$BLENDER/blender -b -P $EP -- --cues cues.json > cues.log 2>&1 || true
@@ -103,11 +104,14 @@ jobs:
           R0=0; RANGE='${{ github.event.inputs.range }}'; if [ -n "$RANGE" ]; then R0=${RANGE%-*}; N=$(( ${RANGE#*-} - R0 )); fi
           S=${{ matrix.shard }}; I0=$(( R0 + N * S / SHARDS )); I1=$(( R0 + N * (S + 1) / SHARDS ))
           echo "frames $I0..$I1 of $N"; START=$(date +%s); mkdir -p frames
-          ./$BLENDER/blender -b -P $EP -- frames $I0 $I1 2>&1 | grep -E "Saved|Error|Traceback|line [0-9]|humgen .*(stature|true-res|drape)" | tail -60
+          ./$BLENDER/blender -b -P $EP -- frames $I0 $I1 2>&1 | grep -E "Saved|Error|KW_GATE_ERR|Traceback|line [0-9]|humgen .*(stature|true-res|drape)" | tail -60
           echo "took $(( $(date +%s) - START ))s"; ls frames | wc -l
           test "$(ls frames | wc -l)" -eq "$(( I1 - I0 ))"
       - uses: actions/upload-artifact@v4
         with: {name: 'frames-${{ matrix.shard }}', path: 'frames/', retention-days: 2}
+      - uses: actions/upload-artifact@v4
+        if: github.event.inputs.gate != ''
+        with: {name: 'gate-${{ matrix.shard }}', path: 'gate/', retention-days: 7}
       - uses: actions/upload-artifact@v4
         if: matrix.shard == 0
         with: {name: cues, path: cues.json, retention-days: 2}

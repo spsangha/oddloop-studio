@@ -817,6 +817,9 @@ def gate(kr, shot, t):
         print(f'HG_GATE {G.p.name} t={t:.2f} base={qb.base} at={qb.at} modes={[mode_of(qb, s_) for s_ in "LR"]} '
               f'clip={round(worst, 4)} {"PASS" if worst <= 0.05 or qb.base != "sit" else "FAIL"} cloth={ {k: round(v, 4) for k, v in cf.items() if isinstance(v, float)} } '
               f'tip_above_desk_mm={tips}', flush=True)
+        try:
+            import kwgate; kwgate.frame(kr, shot, t, cloth=worst, tips=tips, only=G)
+        except Exception as e: print('KW_GATE_ERR', repr(e), flush=True)
     if os.environ.get('KW_HG_PROBE_PX'): _probe_px(kr)
 
 
