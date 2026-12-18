@@ -286,3 +286,49 @@ Every item is checked against the official source on the day. Duplicates of sect
 - Sep-Oct: Mid-Autumn lanterns and the Tai Hang Fire Dragon, National Day fireworks if announced, Chung Yeung.
 - Oct-Nov: Wine and Dine Festival, Halloween at Ocean Park and Disneyland, Clockenflap, Macau Grand Prix, Cyclothon.
 - Dec: Christmas lights and markets, Winter Food Festival, WinterFest, New Year's Eve countdown.
+
+## 12. Researched new topics (18 Dec 2026, owner: "Search more topics we can add")
+Dates come from the listed source on 18 Dec 2026; re-check on the official site before building.
+
+### 12a. Dated, coming up (Fri slot or swap into the schedule)
+178. Bounce Fest: giant inflatables on the Great Lawn, West Kowloon Art Park, 18 Dec-3 Jan. https://hongkonghappenings.com/events/
+179. Tai Shue Wan Wonderland at Water World Ocean Park: winter inflatable zone, 19 Dec-28 Feb. https://hongkonghappenings.com/events/
+180. Merry Balloon parade at Kai Tak, 27 Dec (add to the 21 Dec Reel). https://partnernet.hktb.com/middleeast/en/destination/events_festivals/index.html
+181. Prudential Winter Wonderland on the TST promenade (light shows) and the Lee Gardens Christmas Village with a night parade, to 5 Jan. https://www.discoverhongkong.com/eng/events/hong-kong-winterfest.html
+182. Tai Kwun Circus Plays, 11 Dec-1 Jan. https://partnernet.hktb.com/middleeast/en/destination/events_festivals/index.html
+183. Christmas open-top bus tour (City Sightseeing route H0), to 3 Jan. Same source.
+184. Free mall Christmas IP displays: Pokemon 30 years at Festival Walk, Hello Kitty at Langham Place, Gundam Base at The Twins. Same source.
+185. Flower Miffy at M+, to 10 Jan. https://www.timeout.hk/things-to-do/best-things-to-do-in-hong-kong-in-december
+186. Hong Kong Open tennis (ATP 250), Victoria Park, 3-10 Jan: ticket prices and free zones. https://cms.brandhk.gov.hk/en/mega-event/what's-on-in-hong-kong
+187. FarmFest at Fa Hui Park, 8-10 Jan. https://www.flower-market.hk/calendar-2027-january
+188. Hong Kong Sail Grand Prix (SailGP), 23-24 Jan: best free harbour view. https://wanderatlasguides.com/events/hong-kong/
+189. Hong Kong International Horse Show, AsiaWorld-Expo, 29-31 Jan. https://www.brandhk.gov.hk/zh-cn/%E7%9B%9B%E4%BA%8B%E4%B9%8B%E9%83%BD/%E9%A6%99%E6%B8%AF%E6%9C%80%E6%96%B0%E6%B4%BB%E5%8A%A8
+190. Lunar New Year flower fairs open 31 Jan. https://www.flower-market.hk/calendar-2027-january
+191. TST East Lunar New Year lighting, 22 Jan-20 Feb. https://partnernet.hktb.com/middleeast/en/destination/events_festivals/index.html
+192. New Year's Day race meeting at Sha Tin, 1 Jan (HK$10 entry angle, already used for Happy Valley). https://roamhongkong.com/events/january/
+
+### 12b. Art and photo spots (Mon/Wed)
+193. Yayoi Kusama pumpkins: Kai Tak and "Dancing Pumpkin" at The Twins (to 31 Mar). https://partnernet.hktb.com/middleeast/en/destination/events_festivals/index.html
+194. Palace Museum digital show "Fantastic Animals". https://hongkonghappenings.com/
+195. Yau Ma Tei Police Station light-and-shadow tour and the Museum of Medical Sciences: trending on Xiaohongshu. https://www.dragontrail.com/resources/blog/q3-2026-xiaohongshu-rankings-report
+196. East Coast Boardwalk (13 km, new). https://explorerhongkong.com/posts/hong-kong-new-attractions-2026/
+197. MTR Gallery inside Central station: free. https://pk.trip.com/moments/detail/hong-kong-38-158806006?locale=en-PK
+198. Ma Wan creative hub: rainbow buildings and craft workshops. https://www.cathaypacific.com/cx/en_CN/inspiration/hong-kong/hidden-gems-hong-kong.html
+199. Cattle Depot Artist Village and Lady Clementi's Ride. https://gochinacompass.com/3286/Hong_Kong_Hidden_Gems:_7_Offbeat_Spots_Locals_Love.html
+200. Tsz Shan Monastery (giant Guanyin) and Sha Tau Kok border village. https://www.j3consultantshongkong.com/j3c-blog/2026-list-of-20-hidden-gems-and-secret-spots-in-hong-kong
+201. Lau Fau Shan sunset and oyster street; Tai Hang murals. https://www.youngpostclub.com/yp/share-us/creative-submissions/top-10/article/3372954/top-10-which-hidden-spot-hong-kong-would-you-show-exchange-student-day
+202. Long Ke Wan: white-sand beach in Sai Kung. https://www.tripadvisor.com/Attractions-g294217-Activities-zft12156-Hong_Kong.html
+
+### 12c. Viral and new eats (Tue)
+203. Le Cafe Louis Vuitton at K11 Musea: booked until mid-February, what it costs and how to get a seat. https://www.am730.com.hk/article/1069542
+204. Kam Wah Cafe pineapple bun (Mong Kok), trending this week. https://www.corner.inc/charts/hong-kong/trending
+205. Cheung Hing Coffee Shop, Happy Valley. https://www.corner.inc/charts/hong-kong/popular
+206. Bad & Breakfast (Sheung Wan) and Bad Coffee & Liquor Club (Yau Ma Tei): HK-nostalgia cafes. https://thehkhub.com/new-restaurant-in-hong-kong-december-2026/
+207. Viral cafes round-up (Zero One Central, Gettin Kennedy Town). https://www.timeout.com.hk/hong-kong/hk/%E9%A4%90%E5%BB%B3/zero-one
+208. Double sesame egg tart at PapaCafe. https://www.csptimes.com/post/new-restaurants-to-try-in-hong-kong-2026
+209. New cafes this month (April Coffee Lab moved to Lee Gardens, Butter Bar in Sai Kung). https://www.scmp.com/lifestyle/food-drink/article/3376367/7-new-hong-kong-cafes-and-coffee-shops-get-your-caffeine-fix-december-2026
+210. Kai Tak's new pet-friendly Tomacado Cafe. https://www.cathaypacific.com/cx/en_MY/inspiration/hong-kong/best-new-hong-kong-restaurants-2026.html
+211. Hookee dessert (Sai Kung) and the Tai Mei Tuk cat cafe. https://beyondwego.com/hongkong/hidden-gems/
+
+### 12d. Big concerts (one "concerts this month" Reel each month, no ticket resale)
+212. January: BABYMONSTER (9-10 Jan), BOYNEXTDOOR (16 Jan), YOASOBI (21-22 Jan), Westlife (27 Jan), KATSEYE (1 Feb). https://partnernet.hktb.com/japan/jp/destination/events_festivals/index.html
