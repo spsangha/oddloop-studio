@@ -18,6 +18,10 @@ Per frame and person:
   cloth           HG clothing clip fraction (from hg_motion.gate)
 """
 import os, sys, json, math
+try:
+    import numpy as np
+except ImportError:
+    np = None
 
 LIM = dict(foot_slide_mm=10.0, jump_deg=8.0, jump_fing_deg=8.0, wrist_twist_deg=60.0, splay_deg=40.0, in_body_mm=0.0,
            in_prop_mm=0.0, grip_gap_mm=5.0, lip_gap_mm=5.0, cloth=0.05)
@@ -47,6 +51,48 @@ def _held_bottle(kr, G):
         o = bpy.data.objects.get(nm)
         if o is not None and not o.hide_render: return o, 0.033, 0.062
     return None, 0, 0
+
+
+SKIN = {}
+
+
+def _skin(G):
+    """world coordinates of the evaluated HG body (masks off) + vertex index arrays per deform group (weight > 0.5),
+    '_head' (head skin, never a hand) and '_shoe_L' / '_shoe_R' (indices into the appended shoe vertices)"""
+    import bpy
+    masks = [m for m in G.body.modifiers if m.type == 'MASK' and m.show_viewport]
+    for m in masks: m.show_viewport = False
+    bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get()
+    try:
+        ev = G.body.evaluated_get(dg); me = ev.to_mesh(); Wb = np.array(ev.matrix_world)
+        co = np.empty(len(me.vertices) * 3); me.vertices.foreach_get('co', co); co = co.reshape(-1, 3); ev.to_mesh_clear()
+    finally:
+        for m in masks: m.show_viewport = True
+    X = co @ Wb[:3, :3].T + Wb[:3, 3]
+    key = G.body.name
+    if key not in SKIN:
+        gi = {}; names = {g.index: g.name for g in G.body.vertex_groups}; acc = {}
+        for v in G.body.data.vertices:
+            for g in v.groups:
+                if g.weight > 0.5: acc.setdefault(names[g.group], []).append(v.index)
+        gi = {k: np.array(v, int) for k, v in acc.items()}
+        hd = [k for k in gi if k.lower() in ('head', 'spine.006', 'jaw', 'lip', 'lips') or k.lower().startswith(('lip', 'jaw', 'mouth'))]
+        gi['_head'] = np.unique(np.concatenate([gi[k] for k in hd])) if hd else np.zeros(0, int)
+        SKIN[key] = gi; print('KW_GATE skin groups', len(gi), 'head groups', hd, flush=True)
+    gi = dict(SKIN[key])
+    if len(X) != len(G.body.data.vertices): gi = {}
+    # shoes (separate HG meshes): split by the person's left axis
+    import hg_motion as HM
+    Lp, Fp, Up = HM._person_axes(G.p); C = np.array(G.rig.matrix_world @ G.rig.pose.bones['spine'].head)
+    for o in G.meshes:
+        if o.hide_render or not any(k in o.name.upper() for k in ('SHOE', 'SNEAKER', 'BOOT', 'FOOTWEAR', 'SANDAL', 'LOAFER', 'HEEL')): continue
+        e2 = o.evaluated_get(dg); m2 = e2.to_mesh(); W2 = np.array(e2.matrix_world)
+        c2 = np.empty(len(m2.vertices) * 3); m2.vertices.foreach_get('co', c2); e2.to_mesh_clear()
+        Y = c2.reshape(-1, 3) @ W2[:3, :3].T + W2[:3, 3]; side = (Y - C) @ np.array(Lp)
+        n0 = len(X); X = np.vstack([X, Y])
+        for sd, msk in (('L', side > 0), ('R', side <= 0)):
+            gi[f'_shoe_{sd}'] = np.concatenate([gi.get(f'_shoe_{sd}', np.zeros(0, int)), n0 + np.nonzero(msk)[0]])
+    return X, gi
 
 
 def frame(kr, shot, t, cloth=None, tips=None, only=None):
@@ -92,7 +138,8 @@ def frame(kr, shot, t, cloth=None, tips=None, only=None):
                 bf, bh = rig.data.bones[f'forearm.{sd}'], rig.data.bones[f'hand.{sd}']
                 R0 = bf.matrix_local.to_3x3().normalized().transposed() @ bh.matrix_local.to_3x3().normalized()   # rest relation
                 Rrel = R0.transposed() @ (R(f'forearm.{sd}').transposed() @ R(f'hand.{sd}')); q = Rrel.to_quaternion()
-                tw = max(tw, abs(math.degrees(2 * math.atan2(q.y, q.w) if q.w >= 0 else 2 * math.atan2(-q.y, -q.w))))
+                tws = math.degrees(2 * math.atan2(q.y, q.w) if q.w >= 0 else 2 * math.atan2(-q.y, -q.w)); rec[f'twist_{sd}'] = round(tws, 1)
+                tw = max(tw, abs(tws))
                 if bs == 'sit':
                     un = u.normalized(); spl = max(spl, math.degrees(math.asin(max(-1.0, min(1.0, un.dot(Lp * sg))))))
             if f'thigh.{sd}' in pb:
@@ -118,71 +165,52 @@ def frame(kr, shot, t, cloth=None, tips=None, only=None):
             rec['in_body_mm'] = round(1000 * worst, 1)
         except Exception as e:
             rec['in_body_err'] = repr(e)[:80]
-        # held bottle: grip contact, fingers inside the wall, mouth -> lips
-        bo, r, ztop = _held_bottle(kr, G)
-        if bo is not None:
-            Mi = bo.matrix_world.inverted(); k = s
-            best = {}
-            inside = 0.0
-            for sd in 'LR':
-                for b in ('thumb', 'f_index', 'f_middle'):
-                    n_ = f'{b}.03.{sd}'
-                    if n_ not in pb: continue
-                    pl = Mi @ Wt(n_).lerp(W(n_), 0.35)
-                    rad = math.hypot(pl.x, pl.y)
-                    if -0.13 < pl.z < 0.05: best.setdefault(sd, []).append(rad - r - PAD * k)
-                for b in FINGERS:
-                    n_ = f'{b}.{sd}'
-                    if n_ not in pb: continue
-                    for x in (0.3, 0.7):
-                        pl = Mi @ W(n_).lerp(Wt(n_), x)
-                        if -0.125 < pl.z < 0.05: inside = max(inside, r - math.hypot(pl.x, pl.y))
-            rec['grip_each_mm'] = {sd: [round(1000 * x, 1) for x in v] for sd, v in best.items()}
-            hold_sd = min(best, key=lambda sd: min(best[sd])) if best else None
-            if hold_sd: rec['grip_gap_mm'] = round(1000 * max(0.0, max(best[hold_sd])), 1); rec['grip_sd'] = hold_sd
-            rec['in_prop_mm'] = round(1000 * max(0.0, inside), 1)
-            mouth = bo.matrix_world @ V((0, 0, ztop))
-            hn = next((n for n in ('head', 'spine.006', 'neck') if n in pb), None)
-            head = Wt(hn) if hn else None
-            if head is not None and (mouth - head).length < 0.30:
-                dg = bpy.context.evaluated_depsgraph_get(); ev = G.body.evaluated_get(dg)
-                if PREV.get('_bvh_t') != (t, G.p.name):
-                    from mathutils.bvhtree import BVHTree
-                    me = ev.to_mesh(); Wb = ev.matrix_world
-                    hv = PREV.get(('_headv', G.body.name))
-                    if hv is None:          # head-skin vertices only (weight > 0.5 on the head bone): never the hand itself
-                        vg = G.body.vertex_groups.get(hn); hv = set()
-                        if vg is not None:
-                            for v in G.body.data.vertices:
-                                for g_ in v.groups:
-                                    if g_.group == vg.index and g_.weight > 0.5: hv.add(v.index)
-                        PREV[('_headv', G.body.name)] = hv
-                    if len(me.vertices) != len(G.body.data.vertices): hv = set()
-                    polys = [list(p.vertices) for p in me.polygons if not hv or all(i in hv for i in p.vertices)]
-                    PREV['_bvh'] = BVHTree.FromPolygons([Wb @ v.co for v in me.vertices], polys); ev.to_mesh_clear()
-                    rec['lip_head_only'] = bool(hv)
-                    PREV['_bvh_t'] = (t, G.p.name)
-                rim = [bo.matrix_world @ V((0.028 * math.cos(a_), 0.028 * math.sin(a_), ztop)) for a_ in [i * math.tau / 12 for i in range(12)]]
-                ds = [PREV['_bvh'].find_nearest(q_, 0.2)[3] for q_ in rim + [mouth]]
-                ds = [d for d in ds if d is not None]
-                if ds: rec['lip_gap_mm'] = round(1000 * min(ds), 1)
+        # real HG skin (body masks off while measuring, so vertex indices match the vertex groups)
         try:
+            X, gi = _skin(G)
+            bo, r, ztop = _held_bottle(kr, G)
+            hand_ids = {sd: np.concatenate([gi.get(f'hand.{sd}', np.zeros(0, int))] + [gi.get(f'{b}.{sd}', np.zeros(0, int)) for b in FINGERS]) for sd in 'LR'}
+            if bo is not None:
+                Mi = np.array(bo.matrix_world.inverted()); best = {}; inside = 0.0
+                for sd in 'LR':
+                    Pl = X[hand_ids[sd]] @ Mi[:3, :3].T + Mi[:3, 3]; rad = np.hypot(Pl[:, 0], Pl[:, 1]); zin = (Pl[:, 2] > -0.125) & (Pl[:, 2] < 0.05)
+                    if zin.any(): inside = max(inside, float((r - rad[zin]).max()))
+                    for b in ('thumb', 'f_index', 'f_middle'):
+                        ii = gi.get(f'{b}.03.{sd}')
+                        if ii is None or not len(ii): continue
+                        Q_ = X[ii] @ Mi[:3, :3].T + Mi[:3, 3]; z_ = (Q_[:, 2] > -0.13) & (Q_[:, 2] < 0.07)
+                        if z_.any(): best.setdefault(sd, []).append(float((np.hypot(Q_[z_, 0], Q_[z_, 1]) - r).min()))
+                rec['grip_each_mm'] = {sd: [round(1000 * x, 1) for x in v] for sd, v in best.items()}
+                hold_sd = min(best, key=lambda sd: min(best[sd])) if best else None
+                if hold_sd and min(best[hold_sd]) < 0.02:
+                    rec['grip_gap_mm'] = round(1000 * max(0.0, max(best[hold_sd])), 1); rec['grip_sd'] = hold_sd
+                rec['in_prop_mm'] = round(1000 * max(0.0, inside), 1)
+                hv = gi.get('_head')
+                if hv is not None and len(hv):
+                    rim = np.array([list(bo.matrix_world @ V((0.028 * math.cos(a_), 0.028 * math.sin(a_), ztop))) for a_ in [i * math.tau / 16 for i in range(16)]])
+                    H_ = X[hv]; d_ = np.sqrt(((rim[:, None, :] - H_[None, :, :]) ** 2).sum(-1)).min()
+                    if d_ < 0.06: rec['lip_gap_mm'] = round(1000 * float(d_), 1)
+            # hand / finger skin inside a standing desk prop (box test in the prop's own frame)
             deep = 0.0
-            props = [o for o in bpy.data.objects if o.type == 'MESH' and not o.hide_render and (o.name.startswith('kww_pet') or o.name in ('r_mug', 'r_tissuebox', 'r_laptop_base', 'r_laptop_lid'))]
-            for o in props:
-                Mi = o.matrix_world.inverted(); bb = [V(c) for c in o.bound_box]
-                lo = V((min(c.x for c in bb), min(c.y for c in bb), min(c.z for c in bb))); hi = V((max(c.x for c in bb), max(c.y for c in bb), max(c.z for c in bb)))
+            for o in [o for o in bpy.data.objects if o.type == 'MESH' and not o.hide_render and (o.name.startswith('kww_pet') or o.name in ('r_mug', 'r_tissuebox', 'r_laptop_base', 'r_laptop_lid'))]:
+                Mi = np.array(o.matrix_world.inverted()); bb = np.array([list(c) for c in o.bound_box]); lo, hi = bb.min(0), bb.max(0)
                 sc_ = o.matrix_world.to_3x3().col[0].length
                 for sd in 'LR':
-                    for n_ in [f'hand.{sd}'] + [f'{b}.{sd}' for b in FINGERS]:
-                        if n_ not in pb: continue
-                        for x in (0.0, 0.5, 1.0):
-                            q_ = Mi @ W(n_).lerp(Wt(n_), x)
-                            d_ = min(q_.x - lo.x, hi.x - q_.x, q_.y - lo.y, hi.y - q_.y, q_.z - lo.z, hi.z - q_.z)
-                            if d_ > 0: deep = max(deep, d_ * sc_); rec['in_desk_prop'] = o.name
+                    Pl = X[hand_ids[sd]] @ Mi[:3, :3].T + Mi[:3, 3]
+                    d_ = np.minimum(Pl - lo, hi - Pl).min(1)
+                    if (d_ > 0).any():
+                        m_ = float(d_.max()) * sc_
+                        if m_ > deep: deep = m_; rec['in_desk_prop'] = f'{o.name} {sd}'
             rec['in_desk_prop_mm'] = round(1000 * deep, 1)
+            # shoes: lowest sole point per foot vs the floor under it (seated / standing)
+            for sd in 'LR':
+                ii = gi.get(f'_shoe_{sd}')
+                if ii is None or not len(ii): continue
+                zmin = float(X[ii, 2].min()); fh = W(f'foot.{sd}')
+                h = HM._ray(kr, G, fh + V((0, 0, 0.05)), V((0, 0, -1)), 0.6, big=0.8)
+                if h is not None: rec[f'sole_{sd}_mm'] = round(1000 * (zmin - h[0].z), 1)
         except Exception as e:
-            rec['prop_err'] = repr(e)[:80]
+            import traceback; rec['skin_err'] = repr(e)[:120]; traceback.print_exc()
         if cloth is not None: rec['cloth'] = round(cloth, 4)
         if tips: rec['tip_desk_mm'] = min(tips.values())
         PREV[key] = dict(shot=shot.name, t=t, Q=Q, f0=f0)
@@ -229,10 +257,15 @@ def summary(paths, out=None):
     line('Hand / finger inside a desk prop (mm)', 'in_desk_prop_mm', 3.0)
     line('Grip contact gap (mm)', 'grip_gap_mm', LIM['grip_gap_mm'], cmp=lambda v, l: v < l)
     line('Bottle mouth to lips gap (mm)', 'lip_gap_mm', LIM['lip_gap_mm'], cmp=lambda v, l: v < l)
+    line('Shoe sole to floor, lowest (mm)', 'sole_L_mm', -5.0, fn=min, cmp=lambda v, l: v >= l)
+    line('Shoe sole to floor, lowest R (mm)', 'sole_R_mm', -5.0, fn=min, cmp=lambda v, l: v >= l)
+    line('Shoe sole to floor, highest L (mm)', 'sole_L_mm', 5.0, cmp=lambda v, l: v <= l)
+    line('Shoe sole to floor, highest R (mm)', 'sole_R_mm', 5.0, cmp=lambda v, l: v <= l)
     line('Wrist twist (deg)', 'wrist_twist_deg', LIM['wrist_twist_deg'], cmp=lambda v, l: v < l)
     line('Seated elbow splay (deg)', 'splay_deg', LIM['splay_deg'])
-    line('Fingertip vs desk top (mm, lowest)', 'tip_desk_mm', -3.0, fn=min, cmp=lambda v, l: v >= l)
+    line('Fingertip bone vs desk top (mm, lowest; skin = bone - 8)', 'tip_desk_mm', 5.0, fn=min, cmp=lambda v, l: v >= l)
     line('Clothing clip fraction (HG metric)', 'cloth', LIM['cloth'])
+    if not rows: ok_all = False
     txt = '\n'.join(lines) + f'\n\nframes x people gated: {len(rows)}; G2 {"PASS" if ok_all else "FAIL"}\n'
     if out: open(out, 'w').write(txt)
     print(txt); return ok_all

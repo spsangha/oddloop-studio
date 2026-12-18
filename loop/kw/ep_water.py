@@ -7,6 +7,9 @@ swelling; the BodyParts3D brain inside a see-through BodyParts3D skull (swell, r
 Credit: BodyParts3D, (c) The Database Center for Life Science, CC BY 4.0.  Music: Ice Flow, Kevin MacLeod, CC BY 4.0.
 """
 import sys, os, math; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+# body check 18 Dec: the desk-rest wrist is a candy-wrapper risk -> Sam's free hands use HG's own recorded
+# sitting idle clip (HG_Sitting_Idle_Loop, hands in the lap); the drinking hand keeps the mouth contact IK
+os.environ.setdefault('KW_HG_DESK', 'lap')
 import kwkit as KW
 HERE = os.path.dirname(os.path.abspath(__file__))
 ep = KW.Episode('ep_water', injury='six liters of water',

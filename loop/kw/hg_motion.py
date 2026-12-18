@@ -372,6 +372,8 @@ MOUTH_TILT = float(os.environ.get('KW_HG_MOUTH_TILT', '35'))   # deg off vertica
 CMU_MOUTH = {'cmu80_40': dict(vd=(0.34, -0.20, -0.78), ua=(0.39, 0.80, 0.16)),
              'cmu79_38': dict(vd=(0.27, -0.45, -0.70), ua=(0.79, 0.52, -0.20))}
 MOUTH_SRC = os.environ.get('KW_HG_MOUTH_SRC', '')
+_tl = os.environ.get('KW_HG_MOUTH_TWLO', '')
+MOUTH_TWLO = math.radians(float(_tl)) if _tl else None   # forearm twist branch for the hand at the mouth (no 110 deg flip)
 MOUTH_OUT = float(os.environ.get('KW_HG_MOUTH_OUT', '0.06'))  # m pole outward of the shoulder (elbow stays outside the chest line)
 
 
@@ -524,7 +526,7 @@ def _body_ray(G, o, d):
 
 
 # ------------------------------------------------------------------ arm build
-def _chain(G, st, sd, S, W, H, P, Lu, Lf, s, fq, cur):
+def _chain(G, st, sd, S, W, H, P, Lu, Lf, s, fq, cur, tw_lo=None):
     W0 = W.copy()
     E, W = _ik(S, W, Lu, Lf, P)
     E, W = _clear(G, sd, S, E, W, Lu, Lf)
@@ -540,7 +542,10 @@ def _chain(G, st, sd, S, W, H, P, Lu, Lf, s, fq, cur):
     rr = (st.rest[f'forearm.{sd}'].to_3x3().inverted() @ st.rest[f'hand.{sd}'].to_3x3()).to_quaternion()
     if H is None: H = _rot(cur[f'hand.{sd}'])
     rel = (Rf0 @ rr.to_matrix()).inverted() @ H
-    tw = _twist_y(rel.to_quaternion())
+    q_ = rel.to_quaternion()
+    if q_.w < 0: q_.negate()
+    tw = _twist_y(q_)                 # (-180, 180]
+    if tw_lo is not None: tw = (tw - tw_lo) % math.tau + tw_lo     # one fixed branch (mouth: the twist sits at ~180 deg)
     Rf = Rf0 @ Matrix.Rotation(FTW_K * tw, 3, 'Y')
     out[f'forearm.{sd}'] = _M(Rf, E, s)
     if fq is None: return out, E, W
@@ -724,7 +729,7 @@ def _mouth(G, st, sd, cur, S, Lu, Lf, s):
         R4 = Matrix.Translation(T) @ R.to_4x4() @ Matrix.Translation(-T)
         W = T + R @ v; H = R @ _rot(cur[f'hand.{sd}'])
         P = S + X(c['ua']) * 0.45
-    out, E, W2 = _chain(G, st, sd, S, W, H, P, Lu, Lf, s, None, cur)
+    out, E, W2 = _chain(G, st, sd, S, W, H, P, Lu, Lf, s, None, cur, tw_lo=MOUTH_TWLO)
     if (W2 - W).length > 0.003: return None
     out[f'hand.{sd}'] = _M(H, W, s)
     for b in FING: out[f'{b}.{sd}'] = R4 @ cur[f'{b}.{sd}']
