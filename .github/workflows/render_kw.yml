@@ -15,6 +15,7 @@ on:
       real: {description: "KW_REAL switches, e.g. '1' (all) or 'face,body' (empty = off, the finished look)", required: false, default: ''}
       motion: {description: "KW_HG_MOTION: '1' = HG clip/pose arms + IK contacts for seated/standing HG cast (empty = off)", required: false, default: ''}
       gate: {description: "'1' = KW movement gate (G2): per-frame JSON from loop/kw/kwgate.py, uploaded as gate-N artifacts", required: false, default: ''}
+      env: {description: "Extra env for the render shards, 'K=V,K=V' (KW_* names only; tests such as KW_HG_MOUTH_SRC=cmu80_40)", required: false, default: ''}
       shards: {description: 'Shard count override (default: 20 for a whole Short, 1 per still up to 20, 1 per 15 frames for a range)', required: false, default: ''}
 env:
   BLENDER: blender-4.2.3-linux-x64
@@ -89,6 +90,7 @@ jobs:
       - name: Render shard
         env: {PCT: '${{ github.event.inputs.pct }}', SAMPLES: '${{ github.event.inputs.samples }}', KW_REAL: '${{ github.event.inputs.real }}', KW_HG_MOTION: '${{ github.event.inputs.motion }}', KW_HG_GATE: '${{ github.event.inputs.gate }}', KW_GATE_OUT: '${{ github.workspace }}/gate/gate-${{ matrix.shard }}.jsonl', ZK_TEX: '${{ github.workspace }}/assets/tex'}
         run: |
+          for KV in $(echo '${{ github.event.inputs.env }}' | tr ',' ' '); do case "$KV" in KW_*=*) export "$KV"; echo "env $KV";; esac; done
           EP=loop/kw/${{ github.event.inputs.episode }}.py; test -f $EP; mkdir -p gate; touch gate/gate-${{ matrix.shard }}.jsonl
           python3 -m pip install -q --break-system-packages fonttools shapely || true
           ONLY_ALL='${{ github.event.inputs.only }}'

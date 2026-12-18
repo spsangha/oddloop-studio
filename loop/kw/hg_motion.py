@@ -363,6 +363,13 @@ HANG_CLOSE = float(os.environ.get('KW_HG_HANG_CLOSE', '0.8'))
 HANG_BEND = 8.0          # deg the fingers' line bends forward off the forearm (relaxed wrist)
 MOUTH_FWD = float(os.environ.get('KW_HG_MOUTH_FWD', '0.20'))  # m pole forward of the shoulder for a hand at the mouth
 MOUTH_TILT = float(os.environ.get('KW_HG_MOUTH_TILT', '35'))   # deg off vertical of the tip -> wrist line (wrist under the chin, a bit forward / out)
+# G1 (owner rule 18 Dec 2026): recorded-motion sip pose.  KW_HG_MOUTH_SRC=cmu80_40 takes the tip -> wrist line and the
+# upper-arm direction (person frame: out, forward, up; mean over the sip phase) from CMU mocap 80_40 'drinking from
+# bottle' (subject 80, 120 fps, sip 4.1-6.0 s; mocap.cs.cmu.edu, free for use in our videos, files never resold).
+# Contacts stay IK (fingertip on the lips); fingers stay on the kit grip (CMU has no finger data).
+CMU_MOUTH = {'cmu80_40': dict(vd=(0.34, -0.20, -0.78), ua=(0.39, 0.80, 0.16)),
+             'cmu79_38': dict(vd=(0.27, -0.45, -0.70), ua=(0.79, 0.52, -0.20))}
+MOUTH_SRC = os.environ.get('KW_HG_MOUTH_SRC', '')
 MOUTH_OUT = float(os.environ.get('KW_HG_MOUTH_OUT', '0.06'))  # m pole outward of the shoulder (elbow stays outside the chest line)
 
 
@@ -709,6 +716,12 @@ def _mouth(G, st, sd, cur, S, Lu, Lf, s):
     R4 = Matrix.Translation(T) @ R.to_4x4() @ Matrix.Translation(-T)
     W = T + R @ v; H = R @ _rot(cur[f'hand.{sd}'])
     P = S - Up * 0.45 + Fp * MOUTH_FWD + Lp * sg * MOUTH_OUT
+    if MOUTH_SRC in CMU_MOUTH:
+        c = CMU_MOUTH[MOUTH_SRC]; X = lambda a: (Lp * sg * a[0] + Fp * a[1] + Up * a[2]).normalized()
+        vd = X(c['vd']); R = v.normalized().rotation_difference(vd).to_matrix()
+        R4 = Matrix.Translation(T) @ R.to_4x4() @ Matrix.Translation(-T)
+        W = T + R @ v; H = R @ _rot(cur[f'hand.{sd}'])
+        P = S + X(c['ua']) * 0.45
     out, E, W2 = _chain(G, st, sd, S, W, H, P, Lu, Lf, s, None, cur)
     if (W2 - W).length > 0.003: return None
     out[f'hand.{sd}'] = _M(H, W, s)
