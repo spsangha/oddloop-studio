@@ -451,7 +451,7 @@ def _hcam(rt, t, sh):
     sw = 0.0 if HCAM[sh.name][0] == 'demo' else 0.004 * math.sin(t * 1.3)
     tsd = th if (Lp.dot(th) > 0) else -th        # toward the thumb (person's left for the right hand)
     if view == 'front':  off = yh * 0.30 + tsd * 0.10 + V((0, 0, 0.10)); look = P + V((0, 0, -0.004))
-    elif view == 'demo': off = yh * 0.30 + tsd * 0.07 + V((0, 0, 0.215)); look = P + yh * 0.035 + V((0, 0, -0.018))
+    elif view == 'demo': off = yh * 0.25 - tsd * 0.15 + V((0, 0, 0.225)); look = P + yh * 0.03 - tsd * 0.008 + V((0, 0, -0.018))
     elif view == 'ftop': off = yh * 0.24 + tsd * 0.01 + V((0, 0, 0.14)); look = P + yh * 0.01 + tsd * 0.012
     elif view == 'lowf': off = yh * 0.22 - tsd * 0.13 + V((0, 0, 0.055)); look = P + V((0, 0, -0.012)) + yh * 0.01
     elif view == 'pov':  off = -yh * 0.20 + tsd * 0.05 + V((0, 0, 0.26)); look = P + yh * 0.05
