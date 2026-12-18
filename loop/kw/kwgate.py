@@ -130,7 +130,7 @@ def _poke(G):
         if not any(k in nm for k in ('SHIRT', 'TOP', 'TEE', 'SWEATER', 'BLOUSE', 'JEANS', 'TROUSER', 'PANTS', 'CHINO', 'SKIRT', 'COAT', 'JACKET')): continue
         e2 = o.evaluated_get(dg); m2 = e2.to_mesh(); W2 = e2.matrix_world
         bv = BVHTree.FromPolygons([W2 @ v.co for v in m2.vertices], [list(p.vertices) for p in m2.polygons]); e2.to_mesh_clear()
-        for j in hand_v:
+        for j in (hand_v if any(k in nm for k in ('JEANS', 'TROUSER', 'PANTS', 'CHINO', 'SKIRT')) else ()):
             q = P[j][0]; hit = bv.ray_cast(q, V((0, 0, 1)), 0.03)
             if hit[0] is not None:
                 # inside the cloth only if the ray LEAVES it: the hit face's normal (either winding) is checked by a 2nd ray down
