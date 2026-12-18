@@ -76,7 +76,8 @@ def frame(kr, shot, t, cloth=None, tips=None, only=None):
         rec['foot_slide_mm'] = round(1000 * max([(feet[k] - f0[k]).length for k in feet] or [0.0]), 1) if planted else None
         # joint jumps
         if cont:
-            rec['jump_deg'] = round(max([_ang(Q[n], pv['Q'][n]) for n in names if n in pv['Q']] or [0.0]), 2)
+            jj = [(_ang(Q[n], pv['Q'][n]), n) for n in names if n in pv['Q']]
+            if jj: m_ = max(jj); rec['jump_deg'] = round(m_[0], 2); rec['jump_bone'] = m_[1]
             rec['jump_fing_deg'] = round(max([_ang(Q[n], pv['Q'][n]) for n in fing if n in pv['Q']] or [0.0]), 2)
         Lp, Fp, Up = HM._person_axes(G.p)
         er = kr_ = 0; tw = 0.0; spl = 0.0
@@ -88,7 +89,9 @@ def frame(kr, shot, t, cloth=None, tips=None, only=None):
                 bend = math.degrees(u.angle(f)) if u.length > 1e-6 and f.length > 1e-6 else 0.0
                 hx = R(f'upper_arm.{sd}').col[0]
                 rec[f'elbow_sign_{sd}'] = round(n.normalized().dot(hx), 2) if n.length > 1e-9 and bend > 10 else None
-                Rrel = R(f'forearm.{sd}').transposed() @ R(f'hand.{sd}'); q = Rrel.to_quaternion()
+                bf, bh = rig.data.bones[f'forearm.{sd}'], rig.data.bones[f'hand.{sd}']
+                R0 = bf.matrix_local.to_3x3().normalized().transposed() @ bh.matrix_local.to_3x3().normalized()   # rest relation
+                Rrel = R0.transposed() @ (R(f'forearm.{sd}').transposed() @ R(f'hand.{sd}')); q = Rrel.to_quaternion()
                 tw = max(tw, abs(math.degrees(2 * math.atan2(q.y, q.w) if q.w >= 0 else 2 * math.atan2(-q.y, -q.w))))
                 if bs == 'sit':
                     un = u.normalized(); spl = max(spl, math.degrees(math.asin(max(-1.0, min(1.0, un.dot(Lp * sg))))))
@@ -134,22 +137,52 @@ def frame(kr, shot, t, cloth=None, tips=None, only=None):
                     for x in (0.3, 0.7):
                         pl = Mi @ W(n_).lerp(Wt(n_), x)
                         if -0.125 < pl.z < 0.05: inside = max(inside, r - math.hypot(pl.x, pl.y))
+            rec['grip_each_mm'] = {sd: [round(1000 * x, 1) for x in v] for sd, v in best.items()}
             hold_sd = min(best, key=lambda sd: min(best[sd])) if best else None
             if hold_sd: rec['grip_gap_mm'] = round(1000 * max(0.0, max(best[hold_sd])), 1); rec['grip_sd'] = hold_sd
             rec['in_prop_mm'] = round(1000 * max(0.0, inside), 1)
             mouth = bo.matrix_world @ V((0, 0, ztop))
-            head = W('spine.006') if 'spine.006' in pb else None
-            if head is not None and (mouth - head).length < 0.25:
+            hn = next((n for n in ('head', 'spine.006', 'neck') if n in pb), None)
+            head = Wt(hn) if hn else None
+            if head is not None and (mouth - head).length < 0.30:
                 dg = bpy.context.evaluated_depsgraph_get(); ev = G.body.evaluated_get(dg)
                 if PREV.get('_bvh_t') != (t, G.p.name):
                     from mathutils.bvhtree import BVHTree
                     me = ev.to_mesh(); Wb = ev.matrix_world
-                    PREV['_bvh'] = BVHTree.FromPolygons([Wb @ v.co for v in me.vertices], [list(p.vertices) for p in me.polygons]); ev.to_mesh_clear()
+                    hv = PREV.get(('_headv', G.body.name))
+                    if hv is None:          # head-skin vertices only (weight > 0.5 on the head bone): never the hand itself
+                        vg = G.body.vertex_groups.get(hn); hv = set()
+                        if vg is not None:
+                            for v in G.body.data.vertices:
+                                for g_ in v.groups:
+                                    if g_.group == vg.index and g_.weight > 0.5: hv.add(v.index)
+                        PREV[('_headv', G.body.name)] = hv
+                    if len(me.vertices) != len(G.body.data.vertices): hv = set()
+                    polys = [list(p.vertices) for p in me.polygons if not hv or all(i in hv for i in p.vertices)]
+                    PREV['_bvh'] = BVHTree.FromPolygons([Wb @ v.co for v in me.vertices], polys); ev.to_mesh_clear()
+                    rec['lip_head_only'] = bool(hv)
                     PREV['_bvh_t'] = (t, G.p.name)
                 rim = [bo.matrix_world @ V((0.028 * math.cos(a_), 0.028 * math.sin(a_), ztop)) for a_ in [i * math.tau / 12 for i in range(12)]]
                 ds = [PREV['_bvh'].find_nearest(q_, 0.2)[3] for q_ in rim + [mouth]]
                 ds = [d for d in ds if d is not None]
                 if ds: rec['lip_gap_mm'] = round(1000 * min(ds), 1)
+        try:
+            deep = 0.0
+            props = [o for o in bpy.data.objects if o.type == 'MESH' and not o.hide_render and (o.name.startswith('kww_pet') or o.name in ('r_mug', 'r_tissuebox', 'r_laptop_base', 'r_laptop_lid'))]
+            for o in props:
+                Mi = o.matrix_world.inverted(); bb = [V(c) for c in o.bound_box]
+                lo = V((min(c.x for c in bb), min(c.y for c in bb), min(c.z for c in bb))); hi = V((max(c.x for c in bb), max(c.y for c in bb), max(c.z for c in bb)))
+                sc_ = o.matrix_world.to_3x3().col[0].length
+                for sd in 'LR':
+                    for n_ in [f'hand.{sd}'] + [f'{b}.{sd}' for b in FINGERS]:
+                        if n_ not in pb: continue
+                        for x in (0.0, 0.5, 1.0):
+                            q_ = Mi @ W(n_).lerp(Wt(n_), x)
+                            d_ = min(q_.x - lo.x, hi.x - q_.x, q_.y - lo.y, hi.y - q_.y, q_.z - lo.z, hi.z - q_.z)
+                            if d_ > 0: deep = max(deep, d_ * sc_); rec['in_desk_prop'] = o.name
+            rec['in_desk_prop_mm'] = round(1000 * deep, 1)
+        except Exception as e:
+            rec['prop_err'] = repr(e)[:80]
         if cloth is not None: rec['cloth'] = round(cloth, 4)
         if tips: rec['tip_desk_mm'] = min(tips.values())
         PREV[key] = dict(shot=shot.name, t=t, Q=Q, f0=f0)
@@ -193,6 +226,7 @@ def summary(paths, out=None):
         lines.append(f'| Reversed {jn}s (frames) | {c}{"" if not ex else " (first: " + ex["p"] + ", " + ex["shot"] + ", t=" + str(ex["t"]) + ")"} | 0 | {"PASS" if ok else "FAIL"} |')
     line('Hand / finger / forearm inside torso (mm)', 'in_body_mm', 3.0)
     line('Finger inside held prop (mm)', 'in_prop_mm', 3.0)
+    line('Hand / finger inside a desk prop (mm)', 'in_desk_prop_mm', 3.0)
     line('Grip contact gap (mm)', 'grip_gap_mm', LIM['grip_gap_mm'], cmp=lambda v, l: v < l)
     line('Bottle mouth to lips gap (mm)', 'lip_gap_mm', LIM['lip_gap_mm'], cmp=lambda v, l: v < l)
     line('Wrist twist (deg)', 'wrist_twist_deg', LIM['wrist_twist_deg'], cmp=lambda v, l: v < l)

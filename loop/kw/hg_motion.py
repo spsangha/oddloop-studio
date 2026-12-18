@@ -187,14 +187,16 @@ def _person_axes(p):
     return R3 @ V((1, 0, 0)), R3 @ V((0, -1, 0)), V((0, 0, 1))      # Lp (person's left), Fp (forward), Up
 
 
-def _ray(kr, G, o, d, dist):
-    """first hit on the scene that is NOT this person's own mesh -> (loc, normal, obj) or None"""
+def _ray(kr, G, o, d, dist, big=0.0):
+    """first hit on the scene that is NOT this person's own mesh (and, with big > 0, not a small prop: both footprint
+    sides under `big` m, e.g. bottles or a mug standing on the desk) -> (loc, normal, obj) or None"""
     sc = bpy.context.scene; dg = bpy.context.evaluated_depsgraph_get(); own = set(o_.name for o_ in G.p.parts) | {G.body.name}
     oo = o.copy()
     for _ in range(6):
         hit, loc, nr, _i, ob, _m = sc.ray_cast(dg, oo, d, distance=dist)
         if not hit: return None
-        if ob.name not in own and not ob.name.endswith('_kwarmc') and not ob.hide_render: return loc, nr, ob
+        if ob.name not in own and not ob.name.endswith('_kwarmc') and not ob.hide_render and not (big and max(ob.dimensions.x, ob.dimensions.y) < big):
+            return loc, nr, ob
         oo = loc + d * 0.002
     return None
 
@@ -203,14 +205,14 @@ def _desk_top(kr, G, C, Fp, Up):
     """desk surface in front of the chest: (top z, near edge distance from the chest along Fp) or None"""
     zs = []
     for f in (0.30, 0.40, 0.50):
-        h = _ray(kr, G, C + Fp * f + Up * 0.25, V((0, 0, -1)), 0.75)
+        h = _ray(kr, G, C + Fp * f + Up * 0.25, V((0, 0, -1)), 0.75, big=0.4)   # the desk, never a bottle cap
         if h and h[1].z > 0.8: zs.append(h[0].z)
     if not zs: return None
     zt = max(zs)
     edge = None
     for k in range(40):               # walk forward at 1.5 cm below the top until the slab starts
         f = 0.05 + 0.0125 * k
-        h = _ray(kr, G, C + Fp * f + V((0, 0, zt + 0.02 - C.z)), V((0, 0, -1)), 0.04)
+        h = _ray(kr, G, C + Fp * f + V((0, 0, zt + 0.02 - C.z)), V((0, 0, -1)), 0.04, big=0.4)
         if h: edge = f; break
     return zt, (edge if edge is not None else 0.18)
 

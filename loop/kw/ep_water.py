@@ -138,7 +138,8 @@ def _dress(rt):
     top = getattr(st, 'desk_top', None); dy = getattr(st, 'desk_y', -0.55)
     if top is None: return
     for i, b in enumerate(R['row']):
-        b.location = V((-0.36 + 0.085 * i, dy + 0.12 - 0.02 * (i % 2), top + 0.0005)); b.rotation_euler = (0, 0, 0.4 * i)
+        # the far half of the desk, clear of both resting hands (fingertips reach ~0.45 m in front of the chest)
+        b.location = V((-0.36 + 0.085 * i, dy - 0.06 - 0.02 * (i % 2), top + 0.0045)); b.rotation_euler = (0, 0, 0.4 * i)
     R['dressed'] = True
 
 def frame_hook(rt, t):
