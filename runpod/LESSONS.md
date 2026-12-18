@@ -72,3 +72,6 @@
 - heads_hg belly-touch: when there is no 'SHIRT' mesh use the outermost ray hit over all outfit meshes.
 - kwkit item rz is in degrees. Long thin props (16 cm clamp) read best turned 90 deg with high top-down cams (55-60 deg) in portrait.
 - Red labels go dim on the dark x-ray set; use yellow there. ep.counter_dk = True makes counters follow ep.label_dk.
+- Daily char fix 18 Dec (Ben brows): the whole one-pod run (packs 42 s, build 33 s, 12 views 1080x1920 at 512 spp, about 20-30 s each) took 438 s on a community RTX 4090 = US$0.04. Rebuild on the pod from the HG packs with hg_cast.py HG_NOVAR=1 rather than uploading packed blends (sandbox disk is ~200 MB).
+- HG brow colour is separate from head hair: changing hair lightness in a preset leaves the preset's eyebrow lightness/redness, so brows go ginger under dark hair. A centre-of-brow Lab ROI mostly reads skin between strands; measure the darkest 20% of brow pixels (34.1 -> 28.8 to hair) and judge the crop.
+- In the pod polling loop, grep for the pod's own status lines only; the dry-run log line contains "download 200".
