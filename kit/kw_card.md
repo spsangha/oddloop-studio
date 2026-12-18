@@ -4,6 +4,7 @@ One ~27 s Short: a true, bizarre medical case as 3D people + glass x-ray body + 
 You fill ONE declarative file `loop/kw/ep_<slug>.py`. Never write Blender code. API names: `kit/kw_api.md`.
 Hard bans: NO whoosh/swoosh/riser sounds. NO AI images/video/voice. Music is always `'sneaky_snitch'` (Kevin MacLeod, CC BY 4.0).
 Never run two Blender processes at once (2 shared cores).
+HAND-OVER POLLS ARE TEXT ONLY (owner 18 Dec 2026: "We never post images to poll"): every Kinda Wild poll = one question + 3-4 text options. Never make poll_*.jpg poll photos. Still make image_post.jpg (1080x1350 or 1080x1080) with its text. In copy.md give each text as its own copy-paste block: Title, Description, Pinned comment, Poll question, each Poll option, Image post text.
 
 ## Steps
 ```bash
