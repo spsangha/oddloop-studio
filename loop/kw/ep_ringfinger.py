@@ -178,7 +178,8 @@ def _solve_hand(rt, t, sh):
     if fold < 1.0 and 'f_middle' in mcp: pass
     # lifts (extension at the knuckle) and the ring finger's strain
     wob = math.sin(2 * math.pi * 7.0 * t) * 0.5 + math.sin(2 * math.pi * 11.3 * t) * 0.25
-    mcp['thumb'] -= 30 * S['thumb']; mcp['f_index'] -= 34 * S['index']; mcp['f_pinky'] -= 32 * S['pinky']
+    lm = 1.55 if sh.name == 'lift_ip' else 1.0
+    mcp['thumb'] -= 30 * lm * S['thumb']; mcp['f_index'] -= 34 * lm * S['index']; mcp['f_pinky'] -= 32 * lm * S['pinky']
     mcp['f_ring'] -= S['ring'] * (2.6 + 1.6 * wob) + 34 * S['free']
     out, pal = build(tau, mcp)
     return out, pal, G, st, s, zt
@@ -425,7 +426,7 @@ def _hcam(rt, t, sh):
     sw = 0.004 * math.sin(t * 1.3)
     tsd = th if (Lp.dot(th) > 0) else -th        # toward the thumb (person's left for the right hand)
     if view == 'front':  off = yh * 0.30 + tsd * 0.10 + V((0, 0, 0.10)); look = P + V((0, 0, -0.004))
-    elif view == 'ftop': off = yh * 0.22 - tsd * 0.04 + V((0, 0, 0.20)); look = P + yh * 0.02
+    elif view == 'ftop': off = yh * 0.24 + tsd * 0.01 + V((0, 0, 0.14)); look = P + yh * 0.01 + tsd * 0.012
     elif view == 'lowf': off = yh * 0.22 - tsd * 0.13 + V((0, 0, 0.055)); look = P + V((0, 0, -0.012)) + yh * 0.01
     elif view == 'pov':  off = -yh * 0.20 + tsd * 0.05 + V((0, 0, 0.26)); look = P + yh * 0.05
     elif view == 'low':  off = yh * 0.16 - tsd * 0.24 + V((0, 0, 0.045)); look = P + V((0, 0, -0.012)) + yh * 0.02
