@@ -188,9 +188,9 @@ def lw(t_, i, w, name, color='yellow', lead=0.1, tail=0.05, y=0.85):
     a = at_w(i, w, name, lead); return lab(t_, a, dd(name) - a - tail, color=color, y=y)
 
 # ---- 1 HOOK: Sam gulping from a bottle, the empties lined up -> 6 LITERS; 1.0 s inside: water floods the kidneys ----------
-pshot('hook_sam', drinking('focus', 0.0, 3.0), fx=[lab('6 LITERS', 0.05, dd('hook_sam') - 0.05, color='red')], cam=MED(side=26, dist=0.9))
+pshot('hook_sam', drinking('focus', 0.0, 3.0), fx=[lab('6 LITERS', 0.05, dd('hook_sam') - 0.05, color='red')], cam=MED(side=2, dist=1.08, aim=(0, 0, -0.06)))
 mshot('kid_hook', [lab('WATER', 0.0, dd('kid_hook') - 0.05)])
-pshot('sam_six', drinking('focus', 0.0, dd('sam_six')), fx=[lab('IN 3 HOURS', 0.05, dd('sam_six') - 0.1, color='red')], cam=MED(side=42, dist=0.74, aim=(0, 0, 0.08)))
+pshot('sam_six', drinking('focus', 0.0, dd('sam_six')), fx=[lab('IN 3 HOURS', 0.05, dd('sam_six') - 0.1, color='red')], cam=MED(side=12, dist=0.86, aim=(0, 0, 0.04)))
 # ---- 2: the kidneys only flush ~1 L an hour ----------------------------------------------------------------------------------
 mshot('kid_rate', [lw('KIDNEYS', 1, 'kidneys', 'kid_rate', lead=0.05)])
 mshot('kid_one', [lab('1 L AN HOUR', 0.05, dd('kid_one') - 0.1, color='green')])
