@@ -411,7 +411,7 @@ def bottle(c, name='kww_pet', h=0.25, r=0.04, fill=1.0, cap=(0.15, 0.45, 0.95)):
     cm = L.mat(name + '_cap', cap, 0.35, coat=0.2)
     cp = lathe(name + '_cap', [(0.0, h * 0.935), (r * 0.40, h * 0.935)] + [(r * (0.40 if k % 2 else 0.385), h * 0.935 + 0.0025 * k) for k in range(8)] + [(0.0, h * 0.935 + 0.02)], cm); cp.parent = root
     if fill > 0.01:
-        wm = L.mat(name + '_water', (0.50, 0.80, 1.0), 0.0, trans=1.0); L.bsdf(wm).inputs['IOR'].default_value = 1.33
+        wm = L.mat(name + '_water', (0.60, 0.85, 1.0), 0.0, trans=1.0, emit=(0.25, 0.55, 0.9), es=0.3); L.bsdf(wm).inputs['IOR'].default_value = 1.33
         top = h * 0.66 * fill
         wp = [(0.0, 0.002), (r * 0.94, 0.004)] + [(r * 0.94, top), (0.0, top)]
         w = lathe(name + '_w', wp, wm); w.parent = root

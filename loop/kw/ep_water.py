@@ -126,7 +126,7 @@ def _hand_bottle(c):
     ring = lathe('kww_sb_ring', [(0.0285, 0.055), (0.0305, 0.056), (0.0305, 0.062), (0.0285, 0.063)], Lb.mat('kww_sb_ring', (0.92, 0.94, 0.95), 0.3))
     ring.parent = root
     band = lathe('kww_sb_band', [(r * 1.003, -0.06), (r * 1.003, -0.02)], Lb.mat('kww_sb_band', (0.05, 0.35, 0.85), 0.35, coat=0.3)); band.parent = root
-    wm = Lb.mat('kww_sb_water', (0.8, 0.93, 1.0), 0.0, trans=1.0); Lb.bsdf(wm).inputs['IOR'].default_value = 1.33
+    wm = Lb.mat('kww_sb_water', (0.6, 0.85, 1.0), 0.0, trans=1.0, emit=(0.25, 0.55, 0.9), es=0.25); Lb.bsdf(wm).inputs['IOR'].default_value = 1.33
     w = lathe('kww_sb_w', [(0.0, -0.122), (r * 0.94, -0.12), (r * 0.94, 0.03), (0.0, 0.03)], wm); w.parent = root
     return root
 
@@ -205,7 +205,7 @@ pshot('sam_muscle', desk('nausea'), fx=[lw('MUSCLES STRETCH', 4, 'muscles', 'sam
 mshot('head_trap', [lw('BRAIN', 4, 'brain', 'head_trap', lead=0.1)])
 mshot('head_trap2', [lw('TRAPPED', 4, 'trapped', 'head_trap2', color='red', lead=0.05)])
 # ---- 6: headache, confusion, seizures, it can kill ----------------------------------------------------------------------------
-pshot('sam_ache', desk('pain', left=KW.hand.touch(sam, 'forehead', 'open')), fx=[lw('HEADACHE', 5, 'headache,', 'sam_ache', color='red', lead=0.12)], cam=MED(side=-20, dist=1.0))
+pshot('sam_ache', desk('pain', act=KW.act.wince(at=0.15, hard=1.0)), fx=[lw('HEADACHE', 5, 'headache,', 'sam_ache', color='red', lead=0.12)], cam=FACE(side=-14, push=0.10))
 mshot('head_zap', [lab('CONFUSION', 0.05, rel(5, 'seizures,', 'head_zap') - 0.2, color='red'),
                    lw('SEIZURES', 5, 'seizures,', 'head_zap', color='red', lead=0.1)])
 mshot('head_kill', [lab('CAN KILL', 0.05, dd('head_kill') - 0.1, color='red')])
