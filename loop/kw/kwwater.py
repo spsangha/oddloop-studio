@@ -107,7 +107,7 @@ class Kidneys:
         self.kmat = _organ('kww_kidney', (0.42, 0.07, 0.06), 0.30, 0.3, 0.6)
         um = _organ('kww_ureter', (0.85, 0.70, 0.52), 0.35, 0.3, 0.5, (90.0, 0.2, 3.0, 0.0004))
         self.bmat = _organ('kww_bladder', (0.80, 0.50, 0.42), 0.30, 0.35, 0.6)
-        bone = _ghost('kww_bone', (0.92, 0.86, 0.74), 0.10, 0.55)
+        bone = _ghost('kww_bone', (0.80, 0.86, 0.95), 0.03, 0.32)
         self.objs = {}; self.lines = []
         for k_, f in URINARY.items():
             vs, fs = _obj(os.path.join(BRAIN_DIR, f + '.obj.gz'))
@@ -180,8 +180,8 @@ class Head:
         import kwear
         self.c = c; self.root = bpy.data.objects.new('head_root', None); c.objects.link(self.root)
         self.root.matrix_world = Matrix.Translation(V(origin)) @ Matrix.Rotation(math.radians(rz), 4, 'Z') @ Matrix.Scale(0.001, 4) @ Matrix.Translation(-self.C)
-        sk = _ghost('kww_skull', (0.93, 0.88, 0.78), 0.16, 0.7)
-        tm = _ghost('kww_teeth', (0.97, 0.95, 0.9), 0.35, 0.6)
+        sk = _ghost('kww_skull', (0.80, 0.86, 0.95), 0.05, 0.42)
+        tm = _ghost('kww_teeth', (0.90, 0.92, 0.95), 0.12, 0.45)
         for f in kwear.SKULL + kwear.JAW:
             pth = os.path.join(BP, 'skull', f + '.obj.gz') if f in kwear.SKULL else os.path.join(BP, 'obj', f + '.obj')
             if not os.path.exists(pth): print('kwwater skull: missing', pth); continue
@@ -200,11 +200,11 @@ class Head:
         self.brain.location = cb; me = self.brain.data
         for v in me.vertices: v.co = v.co - cb
         lc = self.world(self.C)
-        _light('head_key', lc + V((0.45, -0.4, 0.35)), 30, 0.4, c, lc); _light('head_fill', lc + V((-0.5, -0.35, 0.0)), 10, 0.5, c, lc)
-        _light('head_rim', lc + V((0.0, 0.5, 0.4)), 30, 0.4, c, lc)
+        _light('head_key', lc + V((0.45, -0.4, 0.35)), 14, 0.4, c, lc); _light('head_fill', lc + V((-0.5, -0.35, 0.0)), 5, 0.5, c, lc)
+        _light('head_rim', lc + V((0.0, 0.5, 0.4)), 16, 0.4, c, lc)
 
     def _brain_mat(self):
-        m = _organ('kww_brain', (0.86, 0.56, 0.58), 0.38, 0.35, 0.35, (160.0, 0.35, 5.0, 0.0008))
+        m = _organ('kww_brain', (0.78, 0.40, 0.44), 0.38, 0.25, 0.35, (160.0, 0.35, 5.0, 0.0008))
         nt = m.node_tree; b = L.bsdf(m)
         # emission = press (red, strongest at the outer surface) + zap (flickering yellow-white noise, seizure) + ache (front pulse)
         tc = nt.nodes.new('ShaderNodeTexCoord'); nz = nt.nodes.new('ShaderNodeTexNoise'); nz.noise_dimensions = '4D'
@@ -236,7 +236,7 @@ class Head:
         pr = press * (0.75 + 0.25 * math.sin(t * 7)); self.press.default_value = (3.0 * pr, 0.12 * pr, 0.08 * pr, 1)
         ac = ache * (0.5 + 0.5 * max(0.0, math.sin(t * 8))); self.ache.default_value = (2.5 * ac, 0.25 * ac, 0.1 * ac, 1)
         self.zap_w.default_value = t * 6.0
-        z = zap * (0.6 + 0.4 * (math.sin(t * 31) > 0)); self.zap.default_value = (4.0 * z, 4.0 * z, 4.0 * z, 1)
+        z = zap * (0.6 + 0.4 * (math.sin(t * 31) > 0)); self.zap.default_value = (3.0 * z, 2.3 * z, 0.4 * z, 1)
 
 
 # =====================================================================================================================
@@ -333,9 +333,9 @@ class Cells:
         pos = [(0, 0, 0), (0.11, 0.0, 0.035), (-0.105, 0.01, 0.045), (0.06, 0.02, -0.095), (-0.06, 0.025, -0.1), (0.05, 0.03, 0.115),
                (-0.065, 0.02, 0.125), (0.17, 0.05, -0.07), (-0.17, 0.05, -0.04)]
         for i, p in enumerate(pos):
-            mm = L.mat(f'kwc_mem{i}', (0.95, 0.62, 0.55), 0.25, sss=0.6, coat=0.8, alpha=1.0)
+            mm = L.mat(f'kwc_mem{i}', (0.90, 0.45, 0.42), 0.25, sss=0.25, coat=0.8, alpha=1.0)
             b = L.bsdf(mm); b.inputs['Subsurface Radius'].default_value = (1.0, 0.5, 0.4); b.inputs['Subsurface Scale'].default_value = 0.03
-            b.inputs['Transmission Weight'].default_value = 0.35
+            b.inputs['Transmission Weight'].default_value = 0.55
             L.bumpy(mm, 30.0, 0.2, 3.0, 0.002)
             bm = bmesh.new(); bmesh.ops.create_icosphere(bm, subdivisions=4, radius=0.052)
             for v in bm.verts:
@@ -365,8 +365,8 @@ class Cells:
         bg = L.mat('kwc_bg', (0.10, 0.18, 0.30), 0.6, emit=(0.05, 0.12, 0.25), es=0.6)
         L.box('kwc_back', (1.2, 0.02, 1.0), tuple(self.O + V((0, 0.24, 0))), bg, c, bev=0)
         lc = self.O
-        _light('kwc_key', lc + V((-0.3, -0.45, 0.35)), 12, 0.3, c, lc); _light('kwc_fill', lc + V((0.4, -0.4, -0.1)), 5, 0.4, c, lc)
-        _light('kwc_back', lc + V((0.0, 0.3, 0.3)), 10, 0.4, c, lc, (0.7, 0.85, 1.0))
+        _light('kwc_key', lc + V((-0.3, -0.45, 0.35)), 7, 0.3, c, lc); _light('kwc_fill', lc + V((0.4, -0.4, -0.1)), 3, 0.4, c, lc)
+        _light('kwc_back', lc + V((0.0, 0.3, 0.3)), 6, 0.4, c, lc, (0.7, 0.85, 1.0))
 
     def world(self, v): return self.O + V(v)
 
@@ -374,8 +374,8 @@ class Cells:
         s = 1.0 + 0.42 * swell
         for o, p, mm in self.cells:
             o.location = self.O + V(p) * (1.0 + 0.18 * swell); o.scale = (s, 0.85 * s, 0.92 * s)
-            b = L.bsdf(mm); b.inputs['Base Color'].default_value = (0.95, 0.62 + 0.15 * swell, 0.55 + 0.2 * swell, 1)
-            b.inputs['Transmission Weight'].default_value = 0.35 + 0.3 * swell
+            b = L.bsdf(mm); b.inputs['Base Color'].default_value = (0.90 - 0.05 * swell, 0.45 + 0.10 * swell, 0.42 + 0.25 * swell, 1)
+            b.inputs['Transmission Weight'].default_value = 0.55 + 0.25 * swell
         n = int(len(self.beads) * min(1.0, inflow))
         for i, (o, ci, d, ph, sp) in enumerate(self.beads):
             on = i < n; o.hide_render = not on
@@ -411,7 +411,7 @@ def bottle(c, name='kww_pet', h=0.25, r=0.04, fill=1.0, cap=(0.15, 0.45, 0.95)):
     cm = L.mat(name + '_cap', cap, 0.35, coat=0.2)
     cp = lathe(name + '_cap', [(0.0, h * 0.935), (r * 0.40, h * 0.935)] + [(r * (0.40 if k % 2 else 0.385), h * 0.935 + 0.0025 * k) for k in range(8)] + [(0.0, h * 0.935 + 0.02)], cm); cp.parent = root
     if fill > 0.01:
-        wm = L.mat(name + '_water', (0.85, 0.95, 1.0), 0.0, trans=1.0); L.bsdf(wm).inputs['IOR'].default_value = 1.33
+        wm = L.mat(name + '_water', (0.50, 0.80, 1.0), 0.0, trans=1.0); L.bsdf(wm).inputs['IOR'].default_value = 1.33
         top = h * 0.66 * fill
         wp = [(0.0, 0.002), (r * 0.94, 0.004)] + [(r * 0.94, top), (0.0, top)]
         w = lathe(name + '_w', wp, wm); w.parent = root

@@ -74,15 +74,15 @@ INSIDE = KID_SHOTS | BLOOD_SHOTS | CELL_SHOTS | HEAD_SHOTS
 # cameras: (look0, offset0, look1, offset1, lens) in each model's local units (kidneys / head: BodyParts3D mm; blood / cells: m)
 CAMS = {'kid_hook': ((0, -90, 1010), (40, -600, 90), (0, -90, 1000), (30, -540, 70), 50),
         'kid_rate': ((-20, -90, 950), (-200, -560, 60), (-20, -90, 945), (-170, -500, 50), 50),
-        'kid_one': ((0, -95, 880), (150, -420, 40), (0, -95, 870), (120, -380, 30), 50),
+        'kid_one': ((0, -90, 1000), (200, -575, 30), (0, -90, 995), (170, -530, 25), 50),
         'blood': ((0.6, 0.0, 0.0), (-1.25, 0.035, 0.03), (0.6, 0.0, 0.0), (-1.1, 0.03, 0.025), 30),
         'blood2': ((0.4, 0.0, 0.0), (-0.9, -0.05, 0.04), (0.4, 0.0, 0.0), (-0.8, -0.045, 0.035), 30),
         'cells': ((0, 0, 0.01), (0.02, -0.62, 0.06), (0, 0, 0.01), (0.0, -0.66, 0.05), 50),
         'cells2': ((0, 0, 0.01), (-0.08, -0.6, 0.1), (0, 0, 0.01), (-0.08, -0.72, 0.1), 50),
-        'head_trap': ((0, -85, 1560), (420, -280, 80), (0, -85, 1560), (390, -260, 70), 50),
-        'head_trap2': ((0, -85, 1575), (330, -150, 160), (0, -85, 1575), (300, -130, 150), 50),
-        'head_zap': ((0, -85, 1565), (300, -330, 110), (0, -85, 1565), (270, -300, 100), 50),
-        'head_kill': ((0, -85, 1560), (340, -300, 60), (0, -85, 1560), (300, -270, 50), 50)}
+        'head_trap': ((0, -85, 1560), (540, -360, 100), (0, -85, 1560), (500, -335, 90), 50),
+        'head_trap2': ((0, -85, 1580), (430, -195, 200), (0, -85, 1580), (390, -170, 190), 50),
+        'head_zap': ((0, -85, 1575), (390, -430, 140), (0, -85, 1575), (350, -390, 130), 50),
+        'head_kill': ((0, -85, 1560), (440, -390, 80), (0, -85, 1560), (390, -350, 65), 50)}
 R = {}
 def mcam(name, obj, u, d):
     from mathutils import Vector as V
@@ -100,12 +100,12 @@ def build(rt):
     cc = Lb.coll('kw_cells'); R['cc'] = cc; R['c'] = KWW.Cells(cc, tuple(M0 + V((9.0, 0, 0))))
     # dark blue backdrops behind the kidneys and the head
     bgm = Lb.mat('kww_bg', (0.04, 0.10, 0.20), 0.7, emit=(0.03, 0.08, 0.17), es=0.8)
-    Lb.box('kww_bg_k', (1.6, 0.02, 1.6), tuple(R['k'].world(V((0, 400, 960)))), bgm, ck, bev=0)
-    Lb.box('kww_bg_h', (1.4, 1.4, 0.02), tuple(R['h'].world(V((-450, -100, 1560)))), bgm, chd, bev=0, rot=(0, 90, 0))
+    Lb.box('kww_bg_k', (3.0, 0.02, 3.0), tuple(R['k'].world(V((0, 400, 960)))), bgm, ck, bev=0)
+    Lb.box('kww_bg_h', (3.0, 3.0, 0.02), tuple(R['h'].world(V((-450, -100, 1560)))), bgm, chd, bev=0, rot=(0, 90, 0))
     # the hand bottle (replaces the kit can's look) + a row of 1 L bottles on the desk
     cbt = Lb.coll('kw_bottles'); R['cbt'] = cbt
     R['hb'] = _hand_bottle(cbt)
-    R['row'] = [KWW.bottle(cbt, f'kww_pet{i}', fill=(1.0 if i == 4 else 0.0)) for i in range(5)]
+    R['row'] = [KWW.bottle(cbt, f'kww_pet{i}', fill=1.0) for i in range(5)]
 ep.build_hook = build
 
 def _hand_bottle(c):
@@ -205,7 +205,7 @@ pshot('sam_muscle', desk('nausea'), fx=[lw('MUSCLES STRETCH', 4, 'muscles', 'sam
 mshot('head_trap', [lw('BRAIN', 4, 'brain', 'head_trap', lead=0.1)])
 mshot('head_trap2', [lw('TRAPPED', 4, 'trapped', 'head_trap2', color='red', lead=0.05)])
 # ---- 6: headache, confusion, seizures, it can kill ----------------------------------------------------------------------------
-pshot('sam_ache', desk('pain', left=KW.hand.clutch('forehead')), fx=[lw('HEADACHE', 5, 'headache,', 'sam_ache', color='red', lead=0.12)], cam=FACE(side=-14, push=0.10))
+pshot('sam_ache', desk('pain', left=KW.hand.touch(sam, 'forehead', 'open')), fx=[lw('HEADACHE', 5, 'headache,', 'sam_ache', color='red', lead=0.12)], cam=MED(side=-20, dist=1.0))
 mshot('head_zap', [lab('CONFUSION', 0.05, rel(5, 'seizures,', 'head_zap') - 0.2, color='red'),
                    lw('SEIZURES', 5, 'seizures,', 'head_zap', color='red', lead=0.1)])
 mshot('head_kill', [lab('CAN KILL', 0.05, dd('head_kill') - 0.1, color='red')])
