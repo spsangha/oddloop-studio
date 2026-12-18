@@ -95,6 +95,9 @@ def _skin(G):
     return X, gi
 
 
+POKE_WHERE = {}
+
+
 def _poke(G):
     """skin that actually shows through the clothes: every body vertex AS RENDERED (HG / heads_hg skin masks on, so
     skin under the clothes is not even drawn) whose inward ray (minus its own skin normal, up to 8 mm: thinner than any finger) meets a garment
@@ -104,18 +107,32 @@ def _poke(G):
     from mathutils.bvhtree import BVHTree
     dg = bpy.context.evaluated_depsgraph_get(); ev = G.body.evaluated_get(dg); me = ev.to_mesh(); Wm = ev.matrix_world; N3 = Wm.to_3x3().inverted().transposed()
     P = [(Wm @ v.co, (N3 @ v.normal).normalized()) for v in me.vertices]; ev.to_mesh_clear()
-    n = 0; deep = 0.0
+    n = 0; deep = 0.0; hits = []
     for o in G.meshes:
         if o is G.body or o.hide_render: continue
         nm = o.name.upper()
         if not any(k in nm for k in ('SHIRT', 'TOP', 'TEE', 'SWEATER', 'BLOUSE', 'JEANS', 'TROUSER', 'PANTS', 'CHINO', 'SKIRT', 'COAT', 'JACKET')): continue
         e2 = o.evaluated_get(dg); m2 = e2.to_mesh(); W2 = e2.matrix_world
         bv = BVHTree.FromPolygons([W2 @ v.co for v in m2.vertices], [list(p.vertices) for p in m2.polygons]); e2.to_mesh_clear()
-        for q, nr in P:
+        for idx, (q, nr) in enumerate(P):
             hit = bv.ray_cast(q - nr * 0.0002, -nr, 0.008)
             if hit[0] is None: continue
             h = hit[3] + 0.0002
-            if h > 0.0015: n += 1; deep = max(deep, h)
+            if h > 0.0015: n += 1; deep = max(deep, h); hits.append((idx, o.name))
+    # where: the strongest deform group of each showing vertex (original body mesh index via the mask-free count)
+    where = {}
+    try:
+        names = {g.index: g.name for g in G.body.vertex_groups}; vs = G.body.data.vertices
+        if hits:
+            from mathutils.kdtree import KDTree
+            X, _gi = _skin(G); kd = KDTree(len(X))
+            for i_, x in enumerate(X): kd.insert(x, i_)
+            kd.balance()
+            for i_, on in hits:
+                gs = vs[kd.find(P[i_][0])[1]].groups
+                if len(gs): g = max(gs, key=lambda g: g.weight); k_ = f'{names[g.group]}|{on[:14]}'; where[k_] = where.get(k_, 0) + 1
+    except Exception: pass
+    POKE_WHERE.clear(); POKE_WHERE.update(dict(sorted(where.items(), key=lambda kv: -kv[1])[:4]))
     return [n, round(1000 * deep, 1)]
 
 
@@ -239,7 +256,7 @@ def frame(kr, shot, t, cloth=None, tips=None, only=None, cloth_each=None):
                 if h is not None: rec[f'sole_{sd}_mm'] = round(1000 * (zmin - h[0].z), 1)
         except Exception as e:
             import traceback; rec['skin_err'] = repr(e)[:120]; traceback.print_exc()
-        try: rec['poke_n'], rec['poke_mm'] = _poke(G)
+        try: rec['poke_n'], rec['poke_mm'] = _poke(G); rec['poke_where'] = dict(POKE_WHERE)
         except Exception as e: rec['poke_err'] = repr(e)[:80]
         if cloth is not None: rec['cloth'] = round(cloth, 4)
         if cloth_each: rec['cloth_each'] = cloth_each
