@@ -59,8 +59,17 @@ Research: Blossom data (https://blossai.com/blog/travel-format-benchmarks, https
 | F16 | You asked | Answer one real comment question | Whenever a good question comes in |
 | F17 | Say it in Cantonese | One useful phrase plus where to use it (taxi, cha chaan teng) | Sundays |
 | F18 | Then and now | Old sketch vs today | Heritage, Kai Tak, harbour |
+| F19 | Relatable skit | Short sketch-art joke: "HK people when the MTR door chime starts", "Tourists vs locals on the escalator" | Once a week, any day (skits travelled far in Aubrium's budget-travel study) |
+| F20 | HK news you can use | New rule, fare change, new MTR station, typhoon or cold-weather alert, what it means for you | Same day as the news, swaps in for the day's topic |
+| F21 | Is it worth it? | Price, what you get, who it suits, a clear yes or no | Pricey attractions, viral cafes, cable car |
+| F22 | Fact drop | "HK has 260+ islands", "Why HK drives on the left": one surprising fact, then where to see it | Sun or a slow news day |
+| F23 | Save-this calendar | "Your January in HK": every date to plan around | Last days of each month |
+| F24 | Route map | Animated map with exits, bus numbers and walking time | Hikes, beaches, border trips |
+| F25 | Weekly compilation (Facebook) | The week's Reels joined into one 3-5 minute guide with chapters | Sunday evening, Facebook only |
+| F26 | Carousel / photo post | 5-10 sketch slides of the same topic for saves (Instagram and Facebook) | 2-3 times a week alongside the Reel |
+| F27 | Story set | Instagram and Facebook Stories: poll ("Which should we cover next?"), quiz sticker, countdown sticker for big events, link to the Reel | Daily, made from the day's Reel |
 
-Weekly format rotation (topic type from the weekday plan stays the same):
+Weekly format rotation (topic type from the weekday plan stays the same). Extra every week: one F19 skit, one F25 compilation on Facebook, 2-3 F26 carousels, F27 Stories daily, F23 at month end, F20 whenever news breaks:
 - Mon attraction: F6, F14 or F1
 - Tue eat: F2 or F12
 - Wed hidden gem: F3 or F4
