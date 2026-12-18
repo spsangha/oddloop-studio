@@ -56,9 +56,9 @@ def pulse(t, t0, up=0.18, hold=0.32, down=0.22):
 HAND_SHOTS = {'hook_hand', 'fold_demo', 'knuckle', 'lift_ip', 'count', 'try_beat', 'friend_hand'}
 XRAY_SHOTS = {'xray_hook', 'xray_stuck', 'xray_shared', 'xray_bands', 'xray_fold', 'xray_pin', 'xray_own', 'xray_own2', 'xray_cut'}
 # camera per hand shot: (view, dist scale at start, at end, lens)
-HCAM = {'hook_hand': ('front', 1.0, 0.90, 50), 'fold_demo': ('pov', 1.0, 0.94, 42), 'knuckle': ('low', 1.0, 0.93, 50),
+HCAM = {'hook_hand': ('lowf', 1.0, 0.90, 50), 'fold_demo': ('pov', 1.0, 0.94, 42), 'knuckle': ('low', 1.0, 0.93, 50),
         'lift_thumb': ('front', 1.02, 0.95, 50), 'lift_ip': ('pinky', 1.0, 0.94, 50), 'count': ('pov', 0.98, 0.90, 42),
-        'try_beat': ('front', 0.90, 0.82, 50), 'friend_hand': ('front', 1.10, 1.0, 50),
+        'try_beat': ('lowf', 0.90, 0.82, 50), 'friend_hand': ('lowf', 1.10, 1.0, 50),
         'xray_hook': ('xtop', 1.0, 0.92, 40), 'xray_stuck': ('xtop', 0.95, 0.86, 40), 'xray_shared': ('xarm', 1.0, 0.92, 35),
         'xray_bands': ('xknk', 1.0, 0.90, 45), 'xray_fold': ('xside', 1.0, 0.92, 45), 'xray_pin': ('xknk', 0.95, 0.86, 45),
         'xray_own': ('xtop', 1.0, 0.92, 40), 'xray_own2': ('xside', 1.0, 0.92, 45), 'xray_cut': ('xknk', 1.0, 0.88, 45)}
@@ -342,10 +342,71 @@ def _skin(rt, on):
     elif not on and 'rf_mats' in R:
         for sl, m in zip(ob.material_slots, R.pop('rf_mats')): sl.material = m
 
+MK_COL = dict(yellow=(1.0, 0.80, 0.05), red=(1.0, 0.10, 0.06), green=(0.15, 0.95, 0.25))
+def _mk_build():
+    import bpy, kwlib as Lb
+    c = Lb.coll('rf_marks'); R['mk'] = {}
+    for key in ('a', 'b'):
+        m, e = _emat('rf_mk_' + key, MK_COL['yellow'], 2.5)
+        ob = _curve('rf_mk_' + key, 41, m, c); ob.visible_diffuse = ob.visible_glossy = False
+        R['mk'][key] = (ob, e)
+def _mk_plan(t, sh):
+    """-> list of (point name, colour) circles for this frame (hand shots only)"""
+    n = sh.name; S = lifts(t, sh); o = []
+    if n in ('hook_hand', 'count', 'try_beat', 'friend_hand'):
+        if n != 'count' or t > W(1, 'three,') - 0.1: o.append(('ring', 'red'))
+    if n == 'fold_demo' and t > W(0, 'fold') + 0.3: o.append(('mid', 'yellow'))
+    if n == 'knuckle':
+        if t < W(1, 'thumb,') - 0.25: o.append(('mid', 'yellow'))
+        elif S['thumb'] > 0.05: o.append(('thumb', 'green'))
+    if n in ('knuckle', 'lift_ip'):
+        if S['index'] > 0.05: o.append(('f_index', 'green'))
+        if S['pinky'] > 0.05: o.append(('f_pinky', 'green'))
+    return o[:2]
+def _mk_place(rt, t, sh, out):
+    import bpy
+    from mathutils import Vector as V
+    G = _G(rt); rig = G.rig; cam = bpy.context.scene.camera
+    plan = _mk_plan(t, sh) if cam is not None else []
+    keys = ('a', 'b')
+    for i, key in enumerate(keys):
+        ob, e = R['mk'][key]
+        if i >= len(plan): ob.hide_render = True; continue
+        nm, col = plan[i]
+        if nm == 'mid': C = out['f_middle.02.R'].translation.copy()
+        else:
+            f = 'f_ring' if nm == 'ring' else nm; b = f + '.03.R'; M = out[b]
+            C = M.translation + M.col[1].to_3d() * rig.data.bones[b].length * R['s'] * 0.55
+        Mc = cam.matrix_world; P0 = Mc.translation; rx = Mc.col[0].to_3d().normalized(); uy = Mc.col[1].to_3d().normalized()
+        kk = 0.6; Cn = P0 + (C - P0) * kk; dist = (C - P0).length
+        r = (0.017 if nm == 'mid' else 0.013) * kk * (1.0 + 0.06 * math.sin(t * 10))
+        pts = [Cn + (rx * math.cos(2 * math.pi * j / 40) + uy * math.sin(2 * math.pi * j / 40)) * r for j in range(41)]
+        _set(ob, pts, [r * 0.11] * 41)
+        e.inputs['Color'].default_value = (*MK_COL[col], 1); ob.hide_render = False
+        R['mk_' + key + '_m'] = ob.data.materials[0]
+        bm = [n_ for n_ in ob.data.materials[0].node_tree.nodes if n_.type == 'BSDF_PRINCIPLED']
+        if bm: bm[0].inputs['Base Color'].default_value = (*MK_COL[col], 1)
+def _clothes(rt, hide):
+    import bpy
+    G = _G(rt)
+    if 'cl' not in R:
+        R['cl'] = [o for o in bpy.data.objects if o.type == 'MESH' and o is not G.body and
+                   any(m.type == 'ARMATURE' and m.object is G.rig for m in o.modifiers)]
+        print('ep_ringfinger: x-ray hides', [o.name for o in R['cl']])
+    for o in R['cl']:
+        if o.hide_render != hide: o.hide_render = hide
+
 def frame_hook(rt, t):
+    import bpy
     sh = ep.shot_at(t)
     out, pal = pose_hand(rt, t, sh)
     xr = sh.name in XRAY_SHOTS
+    if 'mk' not in R: _mk_build()
+    _mk_place(rt, t, sh, out)
+    cam = bpy.context.scene.camera
+    if cam is not None and (sh.name in HAND_SHOTS or xr):
+        cam.data.dof.aperture_fstop = max(cam.data.dof.aperture_fstop, 6.3 if not xr else 4.5)
+    _clothes(rt, xr)
     _skin(rt, xr)
     if R['c'].hide_render == xr: R['c'].hide_render = not xr
     if xr: _xray(rt, t, sh, out, pal)
@@ -364,6 +425,7 @@ def _hcam(rt, t, sh):
     sw = 0.004 * math.sin(t * 1.3)
     tsd = th if (Lp.dot(th) > 0) else -th        # toward the thumb (person's left for the right hand)
     if view == 'front':  off = yh * 0.30 + tsd * 0.10 + V((0, 0, 0.10)); look = P + V((0, 0, -0.004))
+    elif view == 'lowf': off = yh * 0.22 - tsd * 0.13 + V((0, 0, 0.055)); look = P + V((0, 0, -0.012)) + yh * 0.01
     elif view == 'pov':  off = -yh * 0.20 + tsd * 0.05 + V((0, 0, 0.26)); look = P + yh * 0.05
     elif view == 'low':  off = yh * 0.16 - tsd * 0.24 + V((0, 0, 0.045)); look = P + V((0, 0, -0.012)) + yh * 0.02
     elif view == 'pinky': off = yh * 0.12 - tsd * 0.30 + V((0, 0, 0.09)); look = P + V((0, 0, -0.004))
@@ -400,7 +462,7 @@ hshot('fold_demo', [lab('1 FOLD MIDDLE FINGER', 0.05, dd('fold_demo') - 0.08)])
 hshot('knuckle', [lab('2 KNUCKLE DOWN', 0.05, rel(1, 'thumb,', 'knuckle') - 0.3, ), lw('3 LIFT THUMB', 1, 'thumb,', 'knuckle', color='green', lead=0.15)])
 hshot('lift_ip', [lab('4 INDEX', at_w(1, 'index,', 'lift_ip', 0.05), rel(1, 'pinky,', 'lift_ip') - at_w(1, 'index,', 'lift_ip', 0.05) - 0.12, color='green'),
                   lw('5 PINKY', 1, 'pinky,', 'lift_ip', color='green', lead=0.12)])
-pshot('remy_now', [lw('6 RING FINGER', 1, 'ring', 'remy_now', lead=0.12)], face='focus', cam=MED())
+pshot('remy_now', [lw('6 RING FINGER', 1, 'ring', 'remy_now', lead=0.12)], face='focus', cam=FACE(side=-30, push=0.04))
 hshot('count', [lab('3', at_w(1, 'three,', 'count', 0.06), rel(1, 'two,', 'count') - at_w(1, 'three,', 'count', 0.06) - 0.08, y=0.80, size=1.6),
                 lab('2', at_w(1, 'two,', 'count', 0.06), rel(1, 'one!', 'count') - at_w(1, 'two,', 'count', 0.06) - 0.08, y=0.80, size=1.6),
                 lab('1', at_w(1, 'one!', 'count', 0.06), dd('count') - at_w(1, 'one!', 'count', 0.06) - 0.02, y=0.80, size=1.6)])
@@ -417,7 +479,7 @@ hshot('xray_pin', [lw('PINNED DOWN', 4, 'pin', 'xray_pin', color='red', lead=0.1
 hshot('xray_own', [lw('OWN LIFTERS', 5, 'thumb,', 'xray_own', color='green', lead=0.05, tail=-0.3)])
 hshot('xray_own2', [lab('OWN LIFTERS', -0.3, dd('xray_own2') - 0.05, color='green')])
 # ---- 4: 1857: a pianist had the bands cut -> the ring finger lifts; try it on a friend -> loop -----------------------------------
-pshot('remy_piano', [lw('1857', 6, 'eighteen', 'remy_piano', lead=0.05)], face='surprise', cam=MED(side=25))
+pshot('remy_piano', [lw('1857', 6, 'eighteen', 'remy_piano', lead=0.05)], face='smile', cam=FACE(side=20, push=0.05))
 hshot('xray_cut', [lw('BANDS CUT', 6, 'cut;', 'xray_cut', color='green', lead=0.12)])
 ep.sound(W(6, 'cut;'), 'pinch', 0.8)
 ep.shot(T['friend_hand'], 'friend_hand', set='room', cast={remy: desk(face='smile')}, cam=KW.cam.loop(),
@@ -442,7 +504,7 @@ def _ldk(f):
                     n_.inputs['Emission Color'].default_value = n_.inputs['Base Color'].default_value
                     n_.inputs['Emission Strength'].default_value = 0.5 if dark else 0.055
     d = _fd(c)
-    if sh_.name in HAND_SHOTS or sh_.name in XRAY_SHOTS: return max(0.06, d * 0.55)
+    if sh_.name in HAND_SHOTS or sh_.name in XRAY_SHOTS: return max(0.06, d * 0.86)
     return d - min(0.05, 0.1 * d)
 ep.label_dk = _ldk
 ep.label_outline = True; ep.label_maxw = 860
