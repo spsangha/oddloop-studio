@@ -155,3 +155,13 @@ Hong Kong's free public BBQ pits (AFCD country parks and LCSD beaches) are a cla
 82. Tai Tam / Shing Mun reservoir BBQ with a family walk.
 83. Paid BBQ farms and buffets in Yuen Long (all-you-can-eat price per person) vs free pits.
 84. BBQ shopping list: supermarket BBQ packs and what they cost.
+
+## 11. More series ideas (18 Dec 2026, owner: "Suggest me more we can post?")
+Islands: 85. Cheung Chau snacks and bike loop. 86. Peng Chau, the quiet island. 87. Po Toi and its weekend ferry.
+Markets and shopping: 88. Ladies' Market bargaining tips. 89. Sham Shui Po for cheap electronics, fabric and street food. 90. Boxing Day and January sales at outlets (Citygate, Florentia Village). 91. Flower Market Road and the Bird Garden.
+Night views: 92. Free rooftop and harbour viewpoints (not the Peak). 93. Lugard Road at night. 94. Symphony of Lights: best free spot.
+Money and visitor basics: 95. "HK$100 day out" challenge. 96. 24 hours in Hong Kong for first-timers. 97. Arriving at the airport: Octopus, eSIM, cheapest way to town. 98. Free museums and free-admission days.
+Rainy and hot days: 99. Indoor free things when it rains. 100. Best malls with free exhibitions.
+Food series: 101. Famous dessert shops. 102. Michelin Bib Gourmand under HK$100. 103. Cha chaan teng order guide (what to say). 104. Seafood at Lei Yue Mun or Sai Kung: how not to overpay.
+Photo spots: 105. Monster Building (Quarry Bay) the right way. 106. Choi Hung estate courts. 107. Rainbow stairs and colourful walls.
+Seasonal (next 3 months): Lunar New Year fairs, Lantern Festival, Cheung Chau Bun Festival tickets (spring), Hong Kong Arts Festival and Art Basel discounts (March).
