@@ -111,6 +111,7 @@ def _poke(G):
     for o in G.meshes:
         if o is G.body or o.hide_render: continue
         nm = o.name.upper()
+        if 'TEETH' in nm or 'TONGUE' in nm or 'EYE' in nm: continue
         if not any(k in nm for k in ('SHIRT', 'TOP', 'TEE', 'SWEATER', 'BLOUSE', 'JEANS', 'TROUSER', 'PANTS', 'CHINO', 'SKIRT', 'COAT', 'JACKET')): continue
         e2 = o.evaluated_get(dg); m2 = e2.to_mesh(); W2 = e2.matrix_world
         bv = BVHTree.FromPolygons([W2 @ v.co for v in m2.vertices], [list(p.vertices) for p in m2.polygons]); e2.to_mesh_clear()

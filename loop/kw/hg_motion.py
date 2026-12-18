@@ -22,6 +22,7 @@ REPO = os.path.dirname(os.path.dirname(HERE))
 # pose sources, first hit wins: KW_HG_POSE dirs (private pack: HG library poses), then the public CC0 clip bakes
 POSE_DIRS = [d for d in os.environ.get('KW_HG_POSE', '').split(':') if d] + [os.path.join(REPO, 'assets', 'hg_pose')]
 LAP_SRC = os.environ.get('KW_HG_LAP', 'HG_Sitting_Idle_Loop')        # CC0 HG clip (Quaternius UAL, HG retarget), baked
+LAP_UP = float(os.environ.get('KW_HG_LAP_UP', '0.012'))             # m: lap hands lifted onto the trouser cloth
 LAP_RATE = float(os.environ.get('KW_HG_LAP_RATE', '0.45'))           # clip playback rate (1.0 = HG speed; the loop is 1.7 s)
 DESK_MODE = os.environ.get('KW_HG_DESK', 'desk')                     # desk | lap
 FTW_K = 0.65            # forearm share of the hand twist (no twist bones in the HG arm; same value as heads_hg)
@@ -223,6 +224,7 @@ def _lap(G, st, sd, cur, t, s):
     Tw, Cw = cur[f'thigh.{sd}'], cur['spine.003']
     Rt = _rot(Tw) @ _rot(Tl).transposed()
     W = Tw.translation + Rt @ (Hl.translation - Tl.translation) * s * _ratio(G, st, sd)
+    if LAP_UP: W = W + _person_axes(G.p)[2] * LAP_UP * s / 0.873    # gate: palms 8+ mm into the chinos -> rest ON the cloth
     H = Rt @ _rot(Hl)
     P = Cw.translation + (_rot(Cw) @ _rot(Cl).transposed()) @ (El.translation - Cl.translation) * s
     fq = {b: lib[f'{b}.{sd}'][1] for b in FING}
