@@ -25,6 +25,193 @@ Rules: ONE item per run (one movement, or one part on one character). Movement (
 | B1 | every bone and body part where HG puts it (CHAR_BODY_CHECK results, one part per run) | open |
 | B2 | standing posture: level shoulders, arm hang, neck and head angle | open |
 | B3 | seated posture: hip and knee angles, feet flat | open |
+| B1a | Remy kit graft: left hand + palm bones length change: +55.9 % (hand L) vs 0 % (slot rest x graft scale) (<= 2 %; rest/kit). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1b | Remy kit graft: right hand + palm bones length change: +55.9 % (hand R) vs 0 % (slot rest x graft scale) (<= 2 %; rest/kit). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1c | Sam kit graft: left finger bones length change: -46.4 % (f_pinky.01 L) vs 0 % (slot rest x graft scale) (<= 2 %; rest/kit). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1d | Sam kit graft: right finger bones length change: -46.4 % (f_pinky.01 R) vs 0 % (slot rest x graft scale) (<= 2 %; rest/kit). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1e | Howard kit graft: left finger bones length change: -44.2 % (f_pinky.01 L) vs 0 % (slot rest x graft scale) (<= 2 %; rest/kit). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1f | Howard kit graft: right finger bones length change: -44.2 % (f_pinky.01 R) vs 0 % (slot rest x graft scale) (<= 2 %; rest/kit). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1g | Remy kit graft: left finger bones length change: +42.4 % (thumb.02 L) vs 0 % (slot rest x graft scale) (<= 2 %; rest/kit). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1h | Remy kit graft: right finger bones length change: +42.4 % (thumb.02 R) vs 0 % (slot rest x graft scale) (<= 2 %; rest/kit). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1i | Maya kit graft: left finger bones length change: -41.2 % (f_pinky.01 L) vs 0 % (slot rest x graft scale) (<= 2 %; rest/kit). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1j | Maya kit graft: right finger bones length change: -41.2 % (f_pinky.01 R) vs 0 % (slot rest x graft scale) (<= 2 %; rest/kit). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1k | Ruth kit graft: left finger bones length change: -39.4 % (f_pinky.01 L) vs 0 % (slot rest x graft scale) (<= 2 %; rest/kit). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1l | Ruth kit graft: right finger bones length change: -39.4 % (f_pinky.01 R) vs 0 % (slot rest x graft scale) (<= 2 %; rest/kit). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1m | Ben kit graft: left hand + palm bones length change: +39.0 % (hand L) vs 0 % (slot rest x graft scale) (<= 2 %; rest/kit). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1n | Ben kit graft: right hand + palm bones length change: +39.0 % (hand R) vs 0 % (slot rest x graft scale) (<= 2 %; rest/kit). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1o | Ben kit graft: left finger bones length change: -37.1 % (f_pinky.01 L) vs 0 % (slot rest x graft scale) (<= 2 %; rest/kit). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1p | Ben kit graft: right finger bones length change: -37.1 % (f_pinky.01 R) vs 0 % (slot rest x graft scale) (<= 2 %; rest/kit). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1q | Ruth kit graft: left hand + palm bones length change: +33.1 % (hand L) vs 0 % (slot rest x graft scale) (<= 2 %; rest/kit). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1r | Ruth kit graft: right hand + palm bones length change: +33.1 % (hand R) vs 0 % (slot rest x graft scale) (<= 2 %; rest/kit). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1s | Maya kit graft: left hand + palm bones length change: +28.2 % (hand L) vs 0 % (slot rest x graft scale) (<= 2 %; rest/kit). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1t | Maya kit graft: right hand + palm bones length change: +28.2 % (hand R) vs 0 % (slot rest x graft scale) (<= 2 %; rest/kit). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1u | Howard kit graft: left hand + palm bones length change: +22.8 % (hand L) vs 0 % (slot rest x graft scale) (<= 2 %; rest/kit). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1v | Howard kit graft: right hand + palm bones length change: +22.8 % (hand R) vs 0 % (slot rest x graft scale) (<= 2 %; rest/kit). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1w | Sam kit graft: left hand + palm bones length change: +18.7 % (hand L) vs 0 % (slot rest x graft scale) (<= 2 %; rest/kit). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1x | Sam kit graft: right hand + palm bones length change: +18.7 % (hand R) vs 0 % (slot rest x graft scale) (<= 2 %; rest/kit). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1y | Maya kit graft: left shoulder bones length change: -18.3 % (shoulder L) vs 0 % (slot rest x graft scale) (<= 2 %; rest/kit). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1z | Maya kit graft: right shoulder bones length change: -18.3 % (shoulder R) vs 0 % (slot rest x graft scale) (<= 2 %; rest/kit). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1aa | Remy kit graft: left arm bones length change: +17.5 % (forearm L) vs 0 % (slot rest x graft scale) (<= 2 %; rest/kit). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1ab | Remy kit graft: right arm bones length change: +17.5 % (forearm R) vs 0 % (slot rest x graft scale) (<= 2 %; rest/kit). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1ac | Sam left wrist twist (deg): -166.3 vs |x| <= 20; HG 2.2 (human wrist range; stand 73.9, sit_desk -166.3, hand_cup 75.1). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1ad | Sam right wrist twist (deg): 165.7 vs |x| <= 20; HG 12.7 (human wrist range; stand -73.6, sit_desk 165.7, hand_cup -55.2). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1ae | Sam right foot sole to floor: -41.4 mm vs -5..+5 mm (on the floor; stand -19.4 mm, sit_desk -41.4 mm, hand_cup -19.4 mm). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1af | Sam left foot sole to floor: -41.1 mm vs -5..+5 mm (on the floor; stand -19.4 mm, sit_desk -41.1 mm, hand_cup -19.4 mm). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1ag | Howard left wrist twist (deg): -162.9 vs |x| <= 20; HG 2.2 (human wrist range; stand 77.6, sit_desk -162.9, hand_cup 76.0). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1ah | Howard right wrist twist (deg): 162.0 vs |x| <= 20; HG 12.7 (human wrist range; stand -78.4, sit_desk 162.0, hand_cup -48.4). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1ai | Ruth kit graft: left shoulder bones length change: -16.2 % (shoulder L) vs 0 % (slot rest x graft scale) (<= 2 %; rest/kit). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1aj | Ruth kit graft: right shoulder bones length change: -16.2 % (shoulder R) vs 0 % (slot rest x graft scale) (<= 2 %; rest/kit). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1ak | Sam kit graft: left shoulder bones length change: -15.9 % (shoulder L) vs 0 % (slot rest x graft scale) (<= 2 %; rest/kit). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1al | Sam kit graft: right shoulder bones length change: -15.9 % (shoulder R) vs 0 % (slot rest x graft scale) (<= 2 %; rest/kit). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1am | Ruth right wrist twist (deg): 158.1 vs |x| <= 20; HG 12.8 (human wrist range; stand -93.2, sit_desk 158.1, hand_cup -49.0). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1an | Ruth left wrist twist (deg): -156.8 vs |x| <= 20; HG 2.1 (human wrist range; stand 94.6, sit_desk -156.8, hand_cup 98.1). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1ao | Ben right wrist twist (deg): 155.6 vs |x| <= 20; HG 12.8 (human wrist range; stand -70.6, sit_desk 155.6, hand_cup -144.3). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1ap | Maya left wrist twist (deg): -154.4 vs |x| <= 20; HG 1.9 (human wrist range; stand 80.7, sit_desk -154.4, hand_cup 81.3). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1aq | Maya right wrist twist (deg): 152.7 vs |x| <= 20; HG 12.9 (human wrist range; stand -80.8, sit_desk 152.7, hand_cup -50.8). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1ar | Remy left wrist twist (deg): -152.7 vs |x| <= 20; HG 1.8 (human wrist range; stand 87.5, sit_desk -152.7, hand_cup 90.0). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1as | Remy right wrist twist (deg): 152.6 vs |x| <= 20; HG 12.9 (human wrist range; stand -86.8, sit_desk 152.6, hand_cup -144.1). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1at | Ruth right foot sole to floor: 37.5 mm vs -5..+5 mm (on the floor; stand -15.3 mm, sit_desk 37.5 mm, hand_cup -15.3 mm). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1au | Ruth left foot sole to floor: 37.4 mm vs -5..+5 mm (on the floor; stand -15.4 mm, sit_desk 37.4 mm, hand_cup -15.4 mm). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1av | Howard kit graft: left leg bones length change: +14.8 % (shin L) vs 0 % (slot rest x graft scale) (<= 2 %; rest/kit). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1aw | Howard kit graft: right leg bones length change: +14.8 % (shin R) vs 0 % (slot rest x graft scale) (<= 2 %; rest/kit). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1ax | Sam kit graft: left leg bones length change: +14.5 % (shin L) vs 0 % (slot rest x graft scale) (<= 2 %; rest/kit). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1ay | Sam kit graft: right leg bones length change: +14.5 % (shin R) vs 0 % (slot rest x graft scale) (<= 2 %; rest/kit). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1az | Ben left wrist twist (deg): -144.0 vs |x| <= 20; HG 1.9 (human wrist range; stand 70.7, sit_desk -144.0, hand_cup 70.4). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1ba | Maya kit graft: left leg bones length change: -14.1 % (thigh L) vs 0 % (slot rest x graft scale) (<= 2 %; rest/kit). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1bb | Maya kit graft: right leg bones length change: -14.1 % (thigh R) vs 0 % (slot rest x graft scale) (<= 2 %; rest/kit). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1bc | Ben left foot sole to floor: 34.1 mm vs -5..+5 mm (on the floor; stand -12.1 mm, sit_desk 34.1 mm, hand_cup -12.1 mm). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1bd | Ben right foot sole to floor: 34.1 mm vs -5..+5 mm (on the floor; stand -12.0 mm, sit_desk 34.1 mm, hand_cup -12.0 mm). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1be | Howard kit graft: left shoulder bones length change: -12.6 % (shoulder L) vs 0 % (slot rest x graft scale) (<= 2 %; rest/kit). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1bf | Howard kit graft: right shoulder bones length change: -12.6 % (shoulder R) vs 0 % (slot rest x graft scale) (<= 2 %; rest/kit). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1bg | Ben left arm inside the torso: 12 verts, max 59.7 mm vs HG 0 verts, max 0.0 mm (<= HG + 20 verts and + 10 mm; stand 87 verts, max 59.0 mm, sit_desk 12 verts, max 59.7 mm, hand_cup 90 verts, max 60.0 mm). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1bh | Ruth left arm inside the torso: 37 verts, max 56.5 mm vs HG 0 verts, max 0.0 mm (<= HG + 20 verts and + 10 mm; stand 37 verts, max 56.5 mm, hand_cup 30 verts, max 55.1 mm). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1bi | Ben kit graft: left shoulder bones length change: -11.1 % (shoulder L) vs 0 % (slot rest x graft scale) (<= 2 %; rest/kit). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1bj | Ben kit graft: right shoulder bones length change: -11.1 % (shoulder R) vs 0 % (slot rest x graft scale) (<= 2 %; rest/kit). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1bk | Ruth kit graft: left leg bones length change: -11.1 % (thigh L) vs 0 % (slot rest x graft scale) (<= 2 %; rest/kit). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1bl | Ruth kit graft: right leg bones length change: -11.1 % (thigh R) vs 0 % (slot rest x graft scale) (<= 2 %; rest/kit). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1bm | Ruth right arm inside the torso: 30 verts, max 54.2 mm vs HG 0 verts, max 0.0 mm (<= HG + 20 verts and + 10 mm; stand). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1bn | Maya left arm inside the torso: 19 verts, max 53.1 mm vs HG 0 verts, max 0.0 mm (<= HG + 20 verts and + 10 mm; stand 59 verts, max 58.2 mm, sit_desk 19 verts, max 53.1 mm, hand_cup 58 verts, max 57.9 mm). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1bo | Sam left arm inside the torso: 4 verts, max 50.7 mm vs HG 0 verts, max 0.0 mm (<= HG + 20 verts and + 10 mm; stand 99 verts, max 58.7 mm, sit_desk 4 verts, max 50.7 mm, hand_cup 95 verts, max 56.7 mm). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1bp | Remy left foot sole to floor: -24.5 mm vs -5..+5 mm (on the floor; sit_desk). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1bq | Maya right arm inside the torso: 14 verts, max 48.9 mm vs HG 0 verts, max 0.0 mm (<= HG + 20 verts and + 10 mm; stand 59 verts, max 58.7 mm, sit_desk 18 verts, max 52.1 mm, hand_cup 14 verts, max 48.9 mm). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1br | Remy right foot sole to floor: -24.4 mm vs -5..+5 mm (on the floor; sit_desk). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1bs | Sam right arm inside the torso: 8 verts, max 52.9 mm vs HG 2 verts, max 5.0 mm (<= HG + 20 verts and + 10 mm; stand 106 verts, max 59.6 mm, sit_desk 8 verts, max 52.9 mm). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1bt | Ben right arm inside the torso: 20 verts, max 59.4 mm vs HG 23 verts, max 14.1 mm (<= HG + 20 verts and + 10 mm; stand 96 verts, max 58.4 mm, sit_desk 20 verts, max 59.4 mm). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1bu | Howard left foot sole to floor: -20.9 mm vs -5..+5 mm (on the floor; stand -20.9 mm, sit_desk -12.3 mm, hand_cup -20.9 mm). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1bv | Howard right foot sole to floor: -20.8 mm vs -5..+5 mm (on the floor; stand -20.8 mm, sit_desk -12.3 mm, hand_cup -20.8 mm). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1bw | Howard left arm inside the torso: 92 verts, max 56.1 mm vs HG 12 verts, max 55.0 mm (<= HG + 20 verts and + 10 mm; stand 81 verts, max 53.2 mm, sit_desk 5 verts, max 28.3 mm, hand_cup 92 verts, max 56.1 mm). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1bx | Ruth left foot roll on the floor: -19.3 vs |x| <= 5 (foot flat; stand -14.4, sit_desk -19.3, hand_cup -14.4). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1by | Ruth right foot roll on the floor: 19.1 vs |x| <= 5 (foot flat; stand 14.0, sit_desk 19.1, hand_cup 14.0). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1bz | Maya kit graft: left arm bones length change: -6.7 % (forearm L) vs 0 % (slot rest x graft scale) (<= 2 %; rest/kit). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1ca | Maya kit graft: right arm bones length change: -6.7 % (forearm R) vs 0 % (slot rest x graft scale) (<= 2 %; rest/kit). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1cb | Remy left arm inside the torso: 4 verts, max 33.5 mm vs HG 0 verts, max 0.0 mm (<= HG + 20 verts and + 10 mm; stand 36 verts, max 42.8 mm, sit_desk 4 verts, max 33.5 mm). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1cc | Howard kit graft: left arm bones length change: -6.5 % (forearm L) vs 0 % (slot rest x graft scale) (<= 2 %; rest/kit). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1cd | Howard kit graft: right arm bones length change: -6.5 % (forearm R) vs 0 % (slot rest x graft scale) (<= 2 %; rest/kit). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1ce | Howard right arm inside the torso: 96 verts, max 56.9 mm vs HG 48 verts, max 25.0 mm (<= HG + 20 verts and + 10 mm; stand 96 verts, max 56.9 mm, sit_desk 3 verts, max 27.5 mm, hand_cup 3 verts, max 18.4 mm). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1cf | Ruth rest-pose foot left: sole to floor: -14.6 mm vs 1.3 mm (|diff| <= 5 mm; rest/kit). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1cg | Ruth rest-pose foot right: sole to floor: -14.5 mm vs 1.3 mm (|diff| <= 5 mm; rest/kit). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1ch | Remy kit graft: left leg bones length change: -5.6 % (thigh L) vs 0 % (slot rest x graft scale) (<= 2 %; rest/kit). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1ci | Remy kit graft: right leg bones length change: -5.6 % (thigh R) vs 0 % (slot rest x graft scale) (<= 2 %; rest/kit). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1cj | Ruth left wrist side bend (deg): -76.1 vs |x| <= 30; HG 34.8 (human wrist range; sit_desk). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1ck | Ben kit graft: left arm bones length change: +5.0 % (forearm L) vs 0 % (slot rest x graft scale) (<= 2 %; rest/kit). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1cl | Ben kit graft: right arm bones length change: +5.0 % (forearm R) vs 0 % (slot rest x graft scale) (<= 2 %; rest/kit). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1cm | Ruth right wrist side bend (deg): 75.5 vs |x| <= 30; HG -21.2 (human wrist range; sit_desk 75.5, hand_cup 48.1). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1cn | Sam right foot roll on the floor: 12.5 vs |x| <= 5 (foot flat; stand 6.2, sit_desk 12.5, hand_cup 6.2). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1co | Sam left foot roll on the floor: -12.1 vs |x| <= 5 (foot flat; stand -5.7, sit_desk -12.1, hand_cup -5.7). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1cp | Sam spine S-curve (deg): -14.3 vs HG -2.2 +/- 5.0 (real 31.5; HG skeleton offset) (HG matching pose; stand -13.8, sit_desk -14.3, hand_cup -13.3). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1cq | Sam right wrist side bend (deg): -72.4 vs |x| <= 30; HG -21.3 (human wrist range; sit_desk). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1cr | Sam left wrist side bend (deg): 71.9 vs |x| <= 30; HG 34.8 (human wrist range; sit_desk). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1cs | Ben spine S-curve (deg): -17.2 vs HG -5.3 +/- 5.0 (real 31.5; HG skeleton offset) (HG matching pose; stand -18.0, sit_desk -17.2, hand_cup -18.0). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1ct | Ben right wrist side bend (deg): 70.4 vs |x| <= 30; HG -0.0 (human wrist range; sit_desk 64.7, hand_cup 70.4). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1cu | Maya rest-pose foot left: sole to floor: -10.4 mm vs 1.3 mm (|diff| <= 5 mm; rest/kit). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1cv | Remy spine S-curve (deg): -16.4 vs HG -4.7 +/- 5.0 (real 31.5; HG skeleton offset) (HG matching pose; stand -16.6, sit_desk -16.4, hand_cup -15.6). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1cw | Remy right wrist side bend (deg): 70.0 vs |x| <= 30; HG 0.0 (human wrist range; sit_desk 63.7, hand_cup 70.0). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1cx | Ben left foot roll on the floor: -11.6 vs |x| <= 5 (foot flat; stand -8.1, sit_desk -11.6, hand_cup -8.1). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1cy | Maya rest-pose foot right: sole to floor: -10.3 mm vs 1.3 mm (|diff| <= 5 mm; rest/kit). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1cz | Ruth spine S-curve (deg): -13.6 vs HG -2.0 +/- 5.0 (real 31.5; HG skeleton offset) (HG matching pose; stand -14.6, sit_desk -13.6, hand_cup -13.4). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1da | Ben right foot roll on the floor: 11.5 vs |x| <= 5 (foot flat; stand 8.1, sit_desk 11.5, hand_cup 8.1). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1db | Howard right foot roll on the floor: 11.5 vs |x| <= 5 (foot flat; stand 5.1, sit_desk 11.5, hand_cup 5.1). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1dc | Remy left foot roll on the floor: -11.5 vs |x| <= 5 (foot flat; stand -8.2, sit_desk -11.5, hand_cup -8.2). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1dd | Remy right foot roll on the floor: 11.5 vs |x| <= 5 (foot flat; stand 8.1, sit_desk 11.5, hand_cup 8.1). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1de | Howard left foot roll on the floor: -11.4 vs |x| <= 5 (foot flat; stand -5.1, sit_desk -11.4, hand_cup -5.1). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1df | Howard spine S-curve (deg): -15.8 vs HG -4.4 +/- 5.0 (real 31.5; HG skeleton offset) (HG matching pose; stand -15.1, sit_desk -15.8, hand_cup -15.9). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1dg | Howard rest-pose foot left: sole to floor: -9.6 mm vs 1.5 mm (|diff| <= 5 mm; rest/kit). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1dh | Howard rest-pose foot right: sole to floor: -9.6 mm vs 1.5 mm (|diff| <= 5 mm; rest/kit). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1di | Howard left wrist side bend (deg): -66.2 vs |x| <= 30; HG 34.8 (human wrist range; sit_desk). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1dj | Howard right wrist side bend (deg): 66.4 vs |x| <= 30; HG -21.3 (human wrist range; sit_desk 66.4, hand_cup 58.6). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1dk | Maya right wrist side bend (deg): 66.3 vs |x| <= 30; HG -21.1 (human wrist range; sit_desk 66.3, hand_cup 42.5). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1dl | Maya left wrist side bend (deg): -65.9 vs |x| <= 30; HG 34.8 (human wrist range; sit_desk). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1dm | Maya left foot sole to floor: -10.8 mm vs -5..+5 mm (on the floor; stand -10.8 mm, hand_cup -10.8 mm). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1dn | Maya right foot sole to floor: -10.8 mm vs -5..+5 mm (on the floor; stand -10.8 mm, hand_cup -10.8 mm). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1do | Ruth lower-back curve (deg): 10.7 vs HG -0.0 +/- 5.0 (real -18.1; HG skeleton offset) (HG matching pose; stand 10.5, sit_desk 10.7, hand_cup 10.7). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1dp | Ben lower-back curve (deg): 13.1 vs HG 2.5 +/- 5.0 (real -18.1; HG skeleton offset) (HG matching pose; stand 12.9, sit_desk 13.1, hand_cup 12.9). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1dq | Remy left wrist side bend (deg): -63.7 vs |x| <= 30; HG 34.8 (human wrist range; sit_desk). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1dr | Sam kit graft: left arm bones length change: -4.2 % (forearm L) vs 0 % (slot rest x graft scale) (<= 2 %; rest/kit). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1ds | Sam kit graft: right arm bones length change: -4.2 % (forearm R) vs 0 % (slot rest x graft scale) (<= 2 %; rest/kit). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1dt | Remy right elbow side gap to torso: 16.1 cm vs 0.5-12 cm; HG 12.7 cm (relaxed arm hang; stand). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1du | Ruth ribcage over pelvis (cm): 4.4 vs HG -1.6 +/- 3.0 (real -6.4; HG skeleton offset) (HG matching pose; sit_desk). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1dv | Sam lower-back curve (deg): 9.8 vs HG 0.1 +/- 5.0 (real -18.1; HG skeleton offset) (HG matching pose; stand 9.9, sit_desk 9.8, hand_cup 9.9). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1dw | Remy right arm inside the torso: 4 verts, max 33.5 mm vs HG 20 verts, max 14.9 mm (<= HG + 20 verts and + 10 mm; stand 30 verts, max 38.8 mm, sit_desk 4 verts, max 33.5 mm). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1dx | Remy lower-back curve (deg): 11.5 vs HG 2.2 +/- 5.0 (real -18.1; HG skeleton offset) (HG matching pose; stand 11.5, sit_desk 11.5, hand_cup 11.8). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1dy | Howard lower-back curve (deg): 11.0 vs HG 1.8 +/- 5.0 (real -18.1; HG skeleton offset) (HG matching pose; stand 11.0, sit_desk 11.0, hand_cup 11.0). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1dz | Maya spine S-curve (deg): -13.5 vs HG -4.5 +/- 5.0 (real 31.5; HG skeleton offset) (HG matching pose; sit_desk). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1ea | Ben kit graft: left leg bones length change: +3.5 % (shin L) vs 0 % (slot rest x graft scale) (<= 2 %; rest/kit). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1eb | Ben kit graft: right leg bones length change: +3.5 % (shin R) vs 0 % (slot rest x graft scale) (<= 2 %; rest/kit). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1ec | Ben left wrist side bend (deg): -52.9 vs |x| <= 30; HG 34.8 (human wrist range; sit_desk). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1ed | Maya right foot roll on the floor: 8.8 vs |x| <= 5 (foot flat; stand 8.8, hand_cup 8.8). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1ee | Maya left foot roll on the floor: -8.7 vs |x| <= 5 (foot flat; stand -8.7, hand_cup -8.7). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1ef | Sam rest-pose foot left: sole to floor: -6.1 mm vs 2.1 mm (|diff| <= 5 mm; rest/kit). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1eg | Sam rest-pose foot right: sole to floor: -6.1 mm vs 2.1 mm (|diff| <= 5 mm; rest/kit). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1eh | Ben ribcage over pelvis (cm): 4.1 vs HG -0.8 +/- 3.0 (real -6.4; HG skeleton offset) (HG matching pose; sit_desk). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1ei | Ben rest-pose foot left: sole to floor: -8.1 mm vs 0.0 mm (|diff| <= 5 mm; rest/kit). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1ej | Ben rest-pose foot right: sole to floor: -8.1 mm vs 0.0 mm (|diff| <= 5 mm; rest/kit). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1ek | Remy rest-pose foot left: sole to floor: -13.6 mm vs -5.5 mm (|diff| <= 5 mm; rest/kit). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1el | Remy rest-pose foot right: sole to floor: -13.6 mm vs -5.5 mm (|diff| <= 5 mm; rest/kit). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1em | Ruth stance width / hip width: 1.92 vs real 1.3 +/- 0.4; HG 1.5 (real-human range; hand_cup). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1en | Ruth left foot pitch on the floor: -7.7 vs |x| <= 5 (foot flat; sit_desk). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1eo | Ruth right foot pitch on the floor: -7.7 vs |x| <= 5 (foot flat; sit_desk). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1ep | Ben trunk lean (deg): 3.1 vs real -4.4 +/- 5.0; HG -0.6 (real-human range; sit_desk). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1eq | Remy stance width / hip width: 1.9 vs real 1.3 +/- 0.4; HG 1.5 (real-human range; hand_cup). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1er | Ruth trunk lean (deg): 3.1 vs real -4.4 +/- 5.0; HG -1.2 (real-human range; sit_desk). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1es | Ben shin forward lean (deg): 2.0 vs real 9.4 +/- 5.0; HG 6.8 (real-human range; hand_cup). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1et | Remy shin forward lean (deg): 2.0 vs real 9.4 +/- 5.0; HG 6.3 (real-human range; hand_cup). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1eu | Remy left elbow side gap to torso: 14.9 cm vs 0.5-12 cm; HG 12.7 cm (relaxed arm hang; stand). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1ev | Remy trunk lean (deg): 2.7 vs real -4.4 +/- 5.0; HG -0.5 (real-human range; sit_desk). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1ew | Remy ribcage over pelvis (cm): 3.6 vs HG -0.6 +/- 3.0 (real -6.4; HG skeleton offset) (HG matching pose; sit_desk). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1ex | Ruth kit graft: left arm bones length change: -2.7 % (forearm L) vs 0 % (slot rest x graft scale) (<= 2 %; rest/kit). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1ey | Ruth kit graft: right arm bones length change: -2.7 % (forearm R) vs 0 % (slot rest x graft scale) (<= 2 %; rest/kit). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1ez | Maya shin forward lean (deg): 2.8 vs real 9.4 +/- 5.0; HG 6.9 (real-human range; hand_cup). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1fa | Ben stance width / hip width: 1.79 vs real 1.3 +/- 0.4; HG 1.46 (real-human range; hand_cup). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1fb | Howard shin forward lean (deg): 3.3 vs real 9.4 +/- 5.0; HG 4.4 (real-human range; stand 3.3, hand_cup 3.3). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1fc | Ruth left wrist bend (deg): 85.1 vs |x| <= 70; HG -11.4 (human wrist range; sit_desk). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1fd | Sam shin forward lean (deg): 3.3 vs real 9.4 +/- 5.0; HG 4.5 (real-human range; stand 3.3, hand_cup 3.3). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1fe | Ruth right wrist bend (deg): 84.1 vs |x| <= 70; HG 2.7 (human wrist range; sit_desk). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1ff | Howard trunk lean (deg): 1.5 vs real -4.4 +/- 5.0; HG -0.9 (real-human range; sit_desk). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1fg | Ruth shin forward lean (deg): 3.5 vs real 9.4 +/- 5.0; HG 6.9 (real-human range; hand_cup). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1fh | Sam trunk lean (deg): 1.3 vs real -4.4 +/- 5.0; HG -1.2 (real-human range; sit_desk). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1fi | Sam ribcage over pelvis (cm): 1.8 vs HG -1.6 +/- 3.0 (real -6.4; HG skeleton offset) (HG matching pose; sit_desk). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1fj | Maya lower-back curve (deg): 7.3 vs HG 1.8 +/- 5.0 (real -18.1; HG skeleton offset) (HG matching pose; sit_desk). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1fk | Howard ribcage over pelvis (cm): 2.0 vs HG -1.2 +/- 3.0 (real -6.4; HG skeleton offset) (HG matching pose; sit_desk). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1fl | Maya stance width / hip width: 1.73 vs real 1.3 +/- 0.4; HG 1.41 (real-human range; hand_cup). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1fm | Remy kit graft: left shoulder bones length change: -2.1 % (shoulder L) vs 0 % (slot rest x graft scale) (<= 2 %; rest/kit). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1fn | Remy kit graft: right shoulder bones length change: -2.1 % (shoulder R) vs 0 % (slot rest x graft scale) (<= 2 %; rest/kit). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1fo | Maya right wrist bend (deg): 73.7 vs |x| <= 70; HG 2.8 (human wrist range; sit_desk). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1fp | Maya left wrist bend (deg): 72.2 vs |x| <= 70; HG -11.4 (human wrist range; sit_desk). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1fq | Maya head forward (deg): 12.6 vs HG 17.7 +/- 5.0 (real 0.0; HG skeleton offset) (HG matching pose; sit_desk). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1fr | Ruth elbow bend (deg): 4.8 vs real 26.9 +/- 21.6; HG 29.7 (real-human range; stand). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1fs | Ben right wrist bend (deg): 70.4 vs |x| <= 70; HG 2.9 (human wrist range; sit_desk). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1ft | Howard HG_TSHIRT: garment inside the skin: 24.79 % (max 13.7 mm) vs 1.91 % (max 8.5 mm) (<= HG + 1.0 pp; stand 22.90 % (max 10.4 mm), sit_desk 24.79 % (max 13.7 mm), hand_cup 22.85 % (max 10.4 mm)). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1fu | Ben HG_Skinny_Jeans_Male: garment inside the skin: 11.53 % (max 41.0 mm) vs 4.90 % (max 36.7 mm) (<= HG + 1.0 pp; sit_desk). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1fv | Ruth HG_Chinos_Female: skin poking through: 25.95 % (max 19.8 mm) vs 1.79 % (max 19.4 mm) (<= HG + 5.0 pp; stand 25.95 % (max 19.8 mm), hand_cup 17.09 % (max 19.7 mm)). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1fw | Ben HG_TSHIRT_Male: garment inside the skin: 5.73 % (max 11.4 mm) vs 1.75 % (max 9.2 mm) (<= HG + 1.0 pp; stand 5.73 % (max 11.4 mm), sit_desk 5.45 % (max 17.3 mm), hand_cup 4.52 % (max 11.7 mm)). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1fx | Howard HG_Lab_Coat: garment inside the skin: 7.65 % (max 46.5 mm) vs 3.67 % (max 36.9 mm) (<= HG + 1.0 pp; sit_desk). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1fy | Maya HG_TSHIRT_Female: garment inside the skin: 3.40 % (max 6.2 mm) vs 0.65 % (max 5.1 mm) (<= HG + 1.0 pp; stand 3.40 % (max 6.2 mm), sit_desk 2.35 % (max 4.5 mm), hand_cup 2.95 % (max 6.1 mm)). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1fz | Howard HG_Lab_Coat: median gap to skin: 11.9 mm vs 19.8 mm (|diff| <= 3 mm; stand 14.7 mm, sit_desk 11.9 mm, hand_cup 14.5 mm). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1ga | Ruth HG_Suede_Dress_Shoe_Female: skin poking through: 69.07 % (max 19.4 mm) vs 59.77 % (max 17.3 mm) (<= HG + 5.0 pp; stand 68.04 % (max 19.4 mm), sit_desk 69.07 % (max 19.4 mm), hand_cup 68.04 % (max 19.4 mm)). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1gb | Howard HG_Lab_Coat: skin poking through: 63.23 % (max 20.0 mm) vs 54.62 % (max 19.9 mm) (<= HG + 5.0 pp; sit_desk). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1gc | Ben HG_TSHIRT_Male: skin poking through: 82.58 % (max 20.0 mm) vs 74.53 % (max 19.9 mm) (<= HG + 5.0 pp; stand 82.58 % (max 20.0 mm), sit_desk 80.51 % (max 19.5 mm)). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1gd | Maya HG_TSHIRT_Female: skin poking through: 92.31 % (max 19.8 mm) vs 84.71 % (max 19.9 mm) (<= HG + 5.0 pp; hand_cup). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1ge | Ruth HG_Sweater_1_Female: garment inside the skin: 1.35 % (max 11.0 mm) vs 0.25 % (max 2.8 mm) (<= HG + 1.0 pp; sit_desk). CHAR_BODY_CHECK_2026-12-18 | open |
 | C1 | clothes fit and folds (Ben, then Remy, Maya, Ruth - one character per run) | open |
 | C2 | cloth moving with the body (sleeves, hems) | open |
 | C3 | no gaps or poke-through at collar, cuffs, hems | open |
