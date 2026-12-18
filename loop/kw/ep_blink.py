@@ -69,7 +69,7 @@ SB = dict(dry=0.0, flood=0.0, fluo=0.0, nerve=0.0, sore=0.0, bugs=0.0, cloud=0.0
 SKEYS = {'film_thin': [(0.0, dict()), (dd('film_thin'), dict(dry=0.22))],
          'fluo_dry': [(0.0, dict(fluo=1.0, glow=0.08, dry=0.12)), (rel(1, 'dry', 'fluo_dry') + 0.3, dict(fluo=1.0, glow=0.08, dry=0.5)), (dd('fluo_dry'), dict(fluo=1.0, glow=0.08, dry=0.55))],
          'nerve_scratch': [(0.0, dict(dry=0.55)), (0.35, dict(dry=0.55, nerve=1.0))],
-         'flood': [(0.0, dict(dry=0.55, nerve=0.6)), (rel(2, 'floods', 'flood') + 0.2, dict(dry=0.0, flood=0.6, nerve=0.2, glow=0.5)), (dd('flood'), dict(flood=1.0, glow=0.6))],
+         'flood': [(0.0, dict(dry=0.55, nerve=0.6)), (rel(2, 'floods', 'flood') + 0.2, dict(dry=0.0, flood=0.6, nerve=0.0, glow=0.5)), (dd('flood'), dict(flood=1.0, glow=0.6))],
          'film_sharp': [(0.0, dict(dry=0.5)), (rel(3, 'keeps', 'film_sharp'), dict(dry=0.5)), (rel(3, 'sharp.', 'film_sharp'), dict(dry=0.0))],
          'ulcer': [(0.0, dict(dry=0.6)), (rel(4, 'infections', 'ulcer') - 0.15, dict(dry=0.6, sore=1.0)),
                    (rel(4, 'blind', 'ulcer') - 0.1, dict(dry=0.6, sore=1.0, bugs=1.0)), (dd('ulcer'), dict(dry=0.6, sore=1.0, bugs=1.0, cloud=0.85))]}
@@ -125,13 +125,13 @@ def build(rt):
         a = k * 0.9; Lb.ico(f'pov_leaf{k}', 0.05, tuple(W0 + V((0.72 + 0.05 * math.cos(a), -0.12 + 0.03 * math.sin(a), 0.14 + 0.03 * (k % 3)))), plant, cp, sub=2).scale = (1.0, 0.5, 1.6)
     Lb.box('pov_book1', (0.05, 0.16, 0.20), tuple(W0 + V((0.98, -0.12, 0.06))), Lb.mat('pov_bk1', (0.10, 0.20, 0.45), 0.5), cp, bev=0.003)
     Lb.box('pov_book2', (0.04, 0.16, 0.17), tuple(W0 + V((1.03, -0.12, 0.045))), Lb.mat('pov_bk2', (0.55, 0.12, 0.10), 0.5), cp, bev=0.003)
-    kweye._light('pov_key', W0 + V((-0.6, -1.6, 1.0)), 45, 1.5, cp, W0 + V((0, 0, 0.15)))
-    kweye._light('pov_fill', W0 + V((0.8, -1.8, 0.3)), 15, 1.5, cp, W0 + V((0, 0, 0.15)))
+    kweye._light('pov_key', W0 + V((-0.6, -1.6, 1.0)), 16, 1.5, cp, W0 + V((0, 0, 0.15)))
+    kweye._light('pov_fill', W0 + V((0.8, -1.8, 0.3)), 6, 1.5, cp, W0 + V((0, 0, 0.15)))
     R['pov_cam'] = W0 + V((0.05, -1.45, 0.18)); R['pov_look'] = W0 + V((0.0, 0.0, 0.12))
     # eyelids seen from inside (POV blink): two dark shapes in front of the lens, edge curved, moved per frame
     lidm = bpy.data.materials.new('pov_lid'); lidm.use_nodes = True; nt = lidm.node_tree; b = nt.nodes['Principled BSDF']
     b.inputs['Base Color'].default_value = (0.012, 0.004, 0.003, 1); b.inputs['Roughness'].default_value = 1.0
-    b.inputs['Emission Color'].default_value = (0.08, 0.01, 0.005, 1); b.inputs['Emission Strength'].default_value = 0.12
+    b.inputs['Emission Color'].default_value = (0.08, 0.01, 0.005, 1); b.inputs['Emission Strength'].default_value = 0.0
     R['lid_alpha'] = b.inputs['Alpha']
     R['lids'] = []
     for sg in (1, -1):

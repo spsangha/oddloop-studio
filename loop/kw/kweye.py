@@ -380,7 +380,7 @@ class Surface:
         # dry where the film is gone: nz < thr(dry)
         thr = nt.nodes.new('ShaderNodeMath'); thr.operation = 'MULTIPLY_ADD'; nt.links.new(self.e_dry.outputs[0], thr.inputs[0]); thr.inputs[1].default_value = 1.05; thr.inputs[2].default_value = -0.05
         dmask = _math(nt, 'LESS_THAN', an.outputs['Fac'], thr.outputs[0])
-        base = _mixc(nt, ar.outputs['Fac'], (0.92, 0.60, 0.55), (0.82, 0.48, 0.46))
+        base = _mixc(nt, ar.outputs['Fac'], (0.86, 0.47, 0.44), (0.76, 0.38, 0.37))
         dry_c = _mixc(nt, ar.outputs['Fac'], (0.74, 0.70, 0.62), (0.66, 0.62, 0.55))
         col = _mixc(nt, dmask, base, dry_c)
         col = _mixc(nt, self.e_fluo.outputs[0], col, (0.05, 0.07, 0.16))       # cobalt light: the cells read dark blue
@@ -394,9 +394,9 @@ class Surface:
 
     def _film_mat(self):
         m = bpy.data.materials.new('cs_film'); m.use_nodes = True; nt = m.node_tree; b = nt.nodes['Principled BSDF']
-        b.inputs['Roughness'].default_value = 0.01; b.inputs['IOR'].default_value = 1.336; b.inputs['Transmission Weight'].default_value = 1.0
+        b.inputs['Roughness'].default_value = 0.02; b.inputs['IOR'].default_value = 1.336; b.inputs['Transmission Weight'].default_value = 0.8
         self.f_fluo = _val(nt, 'fluo', 0.0); self.f_glow = _val(nt, 'glow', 0.3)
-        nt.links.new(_mixc(nt, self.f_fluo.outputs[0], (0.45, 0.80, 1.0), (0.25, 1.0, 0.35)), b.inputs['Base Color'])
+        nt.links.new(_mixc(nt, self.f_fluo.outputs[0], (0.22, 0.62, 1.0), (0.25, 1.0, 0.35)), b.inputs['Base Color'])
         nt.links.new(_mixc(nt, self.f_fluo.outputs[0], (0.30, 0.65, 1.0), (0.20, 1.0, 0.28)), b.inputs['Emission Color'])
         es = _math(nt, 'MULTIPLY_ADD', self.f_fluo.outputs[0], None, vb=3.2); nt.links.new(self.f_glow.outputs[0], es.node.inputs[2])
         nt.links.new(es, b.inputs['Emission Strength'])
@@ -411,7 +411,7 @@ class Surface:
         nz, hh, xx, yy = self._np
         thr = -0.05 + 1.05 * dry
         k = np.clip((nz - thr) / 0.10, 0.0, 1.0); k = k * k * (3 - 2 * k)
-        th = self.FILM * (1.0 + 2.6 * flood) * k
+        th = self.FILM * (1.0 + 4.0 * flood) * k
         rip = flood * 0.35 * np.sin(xx * 0.9 - t * 7.0) * np.sin(yy * 0.7 + t * 3.0)
         z = np.where(th > 0.03, hh + th + rip * (th > 0.03), hh - 0.45)
         co = np.empty((n + fx + 1) * 3); self.filmo.data.vertices.foreach_get('co', co); co = co.reshape(-1, 3)
