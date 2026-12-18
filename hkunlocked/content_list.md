@@ -35,6 +35,18 @@ The run follows this table for its date. A bigger verified deal that day may sti
 Next: Ocean Park HK$50 entry day reminder (entry 10 Jan only) around 8 Jan; Lunar New Year markets and fireworks (7 Feb 2027) from late January.
 
 
+
+## DAILY POSTING PLAN (owner 18 Dec 2026 13:02 HKT: "Make a best plan. How many shorts per day we need to post and how?") - starts Sat 19 Dec
+Evidence: Buffer (2.1M posts) - follower growth rises with every step up to 10+ feed posts a week, https://buffer.com/resources/how-often-to-post-on-instagram/ ; Virlo - posting 11-20 Reels a week did not lower reach per Reel, https://virlo.ai/blog/how-often-should-i-post-on-instagram ; HK times, https://andreisaioc.me/best-time-to-post-on-instagram-hong-kong/ and https://www.byronmckenzie.com/blog/the-hong-kong-instagram-playbook-posting-times-formats-and-algorithms
+
+Every day (Instagram and Facebook, same files):
+1. MAIN REEL (12:30 HKT): the dated-schedule or weekday topic, full build, 30-45 s, one of formats F1-F18.
+2. QUICK REEL (20:30 HKT): 10-20 s, a light format (F9 guess the price, F19 skit, F22 fact drop, F17 Cantonese, F15 weekend list on Fri), built from the MAIN REEL's art and voice where possible so it costs little. Different hook and topic angle; never a re-cut of the same video. On Instagram post it as a Trial Reel when it is a test idea.
+3. STORIES (08:30 HKT): 3 frames - a teaser for today's Reel, a poll or quiz sticker, a countdown sticker for the next big event.
+Each week also: carousels on Mon, Wed and Fri (posted 19:00, from that day's art); one 3-5 minute Facebook compilation on Sunday at 20:00; a save-this calendar on the last day of each month.
+Total: 14 Reels plus 3 carousels a week (17 feed posts), Stories daily.
+Rules: quality first - if the QUICK REEL fails any check, post only the MAIN REEL that day. Review Insights every Sunday: if reach per Reel falls for two weeks in a row, drop to one Reel a day. Each run delivers both Reels, the carousel when due, the Stories frames, one caption block each, and the posting times.
+
 ## REEL FORMATS (owner 18 Dec 2026: "I mean type of content")
 Every topic is built in one of these formats. Do not use the same format two days in a row; use at least 5 different formats each week. Log the format in the posted record. All formats keep our rules: sketch art, B2 voice, every price spoken, no real photos or video, no neon, deal first when there is one.
 Research: Blossom data (https://blossai.com/blog/travel-format-benchmarks, https://blossai.com/blog/are-travel-videos-dead), Volume weekly travel formats (https://tryvolume.app/working/travel/2026-11-16), Aubrium budget-travel and travel-tips studies (https://aubrium.com/blog/how-to-go-viral-in-budget-travel, https://aubrium.com/blog/how-to-go-viral-in-travel-tips), Trodly (https://www.trodly.com/blog/article/how-travel-creators-are-going-viral).
