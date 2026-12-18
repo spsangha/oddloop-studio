@@ -4,6 +4,9 @@ Owner rules (18 Dec 2026): fix ONE body part per run, never a batch, biggest gap
 Each run: free sandbox test -> `DRYRUN=1` of runpod/char_fix_pod.sh -> balance, cap = min(US$0.30, balance - 0.05), under US$0.05 rent nothing -> ONE pod (RTX 4090 community first, then L40S, then others) -> 6 views 1080x1920 before vs after at the same light -> Lab lock (skin dE <= 6 and |dL| <= 5, hair/brows dE <= 8) -> save if better, else keep old and log why.
 One command: `SLUG=named_<Name> FIX=runpod/<fix script>.py DRY_HDRI=<local studio_small_09_2k.hdr> bash runpod/char_fix_run.sh` (scripts: char_fix_run.sh, char_fix_pod.sh, char_fix_render.py, char_fix_lab.py, char_fix_brows.py).
 
+## Movement first (owner 18 Dec 17:50 HKT: "Most of our error is on character movements")
+From 19 Dec, movement gaps rank above appearance gaps. First run builds the "Movement gap list" from the last 14 days of Short frame checks and rejections, then fixes ONE movement per run: HG pose/clip library first, then free commercial-use mocap (CMU, Quaternius CC0) retargeted to the HG skeleton, then free video-to-motion from a real reference; IK only for contacts. Per-frame gate: foot slide < 1 cm, no body/clothes/prop penetration, no reversed elbow/knee, joint jump < 8 deg/frame, contact gap < 5 mm, wrist twist < 60 deg. Output: 2-4 s before/after clip from 2 angles plus an 8-frame contact sheet. Save each fixed motion to assets/hg_pose and HG_POSE_METHOD.md for every future Short.
+
 ## Ranked gap list (whole cast, 18 Dec 2026; work down this list, one per run)
 | # | character | part | gap | status |
 |---|---|---|---|---|
