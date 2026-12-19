@@ -733,7 +733,7 @@ for i, x in enumerate((-6.0, -3.6, -1.2, 1.2, 3.6, 6.0)):
     prim('box', f'echrl{i}', (x - 0.68, -0.9, 1.15), (0.01, 0.1, 0.05), GREENL, coll=NOINK)
 prim('box', 'echend', (6.9, 0, 1.0), (0.15, 1.4, 1.0), toon('echc', hx('cfd6dc')))
 SZB = toon('szblue', hx('24518a'))
-sign('signC1', 'Luohu Port', '羅湖口岸', (0, 2.2, 4.4), 6.0, 1.2, col=SZB)
+for k_, xs_ in enumerate((-2.7, 2.7)): sign(f'signC1{k_}', 'Luohu Port', '羅湖口岸', (xs_, 2.2, 4.5), 3.6, 1.2, col=SZB)   # one over each side: each shot sees a whole sign
 sign('signC2', 'HK residents: Home Return Permit', '香港居民 回鄉證', (-5.0, 1.6, 3.0), 5.0, 1.1, col=SZB)
 sign('signC3', 'Visitors: passport', '旅客 護照', (4.8, 1.6, 3.0), 3.8, 1.1, col=SZB)
 boxes_obj('wallCb', [(0, 9, 3.0, 40, 0.3, 6.0, 0)], [toon('wallc', hx('e4ddcd'))])
@@ -825,7 +825,7 @@ for i, (y, x0, d) in enumerate([(EY - 6.0, -8, 1), (EY - 9.0, 6, -1)]):
 for li, x in enumerate((-6.0, -3.6, -1.2, 1.2, 3.6, 6.0)):
     for j in range(2):
         rr = random.Random(150 + li * 5 + j)
-        walker_y(f'pc{li}{j}', 150 + li * 5 + j, BX + x - 0.15, CY - 12 + j * 9 + rr.uniform(0, 3), rr.uniform(0.95, 1.08), CY - 13.0, CY + 7.0,
+        walker_y(f'pc{li}{j}', 150 + li * 5 + j, BX + x - 0.15, CY - 6.5 + j * 6.5 + rr.uniform(0, 2.5), rr.uniform(0.95, 1.08), CY - 7.2, CY + 7.0,
                  kind=('permit' if x < 0 else 'pass'))
 for i, (y, x0, d) in enumerate([(CY - 4.0, -6, 1), (CY - 5.5, 9, -1), (CY + 4.5, -2, 1), (CY + 5.5, 8, -1)]):
     xw = x_walker(60 + i, y, BX + x0, d, 1.0, BX - 15.0, BX + 15.0)
