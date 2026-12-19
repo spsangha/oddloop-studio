@@ -14,3 +14,14 @@ Daily automation run 82327c08, Reel (A). DATED SCHEDULE Sat 19 Dec topic (Shenzh
 ## Template changes (opt-in, other Reels unchanged)
 - job.json "zh_min": floor for every Chinese text size (owner rule 19 Dec: Chinese labels 44 px or larger).
 - map "north_land": paints land, not sea, beyond the OSM data's north edge (Shenzhen).
+
+## Runs (spsangha/oddloop-studio, branch runpod-gpu)
+- Stills 50433852658; ONE full plate render 50434246763 (16 shards, 467 frames; its first encode was cancelled because vo.wav was missing).
+- Encode-only runs reusing 50434246763: 50438634997 (caption chunks per sentence, hatched Shenzhen edge on the map), 50439079418 final (chips and footnote inside x 900).
+
+## QA
+- qa.py GATE PASS (qa.json). exiftool XMP/C2PA/IPTC/JUMBF/AI tags = 0. 38.4 s, 97 words.
+
+## Known issues
+- The "Or: Lok Ma Chau" map label shows for about 1 s before the end card; the branch line and the end card keep it.
+- Map lines are hand-drawn approximations of the East Rail route over OSM data; Shenzhen is beyond the map data and shown hatched.
