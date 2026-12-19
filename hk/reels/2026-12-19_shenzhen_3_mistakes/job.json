@@ -1,0 +1,516 @@
+{
+ "slug": "shenzhen_3_mistakes",
+ "voice": {
+  "voice": "en-US-AvaNeural",
+  "rate": "+4%",
+  "fx": "b2",
+  "gaps": {
+   "default": 0.25,
+   "inner": 0.3
+  },
+  "max_silence": 0.28,
+  "silence_rms": 0.03
+ },
+ "lines": [
+  {
+   "text": "3 mistakes on your first Shenzhen day trip.",
+   "zh": "第一次去深圳一日遊 3個伏位",
+   "say": "Three mistakes on your first Shenzhen day trip."
+  },
+  {
+   "text": "East Rail to Lo Wu: HK$52.2 by Octopus, about 45 minutes.",
+   "zh": "東鐵綫去羅湖：八達通$52.2 約45分鐘",
+   "say": "Take the East Rail to Lo Wu: fifty-two dollars twenty by Octopus, about forty-five minutes."
+  },
+  {
+   "text": "Mistake 1: coming back late via Lok Ma Chau. It closes at 10:30 pm. Lo Wu stays open until midnight.",
+   "zh": "伏位1：夜晚經落馬洲返 晚上10:30關 羅湖開到半夜12點",
+   "say": "Mistake one: coming back late through Lok Ma Chau. It closes at ten-thirty p.m. Lo Wu stays open until midnight."
+  },
+  {
+   "text": "Mistake 2: the wrong papers. HK residents need a Home Return Permit. Visitors: many passports get 30 days visa-free. Check yours.",
+   "zh": "伏位2：證件 香港居民要帶回鄉證 旅客出發前查護照免簽",
+   "say": "Mistake two: the wrong papers. Hong Kong residents need a Home Return Permit. Visitors: many passports get thirty days visa-free. Check yours."
+  },
+  {
+   "text": "Mistake 3: paying with Octopus. Shenzhen shops won't take it. Set up Alipay or WeChat Pay before you cross.",
+   "zh": "伏位3：八達通 深圳商店唔收 過關前開定支付寶或微信支付",
+   "say": "Mistake three: paying with Octopus. Shenzhen shops won't take it. Set up Alipay or WeChat Pay before you cross."
+  },
+  {
+   "text": "Admiralty, East Rail to Lo Wu, then walk into Luohu Port.",
+   "zh": "金鐘 搭東鐵綫去羅湖 行過羅湖口岸",
+   "say": "Admiralty, East Rail to Lo Wu, then walk into Luohu Port."
+  },
+  {
+   "text": "Which mistake nearly got you? Comment below.",
+   "zh": "你差啲中咗邊個伏？留言話我知"
+  }
+ ],
+ "date": "2026-12-19",
+ "format": "map",
+ "look": "map_day",
+ "theme": "TRAIL",
+ "category": "guide",
+ "out": "HKUnlocked_shenzhen_3_mistakes.mp4",
+ "format_row": 0,
+ "route_guide": true,
+ "content_format": "F7 Mistakes to avoid (FORMAT CYCLE week A, Saturday)",
+ "opener_pattern": "N mistakes on your first X: warning hook, three fixes",
+ "no_photo_reason": "owner rule: no real photos or video and no AI images; the whole Reel is drawn in code in Blender (sketch-motion ink method) with an OSM map beat",
+ "captions_from": 3.0,
+ "tail": 0.85,
+ "music": null,
+ "foley": true,
+ "zh_min": 44,
+ "credits": [
+  "Animation drawn in code by HK Unlocked (Blender)",
+  "Map data © OpenStreetMap contributors (ODbL)"
+ ],
+ "gate": {
+  "dur": [
+   30,
+   45
+  ],
+  "words": [
+   80,
+   110
+  ]
+ },
+ "headline": {
+  "en": "Shenzhen day trip: {3 mistakes}",
+  "zh": "深圳一日遊 {3個伏位}",
+  "until": 2.6,
+  "max_w": 760,
+  "size_en": 72,
+  "width": 830
+ },
+ "proof_at": 0.5,
+ "caveat": {
+  "at": 0.5,
+  "text": "First trip from HK · by MTR",
+  "zh": "第一次北上 · 搭港鐵",
+  "tag": "caveat",
+  "until": "L2+0.4"
+ },
+ "pill": {
+  "from": 1.4,
+  "until": 6.4,
+  "en": "Lo Wu $52.2",
+  "zh": "金鐘去羅湖 八達通$52.2"
+ },
+ "plate": {
+  "file": "blender/plates/%04d.png",
+  "made_by": "HK Unlocked, Blender",
+  "frames": 467,
+  "keys": [
+   [
+    0,
+    0
+   ],
+   [
+    "L6",
+    466
+   ]
+  ],
+  "tags": [
+   {
+    "from": 6.45,
+    "until": 8.05,
+    "kind": "chip",
+    "en": "About 45 minutes",
+    "zh": "約45分鐘"
+   },
+   {
+    "from": 8.13,
+    "until": 11.32,
+    "kind": "chip",
+    "en": "Mistake 1: late back via Lok Ma Chau",
+    "zh": "伏位1：夜晚經落馬洲返"
+   },
+   {
+    "from": 11.38,
+    "until": 13.0,
+    "kind": "chip",
+    "en": "Lok Ma Chau closes 10:30 pm",
+    "zh": "落馬洲 晚上10:30關"
+   },
+   {
+    "from": 13.07,
+    "until": 14.9,
+    "kind": "chip",
+    "en": "Lo Wu: open until midnight",
+    "zh": "羅湖 開到午夜"
+   },
+   {
+    "from": 14.96,
+    "until": 16.95,
+    "kind": "chip",
+    "en": "Mistake 2: the wrong papers",
+    "zh": "伏位2：帶錯證件"
+   },
+   {
+    "from": 17.0,
+    "until": 19.6,
+    "kind": "chip",
+    "en": "HK residents: Home Return Permit",
+    "zh": "香港居民：回鄉證"
+   },
+   {
+    "from": 19.66,
+    "until": 22.98,
+    "kind": "chip",
+    "en": "Visitors: 30 days visa-free?",
+    "zh": "旅客：免簽30天？"
+   },
+   {
+    "from": 23.04,
+    "until": 23.96,
+    "kind": "chip",
+    "en": "Check your passport",
+    "zh": "出發前查護照"
+   },
+   {
+    "from": 24.02,
+    "until": 26.33,
+    "kind": "chip",
+    "en": "Mistake 3: paying with Octopus",
+    "zh": "伏位3：用八達通俾錢"
+   },
+   {
+    "from": 26.39,
+    "until": 28.13,
+    "kind": "chip",
+    "en": "Shenzhen shops won't take it",
+    "zh": "深圳商店唔收八達通"
+   },
+   {
+    "from": 28.19,
+    "until": 31.0,
+    "kind": "chip",
+    "en": "Set up Alipay or WeChat Pay",
+    "zh": "過關前開定 支付寶／微信支付"
+   }
+  ],
+  "vignette": 0.22
+ },
+ "scenes": [
+  {
+   "from": 0,
+   "kind": "plate"
+  },
+  {
+   "from": "L6",
+   "kind": "map"
+  },
+  {
+   "from": "L7",
+   "kind": "summary",
+   "big": false,
+   "title_en": "Shenzhen day trip",
+   "title_zh": "深圳一日遊",
+   "rows": [
+    {
+     "en": "East Rail, Admiralty → Lo Wu",
+     "zh": "東鐵綫 金鐘→羅湖 約45分鐘",
+     "value": "$52.2"
+    },
+    {
+     "en": "Lok Ma Chau closes 10:30 pm",
+     "zh": "落馬洲 晚上10:30關",
+     "value": "10:30"
+    },
+    {
+     "en": "Lo Wu open until midnight",
+     "zh": "羅湖 開到午夜"
+    },
+    {
+     "en": "HK residents: Home Return Permit",
+     "zh": "香港居民：回鄉證"
+    },
+    {
+     "en": "Visitors: check the visa-free list",
+     "zh": "旅客：查清楚免簽名單"
+    },
+    {
+     "en": "Pay with Alipay or WeChat Pay",
+     "zh": "用支付寶／微信支付俾錢"
+    }
+   ],
+   "foot": "Checked 19 Dec 2026 · MTR · ImmD · PRC embassy · AlipayHK · WeChat Pay HK · OSM",
+   "cam": [
+    114.105,
+    22.5,
+    14
+   ]
+  }
+ ],
+ "topic": {
+  "place": "Shenzhen day trip from Hong Kong (East Rail Line to Lo Wu / Luohu Port)",
+  "angle": "3 first-trip mistakes: returning late via Lok Ma Chau Spur Line (closes 10:30 pm; Lo Wu open 6:30 am to midnight), the wrong papers (HK residents need a Home Return Permit; visitors from the 49 visa-free countries get 30 days, extended to 31 Dec 2028, others check their passport), paying with Octopus (Shenzhen shops use Alipay / WeChat Pay, the HK wallets work); fare Admiralty to Lo Wu HK$52.2 adult Octopus (single HK$55.5), about 45 min",
+  "category": "crossborder",
+  "tags": [
+   "shenzhen day trip",
+   "home return permit",
+   "lok ma chau spur line",
+   "luohu port",
+   "alipayhk"
+  ]
+ },
+ "improve": {
+  "fixes": "owner 19 Dec rules: every Chinese label 44 px or larger (new opt-in zh_min floor in build.py), every on-screen number spoken, US passports not implied visa-free (only 'check your passport'), fares checked on the MTR open-data fare table on the day",
+  "new": "first F7 mistakes-to-avoid Reel and first rail set in the Blender ink method: a 3-car East Rail train on a bridge over the Shenzhen River with the covered border footbridge, a boundary-hall clock at 10:30 with the Lok Ma Chau shutter rolling down, and a scan-to-pay milk-tea counter with Octopus crossed out",
+  "from": "19 Dec /root job (A): DATED SCHEDULE Sat 19 Dec, FORMAT CYCLE week A Saturday F7"
+ },
+ "sameness": "checked vs 2026-12-18 westk_christmas_free (MARKET), 2026-12-17 macau_bridge_vs_ferry (TRAM), 2026-12-17 aia_carnival (FESTIVE), 2026-12-16 op50_how_to_buy (LANTERN), 2026-12-16 nan_lian_free (HARBOUR): first train and river-border sets, first night clock hall, first scan-to-pay counter; TRAIL ending not used in the last five",
+ "palette": [
+  "2f5d9a",
+  "c8443a",
+  "7fa6a0",
+  "24518a",
+  "e3a83a"
+ ],
+ "map": {
+  "area": "hkmacau",
+  "view": [
+   113.45,
+   21.95,
+   114.25,
+   22.55
+  ],
+  "mpp": 40,
+  "route": [],
+  "extra_routes": [
+   {
+    "from": "L6+0.25",
+    "dur": 1.6,
+    "pts": [
+     [
+      114.1655,
+      22.2776
+     ],
+     [
+      114.1741,
+      22.2817
+     ],
+     [
+      114.1824,
+      22.3041
+     ],
+     [
+      114.1725,
+      22.3218
+     ],
+     [
+      114.1761,
+      22.3366
+     ],
+     [
+      114.1782,
+      22.3725
+     ],
+     [
+      114.1887,
+      22.3843
+     ],
+     [
+      114.1985,
+      22.3955
+     ],
+     [
+      114.2102,
+      22.4141
+     ],
+     [
+      114.1691,
+      22.4447
+     ],
+     [
+      114.1607,
+      22.4516
+     ],
+     [
+      114.1406,
+      22.4905
+     ],
+     [
+      114.1259,
+      22.503
+     ],
+     [
+      114.1135,
+      22.529
+     ],
+     [
+      114.117,
+      22.533
+     ]
+    ]
+   },
+   {
+    "from": "L6+2.3",
+    "dur": 0.7,
+    "pts": [
+     [
+      114.1259,
+      22.503
+     ],
+     [
+      114.1177,
+      22.5103
+     ],
+     [
+      114.0885,
+      22.5059
+     ],
+     [
+      114.0674,
+      22.5147
+     ]
+    ]
+   }
+  ],
+  "camera": [
+   [
+    0,
+    114.17,
+    22.33,
+    22
+   ],
+   [
+    "L6",
+    114.17,
+    22.33,
+    22
+   ],
+   [
+    "L6+0.3",
+    114.17,
+    22.33,
+    22
+   ],
+   [
+    "L6+2.0",
+    114.11,
+    22.49,
+    14
+   ],
+   [
+    "L7",
+    114.1,
+    22.51,
+    12
+   ],
+   [
+    "end",
+    114.1,
+    22.51,
+    12
+   ]
+  ],
+  "progress": [
+   [
+    0,
+    0.0
+   ],
+   [
+    "end",
+    0.0
+   ]
+  ],
+  "pins": [
+   {
+    "at": [
+     114.1655,
+     22.2776
+    ],
+    "col": "teal",
+    "from": "L6"
+   },
+   {
+    "at": [
+     114.117,
+     22.533
+    ],
+    "col": "gold",
+    "from": "L6+1.8"
+   },
+   {
+    "at": [
+     114.0674,
+     22.5147
+    ],
+    "col": "teal",
+    "from": "L6+2.9"
+   }
+  ],
+  "labels": [
+   {
+    "en": "Admiralty",
+    "zh": "金鐘",
+    "at": [
+     114.1655,
+     22.2776
+    ],
+    "off": [
+     0,
+     -80
+    ],
+    "anchor": "mb",
+    "size": 48,
+    "from": "L6",
+    "until": "L6+1.2"
+   },
+   {
+    "en": "East Rail Line",
+    "zh": "東鐵綫",
+    "at": [
+     114.1782,
+     22.3725
+    ],
+    "off": [
+     40,
+     0
+    ],
+    "anchor": "lm",
+    "size": 48,
+    "from": "L6+0.9",
+    "until": "L6+1.9"
+   },
+   {
+    "en": "Lo Wu → Luohu Port",
+    "zh": "羅湖 → 羅湖口岸",
+    "at": [
+     114.117,
+     22.533
+    ],
+    "off": [
+     -30,
+     -30
+    ],
+    "anchor": "rb",
+    "size": 48,
+    "from": "L6+1.9",
+    "until": "L7"
+   },
+   {
+    "en": "Or: Lok Ma Chau",
+    "zh": "或：落馬洲",
+    "at": [
+     114.0674,
+     22.5147
+    ],
+    "off": [
+     0,
+     60
+    ],
+    "anchor": "mt",
+    "size": 48,
+    "from": "L6+2.9",
+    "until": "L7"
+   }
+  ],
+  "waves": 1.0,
+  "north_land": true
+ }
+}

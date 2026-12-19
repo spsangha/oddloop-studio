@@ -67,7 +67,9 @@ def back(u):
 
 def has_zh(s): return any(ord(ch) > 0x2E80 for ch in s)
 _fc = {}
+ZH_MIN = 0          # opt-in job.json "zh_min" (owner 19 Dec: Chinese labels 44 px or larger): floor for every Chinese text size
 def font(kind, size):
+    if kind in ('zh', 'zhr') and ZH_MIN: size = max(size, ZH_MIN)
     k = (kind, int(size))
     if k not in _fc:
         if kind == 'zh': _fc[k] = ImageFont.truetype(F_ZH[0], int(size), index=F_ZH[1])
@@ -280,7 +282,10 @@ class BaseMap:
         cx, cy = (mx(lon) - self.x0) * self.ppu, (my(lat) - self.y0) * self.ppu
         cr.save(); cr.set_source_rgba(*rgb(C['water'])); cr.paint()
         cr.translate(W / 2, H * 0.40); cr.scale(s, s); cr.translate(-cx, -cy)
-        cr.set_source_surface(self.surf, 0, 0); cr.get_source().set_filter(cairo.FILTER_GOOD); cr.paint(); cr.restore()
+        cr.set_source_surface(self.surf, 0, 0); cr.get_source().set_filter(cairo.FILTER_GOOD); cr.paint()
+        if getattr(self, 'north_land', False):                     # opt-in map "north_land": land (not sea) beyond the data's north edge (e.g. Shenzhen)
+            cr.rectangle(-1e5, -1e5, 2e5 + self.Wb, 1e5 + 0.5); cr.set_source_rgba(*rgb(C['land'])); cr.fill()
+        cr.restore()
 
     def to_screen(self, cam):
         lon, lat, mpp = cam; ppu = M_PER_UNIT / mpp
@@ -412,6 +417,7 @@ def icon(cr, name, x, y, s, col):
 class Reel:
     def __init__(self, D, fps=FPS):
         self.D = D; self.job = json.load(open(f'{D}/job.json')); self.fps = fps
+        global ZH_MIN; ZH_MIN = int(self.job.get('zh_min', 0))
         self.theme = set_theme(self.job.get('theme'), self.job.get('ending'))
         self.words = json.load(open(f'{D}/words.json'))
         self.lines_t = self._line_times()
@@ -419,6 +425,7 @@ class Reel:
         self.T = Clock(self.lines_t, self.dur)
         j = self.job; m = j.get('map')
         self.map = BaseMap(m['area'], m['view'], m.get('mpp', 0.85), m.get('waves', 0.0)) if m else None
+        if self.map: self.map.north_land = bool(m.get('north_land', False))
         if m:
             self.route = [dict(mode=s.get('mode', 'walk'), pts=s['pts']) for s in m['route']]
             self.cam_keys = [(self.T(k[0]), (k[1], k[2], k[3])) for k in m['camera']]
