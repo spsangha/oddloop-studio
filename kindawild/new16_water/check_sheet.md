@@ -40,7 +40,8 @@ frames x people gated: 240; G2 PASS
 ## Render
 - Full render: run 50339878720 (commit fc82b04), samples 24, 100 %, 20 shards.
 - Patch: run 50361731269 (commit d6108216), frames 183-216 (blood2 shot) re-rendered on top of the full run. Bug found at the final check: blood2 had no blood-model keys and rendered near-black. Fixed and re-checked.
-- Final mp4: KindaWild_water.mp4, 1080x1920, 24 fps, 25.5 s, md5 ba1ed890c423b45ed5eb74516061ff7c.
+- Label fix round (owner review 19 Dec): SALT is drawn 2.5 cm from the lens, in front of the drops (run 50424141308, frames 200-216); DRINK WHEN THIRSTY is moved to Y 0.925, above Sam's hair and the bottle, inside the 90 % title-safe area (run 50424155168, frames 574-611); finish run 50430669376 (code 5dddc57). Every letter is readable on every frame.
+- Final mp4: KindaWild_water.mp4, 1080x1920, 24 fps, 25.5 s, md5 d2172f456057f9f75a197a16d5f17487 (was ba1ed890 before the label fix).
 
 ## Preflight (kw_preflight.py)
 - All PASS except "C loop gap 20.0" (end frame is the same drink action from a wider angle; the hook gate's own loop check passes at 21.7 <= 55).
@@ -55,5 +56,4 @@ What if you drank 6 liters of water in 3 hours? Your kidneys can only flush out 
 ## Known issues (info only)
 - Hidden armpit sleeve vertices (worst 5, not on camera).
 - HG clip metric with masks off 0.07 (counts hidden skin; info).
-- The SALT label (f203-216) is crossed by a passing water drop for about 5 frames; readable from f208.
 - No whoosh sounds. No AI label. Poll is text only (in copy.md); no poll images made.
