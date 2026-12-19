@@ -4,5 +4,6 @@ Every daily run adds one row per Reel. The owner's Insights numbers (views, reac
 | Date | Slot | Topic | Type | Cycle week | Deal? | Folder | Views | Avg watch | Shares | Saves | Follows |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | 2026-12-19 | Main 12:30 | Shenzhen day trip: 3 mistakes (Lok Ma Chau 10:30 pm, Home Return Permit / visa-free check, Alipay or WeChat Pay) | F7 Mistakes to avoid | A | none | hk/reels/2026-12-19_shenzhen_3_mistakes | | | | | |
+| 2026-12-19 | Quick 20:30 | Guess the MTR fare for one stop: Sheung Shui to Lo Wu HK$26.5 vs Admiralty HK$52.2 | F9 Guess the price | A | none | hk/reels/2026-12-19_lowu_fare_guess | | | | | |
 
 ## Weekly reviews

@@ -9,3 +9,8 @@ Daily automation run 82327c08, Reel (B). Quick Reel weekly cycle Saturday F9 "Gu
 - East Rail map (OSM, credit on frame): "One stop: $26.5", "Admiralty: $52.2".
 - End card with both fares.
 - Both fares come from MTR open data; no border-surcharge claim (no source found).
+
+## Runs and QA
+- Reuses the main Reel's ONE full plate render 50434246763 (no new Blender render); encode-only run 50438714587.
+- qa.py GATE PASS (qa.json; INFO only: mean luma 197). exiftool XMP/C2PA/IPTC/JUMBF/AI tags = 0. 14.3 s, 35 words.
+- No border-surcharge source found, so both fares are just stated.
