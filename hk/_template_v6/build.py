@@ -285,6 +285,14 @@ class BaseMap:
         cr.set_source_surface(self.surf, 0, 0); cr.get_source().set_filter(cairo.FILTER_GOOD); cr.paint()
         if getattr(self, 'north_land', False):                     # opt-in map "north_land": land (not sea) beyond the data's north edge (e.g. Shenzhen)
             cr.rectangle(-1e5, -1e5, 2e5 + self.Wb, 1e5 + 0.5); cr.set_source_rgba(*rgb(C['land'])); cr.fill()
+            ytop = cy - H * 0.40 / s                                 # hand-drawn hatching = 'beyond the map' (Shenzhen), so it never reads as a flat band
+            if ytop < 0:
+                xl, xr = cx - W / 2 / s, cx + W / 2 / s; st = 26 / s; cr.set_line_width(2.2 / s)
+                cr.set_source_rgba(*rgb(C['park'], 0.9)); k0 = int((xl - (0 - ytop)) / st) - 1
+                for k in range(k0, int(xr / st) + 2):
+                    x0 = k * st; cr.move_to(x0, 0); cr.line_to(x0 + (0 - ytop), ytop)
+                cr.stroke()
+                cr.set_source_rgba(*rgb(C['casing'] if 'casing' in C else C['ink'], 0.8)); cr.set_line_width(4 / s); cr.move_to(xl, 0); cr.line_to(xr, 0); cr.stroke()
         cr.restore()
 
     def to_screen(self, cam):
@@ -782,7 +790,9 @@ class Reel:
                     fe, fz = font('xb', self.job.get('cap_en', 40)), font('zh', self.job.get('cap_zh', 42))   # optional per-Reel caption size
                     lim = 720 if C.get('cap_bar') else 780          # theme caption bar (+18 px a side, + stroke) stays inside x70-900
                     while fe.getlength(ph[0]) > lim and fe.size > 30: fe = font('xb', fe.size - 2)
-                    while fz.getlength(ph[3]) > lim and fz.size > 32: fz = font('zh', fz.size - 2)
+                    while fz.getlength(ph[3]) > lim and fz.size > 32:
+                        n_ = fz.size - 2; fz = font('zh', n_)
+                        if fz.size > n_: fz = ImageFont.truetype(F_ZH[0], n_, index=F_ZH[1])   # zh_min floor is for labels; a too-long caption may still shrink
                     im = Image.new('RGBA', (860, 110), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
                     for (txt, f, col, y, sw) in ((ph[0], fe, C['cap_en'], 24, 7), (ph[3], fz, getattr(self, 'CAP_ZH', C['cap_zh']), 80, 8)):
                         if not txt: continue
@@ -802,9 +812,13 @@ class Reel:
             if len(toks) > 8 or (len(toks) >= 6 and len(ln['text']) > 44):        # long words: split by width too
                 best = min(range(3, len(toks) - 2), key=lambda k: abs(k - len(toks) / 2) - (6 if toks[k - 1][-1] in '.?!' else 3 if toks[k - 1][-1] in ',;:' else 0) + (4 if toks[k - 1].lower() in SMALL else 0))
                 cuts = [best, len(toks)]
+            zhs = [zh] * len(cuts)
+            if ln.get('caps') and sum(n for n, _ in ln['caps']) == len(toks):   # opt-in: explicit caption chunks [[n_words, zh], ...] for long lines
+                cuts, zhs, acc = [], [], 0
+                for n, z in ln['caps']: acc += n; cuts.append(acc); zhs.append(z)
             a0 = 0
-            for c in cuts:
-                ws.append((' '.join(toks[a0:c]), seg[a0][1], seg[c - 1][2], zh)); a0 = c
+            for c, z in zip(cuts, zhs):
+                ws.append((' '.join(toks[a0:c]), seg[a0][1], seg[c - 1][2], z)); a0 = c
         self.phrases = ws
 
     def frame(self, t):

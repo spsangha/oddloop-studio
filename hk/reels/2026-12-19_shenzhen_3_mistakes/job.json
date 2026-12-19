@@ -20,27 +20,101 @@
   {
    "text": "East Rail to Lo Wu: HK$52.2 by Octopus, about 45 minutes.",
    "zh": "東鐵綫去羅湖：八達通$52.2 約45分鐘",
-   "say": "Take the East Rail to Lo Wu: fifty-two dollars twenty by Octopus, about forty-five minutes."
+   "say": "Take the East Rail to Lo Wu: fifty-two dollars twenty by Octopus, about forty-five minutes.",
+   "caps": [
+    [
+     5,
+     "東鐵綫去羅湖"
+    ],
+    [
+     6,
+     "八達通$52.2 約45分鐘"
+    ]
+   ]
   },
   {
    "text": "Mistake 1: coming back late via Lok Ma Chau. It closes at 10:30 pm. Lo Wu stays open until midnight.",
-   "zh": "伏位1：夜晚經落馬洲返 晚上10:30關 羅湖開到半夜12點",
-   "say": "Mistake one: coming back late through Lok Ma Chau. It closes at ten-thirty p.m. Lo Wu stays open until midnight."
+   "zh": "伏位1：夜晚經落馬洲返 晚上10:30關 羅湖開到午夜",
+   "say": "Mistake one: coming back late through Lok Ma Chau. It closes at ten-thirty p.m. Lo Wu stays open until midnight.",
+   "caps": [
+    [
+     5,
+     "伏位1：夜晚先返香港"
+    ],
+    [
+     4,
+     "經落馬洲"
+    ],
+    [
+     5,
+     "落馬洲晚上10:30關"
+    ],
+    [
+     6,
+     "羅湖開到午夜"
+    ]
+   ]
   },
   {
    "text": "Mistake 2: the wrong papers. HK residents need a Home Return Permit. Visitors: many passports get 30 days visa-free. Check yours.",
    "zh": "伏位2：證件 香港居民要帶回鄉證 旅客出發前查護照免簽",
-   "say": "Mistake two: the wrong papers. Hong Kong residents need a Home Return Permit. Visitors: many passports get thirty days visa-free. Check yours."
+   "say": "Mistake two: the wrong papers. Hong Kong residents need a Home Return Permit. Visitors: many passports get thirty days visa-free. Check yours.",
+   "caps": [
+    [
+     5,
+     "伏位2：帶錯證件"
+    ],
+    [
+     7,
+     "香港居民要帶回鄉證"
+    ],
+    [
+     4,
+     "旅客：好多護照"
+    ],
+    [
+     5,
+     "免簽30天，查清楚你本"
+    ]
+   ]
   },
   {
    "text": "Mistake 3: paying with Octopus. Shenzhen shops won't take it. Set up Alipay or WeChat Pay before you cross.",
    "zh": "伏位3：八達通 深圳商店唔收 過關前開定支付寶或微信支付",
-   "say": "Mistake three: paying with Octopus. Shenzhen shops won't take it. Set up Alipay or WeChat Pay before you cross."
+   "say": "Mistake three: paying with Octopus. Shenzhen shops won't take it. Set up Alipay or WeChat Pay before you cross.",
+   "caps": [
+    [
+     5,
+     "伏位3：用八達通俾錢"
+    ],
+    [
+     5,
+     "深圳商店唔收"
+    ],
+    [
+     6,
+     "開定支付寶或微信支付"
+    ],
+    [
+     3,
+     "過關之前"
+    ]
+   ]
   },
   {
    "text": "Admiralty, East Rail to Lo Wu, then walk into Luohu Port.",
    "zh": "金鐘 搭東鐵綫去羅湖 行過羅湖口岸",
-   "say": "Admiralty, East Rail to Lo Wu, then walk into Luohu Port."
+   "say": "Admiralty, East Rail to Lo Wu, then walk into Luohu Port.",
+   "caps": [
+    [
+     6,
+     "金鐘搭東鐵綫去羅湖"
+    ],
+    [
+     5,
+     "再行入羅湖口岸"
+    ]
+   ]
   },
   {
    "text": "Which mistake nearly got you? Comment below.",
@@ -78,11 +152,11 @@
   ]
  },
  "headline": {
-  "en": "Shenzhen day trip: {3 mistakes}",
+  "en": "Shenzhen trip: {3 mistakes}",
   "zh": "深圳一日遊 {3個伏位}",
   "until": 2.6,
   "max_w": 760,
-  "size_en": 72,
+  "size_en": 68,
   "width": 830
  },
  "proof_at": 0.5,
@@ -398,13 +472,13 @@
    [
     "L7",
     114.1,
-    22.51,
+    22.5,
     12
    ],
    [
     "end",
     114.1,
-    22.51,
+    22.5,
     12
    ]
   ],
