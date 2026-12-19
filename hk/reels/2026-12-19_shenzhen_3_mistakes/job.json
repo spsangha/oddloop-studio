@@ -53,7 +53,7 @@
  "theme": "TRAIL",
  "category": "guide",
  "out": "HKUnlocked_shenzhen_3_mistakes.mp4",
- "format_row": 0,
+ "format_row": 1,
  "route_guide": true,
  "content_format": "F7 Mistakes to avoid (FORMAT CYCLE week A, Saturday)",
  "opener_pattern": "N mistakes on your first X: warning hook, three fixes",
