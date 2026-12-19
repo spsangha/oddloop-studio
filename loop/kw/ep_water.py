@@ -217,7 +217,7 @@ mshot('head_kill', [lab('CAN KILL', 0.05, dd('head_kill') - 0.1, color='red')])
 # ---- 7: a radio water contest (2007); drink when you're thirsty -> loop --------------------------------------------------------
 pshot('sam_woman', desk('worry'), cam=FACE(side=18, push=0.08))
 pshot('sam_radio', desk('nausea'), fx=[lw('RADIO CONTEST', 6, 'radio', 'sam_radio', lead=0.1)], cam=MED(side=-20, dist=0.9))
-pshot('loop_sam', drinking('focus', 0.0, 3.0), fx=[lw('DRINK WHEN THIRSTY', 6, 'drink', 'loop_sam', color='green', lead=0.15, tail=0.25)], cam=KW.cam.loop())
+pshot('loop_sam', drinking('focus', 0.0, 3.0), fx=[lw('DRINK WHEN THIRSTY', 6, 'drink', 'loop_sam', color='green', lead=0.15, tail=0.25, y=0.925)], cam=KW.cam.loop())
 ep.cap_loop = 0.25
 
 def _fd(c):
@@ -237,6 +237,7 @@ def _ldk(f):
                 if n_.type == 'BSDF_PRINCIPLED':
                     n_.inputs['Emission Color'].default_value = n_.inputs['Base Color'].default_value
                     n_.inputs['Emission Strength'].default_value = 0.8 if dark else 0.055
+    if sh_.name == 'blood2': return 0.025      # SALT in front of the drops (no DOF inside; clip 0.01)
     if sh_.name in INSIDE: return 0.075
     d = _fd(c); return d - min(0.05, 0.1 * d)
 ep.label_dk = _ldk
