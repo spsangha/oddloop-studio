@@ -199,7 +199,7 @@
     "from": 8.13,
     "until": 11.32,
     "kind": "chip",
-    "en": "Mistake 1: late back via Lok Ma Chau",
+    "en": "Mistake 1: late via Lok Ma Chau",
     "zh": "伏位1：夜晚經落馬洲返"
    },
    {
@@ -227,8 +227,12 @@
     "from": 17.0,
     "until": 19.6,
     "kind": "chip",
-    "en": "HK residents: Home Return Permit",
-    "zh": "香港居民：回鄉證"
+    "en": "Residents: Home Return Permit",
+    "zh": "香港居民：回鄉證",
+    "pos": [
+     56,
+     300
+    ]
    },
    {
     "from": 19.66,
@@ -249,7 +253,11 @@
     "until": 26.33,
     "kind": "chip",
     "en": "Mistake 3: paying with Octopus",
-    "zh": "伏位3：用八達通俾錢"
+    "zh": "伏位3：用八達通俾錢",
+    "pos": [
+     56,
+     300
+    ]
    },
    {
     "from": 26.39,
@@ -311,7 +319,7 @@
      "zh": "用支付寶／微信支付俾錢"
     }
    ],
-   "foot": "Checked 19 Dec 2026 · MTR · ImmD · PRC embassy · AlipayHK · WeChat Pay HK · OSM",
+   "foot": "Checked 19 Dec 2026 · MTR · ImmD · PRC embassy · AlipayHK · OSM",
    "cam": [
     114.105,
     22.5,
