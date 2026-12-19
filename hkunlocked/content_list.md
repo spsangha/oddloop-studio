@@ -16,7 +16,7 @@ How to use it
 The run follows this table for its date. A bigger verified deal that day may still win (log the swap and move the planned topic to the next free day of the same type). Verify every date and price on the official source on the day; events ending soon go first.
 | Date | Type | Topic |
 |---|---|---|
-| Sat 19 Dec | Guangdong | Shenzhen famous day trip from HK (MTR to Lok Ma Chau/Lo Wu, documents, Alipay/WeChat Pay HK) |
+| Sat 19 Dec | Guangdong | Shenzhen famous day trip from HK (MTR to Lok Ma Chau/Lo Wu, documents, Alipay/WeChat Pay HK) | USED 2026-12-19 shenzhen_3_mistakes (main 12:30, F7 Mistakes to avoid, week A) |
 | Sun 20 Dec | Hike | Sunset Peak silvergrass, last weeks of the season (list 58) |
 | Mon 21 Dec | Attraction/event | Merry Balloon Hong Kong at Kai Tak Sports Park (18-27 Dec) |
 | Tue 22 Dec | Eat | Winter Solstice (Dongzhi, 22 Dec): tong yuen and famous dessert shops, prices |
@@ -83,7 +83,7 @@ Main Reel types: F1-F8, F10-F14, F16, F18, F21, F24 (17 types). Quick Reel types
 Main Reel, 3-week cycle (Week A from Sat 19 Dec, Week B from Sat 26 Dec, Week C from Sat 2 Jan, then repeat). Every main type appears at least once in 21 days. A verified deal may turn any day into F1 (deal alert); then use the planned type on the next free day.
 | Day | Week A | Week B | Week C |
 |---|---|---|---|
-| Sat (Guangdong) | F7 mistakes to avoid | F10 shopping finds | F8 this vs that |
+| Sat (Guangdong) | F7 mistakes to avoid | F10 shopping finds | F8 this vs that | USED week A 2026-12-19 F7 shenzhen_3_mistakes |
 | Sun (hike/beach/family) | F24 route map | F11 POV | F24 route map |
 | Mon (attraction) | F6 a day for HK$X | F14 locals vs tourists | F21 is it worth it |
 | Tue (eat) | F2 food hero | F12 ranked | F16 you asked |
