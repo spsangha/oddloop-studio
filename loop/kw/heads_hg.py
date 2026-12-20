@@ -186,6 +186,7 @@ class Graft:
         fb0 = fp_lift(self, kr, shot) if getattr(self, 'fp_on', False) else None
         if sp_on(self.p.name) and getattr(self, 'ftw_basis', None) is not None: sp_pass(self, kr)
         if stw_on(self.p.name) and getattr(self, 'ftw_basis', None) is not None: stw_pass(self, kr, shot)
+        if shin_on(self.p.name) and getattr(self, 'ftw_basis', None) is not None: shin_pass(self, kr, shot)
         if arm_on(self.p.name) and getattr(self, 'ftw_basis', None) is not None:
             fbk = dict(getattr(self, '_fb0', {})) if fb0 is None else fb0
             if arm_pass(self, kr, shot): fb0 = fbk
@@ -457,7 +458,7 @@ def ftw_pass(G):
 # Per frame: shoe sole (1st percentile of the evaluated shoe verts per side) vs the floor under the foot; a sunk foot
 # (-120..-2 mm) is lifted, a floating PLANTED foot (+2..+60 mm, moved < 4 mm since the last frame) is lowered, by a 2-bone
 # HG leg IK with the hip fixed (knee stays in its plane); the foot and toes keep their world rotation.
-FP_DEFAULT = ''
+FP_DEFAULT = 'Sam'
 FP_FLOAT_MAX = float(os.environ.get('KW_HG_FP_FLOAT', '0.12'))    # m: a floating planted foot is lowered up to this
 
 
@@ -754,6 +755,58 @@ def stw_pass(G, kr, shot):
     if os.environ.get('KW_HG_STW_DBG'): print('humgen L1', G.p.name, 'stance', round(w / hw, 2), '->', STW_MAX, 'move mm', round(1000 * dv.length, 1), flush=True)
     if mats: _set_world(G, mats)
     return bool(mats)
+
+
+# ---------------------------------------------------------------- L2 standing shin forward lean (soft knees)
+# Body check 18 Dec: standing shins 2-2.8 deg forward (real 9.4 +- 5, HG 6.3-6.9): locked knees. Standing frames: the
+# smallest drop of the whole followed HG body (1 mm steps, max SHIN_DROP) that gives SHIN_MIN mean shin lean with both
+# ankles where they were is found once (first standing frame); each standing frame the body drops by it and a 2-bone leg
+# IK (hip fixed, knee forward in its plane) puts both ankles back; feet keep their world pose.
+SHIN_DEFAULT = ''
+SHIN_MIN = float(os.environ.get('KW_HG_SHIN_MIN', '6.0'))
+SHIN_DROP = float(os.environ.get('KW_HG_SHIN_DROP', '0.04'))
+
+
+def shin_on(name):
+    v = os.environ.get('KW_HG_SHIN', SHIN_DEFAULT).strip()
+    if v in ('', '0'): return False
+    return v == 'all' or name in [x.strip() for x in re.split('[,+]', v)]
+
+
+def shin_pass(G, kr, shot):
+    if fp_base(G, shot) != 'stand': return False
+    rig = G.rig; R = rig.matrix_world; Ri = R.inverted(); par = G.hg_parent; bpy.context.view_layer.update()
+    W = lambda n: (R @ rig.pose.bones[n].matrix).translation.copy()
+    hl, hr = W('thigh.L'), W('thigh.R'); l = hl - hr; l.z = 0; l.normalize(); up = V((0, 0, 1)); f = l.cross(up)
+    legs = {sd: (W(f'thigh.{sd}'), W(f'shin.{sd}'), W(f'foot.{sd}')) for sd in 'LR'}
+    def lean(dz):
+        out = []
+        for sd, (H, K, A) in legs.items():
+            H2 = H - up * dz; l1, l2 = (K - H).length, (A - K).length; d = (A - H2).length
+            d = max(abs(l1 - l2) + 1e-4, min(l1 + l2 - 1e-4, d)); ax = (A - H2).normalized(); pole = (K - H) - ax * (K - H).dot(ax)
+            pole = pole.normalized() if pole.length > 1e-6 else f
+            x = (l1 * l1 - l2 * l2 + d * d) / (2 * d); y = math.sqrt(max(0.0, l1 * l1 - x * x)); K2 = H2 + ax * x + pole * y
+            v = K2 - A; out.append(math.degrees(math.atan2(v.dot(f), v.dot(up))))
+        return sum(out) / len(out)
+    if getattr(G, 'shin_drop', None) is None:
+        dz = 0.0; l0 = lean(0.0)
+        while lean(dz) < SHIN_MIN and dz < SHIN_DROP: dz += 0.001
+        G.shin_drop = dz if l0 < SHIN_MIN else 0.0
+        print(f'humgen {G.p.name}: L2 shin lean {l0:.1f} -> {lean(G.shin_drop):.1f} deg, body drop {1000 * G.shin_drop:.0f} mm', flush=True)
+    if not G.shin_drop: return False
+    T = V((0, 0, -G.shin_drop)); names = [hb for hb in G.fit if hb in rig.pose.bones]; cur = {}
+    for nm in names:
+        M = R @ rig.pose.bones[nm].matrix; M.translation = M.translation + T; cur[nm] = M
+    feet = {}
+    for sd in 'LR':
+        for n in _chain_from(G, f'foot.{sd}'): feet[n] = R @ rig.pose.bones[n].matrix
+    _set_world(G, cur)
+    mats = {}
+    for sd in 'LR':
+        mats.update(_leg_to(G, sd, legs[sd][2]))
+    for n, M in feet.items(): mats[n] = M        # feet exactly where they were
+    _set_world(G, mats)
+    return True
 
 
 # ---------------------------------------------------------------- A1 standing arm clearance (arms through the torso)
