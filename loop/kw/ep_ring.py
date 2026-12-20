@@ -182,7 +182,7 @@ t = T['doc_most']; ep.shot(t, 'doc_most', set='studio', cast={doc: DOC('talk')},
                            cam=KW.cam.medium(doc, side=16, push=0.06, dist=0.8, aim=(0, 0, 0.14)))
 t = T['doc_sharp']; tb = rel(4, 'batteries', 'doc_sharp'); tm = rel(4, 'magnets', 'doc_sharp')
 ep.shot(t, 'doc_sharp', set='studio', cast={doc: DOC('focus')},
-        fx=[lab('SHARP', rel(4, 'sharp', 'doc_sharp') - 0.1, tb - rel(4, 'sharp', 'doc_sharp') - 0.05, color='red'), lab('BATTERIES', tb - 0.05, dd('doc_sharp') - tb - 0.05, color='red')
+        fx=[lab('SHARP', rel(4, 'sharp', 'doc_sharp') - 0.1, tb - rel(4, 'sharp', 'doc_sharp') - 0.05, y=0.92, color='red'), lab('BATTERIES', tb - 0.05, dd('doc_sharp') - tb - 0.05, y=0.92, color='red')
 ],
         cam=KW.cam.medium(doc, side=14, push=0.06, dist=0.62, aim=(0, 0, 0.14)))
 t = T['doc_tear']; ep.shot(t, 'doc_tear', set='studio', cast={doc: DOC('talk')},
