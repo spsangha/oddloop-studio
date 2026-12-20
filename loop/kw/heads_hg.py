@@ -379,7 +379,7 @@ FTW_KEEP = float(os.environ.get('KW_HG_FTW_KEEP', '30'))
 def ftw_on(name):
     v = os.environ.get('KW_HG_FTW', FTW_DEFAULT).strip()
     if v in ('', '0'): return False
-    return v == 'all' or name in [x.strip() for x in v.split(',')]
+    return v == 'all' or name in [x.strip() for x in re.split('[,+]', v)]     # '+' too: the CI env input splits on ','
 
 
 def _swing_twist_y(Rrel):
