@@ -1369,6 +1369,10 @@ class Runtime:
                 if n_ == shot.name: os.environ['KW_BITE_YAW'] = y_; os.environ['KW_BITE_TURN'] = t_
         hgm = sys.modules.get('hg_motion')
         if hgm is not None: hgm.restore(self)      # HG motion: the kit owns the arms again until apply() below
+        for ra in self.actors.values():            # W1: HG forearms back on the kit follow before the kit / props read the HG hands
+            G_ = getattr(ra.p, 'hg', None)
+            if G_ is not None and getattr(G_, 'ftw_basis', None):
+                import heads_hg as _hh; _hh.ftw_reset(G_)
         self.render_budget(shot.set)
         self.prop_lights((0, 0, 0), on=False)
         self.visibility(shot)
