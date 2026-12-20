@@ -206,18 +206,33 @@ add(46.88, 49.48, pill('A RIVER OF FAST WIND', NAVY, size=50), 'jet', dy=40)
 add(49.49, 55.55, pill('HIGH: FAST, FROM THE WEST', BLUE, size=48), 'd_high', dy=-110)
 add(50.40, 55.55, pill('LOW: GENTLE, FROM THE SOUTH', ORANGE, size=46), 'd_low', dy=90)
 add(52.25, 55.55, pill('THE AIR ROLLS', WHITE, NAVY, size=56), (540, 300))
-add(53.71, 55.55, pill('ROLL \u2192 SPIN', RED, size=66), (540, 440))
+add(53.71, 55.55, pill('ROLL BECOMES SPIN', RED, size=66), (540, 440))
 add(55.56, 64.62, pill('GREAT PLAINS', GREEN, size=64, icon=ic_flat), 'plains', dy=-120)
 line(55.56, 64.62, [f'pl{i}' for i in range(9)], GOLD, 8, dash=True, closed=True, grow=1.2, fill=(255, 196, 40, 40))
 line(58.4, 61.0, ['ew0', 'ew1'], RED, 10, dash=True, grow=0.6)
 add(58.9, 61.0, pill('NO EAST-WEST WALL', RED, size=52, icon=ic_x), 'ew0', dx=260, dy=90)
-add(60.98, 64.62, burst('CRASH!', GOLD, 100), 'storm', dy=-260)
-add(62.48, 64.62, pill('AGAIN', NAVY, size=52), (300, 520))
-add(63.01, 64.62, pill('AND AGAIN', NAVY, size=52), (760, 600))
+add(60.98, 64.62, burst('CRASH!', GOLD, 100), (540, 400))
+add(62.48, 64.62, pill('AGAIN', NAVY, size=52), (260, 640))
+add(63.01, 64.62, pill('AND AGAIN', NAVY, size=52), (800, 700))
 add(63.8, 64.62, pill('EVERY SPRING', (230, 90, 150), size=58, icon=ic_flower), (540, 1120))
 add(64.63, 67.6, burst('PLOT TWIST', (255, 110, 150), 100), (540, 330))
 add(66.2, 69.08, pill('ENGLAND', RED, size=56, flags=('gb-eng',)), 'eng', dy=-110)
 add(67.64, 69.08, card(['ENGLAND BEATS', 'AMERICA?!'], WHITE, NAVY, 74, flags=('gb-eng', 'us')), (540, 560))
+def bars(t):
+    w, h = 900, 430
+    im = Image.new('RGBA', (w + 16, h + 16), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle([0, 0, w + 15, h + 15], radius=44, fill=WHITE); d.rounded_rectangle([8, 8, w + 7, h + 7], radius=38, fill=WHITE)
+    d.text((w / 2 + 8, 62), 'TORNADOES A YEAR', font=F(LUCK, 62), fill=NAVY, anchor='mm')
+    d.text((w / 2 + 8, 122), 'FOR EVERY 10,000 SQ KM', font=F(LUCK, 44), fill=(90, 100, 130), anchor='mm')
+    for k, (code, val, col, t0) in enumerate([('gb-eng', 2.2, RED, 69.6), ('us', 1.3, NAVY, 74.92)]):
+        y = 190 + k * 115
+        fl = flag(code); fl = fl.resize((int(fl.width * 70 / fl.height), 70), Image.LANCZOS); im.alpha_composite(fl, (40, y))
+        g = ss((t - t0) / 0.8)
+        if g > 0:
+            L = int(560 * val / 2.2 * g); d.rounded_rectangle([170, y + 4, 170 + max(L, 30), y + 66], radius=20, fill=col)
+            d.text((190 + max(L, 30), y + 38), f'{val:.1f}', font=F(LUCK, 70), fill=col, anchor='lm')
+    return shadowed(im)
+add(69.09, 76.97, bars, (540, 400))
 add(72.97, 76.97, pill('ABOUT 60 MILES WIDE', NAVY, size=46), 'sq1', dy=70, dx=-90)
 line(72.97, 76.97, ['sq0', 'sq1', 'sq2', 'sq3'], WHITE, 9, closed=True, grow=0.9)
 add(76.98, 84.11, pill('ENGLAND: SMALL, WEAK', RED, size=46, flags=('gb-eng',)), 'd_rope', dy=-80, dx=40)
@@ -226,22 +241,22 @@ add(82.46, 84.11, pill('AMERICA: THE GIANTS', NAVY, size=52, flags=('us',)), (54
 add(84.12, 93.77, pill('WHY NOT THE REST OF EUROPE?', NAVY, size=46), (540, 240))
 add(86.82, 93.77, pill('THE ALPS', (120, 95, 70), size=60, icon=ic_mtn), 'alps', dy=-70)
 line(87.52, 93.77, ['alps0', 'alps1'], WHITE, 12, grow=0.6)
-add(87.52, 88.6, pill('EAST \u2194 WEST', NAVY, size=48), 'alps1', dy=80, dx=40)
+add(87.52, 88.6, pill('RUNS EAST-WEST', NAVY, size=48), 'alps1', dy=80, dx=40)
 add(88.55, 93.77, pill('WARM MEDITERRANEAN', ORANGE, size=48), 'med', dy=70)
 add(90.63, 93.77, pill('COLD NORTHERN AIR', BLUE, size=48), 'north', dy=-70)
 add(92.06, 93.77, pill('RARELY MEET', RED, size=56, icon=ic_x), (540, 1100))
 add(93.78, 99.2, stamp('1948', (175, 40, 30), 170), (540, 330))
 add(96.68, 99.2, pill('AIR FORCE BASE', NAVY, size=50, icon=lambda s: ic_funnel(s, WHITE)), 'm_base', dy=-150)
 add(99.28, 102.5, card(['+5 DAYS'], WHITE, NAVY, 86, icon=ic_cal), (540, 330))
-add(100.35, 104.0, pill('SAME PATTERN!', GOLD, NAVY, size=56), (540, 520))
-add(104.06, 107.34, stamp('IT DID!', (175, 40, 30), 130, 8), (540, 330))
+add(100.35, 104.0, pill('SAME PATTERN!', GOLD, NAVY, size=56), (540, 1180))
+add(104.06, 107.34, stamp('IT DID!', (175, 40, 30), 130, 8), (790, 660))
 add(104.84, 107.34, card(['FIRST OFFICIAL', 'TORNADO FORECAST'], NAVY, WHITE, 64), (540, 1040))
 add(107.35, DUR := C['duration'], pill('WARM SEA', ORANGE, size=48, icon=lambda s: ic_drop(s, WHITE)), 'r_gulf', dy=40)
-add(108.55, DUR, pill('DRY MOUNTAINS', TAN, size=48, icon=lambda s: ic_mtn(s, WHITE)), 'r_rock', dy=-40)
-add(109.45, DUR, pill('FAST WINDS', BLUE, size=48, icon=lambda s: ic_wind(s, WHITE)), 'r_jet', dy=-60)
+add(108.55, DUR, pill('DRY MOUNTAINS', TAN, size=48, icon=lambda s: ic_mtn(s, WHITE)), 'r_rock', dy=40)
+add(109.45, DUR, pill('FAST WINDS', BLUE, size=48, icon=lambda s: ic_wind(s, WHITE)), 'r_jet', dy=-150)
 add(110.27, DUR, pill('FLAT LAND', GREEN, size=48, icon=lambda s: ic_flat(s, WHITE)), 'r_plain', dy=110)
 add(112.22, DUR, card(['TORNADO ALLEY'], RED, WHITE, 96), (540, 260))
-add(113.62, DUR, card(['SEEN ONE WHERE', 'YOU LIVE?'], NAVY, WHITE, 70, icon=ic_chat), (540, 1060))
+add(113.62, DUR, card(['SEEN ONE WHERE', 'YOU LIVE?'], NAVY, WHITE, 70, icon=ic_chat), (540, 1640))
 
 # ---------------------------------------------------------------- captions (2-4 words, from the voice timings)
 def groups():
@@ -312,9 +327,9 @@ def draw_frame(base, fi):
         else: x, y = e['where']
         x += e['dx']; y += e['dy']
         if e['bob']: y += math.sin(t * 9) * 14
-        s = pop(t, e['t0'], 0.3) * (1 - ss((t - (e['t1'] - 0.18)) / 0.18) if e['t1'] < DUR - 0.01 else 1)
+        s = (1.0 if e['t0'] <= 0 else pop(t, e['t0'], 0.3)) * (1 - ss((t - (e['t1'] - 0.18)) / 0.18) if e['t1'] < DUR - 0.01 else 1)
         if s <= 0.02: continue
-        sp = e['spr']; im = sp.resize((max(1, int(sp.width * s)), max(1, int(sp.height * s))), Image.BILINEAR) if abs(s - 1) > 0.01 else sp
+        sp = e['spr'](t) if callable(e['spr']) else e['spr']; im = sp.resize((max(1, int(sp.width * s)), max(1, int(sp.height * s))), Image.BILINEAR) if abs(s - 1) > 0.01 else sp
         px = int(x - im.width / 2); py = int(y - im.height / 2)
         px = min(max(px, -20), W - im.width + 20)
         ov.alpha_composite(im, (max(px, 0), max(py, 0)), (max(0, -px), max(0, -py)))

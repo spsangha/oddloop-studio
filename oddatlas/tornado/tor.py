@@ -43,7 +43,7 @@ def frame_at(lon, lat, alt=0.0, s=1.0, rot=0.0):
 # ---------------------------------------------------------------- shot list (times from the voice-over)
 # orb keys: (t, lon, lat, alt, dist, heading, tilt) ; free keys: (t, (pos), (target))
 SHOTS = [
-    ('orb', [(0.0, -97, 38.0, 0, 25, 0, 12), (3.9, -97, 37.5, 0, 28, 0, 10), (6.95, -90, 34, 0, 34, 0, 6)]),
+    ('orb', [(0.0, -97, 38.0, 0, 19, 0, 12), (3.9, -97, 37.5, 0, 25, 0, 10), (6.95, -90, 34, 0, 34, 0, 6)]),
     ('orb', [(6.96, -90, 34, 0, 34, 0, 6), (9.10, -55, 28, 0, 37, 0, 4)]),
     ('orb', [(9.11, -100, 40, 0, 26, -10, 15), (11.0, -98, 39, 0, 24, -5, 18)]),
     ('orb', [(11.01, -98, 39, 0, 24, -5, 18), (13.3, -99, 35.5, 0, 9.5, 0, 46), (13.47, -99, 35.5, 0, 9.4, 0, 46)]),
@@ -51,14 +51,14 @@ SHOTS = [
     ('orb', [(21.23, -97, 36.5, 0, 8.8, 8, 50), (23.3, -91, 28.5, 0, 7.4, -4, 40), (29.9, -93, 31.5, 0, 8.6, -6, 46)]),
     ('orb', [(29.97, -93, 31.5, 0, 8.6, -6, 46), (31.6, -111, 46, 0, 10.5, 0, 20), (34.9, -110, 46, 0, 10.2, 0, 18),
              (36.6, -98, 42, 0, 15.5, 0, 10), (37.77, -98, 42, 0, 15.8, 0, 10)]),
-    ('orb', [(37.78, -113, 40.5, 0.15, 7.6, 0, 72), (43.58, -107, 40.5, 0.15, 7.2, 0, 70)]),
+    ('orb', [(37.78, -114, 40.0, 0.1, 8.2, 0, 56), (43.58, -108, 40.0, 0.1, 7.8, 0, 54)]),
     ('orb', [(43.59, -105, 36.5, 0.2, 10.5, 20, 58), (49.48, -101, 38.5, 0.2, 9.4, 12, 58)]),
     ('free', [(49.49, D0 + Vector((7.5, -12.5, 5.5)), D0 + Vector((0, 0, 2.0))), (52.2, D0 + Vector((6.5, -11, 4.8)), D0 + Vector((0, 0, 2.0))),
               (55.55, D0 + Vector((5.5, -10.5, 4.6)), D0 + Vector((0, 0, 2.6)))]),
     ('orb', [(55.56, -99, 35, 0, 8.4, 0, 54), (60.9, -98.5, 36.5, 0, 7.2, 0, 58), (64.62, -98, 37, 0, 6.4, 6, 61)]),
     ('orb', [(64.63, -98, 37, 0, 9.5, 0, 40), (66.3, -2.5, 53.0, 0, 13.5, 0, 16), (69.08, -2.0, 52.8, 0, 11.5, 0, 16)]),
     ('orb', [(69.09, -2.0, 52.8, 0, 11.5, 0, 16), (72.9, -1.6, 52.6, 0, 6.2, 0, 14), (76.97, -1.6, 52.4, 0, 6.8, 0, 18)]),
-    ('free', [(76.98, D0 + Vector((0, -15.5, 3.4)), D0 + Vector((0, 0, 2.6))), (82.4, D0 + Vector((0.3, -14, 3.2)), D0 + Vector((0.2, 0, 2.6))),
+    ('free', [(76.98, D0 + Vector((0, -17.5, 4.2)), D0 + Vector((0, 0, 2.4))), (82.4, D0 + Vector((0.3, -16, 3.8)), D0 + Vector((0.2, 0, 2.4))),
               (84.11, D0 + Vector((2.4, -8.6, 2.6)), D0 + Vector((2.6, 1.5, 2.9)))]),
     ('orb', [(84.12, 4, 50, 0, 14, 0, 28), (86.7, 9.5, 44.0, 0, 8.6, 0, 50), (93.77, 9.5, 44.6, 0, 8.0, 0, 53)]),
     ('free', [(93.78, MP + Vector((0, -2.5, 12.5)), MP + Vector((0, 0.4, 0))), (96.6, MP + Vector((0.2, -2.2, 11.5)), MP + Vector((0.3, 0.4, 0))),
@@ -398,7 +398,7 @@ def catmull(P, n):
             out.append(0.5 * ((2 * p1) + (-p0 + p2) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t * t + (-p0 + 3 * p1 - 3 * p2 + p3) * t ** 3))
     out.append(P[-2]); return out
 
-def flow_mat(name, c0, c1=None, dashes=14, speed=1.0, t_on=0.0, t_full=1.0, base=0.35, strength=2.2, t_off=None):
+def flow_mat(name, c0, c1=None, dashes=14, speed=1.0, t_on=0.0, t_full=1.0, base=0.35, strength=1.1, t_off=None):
     c1 = c1 or c0
     m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; N = nt.nodes; Lk = nt.links.new
     for n in list(N): N.remove(n)
@@ -458,13 +458,13 @@ def tube(name, pts_geo, radius, mat_, n=10, ring=10, taper=True):
 
 def arrowhead(name, tip, tdir, size, col, t_on):
     bpy.ops.mesh.primitive_cone_add(vertices=24, radius1=size, radius2=0, depth=size * 2.2)
-    c = bpy.context.object; c.name = name; c.data.materials.append(mat(name, col, 0.5, 2.0))
+    c = bpy.context.object; c.name = name; c.data.materials.append(mat(name, col, 0.5, 1.0))
     c.rotation_mode = 'QUATERNION'; c.rotation_quaternion = tdir.to_track_quat('Z', 'Y'); c.location = tip
     key_fn(c, 'scale', lambda t: (pop(t, t_on),) * 3, t_on - 0.1, t_on + 0.5)
     c.visible_shadow = False
     return c
 
-def stream(name, pts, radius, c0, c1=None, t_on=0, t_full=1, speed=1.0, dashes=14, wins=None, head=True, strength=2.2, t_off=None):
+def stream(name, pts, radius, c0, c1=None, t_on=0, t_full=1, speed=1.0, dashes=14, wins=None, head=True, strength=1.1, t_off=None):
     m = flow_mat(name, c0, c1, dashes, speed, t_on, t_full, strength=strength, t_off=t_off)
     o, tip, tdir = tube(name, pts, radius, m)
     objs = [o]
@@ -476,19 +476,20 @@ def stream(name, pts, radius, c0, c1=None, t_on=0, t_full=1, speed=1.0, dashes=1
 CLOUD = None
 def cloud_mat():
     global CLOUD
-    if CLOUD is None: CLOUD = mat('cloud', (0.97, 0.97, 1.0), 1.0, 0.32)
+    if CLOUD is None: CLOUD = mat('cloud', (0.97, 0.97, 1.0), 1.0, 0.18)
     return CLOUD
 def storm(name, M_, seed, t_on, grow=1.4, anvil=1.0, wins=None, dark=False):
-    rng = np.random.default_rng(seed)
-    mb = bpy.data.metaballs.new(name); mb.render_resolution = 0.09; mb.resolution = 0.2; mb.threshold = 0.6
-    for k in range(7):
-        e = mb.elements.new(); e.co = (rng.normal(0, 0.25), rng.normal(0, 0.25), 0.5 + k * 0.42); e.radius = 0.95 - k * 0.05
+    """cartoon storm cloud: cluster of soft spheres (tower + flat anvil)"""
+    rng = np.random.default_rng(seed); bm = bmesh.new()
+    def ball(c, r, sz=(1, 1, 1)):
+        bmesh.ops.create_icosphere(bm, subdivisions=3, radius=r, matrix=Matrix.Translation(c) @ Matrix.Diagonal((*sz, 1)))
     for k in range(9):
-        e = mb.elements.new(); a = rng.uniform(0, 6.28); r = rng.uniform(0.3, 1.6) * anvil
-        e.co = (math.cos(a) * r + 0.5 * anvil, math.sin(a) * r * 0.7, 3.3 + rng.normal(0, 0.12)); e.radius = 0.8; e.type = 'ELLIPSOID'
-        e.size_x, e.size_y, e.size_z = 1.4, 1.1, 0.4
-    o = bpy.data.objects.new(name, mb); sc.collection.objects.link(o)
-    o.data.materials.append(mat('stormdark', (0.55, 0.57, 0.63), 1.0, 0.15) if dark else cloud_mat())
+        ball((rng.normal(0, 0.22), rng.normal(0, 0.22), 0.45 + k * 0.36), 0.75 - k * 0.03)
+    for k in range(14):
+        a = rng.uniform(0, 6.28); r = rng.uniform(0.2, 1.5) * anvil
+        ball((math.cos(a) * r + 0.45 * anvil, math.sin(a) * r * 0.75, 3.35 + rng.normal(0, 0.1)), 0.62, (1.5, 1.2, 0.5))
+    me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free(); me.shade_smooth()
+    o = new_obj(name, me, [mat('stormdark', (0.6, 0.62, 0.68), 1.0, 0.12) if dark else cloud_mat()])
     o.matrix_world = M_
     s3 = M_.to_scale()
     key_fn(o, 'scale', lambda t: s3 * max(0.001, ss((t - t_on) / grow)), t_on - 0.1, t_on + grow + 0.1)
@@ -530,7 +531,7 @@ key_fn(eu_rise, 'value', lambda t: ramp(t, 86.6, 88.0), 86.4, 88.5)
 GLOBE_SH = [0, 1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12, 14, 16]
 # pieces
 PC = json.load(open(os.path.join(A, 'pieces.json')))
-usa = piece('usa', PC['usa'], 0.10, (1.0, 0.74, 0.22), step=2)
+usa = piece('usa', PC['usa'], 0.10, (1.0, 0.6, 0.08), step=2)
 usa_s = lambda t: 1.0 - (0.10 + 0.07) / R * ramp(t, 11.2, 12.4)
 key_fn(usa, 'scale', lambda t: (usa_s(t),) * 3, 11, 12.6)
 vis(usa, [(0, 12.5)])
@@ -544,20 +545,20 @@ me = bpy.data.meshes.new('dots'); me.vertices.add(len(dots))
 me.vertices.foreach_set('co', np.array([list(sph(lo, la, 0.112)) for lo, la in dots], np.float32).ravel())
 t0s = np.where(rng.random(len(dots)) < 0.3, -1.0, rng.uniform(0.15, 3.4, len(dots))).astype(np.float32)
 at_ = me.attributes.new('t0', 'FLOAT', 'POINT'); at_.data.foreach_set('value', t0s)
-dmat = mat('dot', (1.0, 0.18, 0.12), 0.4, 3.0)
+dmat = mat('dot', (0.9, 0.05, 0.05), 0.4, 1.2)
 ng, gi, go = gn_group('dots'); g = G(ng)
 m2p = g.N.new('GeometryNodeMeshToPoints'); g.L(gi.outputs[0], m2p.inputs[0])
 na_ = g.N.new('GeometryNodeInputNamedAttribute'); na_.data_type = 'FLOAT'; na_.inputs['Name'].default_value = 't0'
 tm = g.N.new('GeometryNodeInputSceneTime').outputs['Seconds']
 x = g.m('MULTIPLY', g.m('SUBTRACT', tm, na_.outputs['Attribute']), 5.0)
 sc_ = g.m('MULTIPLY', g.m('MINIMUM', g.m('MAXIMUM', x, 0), 1), g.m('ADD', 1, g.m('MULTIPLY', 0.6, g.m('SINE', g.m('MULTIPLY', g.m('MINIMUM', g.m('MAXIMUM', x, 0), 1), 3.1416)))))
-ico = g.N.new('GeometryNodeMeshIcoSphere'); ico.inputs['Radius'].default_value = 0.032; ico.inputs['Subdivisions'].default_value = 2
+ico = g.N.new('GeometryNodeMeshIcoSphere'); ico.inputs['Radius'].default_value = 0.075; ico.inputs['Subdivisions'].default_value = 2
 ins = g.N.new('GeometryNodeInstanceOnPoints'); g.L(m2p.outputs[0], ins.inputs['Points']); g.L(ico.outputs['Mesh'], ins.inputs['Instance']); g.L(sc_, ins.inputs['Scale'])
 sm = g.N.new('GeometryNodeSetMaterial'); sm.inputs['Material'].default_value = dmat; g.L(ins.outputs[0], sm.inputs['Geometry']); g.L(sm.outputs[0], go.inputs[0])
 do = new_obj('dots', me); md = do.modifiers.new('gn', 'NODES'); md.node_group = ng
 do.parent = usa; vis(do, [(0, 12.5)])
 
-ORANGE = (1.0, 0.45, 0.08); TAN = (0.95, 0.74, 0.42); BLUE = (0.18, 0.5, 1.0); COOL = (0.82, 0.93, 1.0)
+ORANGE = (1.0, 0.32, 0.02); TAN = (0.85, 0.55, 0.22); BLUE = (0.05, 0.3, 1.0); COOL = (0.3, 0.65, 1.0)
 NA_W = [(SHOT_T[i], SHOT_T[i + 1]) for i in (4, 5, 6, 7, 8, 10, 16)]
 def nwin(t_on): return [(max(a, t_on - 0.05), b) for a, b in NA_W if b > t_on]
 # Gulf warm glow (disc on the sea)
@@ -588,29 +589,29 @@ PAC = [[(-131, 42, 0.08), (-124.5, 42.2, 0.12), (-119, 42.4, 0.42), (-114.5, 42.
        [(-131, 46.5, 0.08), (-124.5, 46.5, 0.14), (-119, 46.2, 0.45), (-114.5, 45.5, 0.64), (-110, 44.3, 0.56), (-104.5, 42.8, 0.5), (-98, 41.6, 0.48)]]
 for i, pth in enumerate(PAC):
     stream(f'pac{i}', pth, 0.085, COOL, TAN, 37.8 + i * 0.3, 41.6 + i * 0.3, speed=0.8, dashes=12, wins=nwin(37.7))
-rain_m = mat('rain', (0.55, 0.75, 1.0), 0.3, 1.2)
-rn = fall('rain', 260, 5.0, 4.0, 0.5, 1.4, 0.012, rain_m, stretch=True)
+rain_m = mat('rain', (0.1, 0.4, 1.0), 0.3, 0.8)
+rn = fall('rain', 500, 5.0, 4.0, 0.55, 1.4, 0.02, rain_m, stretch=True)
 rn.matrix_world = frame_at(-120.5, 44, 0.05)
 vis(rn, [(39.6, SHOT_T[8])])
 # jet stream (fast, very high)
 JET = [(-135, 47, 0.85), (-124, 43, 0.85), (-112, 39.5, 0.85), (-101, 38.5, 0.85), (-90, 40.5, 0.85), (-80, 44, 0.85), (-70, 47, 0.85)]
-stream('jet', JET, 0.14, BLUE, (0.45, 0.7, 1.0), 45.9, 48.4, speed=3.2, dashes=16, wins=nwin(45.8), strength=2.6)
+stream('jet', JET, 0.17, BLUE, (0.2, 0.55, 1.0), 45.9, 48.4, speed=3.2, dashes=16, wins=nwin(45.8), strength=1.3)
 # storm cells over the Plains (crash together, again and again)
 CELLS = [(-98.5, 36.5, 61.0), (-96.8, 38.8, 61.4), (-100.2, 34.2, 62.5), (-95.5, 35.2, 63.0), (-99.4, 39.8, 63.4)]
 for i, (lo, la, t) in enumerate(CELLS):
-    storm(f'cell{i}', frame_at(lo, la, 0.05, 0.16, i), 11 + i, t, 1.2, wins=[(t, SHOT_T[11])] + [(SHOT_T[16], DUR)])
+    storm(f'cell{i}', frame_at(lo, la, 0.0, 0.27, i), 11 + i, t, 1.2, wins=[(t, SHOT_T[11])] + [(SHOT_T[16], DUR)])
 # recap tornado on the Plains
-tf = funnel('bigfunnel', 3.0, 0.08, 0.85, (0.62, 0.62, 0.66), bend=0.5, alpha=0.92)
+tf = funnel('bigfunnel', 3.0, 0.08, 0.85, (0.45, 0.45, 0.5), bend=0.5, alpha=0.95)
 tfroot = bpy.data.objects.new('tfroot', None); sc.collection.objects.link(tfroot); tfroot.matrix_world = frame_at(-98, 36.2, 0.0, 1.0)
 tf.parent = tfroot; tf.location = (0, 0, 0)
 spin(tf, 2.6, SHOT_T[16], DUR)
-key_fn(tf, 'scale', lambda t: (0.17 * ss((t - 111.1) / 1.2) + 1e-4,) * 3, 111.0, 112.5)
+key_fn(tf, 'scale', lambda t: (0.3 * ss((t - 111.1) / 1.2) + 1e-4,) * 3, 111.0, 112.5)
 vis(tf, [(111.05, DUR)])
 dm = mat('dust', (0.55, 0.42, 0.3), 1.0, 0.1)
 dv = vortex('recapdebris', 300, 1.4, 0.2, 0.75, 3.5, 0.25, 0.022, dm, 0.5, 3, 0.8)
-dv.matrix_world = frame_at(-98, 36.2, 0.0, 0.17); key_fn(dv, 'scale', lambda t: (0.17 * ss((t - 111.4) / 1.0) + 1e-4,) * 3, 111.3, 112.6)
+dv.matrix_world = frame_at(-98, 36.2, 0.0, 0.3); key_fn(dv, 'scale', lambda t: (0.3 * ss((t - 111.4) / 1.0) + 1e-4,) * 3, 111.3, 112.6)
 vis(dv, [(111.3, DUR)])
-storm('alleycloud', frame_at(-98.1, 36.3, 0.4, 0.26, 0.4), 31, 110.6, 1.2, anvil=1.6)
+storm('alleycloud', frame_at(-98.3, 36.3, 0.55, 0.36, 0.4), 31, 110.6, 1.2, anvil=1.7)
 # Europe: Mediterranean warm air and northern cold air both stopped by the Alps
 EU_W = [(SHOT_T[14], SHOT_T[15])]
 for i, pth in enumerate([[(4.5, 39.5, 0.06), (6.5, 42, 0.07), (8.5, 44.2, 0.1), (9.5, 45.1, 0.14)], [(11.5, 39.0, 0.06), (11.0, 42.0, 0.07), (10.6, 44.4, 0.12), (10.5, 45.3, 0.15)]]):
@@ -634,7 +635,7 @@ cr.color_ramp.elements[0].color = (*cols[0], 1); cr.color_ramp.elements[1].color
 for k, c in enumerate(cols[2:]):
     e = cr.color_ramp.elements.new(0.4 + 0.2 * k); e.color = (*c, 1)
 Lk(vo.outputs['Color'], cr.inputs[0]); Lk(cr.outputs[0], p.inputs['Base Color']); Lk(cr.outputs[0], p.inputs['Emission Color'])
-p.inputs['Emission Strength'].default_value = 0.12; p.inputs['Roughness'].default_value = 0.95
+p.inputs['Emission Strength'].default_value = 0.05; p.inputs['Roughness'].default_value = 0.95
 gnd = dobj(new_obj('ground', me, [field, mat('soil', (0.42, 0.28, 0.18), 1.0, 0.05)]))
 gnd.location = D0 + Vector((0, 0, -0.35))
 rng = np.random.default_rng(3)
@@ -654,8 +655,8 @@ def arrow_mesh(name, L, r, col):
     bmesh.ops.create_cone(bm, cap_ends=True, segments=16, radius1=r, radius2=r, depth=L * 0.7, matrix=Matrix.Translation((0, 0, L * 0.35)))
     bmesh.ops.create_cone(bm, cap_ends=True, segments=16, radius1=r * 2.4, radius2=0, depth=L * 0.35, matrix=Matrix.Translation((0, 0, L * 0.7 + L * 0.17)))
     me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free(); me.shade_smooth()
-    me.materials.append(mat(name, col, 0.5, 1.2)); return me
-lowA = arrow_mesh('lowA', 1.0, 0.07, ORANGE); highA = arrow_mesh('highA', 1.8, 0.12, BLUE)
+    me.materials.append(mat(name, col, 0.5, 0.45)); return me
+lowA = arrow_mesh('lowA', 1.0, 0.08, ORANGE); highA = arrow_mesh('highA', 1.8, 0.13, BLUE)
 t_a, t_b = SHOT_T[9], SHOT_T[10]
 for k in range(9):
     o = new_obj(f'la{k}', lowA); o.rotation_mode = 'XYZ'; o.rotation_euler = (-math.pi / 2, 0, 0)
@@ -681,17 +682,17 @@ key_fn(rt, 'scale', lambda t: (max(0.001, ss((t - 52.2) / 0.8)),) * 3, 52, 53.2)
 vis(rt, [(52.15, t_b)])
 storm('upcloud', Matrix.Translation(D0 + Vector((0.2, 2.5, 3.0))) @ Matrix.Scale(1.0, 4), 41, 54.4, 1.0, anvil=1.4, wins=[(54.3, t_b)])
 # two tornadoes: small weak English rope vs American giant
-rope = funnel('rope', 4.6, 0.05, 0.32, (0.86, 0.86, 0.9), bend=0.9, alpha=0.75, pw=2.6)
+rope = funnel('rope', 4.0, 0.05, 0.32, (0.78, 0.78, 0.84), bend=0.9, alpha=0.8, pw=2.6)
 rope.location = D0 + Vector((-2.8, 1, 0)); spin(rope, 3.0, SHOT_T[13], SHOT_T[14])
 key_fn(rope, 'scale', lambda t: (1 - ss((t - 81.3) / 1.1) + 0.001, 1 - ss((t - 81.3) / 1.1) + 0.001, 1.0 - 0.7 * ss((t - 81.3) / 1.1)), 81, 82.6)
 vis(rope, [(SHOT_T[13], 82.45)])
-wedge = funnel('wedge', 5.2, 0.95, 2.3, (0.5, 0.5, 0.55), bend=0.15, alpha=0.95, pw=1.6)
+wedge = funnel('wedge', 4.6, 0.95, 2.1, (0.42, 0.42, 0.48), bend=0.15, alpha=0.96, pw=1.6)
 wedge.location = D0 + Vector((2.6, 1.5, 0)); spin(wedge, 1.6, SHOT_T[13], SHOT_T[14]); vis(wedge, [(SHOT_T[13], SHOT_T[14])])
 wd = vortex('wedgedebris', 900, 1.8, 1.2, 2.6, 2.4, 0.18, 0.05, dm, 0.5, 4, 0.9)
 wd.location = D0 + Vector((2.6, 1.5, 0)); vis(wd, [(SHOT_T[13], SHOT_T[14])])
-for k, (x, y, s) in enumerate([(2.6, 1.5, 1.9), (0.0, 2.5, 1.5), (-2.8, 1.2, 1.1), (5.0, 3.0, 1.4)]):
-    c = storm(f'ceil{k}', Matrix.Translation(D0 + Vector((x - 0.5 * s, y, 5.0 - 3.3 * 0.35 * s))) @ Matrix.Diagonal((s, s, 0.35 * s, 1)), 50 + k, SHOT_T[13] - 1.5, 0.2,
-              anvil=1.5, wins=[(SHOT_T[13], SHOT_T[14])], dark=True)
+for k, (x, y, s) in enumerate([(2.6, 1.8, 2.0), (-0.2, 2.6, 1.7), (-2.8, 1.6, 1.3), (5.0, 3.0, 1.5), (-5.0, 3.2, 1.3)]):
+    c = storm(f'ceil{k}', Matrix.Translation(D0 + Vector((x - 0.6 * s, y, 4.6 - 3.35 * 0.3 * s))) @ Matrix.Diagonal((s * 1.2, s, 0.3 * s, 1)), 50 + k, SHOT_T[13] - 1.5, 0.2,
+              anvil=1.8, wins=[(SHOT_T[13], SHOT_T[14])], dark=True)
 
 # ---------------------------------------------------------------- 1948 desk map
 MSH = wins_of(15)
