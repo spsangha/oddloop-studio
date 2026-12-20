@@ -1,0 +1,46 @@
+name: Render an HK Unlocked photoreal test still (public data + code)
+on:
+  workflow_dispatch:
+    inputs:
+      folder: {description: 'Folder under hk/photoreal', required: true, default: 'star_ferry'}
+      samples: {description: 'Cycles samples', required: false, default: '64'}
+      res: {description: 'Resolution WxH', required: false, default: '1080x1920'}
+      hdri: {description: 'Poly Haven HDRI id', required: false, default: 'kloofendal_48d_partly_cloudy_puresky'}
+      skyrot: {description: 'Sky rotation degrees', required: false, default: '0'}
+      skystr: {description: 'Sky strength', required: false, default: '1.0'}
+env:
+  BLENDER: blender-4.2.3-linux-x64
+jobs:
+  still:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        id: bc
+        with: {path: '${{ env.BLENDER }}', key: '${{ env.BLENDER }}'}
+      - name: Blender
+        if: steps.bc.outputs.cache-hit != 'true'
+        run: |
+          for u in https://download.blender.org/release/Blender4.2/$BLENDER.tar.xz https://mirrors.ocf.berkeley.edu/blender/release/Blender4.2/$BLENDER.tar.xz; do
+            curl -fsSL --retry 3 -o b.tar.xz "$u" && break; done
+          tar xf b.tar.xz && rm b.tar.xz
+      - name: Libraries
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libxkbcommon0 libsm6 python3-numpy python3-opencv
+      - name: Public data
+        env: {HDRI: '${{ github.event.inputs.hdri }}'}
+        run: cd hk/photoreal/${{ github.event.inputs.folder }} && python3 prep.py
+      - name: Render
+        env: {SKYROT: '${{ github.event.inputs.skyrot }}', SKYSTR: '${{ github.event.inputs.skystr }}'}
+        run: |
+          B=$PWD/$BLENDER/blender; cd hk/photoreal/${{ github.event.inputs.folder }}
+          R="${{ github.event.inputs.res }}"; X=${R%x*}; Y=${R#*x}
+          time $B -b -y --factory-startup -P scene.py -- $PWD/out/still.png ${{ github.event.inputs.samples }} $X $Y 2>&1 | grep -vE "^Fra:.*(Sample|Rendered) [0-9]+/[0-9]+ Tiles|Synchroniz" | tail -60
+          ls -la out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: still
+          path: hk/photoreal/${{ github.event.inputs.folder }}/out/*.png
+          retention-days: 7
