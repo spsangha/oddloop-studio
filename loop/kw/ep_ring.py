@@ -99,6 +99,7 @@ def build(rt):
     ra = rt.actors[maya]; p = ra.p
     rt.reset(p); rt.rig_at(p, (0, 0, 0), 0); bpy.context.view_layer.update()
     ANAT['a'] = kwanat.Anat(rt, ra, item='ring'); rt.reset(p); bpy.context.view_layer.update()
+    bpy.context.scene.render.use_persistent_data = False     # final check 20 Dec: with persistent data only the 1st frame of each chunk got the ghost X-ray look
 ep.build_hook = build
 def frame_hook(rt, t):
     import bpy
