@@ -596,7 +596,7 @@ def fr_pass(G, kr):
 # After the HG grip / props (apply_contacts), before W1: the hand + finger chain turns about the hand's own palm normal at
 # the wrist until the side bend (bodycheck_lib.hands, forearm direction in the hand frame, minus rest) is within
 # +-WDEV_KEEP; the palm stays in its plane (flat on the desk), props held by that hand turn with it.
-WDEV_DEFAULT = 'Sam,Ruth'
+WDEV_DEFAULT = 'Sam,Ruth,Ben,Maya'
 WDEV_KEEP = float(os.environ.get('KW_HG_WDEV_KEEP', '25'))
 WDEV_KEEP_BY = {}                                     # per-character keep (deg), env KW_HG_WDEV_KEEP_<NAME> wins
 
