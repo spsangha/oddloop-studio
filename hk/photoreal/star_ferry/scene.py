@@ -21,7 +21,7 @@ sc.cycles.max_bounces = 6
 sc.render.resolution_x, sc.render.resolution_y = RX, RY
 sc.render.resolution_percentage = 100
 sc.view_settings.view_transform = 'AgX'
-sc.view_settings.look = 'AgX - Base Contrast'
+sc.view_settings.look = 'AgX - Medium High Contrast'
 sc.view_settings.exposure = 0.0
 sc.render.filepath = OUT
 sc.render.image_settings.file_format = 'PNG'
@@ -156,11 +156,11 @@ bpy.ops.mesh.primitive_plane_add(size=2)
 sea = bpy.context.active_object
 oc = sea.modifiers.new('ocean', 'OCEAN')
 oc.geometry_mode = 'GENERATE'
-oc.resolution = 16
-oc.spatial_size = 80
-oc.repeat_x = oc.repeat_y = 4
-oc.wave_scale = 0.9
-oc.choppiness = 1.1
+oc.resolution = 18
+oc.spatial_size = 50
+oc.repeat_x = oc.repeat_y = 8
+oc.wave_scale = 1.6
+oc.choppiness = 1.6
 oc.wind_velocity = 9
 oc.wave_alignment = 0.4
 oc.use_normals = True
@@ -171,8 +171,8 @@ b.inputs['Base Color'].default_value = (0.012, 0.035, 0.035, 1)
 b.inputs['Roughness'].default_value = 0.06
 b.inputs['IOR'].default_value = 1.333
 # fine ripples on top of the ocean geometry
-tex = nt.nodes.new('ShaderNodeTexNoise'); tex.inputs['Scale'].default_value = 3.0; tex.inputs['Detail'].default_value = 8
-bump = nt.nodes.new('ShaderNodeBump'); bump.inputs['Strength'].default_value = 0.12
+tex = nt.nodes.new('ShaderNodeTexNoise'); tex.inputs['Scale'].default_value = 0.35; tex.inputs['Detail'].default_value = 10; tex.inputs['Roughness'].default_value = 0.65
+bump = nt.nodes.new('ShaderNodeBump'); bump.inputs['Strength'].default_value = 0.45
 nt.links.new(tex.outputs['Fac'], bump.inputs['Height']); nt.links.new(bump.outputs['Normal'], b.inputs['Normal'])
 sea.data.materials.append(wm)
 # far water out to the skyline (flat + bump)
@@ -351,7 +351,7 @@ d = (LOOK - CAM); d.z = 0; d.normalize()
 FP = CAM + d * 62
 ferry.location = (FP.x, FP.y, 0.05)
 ferry.rotation_euler = (0.0, 0.006, math.atan2(d.y, d.x) + math.radians(38))
-sea.location = (FP.x - 160, FP.y - 160, 0)
+sea.location = (FP.x - 200, FP.y - 200, 0)
 far.location = (CAM.x, CAM.y, -0.05)
 
 # ---------------- haze (mist pass in the compositor) ----------------
@@ -363,20 +363,24 @@ for n in list(ct.nodes): ct.nodes.remove(n)
 rl = ct.nodes.new('CompositorNodeRLayers')
 mix = ct.nodes.new('CompositorNodeMixRGB'); mix.blend_type = 'MIX'
 mix.inputs[2].default_value = (0.80, 0.62, 0.45, 1)
-mul = ct.nodes.new('CompositorNodeMath'); mul.operation = 'MULTIPLY'; mul.inputs[1].default_value = 0.55
+mul = ct.nodes.new('CompositorNodeMath'); mul.operation = 'MULTIPLY'; mul.inputs[1].default_value = 0.8
 out = ct.nodes.new('CompositorNodeComposite')
-ct.links.new(rl.outputs['Mist'], mul.inputs[0]); ct.links.new(mul.outputs[0], mix.inputs['Fac'])
+lt = ct.nodes.new('CompositorNodeMath'); lt.operation = 'LESS_THAN'; lt.inputs[1].default_value = 0.999
+ct.links.new(rl.outputs['Mist'], lt.inputs[0])
+m2 = ct.nodes.new('CompositorNodeMath'); m2.operation = 'MULTIPLY'
+ct.links.new(rl.outputs['Mist'], mul.inputs[0]); ct.links.new(mul.outputs[0], m2.inputs[0]); ct.links.new(lt.outputs[0], m2.inputs[1])
+ct.links.new(m2.outputs[0], mix.inputs['Fac'])
 ct.links.new(rl.outputs['Image'], mix.inputs[1])
 # light art finish: painterly smoothing + soft ink edges, mixed lightly over the render
 kw = ct.nodes.new('CompositorNodeKuwahara'); kw.variation = 'ANISOTROPIC'
-try: kw.inputs['Size'].default_value = 5
-except Exception: kw.size = 5
+try: kw.inputs['Size'].default_value = 3
+except Exception: kw.size = 3
 ct.links.new(mix.outputs[0], kw.inputs['Image'])
-paint = ct.nodes.new('CompositorNodeMixRGB'); paint.inputs['Fac'].default_value = 0.6
+paint = ct.nodes.new('CompositorNodeMixRGB'); paint.inputs['Fac'].default_value = 0.35
 ct.links.new(mix.outputs[0], paint.inputs[1]); ct.links.new(kw.outputs[0], paint.inputs[2])
 sob = ct.nodes.new('CompositorNodeFilter'); sob.filter_type = 'SOBEL'
 bw = ct.nodes.new('CompositorNodeRGBToBW'); ct.links.new(mix.outputs[0], sob.inputs['Image']); ct.links.new(sob.outputs[0], bw.inputs[0])
-ed = ct.nodes.new('CompositorNodeMath'); ed.operation = 'MULTIPLY'; ed.inputs[1].default_value = 0.35; ed.use_clamp = True
+ed = ct.nodes.new('CompositorNodeMath'); ed.operation = 'MULTIPLY'; ed.inputs[1].default_value = 0.25; ed.use_clamp = True
 ct.links.new(bw.outputs[0], ed.inputs[0])
 ink = ct.nodes.new('CompositorNodeMixRGB'); ink.blend_type = 'MIX'; ink.inputs[2].default_value = (0.10, 0.08, 0.07, 1)
 ct.links.new(ed.outputs[0], ink.inputs['Fac']); ct.links.new(paint.outputs[0], ink.inputs[1])
