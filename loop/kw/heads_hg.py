@@ -460,10 +460,10 @@ def ftw_pass(G):
 # Per frame: shoe sole (1st percentile of the evaluated shoe verts per side) vs the floor under the foot; a sunk foot
 # (-120..-2 mm) is lifted, a floating PLANTED foot (+2..+60 mm, moved < 4 mm since the last frame) is lowered, by a 2-bone
 # HG leg IK with the hip fixed (knee stays in its plane); the foot and toes keep their world rotation.
-FP_DEFAULT = 'Sam,Ruth,Howard,Ben'
+FP_DEFAULT = 'Sam,Ruth,Howard,Ben,Remy,Maya'
 FP_FLOAT_MAX = float(os.environ.get('KW_HG_FP_FLOAT', '0.12'))
 FP_AIM = float(os.environ.get('KW_HG_FP_AIM', '0.0'))
-FP_AIM_BY = {'Ben': 0.004}                                        # per-character sole aim (m), saved by the F1 retry; KW_HG_FP_AIM env wins     # m: sole target above the floor (F1 retry 20 Dec: the CI gate reads the lowest shoe vert, ~3-6 mm under the 1 % sole)    # m: a floating planted foot is lowered up to this
+FP_AIM_BY = {'Ben': 0.004, 'Remy': 0.004, 'Maya': 0.004}                                        # per-character sole aim (m), saved by the F1 retry; KW_HG_FP_AIM env wins     # m: sole target above the floor (F1 retry 20 Dec: the CI gate reads the lowest shoe vert, ~3-6 mm under the 1 % sole)    # m: a floating planted foot is lowered up to this
 
 
 def fp_on(name):
