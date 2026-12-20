@@ -180,10 +180,12 @@ class Graft:
         """after kwfx placed the props: HG finger curls + props on the HG grip; clipboard on the left palm, pen tip on the paper."""
         if getattr(self, 'ftw_basis', None): ftw_reset(self)
         if getattr(self, 'b0_basis', None): b0_reset(self)
+        if getattr(self, 'fp_on', False): fp_lift(self, kr, shot)
         _dress_can(kr)
         self.apply_contacts(kr, shot)
         if getattr(self, 'b0_basis', None): b0_pass(self, kr)
-        if getattr(self, 'ftw_basis', None) is not None: ftw_pass(self)
+        if getattr(self, 'ftw_basis', None) is not None and getattr(self, 'ftw_on', True): ftw_pass(self)
+        if getattr(self, 'fp_on', False): fp_pass(self, kr, shot)
         if getattr(self, 'board', None) is None: return
         ra = self.ra
         jobs = [j for j in getattr(kr, '_hand_jobs', []) if ra.a in shot.cast and j[0] is ra and j[8] is not None]
@@ -428,6 +430,135 @@ def ftw_pass(G):
         rig.pose.bones[nm].matrix = Ri @ out[nm]; bpy.context.view_layer.update()
 
 
+# F1 (20 Dec, feet to floor items): planted HG shoes sink 12-41 mm into the floor (kit ankles vs HG leg / shoe lengths).
+# Per frame: shoe sole (1st percentile of the evaluated shoe verts per side) vs the floor under the foot; a sunk foot
+# (-120..-2 mm) is lifted, a floating PLANTED foot (+2..+60 mm, moved < 4 mm since the last frame) is lowered, by a 2-bone
+# HG leg IK with the hip fixed (knee stays in its plane); the foot and toes keep their world rotation.
+FP_DEFAULT = ''
+
+
+def fp_on(name):
+    v = os.environ.get('KW_HG_FP', FP_DEFAULT).strip()
+    if v in ('', '0'): return False
+    return v == 'all' or name in [x.strip() for x in re.split('[,+]', v)]
+
+
+def _shoe_soles(G):
+    import hg_motion as HM
+    dg = bpy.context.evaluated_depsgraph_get(); Lp, Fp, Up = HM._person_axes(G.p)
+    C = np.array(G.rig.matrix_world @ G.rig.pose.bones['spine'].head); out = {'L': [], 'R': []}
+    for o in G.meshes:
+        if o.hide_render or not any(k in o.name.upper() for k in ('SHOE', 'SNEAKER', 'BOOT', 'FOOTWEAR', 'SANDAL', 'LOAFER', 'HEEL')): continue
+        e2 = o.evaluated_get(dg); m2 = e2.to_mesh(); W2 = np.array(e2.matrix_world)
+        c2 = np.empty(len(m2.vertices) * 3); m2.vertices.foreach_get('co', c2); e2.to_mesh_clear()
+        Y = c2.reshape(-1, 3) @ W2[:3, :3].T + W2[:3, 3]; side = (Y - C) @ np.array(Lp)
+        out['L'].append(Y[side > 0]); out['R'].append(Y[side <= 0])
+    return {sd: (float(np.percentile(np.concatenate(v)[:, 2], 1)) if v and sum(len(x) for x in v) > 20 else None) for sd, v in out.items()}
+
+
+STAND_BASES = ('stand', 'walk')
+
+
+def fp_base(G, shot):
+    ra = getattr(G, 'ra', None)
+    if ra is None or ra.a not in shot.cast: return None
+    t = bpy.context.scene.frame_current / KW.FPS
+    qa, qb, w = shot.cast[ra.a].at_time(t - shot.t)
+    return 'stand' if getattr(qa, 'base', None) in STAND_BASES and getattr(qb, 'base', None) in STAND_BASES else 'other'
+
+
+def fp_floor_gaps(G, kr):
+    import hg_motion as HM
+    rig = G.rig; R = rig.matrix_world; bpy.context.view_layer.update(); soles = _shoe_soles(G); out = {}
+    for sd in ('L', 'R'):
+        if soles.get(sd) is None or f'foot.{sd}' not in rig.pose.bones: continue
+        A = (R @ rig.pose.bones[f'foot.{sd}'].matrix).translation
+        hit = HM._ray(kr, G, A + V((0, 0, 0.05)), V((0, 0, -1)), 0.6, big=0.8)
+        if hit is not None: out[sd] = soles[sd] - hit[0].z
+        if hit is not None and os.environ.get('KW_HG_FP_DBG'): print('humgen FP hit', sd, hit[2].name, round(1000 * hit[0].z, 1), 'sole', round(1000 * soles[sd], 1), flush=True)
+    return out
+
+
+def fp_lift(G, kr, shot):
+    """standing / walking (before the props are placed on the HG grip): the whole HG body moves up by the sunk depth,
+    measured once on the first standing frame (all followed HG bones, same world offset -> hands, grip and props stay together)"""
+    if fp_base(G, shot) != 'stand': return
+    if getattr(G, 'stand_lift', None) is None:
+        g = fp_floor_gaps(G, kr); lo = min(g.values()) if g else 0.0
+        G.stand_lift = -lo if -0.12 < lo < -0.002 else 0.0
+        print(f'humgen {G.p.name}: F1 standing lift {1000 * G.stand_lift:.1f} mm (sole gaps {[round(1000 * v, 1) for v in g.values()]})', flush=True)
+    if not G.stand_lift: return
+    rig = G.rig; R = rig.matrix_world; Ri = R.inverted(); par = G.hg_parent; T = V((0, 0, G.stand_lift))
+    if os.environ.get('KW_HG_FP_DBG'): print('humgen FP pre', {k: round(1000 * v, 1) for k, v in fp_floor_gaps(G, kr).items()}, 'footz', round(1000 * (R @ rig.pose.bones['foot.L'].matrix).translation.z, 1), flush=True)
+    names = [hb for hb in G.fit if hb in rig.pose.bones]
+    cur = {}
+    for nm in names:
+        M = R @ rig.pose.bones[nm].matrix; M.translation = M.translation + T; cur[nm] = M
+    def depth(n): return 0 if n not in par else 1 + depth(par[n])
+    for nm in names:
+        if nm not in G.ftw_basis: G.ftw_basis[nm] = rig.pose.bones[nm].matrix_basis.copy()
+        for c in rig.pose.bones[nm].constraints:
+            if c.name == 'kw_follow': c.mute = True
+    dl = None
+    for nm in sorted(names, key=depth):          # update between depth levels: the matrix setter reads the parent's pose
+        if dl is not None and depth(nm) != dl: bpy.context.view_layer.update()
+        rig.pose.bones[nm].matrix = Ri @ cur[nm]; dl = depth(nm)
+    bpy.context.view_layer.update()
+    if os.environ.get('KW_HG_FP_DBG'): print('humgen FP stand gaps now', {k: round(1000 * v, 1) for k, v in fp_floor_gaps(G, kr).items()}, 'footz', round(1000 * (R @ rig.pose.bones['foot.L'].matrix).translation.z, 1), flush=True)
+
+
+def fp_pass(G, kr, shot=None):
+    """seated and other non-standing bases: 2-bone HG leg IK per planted foot (two passes: the shoe heel also rides on the shin)"""
+    if shot is not None and fp_base(G, shot) == 'stand': return
+    for it in range(2):
+        _fp_ik(G, kr, it)
+
+
+def _fp_ik(G, kr, it):
+    import hg_motion as HM
+    rig = G.rig; R = rig.matrix_world; Ri = R.inverted(); par = G.hg_parent; out = {}
+    bpy.context.view_layer.update(); soles = _shoe_soles(G)
+    if it == 0: last = getattr(G, '_fp_last', {}); G._fp_last = {}
+    else: last = {}
+    for sd in ('L', 'R'):
+        th, sh, ft = f'thigh.{sd}', f'shin.{sd}', f'foot.{sd}'
+        if soles.get(sd) is None or any(b not in rig.pose.bones for b in (th, sh, ft)): continue
+        Mt, Ms, Mf = (R @ rig.pose.bones[b].matrix for b in (th, sh, ft))
+        H, K, A = Mt.translation.copy(), Ms.translation.copy(), Mf.translation.copy()
+        if it == 0: G._fp_last[sd] = A.copy()
+        hit = HM._ray(kr, G, A + V((0, 0, 0.05)), V((0, 0, -1)), 0.6, big=0.8)
+        if hit is None: continue
+        gap = soles[sd] - hit[0].z
+        planted = sd not in last or (A - last[sd]).length < 0.004
+        if not (-0.12 < gap < -0.002 or (0.002 < gap < 0.06 and planted)): continue
+        A2 = A + V((0, 0, -gap)); l1, l2 = (K - H).length, (A - K).length; d = (A2 - H).length
+        d = max(abs(l1 - l2) + 1e-4, min(l1 + l2 - 1e-4, d))
+        ax = (A2 - H).normalized(); pole = (K - H) - ax * (K - H).dot(ax)
+        if pole.length < 1e-6: continue
+        pole.normalize(); x = (l1 * l1 - l2 * l2 + d * d) / (2 * d); y = math.sqrt(max(0.0, l1 * l1 - x * x))
+        K2 = H + ax * x + pole * y
+        def turn(M, a0, a1, t):
+            q = (a0).normalized().rotation_difference((a1).normalized()).to_matrix()
+            N = (q @ M.to_3x3()).to_4x4(); N.translation = t; return N
+        out[th] = turn(Mt, K - H, K2 - H, H); out[sh] = turn(Ms, A - K, A2 - K2, K2)
+        def below(n):
+            while n in par:
+                n = par[n]
+                if n == sh: return True
+            return False
+        for n in [n for n in rig.pose.bones.keys() if below(n)]:
+            M = R @ rig.pose.bones[n].matrix; M.translation = M.translation + (A2 - A); out[n] = M
+        if os.environ.get('KW_HG_FP_DBG'): print('humgen FP', G.p.name, sd, it, 'sole gap mm', round(1000 * gap, 1), 'knee move mm', round(1000 * (K2 - K).length, 1), flush=True)
+    if not out: return
+    def depth(n): return 0 if n not in par else 1 + depth(par[n])
+    for nm in out:
+        if nm not in G.ftw_basis: G.ftw_basis[nm] = rig.pose.bones[nm].matrix_basis.copy()
+        for c in rig.pose.bones[nm].constraints:
+            if c.name == 'kw_follow': c.mute = True
+    for nm in sorted(out, key=depth):
+        rig.pose.bones[nm].matrix = Ri @ out[nm]; bpy.context.view_layer.update()
+
+
 def _pt(spec, hg, kr, p, Sim=None):
     k, n = spec.split(':', 1)
     if k == 'm': return sum((_pt('h:' + x, hg, kr, p, Sim) for x in n.split(',')), V()) / len(n.split(','))
@@ -605,7 +736,9 @@ def graft(kr, ra, role):
         c.inverse_matrix = (p.rig.matrix_world @ p.pb(mb).matrix).inverted()
     bpy.context.view_layer.update()
     G.fit = {hb: (mb, (p.rig.matrix_world @ p.pb(mb).matrix).inverted() @ W) for hb, (mb, W) in fit.items()}
-    if ftw_on(p.name): G.ftw_basis = {}; print(f'humgen {p.name}: W1 forearm takes the wrist twist (keep {FTW_KEEP:.0f} deg)', flush=True)
+    G.ftw_on = ftw_on(p.name); G.fp_on = fp_on(p.name)
+    if G.fp_on: G.ftw_basis = getattr(G, 'ftw_basis', {}); print(f'humgen {p.name}: F1 planted feet to the floor (HG leg IK)', flush=True)
+    if G.ftw_on: G.ftw_basis = {}; print(f'humgen {p.name}: W1 forearm takes the wrist twist (keep {FTW_KEEP:.0f} deg)', flush=True)
     if b0_on(p.name):
         G.b0_basis = {hb: rig.pose.bones[hb].matrix_basis.copy() for hb in fit if b0_bone(hb) or hb.split('.')[0] == 'shoulder' or B0_SCOPE == 'all'}
         print(f'humgen {p.name}: B0 on (HG bone lengths kept, HG chain + 2-bone IK to the kit wrists / ankles)', flush=True)
