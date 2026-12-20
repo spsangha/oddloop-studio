@@ -277,10 +277,19 @@ B0_POLE_MIN = 0.02      # m: kit elbow / knee off the shoulder-wrist (hip-ankle)
 B0_LIMB = {'arm': ('upper_arm', 'forearm', 'hand'), 'leg': ('thigh', 'shin', 'foot')}
 
 
+B0_ARM = ('upper_arm', 'forearm', 'hand', 'palm', 'f_index', 'f_middle', 'f_ring', 'f_pinky', 'thumb')
+B0_SCOPE = os.environ.get('KW_HG_B0_SCOPE', 'all')     # 'all' = arms + legs; 'arms' = legs keep the kit graft (retry 20 Dec)
+
+
 def b0_on(name):
     v = os.environ.get('KW_HG_B0', B0_DEFAULT).strip()
     if v in ('', '0'): return False
     return v == 'all' or name in [x.strip() for x in v.split(',')]
+
+
+def b0_bone(hb):
+    """is this HG bone under B0 (HG length, HG chain) for the current scope"""
+    return B0_SCOPE == 'all' or hb.split('.')[0] in B0_ARM
 
 
 def _b0_rel(rig, child, parent):
@@ -324,6 +333,7 @@ def b0_pass(G, kr):
     dbg = []
     for sd in 'LR':
         for kind, (a, b, c) in B0_LIMB.items():
+            if B0_SCOPE == 'arms' and kind == 'leg': continue
             a, b, c = f'{a}.{sd}', f'{b}.{sd}', f'{c}.{sd}'
             if any(x not in cur for x in (a, b, c)) or b not in rel or c not in rel: continue
             tw, pl = (f'wrist.{sd}', f'lowerarm01.{sd}') if kind == 'arm' else (f'foot.{sd}', f'lowerleg01.{sd}')
@@ -515,7 +525,7 @@ def graft(kr, ra, role):
         if f is None: W = Mr
         else:
             A, A2 = _pt(f[0], rig, kr, p, Sim), _pt(f[1], None, kr, p); B, B2 = _pt(f[2], rig, kr, p, Sim), _pt(f[3], None, kr, p)
-            q = (B - A).rotation_difference(B2 - A2); k = (B2 - A2).length / max((B - A).length, 1e-6) if f[4] and not b0_on(p.name) else 1.0
+            q = (B - A).rotation_difference(B2 - A2); k = (B2 - A2).length / max((B - A).length, 1e-6) if f[4] and not (b0_on(p.name) and b0_bone(hb)) else 1.0
             W = Matrix.Translation(A2) @ q.to_matrix().to_4x4() @ Matrix.Scale(k, 4) @ Matrix.Translation(-A) @ Mr
         sd_ = hb[-1]
         if ARM_SHIFT.get((p.name, sd_)) and hb.endswith('.' + sd_) and hb.split('.')[0] in ARM_CHAIN:
@@ -535,7 +545,7 @@ def graft(kr, ra, role):
     bpy.context.view_layer.update()
     G.fit = {hb: (mb, (p.rig.matrix_world @ p.pb(mb).matrix).inverted() @ W) for hb, (mb, W) in fit.items()}
     if b0_on(p.name):
-        G.b0_basis = {hb: rig.pose.bones[hb].matrix_basis.copy() for hb in fit}
+        G.b0_basis = {hb: rig.pose.bones[hb].matrix_basis.copy() for hb in fit if b0_bone(hb) or hb.split('.')[0] == 'shoulder' or B0_SCOPE == 'all'}
         print(f'humgen {p.name}: B0 on (HG bone lengths kept, HG chain + 2-bone IK to the kit wrists / ankles)', flush=True)
     # 13 Dec (Ruth teeth through the lips): HG ships jaw / jaw_upper / eyeballs / breasts / toes with inherit_scale NONE, so
     # with a global scale != 1 the teeth and eyes kept full size (Ruth 0.877: incisors 11 mm proud -> no lips).  Deform bones
