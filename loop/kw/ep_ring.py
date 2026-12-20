@@ -54,7 +54,7 @@ ANAT = {}
 HOOK_B = 3.15          # the X-ray in the news: down near her pelvis (sigmoid / top of the rectum)
 def _anim(name, d):
     return {'ring_hook': [(0.0, {'bone': HOOK_B})], 'loop_xray': [(0.0, {'bone': HOOK_B})],
-            'xray_hook': [(0.0, {'bone': HOOK_B, 'glow': 3.0})],     # final-render hook sheet: the ring was lost in the wide torso
+            'xray_hook': [(0.0, {'bone': HOOK_B})],
             'xr_throat': [(0.0, {'bone': 0.0}), (rel(1, 'slipped', 'xr_throat') - 0.05, {'bone': 0.0}), (d, {'bone': 0.3})],
             'xr_smooth': [(0.0, {'bone': 0.3}), (d, {'bone': 0.42})],
             'model_eso': [(0.0, {'bone': 0.42}), (d - 0.05, {'bone': 1.2})],
@@ -73,7 +73,7 @@ ACAM = {'ring_hook': ('ring', (-0.08, -0.28, 0.05), 'ring', (-0.07, -0.25, 0.04)
         'xr_pelvis': ('low+', (0.05, -0.66, 0.08), 'low+', (0.04, -0.58, 0.07), 50),
         'xr_out': ('colon', (0.05, -0.98, 0.05), 'ring', SIDE(0.9), 50),
         'loop_xray': ('ring', (-0.10, -0.34, 0.06), 'ring', (-0.08, -0.28, 0.05), 50)}
-AHIDE = {'ring_hook': ('small', 'pelvis'), 'loop_xray': ('small', 'pelvis'), 'xr_pelvis': ('small',), 'xr_out': ('small',)}      # the hook / loop look through to the ring (small-gut loops off)
+AHIDE = {'xray_hook': ('small',), 'ring_hook': ('small', 'pelvis'), 'loop_xray': ('small', 'pelvis'), 'xr_pelvis': ('small',), 'xr_out': ('small',)}      # the hook / loop look through to the ring (small-gut loops off)
 def V3(v):
     from mathutils import Vector; return Vector(v)
 def _tp(k):
