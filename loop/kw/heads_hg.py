@@ -181,6 +181,8 @@ class Graft:
         if getattr(self, 'ftw_basis', None): ftw_reset(self)
         if getattr(self, 'b0_basis', None): b0_reset(self)
         if os.environ.get('KW_HG_FP_DBG') and 'forearm.R' in self.rig.pose.bones: print('FPDBG pre', tuple(round(1000 * x) for x in self.rig.matrix_world @ self.rig.pose.bones['forearm.R'].head), flush=True)
+        fb0 = None
+        if fr_on(self.p.name) and getattr(self, 'ftw_basis', None) is not None: fr_pass(self, kr)
         fb0 = fp_lift(self, kr, shot) if getattr(self, 'fp_on', False) else None
         if arm_on(self.p.name) and getattr(self, 'ftw_basis', None) is not None:
             fbk = dict(getattr(self, '_fb0', {})) if fb0 is None else fb0
@@ -533,6 +535,55 @@ def fp_lift(G, kr, shot):
     return keep
 
 
+# ---------------------------------------------------------------- F2 foot flat (roll on the floor)
+# Body check 18 Dec: every HG shoe stands / sits on its outer edge (roll 5-19 deg, gate |roll| <= 5). Each frame, before
+# F1: the measured shoe roll (bodycheck_lib.feet, inner vs outer sole edge) is turned out of the foot about the foot's own
+# heel-to-toe line at the ankle (foot + toe bones), two passes; the knee and the leg stay where they are.
+FR_DEFAULT = ''
+
+
+def fr_on(name):
+    v = os.environ.get('KW_HG_FROLL', FR_DEFAULT).strip()
+    if v in ('', '0'): return False
+    return v == 'all' or name in [x.strip() for x in re.split('[,+]', v)]
+
+
+def _bl():
+    import sys as _s
+    rp = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'runpod')
+    if rp not in _s.path: _s.path.insert(0, rp)
+    import bodycheck_lib as BL
+    return BL
+
+
+def _foot_chain(G, sd):
+    par = G.hg_parent; top = f'foot.{sd}'
+    def under(n):
+        while n in par:
+            n = par[n]
+            if n == top: return True
+        return False
+    return [top] + [n for n in G.rig.pose.bones.keys() if under(n)]
+
+
+def fr_pass(G, kr):
+    BL = _bl(); rig = G.rig; R = rig.matrix_world; moved = False
+    for it in range(2):
+        bpy.context.view_layer.update()
+        J = BL.joints(rig); ft = BL.feet(rig, G.meshes, J); mats = {}
+        for sd in 'LR':
+            f_ = ft.get(sd)
+            if not f_ or f_.get('roll_deg') is None or abs(f_['roll_deg']) < 1.0: continue
+            a = np.array(J[f'ankle_{sd}']); t = np.array(J[f'toe_{sd}']); fd = t - a; fd[2] = 0; fd /= max(1e-6, np.linalg.norm(fd))
+            q = Matrix.Rotation(math.radians(-f_['roll_deg']), 4, V(fd)); A = V(a)
+            for nm in _foot_chain(G, sd):
+                mats[nm] = Matrix.Translation(A) @ q @ Matrix.Translation(-A) @ (R @ rig.pose.bones[nm].matrix)
+            if os.environ.get('KW_HG_FR_DBG'): print('humgen F2', G.p.name, sd, it, 'roll', f_['roll_deg'], flush=True)
+        if not mats: break
+        _set_world(G, mats); moved = True
+    return moved
+
+
 # ---------------------------------------------------------------- A1 standing arm clearance (arms through the torso)
 # Standing / walking, free hands only (no hand job on that side): the kit hangs the HG arms into the torso sides (body
 # check 18 Dec: 30-110 arm verts up to 58 mm inside). On the first standing frame the smallest shoulder opening (about
@@ -876,6 +927,7 @@ def graft(kr, ra, role):
     bpy.context.view_layer.update()
     G.fit = {hb: (mb, (p.rig.matrix_world @ p.pb(mb).matrix).inverted() @ W) for hb, (mb, W) in fit.items()}
     G.ftw_on = ftw_on(p.name); G.fp_on = fp_on(p.name)
+    if fr_on(p.name): G.ftw_basis = getattr(G, 'ftw_basis', None) or {}; print(f'humgen {p.name}: F2 shoes flat on the floor (foot roll)', flush=True)
     if arm_on(p.name): G.ftw_basis = getattr(G, 'ftw_basis', None) or {}; print(f'humgen {p.name}: A1 standing free arms out of the torso', flush=True)
     if G.fp_on: G.ftw_basis = getattr(G, 'ftw_basis', {}); print(f'humgen {p.name}: F1 planted feet to the floor (HG leg IK)', flush=True)
     if G.ftw_on: G.ftw_basis = {}; print(f'humgen {p.name}: W1 forearm takes the wrist twist (keep {FTW_KEEP:.0f} deg)', flush=True)
