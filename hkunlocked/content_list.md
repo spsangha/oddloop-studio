@@ -20,10 +20,10 @@ The run follows this table for its date. A bigger verified deal that day may sti
 | Sun 20 Dec | Hike | Sunset Peak silvergrass, last weeks of the season (list 58) | USED 2026-12-20 sunset_peak_route (main 12:30, F24 Route map, week A; kept, no swap: past peak but AFCD guides at Pak Kung Au weekends to 1 Jan) |
 | Mon 21 Dec | Attraction/event | Merry Balloon Hong Kong at Kai Tak Sports Park (18-27 Dec) |
 | Tue 22 Dec | Eat | Winter Solstice (Dongzhi, 22 Dec): tong yuen and famous dessert shops, prices |
-| Wed 23 Dec | Hidden gem | Stanley Plaza Christmas Market by the sea (18-27 Dec) plus Stanley spots not yet posted |
+| Wed 23 Dec | Hidden gem | Stanley Plaza Christmas Market by the sea (18-27 Dec) plus Stanley spots not yet posted. QUICK 20:30: F26 first getaway, fly cheap (cheapest verified fare from HK for a New Year weekend) |
 | Thu 24 Dec | Macau | Christmas Eve in Macau: free Christmas spots, from HK by bridge bus |
 | Fri 25 Dec | Event | Hong Kong Winter Food Festival, HKCEC (24-28 Dec): entry price, best stalls; plus Christmas Day free things |
-| Sat 26 Dec | Guangdong | Holiday trip: Guangzhou dim sum by high-speed rail (list 43) |
+| Sat 26 Dec | Guangdong / getaway | Holiday trip: Guangzhou dim sum by high-speed rail (list 43), built as F27 weekend in Guangzhou for HK$Y (counts as the rail getaway) |
 | Sun 27 Dec | Beach + BBQ | Free beach BBQ pits in winter: Shek O / Big Wave Bay (lists 71, 72, 79) |
 | Mon 28 Dec | Attraction | Christmas Village at The Peak (18 Dec-3 Jan) with Peak Tram tips (list 4) |
 | Tue 29 Dec | Eat | Famous local eat from list 2 (winter claypot rice or a famous cha chaan teng) |
@@ -77,26 +77,50 @@ Research: Blossom data (https://blossai.com/blog/travel-format-benchmarks, https
 | F23 | Save-this calendar | "Your January in HK": every date to plan around | Last days of each month |
 | F24 | Route map | Animated map with exits, bus numbers and walking time | Hikes, beaches, border trips |
 | F25 | Weekly compilation (Facebook) | The week's Reels joined into one 3-5 minute guide with chapters | Sunday evening, Facebook only |
+| F26 | Cheapest way to X | Fly vs rail vs ferry, all-in price and door-to-door time, a winner | Getaway series (section 13) |
+| F27 | Weekend in X for HK$Y | Transport + one night + food, running total, documents | Getaway main Reel (section 13) |
+| F28 | Cruise check | Per-person twin-share price, nights, ports, included vs extra, terminal access | Cruise weeks (section 13) |
 
 FORMAT CYCLE: EVERY TYPE IS COVERED (owner 18 Dec 2026 13:08 HKT: "All content type must be covered? How many days it will be covered")
 Main Reel types: F1-F8, F10-F14, F16, F18, F21, F24 (17 types). Quick Reel types: F9, F15, F17, F19, F20, F22, F23. Weekly: F25.
 Main Reel, 3-week cycle (Week A from Sat 19 Dec, Week B from Sat 26 Dec, Week C from Sat 2 Jan, then repeat). Every main type appears at least once in 21 days. A verified deal may turn any day into F1 (deal alert); then use the planned type on the next free day.
 | Day | Week A | Week B | Week C |
 |---|---|---|---|
-| Sat (Guangdong) | F7 mistakes to avoid | F10 shopping finds | F8 this vs that | USED week A 2026-12-19 F7 shenzhen_3_mistakes |
+| Sat (Guangdong / getaway) | F7 mistakes to avoid | F27 weekend in X for HK$Y or F28 cruise check (section 13) | F8 this vs that | USED week A 2026-12-19 F7 shenzhen_3_mistakes |
 | Sun (hike/beach/family) | F24 route map | F11 POV | F24 route map | USED week A 2026-12-20 F24 sunset_peak_route |
 | Mon (attraction) | F6 a day for HK$X | F14 locals vs tourists | F21 is it worth it |
 | Tue (eat) | F2 food hero | F12 ranked | F16 you asked |
 | Wed (hidden gem) | F3 skip this, go here | F4 place reveal | F18 then and now |
 | Thu (Macau) | F5 10 spots in 20 s | F13 story behind it | F7 mistakes to avoid |
 | Fri (event) | F1 deal alert | F8 this vs that | F11 POV |
-Quick Reel, weekly cycle (every quick type within 7 days): Sat F9 guess the price, Sun F17 say it in Cantonese, Mon F22 fact drop, Tue F19 skit, Wed F9 guess the place, Thu F19 skit or F22 fact, Fri F15 this weekend in HK. F23 save-this calendar replaces the quick Reel on the last day of each month (first: Thu 31 Dec). F20 news replaces the quick Reel whenever useful news breaks.
+Quick Reel, weekly cycle (every quick type within 7 days): Sat F9 guess the price, Sun F17 say it in Cantonese, Mon F22 fact drop, Tue F19 skit, Wed F26 getaway of the week (fly -> high-speed rail -> ferry -> cruise, section 13; from 23 Dec), Thu F19 skit or F22 fact, Fri F15 this weekend in HK. F23 save-this calendar replaces the quick Reel on the last day of each month (first: Thu 31 Dec). F20 news replaces the quick Reel whenever useful news breaks.
 - USED 2026-12-19 quick Sat F9 guess the price: lowu_fare_guess (Sheung Shui to Lo Wu fare, 20:30)
 - USED 2026-12-20 quick Sun F17 say it in Cantonese: cantonese_ask_the_way (唔該，大東山點行？ ask the way on a trail, 20:30)
 F25 Facebook compilation every Sunday 20:00. USED 2026-12-20 F25 2026-12-20_week (14-20 Dec, 10 chapters, 4:55; Tim Ho Wan left out, card-only).
 Coverage: all quick types by Fri 25 Dec, the calendar on 31 Dec, every main type by Fri 8 Jan 2027 (21 days). Log each day's types in the USED notes; the Sunday review checks nothing was skipped and moves any missed type into the next week.
 
 Techniques to use in every format (Blossom technique data, https://blossai.com/blog/travel-tactic-benchmarks): text hook on screen in the first second, talk to "you", fast cuts synced to the beat, a looping ending. The owner can add a trending sound in the Meta app when posting.
+
+## 13. Cheapest getaways from HK, for Hong Kong locals (owner 20 Dec 2026 12:30 HKT: "And need to add more content type for Hongkong locals cheapest destination from Hongkong fly or fast rail or ferry and cruises too")
+Audience: Hong Kong residents planning a cheap trip out. Always start from HK: the cheapest way there, the all-in price (fare with taxes and fees, or the cheapest bookable date), the journey time, the documents (HK passport / Home Return Permit / visa-free rules) and the payment or currency tip. Every fare is checked on the official seller on the day (airline, MTR XRL, ferry operator, cruise line, Airport Authority, Kai Tak Cruise Terminal) and the Reel says the travel date the price is for. No card-only deals, no resale, no unverified "from" prices. Look: route map from HK (flight arc, rail line or sea lane) plus a destination sketch set.
+Modes (rotate, one per week, so each comes up every 4 weeks):
+### 13a. Fly cheap
+Budget and sale fares from HKIA: HK Express, Greater Bay Airlines, Cathay/HK Airlines sales, and others. Starter destinations: Taipei, Kaohsiung, Bangkok, Chiang Mai, Da Nang, Hanoi, Phu Quoc, Manila, Cebu, Osaka, Fukuoka, Okinawa, Seoul, Busan, Jeju, Bali, Kota Kinabalu. Angles: "HK$X return to Y this month", "cheapest weekend flight from HK", "flight sale ends Sunday", "hand-baggage-only rules on budget airlines", "Airport Express vs bus A21 to the flight".
+### 13b. High-speed rail (XRL, West Kowloon)
+Guangzhou, Shenzhen/Futian, Dongguan, Chaoshan (Shantou/Chaozhou), Xiamen, Guilin, Changsha, Wuhan, Nanning, Kunming, the Beijing and Shanghai sleeper trains. Angles: "a weekend in X by train for HK$Y", "train vs plane to Xiamen", "how to buy XRL tickets (MTR site, 12306)", "Home Return Permit gates at West Kowloon".
+### 13c. Ferry
+Macau (Outer Harbour, Taipa), Shekou, Zhuhai (Jiuzhou), Zhongshan, Nansha, the SkyPier airport ferries. Angles: "ferry vs bridge bus", "cheapest ferry to Shekou for Shenzhen Bay", "night sailings", "ferry + hotel weekend".
+### 13d. Cruises from HK
+Kai Tak Cruise Terminal and Ocean Terminal sailings: short 2-3 night "cruise to nowhere" and Sanya/Vietnam/Japan/Taiwan itineraries (e.g. Resorts World Cruises, Royal Caribbean, others as scheduled). Angles: "a 2-night cruise from HK for HK$X per person (twin share)", "what's included and what costs extra (port fees, tips, wifi)", "how to get to Kai Tak Cruise Terminal (bus/minibus, taxi)", "cruise vs hotel staycation". Always state per-person twin-share prices and the sailing date.
+Formats for this series (add to REEL FORMATS):
+| F26 | Cheapest way to X | Fly vs rail vs ferry side by side, all-in price and door-to-door time, a winner | Getaway series, weekly quick or main |
+| F27 | Weekend in X for HK$Y | Transport + one night + food with a running total, documents and payment line | Getaway main Reel |
+| F28 | Cruise check | Price per person (twin share), nights, ports, what's included and extra, how to reach the terminal | Cruise weeks |
+Schedule (from Mon 21 Dec 2026):
+- Every Wednesday QUICK Reel (20:30) = the getaway of the week (F26 or F1 fare alert), rotating fly -> high-speed rail -> ferry -> cruise. This replaces "Wed F9 guess the place" (F9 stays on Saturday).
+- Week B Saturday MAIN Reel (12:30) = a full getaway guide (F27 or F28) instead of the Guangdong slot when the Guangdong topic is not by train or ferry; a Guangdong trip by XRL or ferry counts as both.
+- A verified, open-to-everyone flight, rail, ferry or cruise sale may take any day's quick slot as F1 (log the swap). Keep border/abroad Reels spread out: never two getaway or border Reels in a row on the same slot.
+- USED notes as usual: date + slug + mode.
 
 ## Weekday plan
 
