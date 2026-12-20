@@ -116,8 +116,10 @@ def frame_hook(rt, t):
     rt.CAM.data.dof.use_dof = not on          # x-ray scans read flat: no blur on the near labels
     if os.environ.get('KW_DBGVIS', '1'):
         bpy.context.view_layer.update()
-        vis = sorted(f"{o.name}|{'/'.join(sl.material.name if sl.material else '-' for sl in o.material_slots)}|{o.visible_get()}|{o.hide_render}" for o in bpy.context.scene.objects if o.type in ('MESH', 'CURVE') and not o.hide_render)
-        print('hg_motion DBGVIS', round(t, 3), len(vis)); [print('hg_motion DBGV', round(t, 3), v) for v in vis]
+        import collections as _co
+        cnt = _co.Counter(o.users_collection[0].name if o.users_collection else '-' for o in bpy.context.scene.objects if o.type in ('MESH', 'CURVE', 'LIGHT') and not o.hide_render and o.visible_get())
+        lc = {c.name: c.hide_render for c in bpy.data.collections if c.hide_render is False}
+        print('hg_motion DBGVIS', round(t, 3), dict(sorted(cnt.items())), 'world', bpy.context.scene.world.name if bpy.context.scene.world else '-', 'exp', round(bpy.context.scene.view_settings.exposure, 3))
 ep.frame_hook = frame_hook
 CLOTH = {}
 def _cloth_glass(rt, on, incast=True):
