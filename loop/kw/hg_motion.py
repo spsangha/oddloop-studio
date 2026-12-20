@@ -899,7 +899,7 @@ def _drink_pose(G, st, sd, cur, S, Lu, Lf, s, ob, phi, P, D):
     Ml = Matrix((axL, yL, pnL)).transposed(); hs = 1.0 if Ml.determinant() > 0 else -1.0
     axW = az; pnW = -n; yW = (pnW.cross(axW) * hs).normalized()
     H = Matrix((axW, yW, pnW)).transposed() @ Ml.inverted()
-    W = c0 + az * D['zg'] + n * (r + D['dpalm'] * s / 0.873) - H @ (st.pc[sd] * s)
+    W = c0 + az * float(os.environ.get('KW_HG_DRINK_ZG', D['zg'])) + n * (r + D['dpalm'] * s / 0.873) - H @ (st.pc[sd] * s)
     out, E, W2 = _chain(G, st, sd, S, W, H, P, Lu, Lf, s, None, cur, tw_lo=MOUTH_TWLO, ftw=FTW_MOUTH)
     if (W2 - W).length > 0.003: return None
     out[f'hand.{sd}'] = _M(H, W, s)
