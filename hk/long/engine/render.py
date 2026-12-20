@@ -57,10 +57,16 @@ def draw_scene(c, X, l, t):
     elif k == 'tl': SC.tl_scene(c, L, v, lt, ld, X.prev_year.get(l['i'], v['year']))
 
 
+DRIFT = 0.012
+
+
 def art(c, X, t):
     L = X.L; ax, ay, aw, ah = L.art
     l = X.line_at(t); si = X.shot_at(t); sh = X.shots[si]
     c.save(); c.rectangle(ax, ay, aw, ah); c.clip()
+    # slow push-in over each shot, so no picture ever holds still (freeze gate)
+    z = 1 + DRIFT * min(1.0, max(0.0, (t - sh['t0']) / max(1.0, sh['t1'] - sh['t0'])))
+    c.translate(ax + aw / 2, ay + ah / 2); c.scale(z, z); c.translate(-(ax + aw / 2), -(ay + ah / 2))
     if si > 0 and t - sh['t0'] < XF:
         prev = X.lines[X.shots[si - 1]['lines'][-1]]
         draw_scene(c, X, prev, t)

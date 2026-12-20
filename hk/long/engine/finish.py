@@ -24,7 +24,7 @@ def master(timing, mix, shard_dir, fmt, out):
     run(['ffmpeg', '-v', 'error', '-y', '-i', vid, '-i', mix, '-af', ln + ',aresample=48000', '-map', '0:v', '-map', '1:a',
          '-c:v', 'copy', '-bsf:v', 'filter_units=remove_types=6', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-ac', '2',
          '-t', f'{total:.3f}', '-map_metadata', '-1', '-map_chapters', '-1', '-fflags', '+bitexact', '-flags:v', '+bitexact', '-flags:a', '+bitexact',
-         '-metadata:s:v', 'handler_name=', '-metadata:s:a', 'handler_name=', '-metadata:s', 'language=und',
+         '-metadata:s:v', 'handler_name= ', '-metadata:s:a', 'handler_name= ', '-metadata:s', 'language=und',
          '-movflags', '+faststart', out])
     print('wrote', out)
 
