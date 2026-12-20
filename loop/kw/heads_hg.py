@@ -376,6 +376,12 @@ def b0_pass(G, kr):
 # twist beyond +-FTW_KEEP moves onto the HG forearm (about its own axis); the hand and fingers keep their world pose.
 FTW_DEFAULT = 'Sam,Howard'      # W1 PASS 20 Dec (Sam); other characters one at a time
 FTW_KEEP = float(os.environ.get('KW_HG_FTW_KEEP', '30'))
+FTW_KEEP_BY = {}       # per character (retry 20 Dec): Ruth's sweater sleeve needs a smaller forearm turn
+
+
+def ftw_keep(name):
+    v = os.environ.get('KW_HG_FTW_KEEP_' + name.upper())
+    return float(v) if v else FTW_KEEP_BY.get(name, FTW_KEEP)
 
 
 def ftw_on(name):
@@ -407,7 +413,7 @@ def ftw_pass(G):
         R0 = bf.matrix_local.to_3x3().normalized().transposed() @ bh.matrix_local.to_3x3().normalized()
         Fw = R @ rig.pose.bones[fa].matrix; Hw = (R @ rig.pose.bones[ha].matrix).to_3x3().normalized()
         tw = _swing_twist_y(R0.transposed() @ (Fw.to_3x3().normalized().transposed() @ Hw))
-        ex = tw - max(-FTW_KEEP, min(FTW_KEEP, tw))
+        kp = ftw_keep(G.p.name); ex = tw - max(-kp, min(kp, tw))
         if abs(ex) < 0.5: continue
         def below(n):
             while n in par:
