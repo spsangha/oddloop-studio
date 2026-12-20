@@ -194,6 +194,7 @@ class Graft:
         _dress_can(kr)
         self.apply_contacts(kr, shot)
         _el('contacts')
+        if wdev_on(self.p.name) and getattr(self, 'ftw_basis', None) is not None: wdev_pass(self, kr, shot)
         if fb0 is not None: self._fb0 = fb0       # F1: the G6 forearm roll used the lifted forearm this frame only
         if getattr(self, 'b0_basis', None): b0_pass(self, kr)
         _el('b0')
@@ -584,6 +585,59 @@ def fr_pass(G, kr):
     return moved
 
 
+# ---------------------------------------------------------------- W2 wrist side bend (radial / ulnar deviation)
+# Body check 18 Dec: seated hands on the desk 64-82 deg side bend (gate |x| <= 30; real wrists ~20 radial, ~35 ulnar).
+# After the HG grip / props (apply_contacts), before W1: the hand + finger chain turns about the hand's own palm normal at
+# the wrist until the side bend (bodycheck_lib.hands, forearm direction in the hand frame, minus rest) is within
+# +-WDEV_KEEP; the palm stays in its plane (flat on the desk), props held by that hand turn with it.
+WDEV_DEFAULT = ''
+WDEV_KEEP = float(os.environ.get('KW_HG_WDEV_KEEP', '25'))
+
+
+def wdev_on(name):
+    v = os.environ.get('KW_HG_WDEV', WDEV_DEFAULT).strip()
+    if v in ('', '0'): return False
+    return v == 'all' or name in [x.strip() for x in re.split('[,+]', v)]
+
+
+def _hand_chain(G, sd):
+    par = G.hg_parent; top = f'hand.{sd}'
+    def under(n):
+        while n in par:
+            n = par[n]
+            if n == top: return True
+        return False
+    return [top] + [n for n in G.rig.pose.bones.keys() if under(n)]
+
+
+def wdev_pass(G, kr, shot):
+    rig = G.rig; R = rig.matrix_world; R3 = R.to_3x3(); mats = {}; turn = {}
+    for sd in 'LR':
+        fa, ha = f'forearm.{sd}', f'hand.{sd}'
+        if fa not in rig.pose.bones or ha not in rig.pose.bones: continue
+        Fp = (R @ rig.pose.bones[fa].matrix).to_3x3().normalized(); Hm = R @ rig.pose.bones[ha].matrix; Hp = Hm.to_3x3().normalized()
+        Fr = (R3 @ rig.data.bones[fa].matrix_local.to_3x3()).normalized(); Hr = (R3 @ rig.data.bones[ha].matrix_local.to_3x3()).normalized()
+        fy = Fp.col[1]; dev = math.degrees(math.atan2(fy.dot(Hp.col[0]), fy.dot(Hp.col[1])))
+        devr = math.degrees(math.atan2(Fr.col[1].dot(Hr.col[0]), Fr.col[1].dot(Hr.col[1])))
+        d = (dev - devr + 180) % 360 - 180
+        if abs(d) <= WDEV_KEEP: continue
+        th = math.copysign(WDEV_KEEP, d) - d; W = Hm.translation.copy()
+        D = Matrix.Translation(W) @ Matrix.Rotation(math.radians(th), 4, Hp.col[2]) @ Matrix.Translation(-W)
+        for nm in _hand_chain(G, sd): mats[nm] = D @ (R @ rig.pose.bones[nm].matrix)
+        turn[sd] = D
+        if os.environ.get('KW_HG_WDEV_DBG'): print('humgen W2', G.p.name, sd, 'side bend', round(d, 1), '->', round(d + th, 1), flush=True)
+    if not mats: return False
+    _set_world(G, mats)
+    ra = G.ra
+    for j in getattr(kr, '_hand_jobs', []):          # held props turn with their hand
+        if j[0] is not ra or j[8] is None or j[1] not in turn or ra.a not in shot.cast: continue
+        h = j[8]
+        if h.kind == 'hold':
+            ob = kr.FX.props.get(h.prop)
+            if ob is not None: ob.matrix_world = turn[j[1]] @ ob.matrix_world
+    return True
+
+
 # ---------------------------------------------------------------- A1 standing arm clearance (arms through the torso)
 # Standing / walking, free hands only (no hand job on that side): the kit hangs the HG arms into the torso sides (body
 # check 18 Dec: 30-110 arm verts up to 58 mm inside). On the first standing frame the smallest shoulder opening (about
@@ -927,6 +981,7 @@ def graft(kr, ra, role):
     bpy.context.view_layer.update()
     G.fit = {hb: (mb, (p.rig.matrix_world @ p.pb(mb).matrix).inverted() @ W) for hb, (mb, W) in fit.items()}
     G.ftw_on = ftw_on(p.name); G.fp_on = fp_on(p.name)
+    if wdev_on(p.name): G.ftw_basis = getattr(G, 'ftw_basis', None) or {}; print(f'humgen {p.name}: W2 wrist side bend kept within {WDEV_KEEP:.0f} deg', flush=True)
     if fr_on(p.name): G.ftw_basis = getattr(G, 'ftw_basis', None) or {}; print(f'humgen {p.name}: F2 shoes flat on the floor (foot roll)', flush=True)
     if arm_on(p.name): G.ftw_basis = getattr(G, 'ftw_basis', None) or {}; print(f'humgen {p.name}: A1 standing free arms out of the torso', flush=True)
     if G.fp_on: G.ftw_basis = getattr(G, 'ftw_basis', {}); print(f'humgen {p.name}: F1 planted feet to the floor (HG leg IK)', flush=True)
