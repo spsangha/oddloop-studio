@@ -12,6 +12,8 @@ Credit: BodyParts3D, (c) The Database Center for Life Science, CC BY 4.0.  Music
 """
 import sys, os, math; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 os.environ.setdefault('KW_HG_DESK', 'lap')
+# gate 1 (20 Dec): standing free hands keep ONE finger curl / tilt (the search switched mid-shot: 16 deg finger jumps)
+os.environ.setdefault('KW_HG_HANG_CURL', '0.3'); os.environ.setdefault('KW_HG_HANG_TILTS', '15')
 import kwkit as KW
 HERE = os.path.dirname(os.path.abspath(__file__))
 ep = KW.Episode('ep_ring', injury="engagement ring",
@@ -31,7 +33,7 @@ def lab(t, at, dur=1.2, y=0.82, color='yellow', **k): return KW.fx.label(t, at=m
 st = lambda face='neutral', **k: KW.pose('stand', at='studio.centre', face=face, **k)
 desk = lambda face='neutral', **k: KW.pose('sit', at='desk', face=face, **k)
 bed = lambda face='neutral', **k: KW.pose('sit', at='bed_sit', face=face, **{'left': 'lap', 'right': 'lap', **k})
-DOC = lambda face='focus', **k: KW.pose('stand', at='bedside_r', face=face, look=maya, **k)
+DOC = lambda face='focus', **k: KW.pose('stand', at='studio.centre', face=face, **k)     # gate 1: bedside_r (stand_near) sank his shoes 40 mm
 ep.sound(0.0, 'thud', 1.0); ep.sound(0.05, 'tick', 0.9)
 
 # ---- shot starts from the vo.json word times ----------------------------------------------------------------------------------
@@ -61,8 +63,8 @@ def _anim(name, d):
             'xr_pelvis': [(0.0, {'bone': 2.95}), (d - 0.05, {'bone': HOOK_B})],
             'xr_out': [(0.0, {'bone': 3.2}), (d - 0.05, {'bone': 4.0})]}.get(name)
 SIDE = lambda k=1.0, z=0.06: (-0.40 * k, -0.40 * k, z * k)       # HG: front-right 45 deg (the glass back edge reads jagged in profile)
-ACAM = {'ring_hook': ('ring', SIDE(0.55, 0.05), 'ring', SIDE(0.50, 0.05), 50),
-        'xray_hook': ('trunk', (0.10, -1.55, 0.05), 'trunk', (0.07, -1.45, 0.05), 50),
+ACAM = {'ring_hook': ('ring', (-0.12, -0.40, 0.06), 'ring', (-0.10, -0.36, 0.05), 50),     # gate 1 stills: the SIDE cam sat in the gut loops
+        'xray_hook': ('gut', (0.06, -1.10, 0.06), 'gut', (0.04, -1.00, 0.05), 50),             # gate 1 stills: torso only, the label clear of her head
         'xr_throat': ('eso_mid', (-0.50, -0.66, 0.04), 'eso_mid', (-0.42, -0.62, 0.03), 50),
         'xr_smooth': ('eso_mid', (-0.26, -0.36, 0.02), 'eso_mid', (-0.23, -0.33, 0.01), 50),
         'model_eso': ('eso_mid', (-0.40, -0.62, 0.0), 'sto', (0.08, -0.70, 0.04), 50),
@@ -70,7 +72,8 @@ ACAM = {'ring_hook': ('ring', SIDE(0.55, 0.05), 'ring', SIDE(0.50, 0.05), 50),
         'model_int': ('small', (0.06, -0.92, 0.03), 'small', (0.04, -0.85, 0.03), 50),
         'xr_pelvis': ('low+', (0.06, -1.00, 0.10), 'low+', (0.04, -0.90, 0.09), 50),
         'xr_out': ('colon', (0.05, -0.98, 0.05), 'ring', SIDE(0.9), 50),
-        'loop_xray': ('ring', SIDE(0.60, 0.05), 'ring', SIDE(0.55, 0.05), 50)}
+        'loop_xray': ('ring', (-0.14, -0.46, 0.07), 'ring', (-0.12, -0.40, 0.06), 50)}
+AHIDE = {'ring_hook': ('small',), 'loop_xray': ('small',)}      # the hook / loop look through to the ring (small-gut loops off)
 def V3(v):
     from mathutils import Vector; return Vector(v)
 def _tp(k):
@@ -108,7 +111,7 @@ def frame_hook(rt, t):
     A.show(on)
     _cloth_glass(rt, on, maya in sh.cast)
     st_ = _state(sh.name, t - sh.t, sh.length) if on else None
-    A.set(trail=0.0, **(st_ or {'bone': 0.0}))
+    A.set(trail=0.0, hide=AHIDE.get(sh.name, ()), **(st_ or {'bone': 0.0}))
     rt.CAM.data.dof.use_dof = not on          # x-ray scans read flat: no blur on the near labels
 ep.frame_hook = frame_hook
 CLOTH = {}
@@ -169,20 +172,20 @@ tso = rel(2, 'stomach', 'model_eso')
 xs('model_eso', [lab('FOOD PIPE', 0.05, tso - 0.15), lab('STOMACH', tso - 0.05, dd('model_eso') - tso - 0.1)])
 xs('model_int', [lab('INTESTINES', 0.05, dd('model_int') - 0.15)])
 # ---- 4: hospital X-ray: down near her pelvis --------------------------------------------------------------------------------------
-t = T['hos_xray']; ep.shot(t, 'hos_xray', set='hospital', cast={maya: bed('worry', look=doc), doc: DOC()},
-                           fx=[lab('X-RAY', 0.05, dd('hos_xray') - 0.1)], cam=KW.cam.two_shot(maya, doc, side=-12, push=0.06))
+t = T['hos_xray']; ep.shot(t, 'hos_xray', set='hospital', cast={maya: bed('worry')},
+                           fx=[lab('X-RAY', 0.05, dd('hos_xray') - 0.1)], cam=KW.cam.medium(maya, side=-18, push=0.06, dist=0.8, aim=(0, 0, 0.14)))
 xs('xr_pelvis', [lab('NEAR HER PELVIS', 0.05, dd('xr_pelvis') - 0.1)])
 # ---- 5: Howard: most pass in about a week; sharp things, batteries, magnets can tear or burn the gut ------------------------------
-t = T['doc_most']; ep.shot(t, 'doc_most', set='hospital', cast={maya: bed('worry', look=doc), doc: DOC('talk')},
+t = T['doc_most']; ep.shot(t, 'doc_most', set='studio', cast={doc: DOC('talk')},
                            fx=[lab('MOST PASS', 0.05, rel(4, 'within', 'doc_most') - 0.15, color='green'), lab('WITHIN A WEEK', rel(4, 'within', 'doc_most') - 0.05, dd('doc_most') - rel(4, 'within', 'doc_most'), color='green')],
                            cam=KW.cam.medium(doc, side=16, push=0.06, dist=0.8, aim=(0, 0, 0.14)))
 t = T['doc_sharp']; tb = rel(4, 'batteries', 'doc_sharp'); tm = rel(4, 'magnets', 'doc_sharp')
-ep.shot(t, 'doc_sharp', set='hospital', cast={maya: bed('worry', look=doc), doc: DOC('focus')},
+ep.shot(t, 'doc_sharp', set='studio', cast={doc: DOC('focus')},
         fx=[lab('SHARP', rel(4, 'sharp', 'doc_sharp') - 0.1, tb - rel(4, 'sharp', 'doc_sharp') - 0.05, color='red'), lab('BATTERIES', tb - 0.05, dd('doc_sharp') - tb - 0.05, color='red')
 ],
         cam=KW.cam.face(doc, side=14, push=0.08, aim=(0, 0, 0.06)))
-t = T['doc_tear']; ep.shot(t, 'doc_tear', set='hospital', cast={maya: bed('worry', look=doc), doc: DOC('talk')},
-                           fx=[lab('MAGNETS', 0.05, rel(4, 'can', 'doc_tear') - 0.1, color='red'), lab('TEAR OR BURN', rel(4, 'can', 'doc_tear'), dd('doc_tear') - rel(4, 'can', 'doc_tear') - 0.1, color='red')], cam=KW.cam.two_shot(maya, doc, side=-12, push=0.06))
+t = T['doc_tear']; ep.shot(t, 'doc_tear', set='studio', cast={doc: DOC('talk')},
+                           fx=[lab('MAGNETS', 0.05, rel(4, 'can', 'doc_tear') - 0.1, color='red'), lab('TEAR OR BURN', rel(4, 'can', 'doc_tear'), dd('doc_tear') - rel(4, 'can', 'doc_tear') - 0.1, color='red')], cam=KW.cam.medium(doc, side=-14, push=0.06, dist=0.9, aim=(0, 0, 0.12)))
 # ---- 6: a kitchen sieve on every toilet trip; three days later, out it came ---------------------------------------------------
 t = T['maya_sieve']; ep.shot(t, 'maya_sieve', set='room', cast={maya: desk('disgust')},
                              fx=[lab('EVERY TOILET TRIP', 0.05, dd('maya_sieve') - 0.1, y=0.90)], cam=MED(side=20))

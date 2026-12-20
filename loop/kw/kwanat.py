@@ -203,6 +203,10 @@ class Anat:
             tg = tg.lerp(self.out, 0.75 * pierce).normalized()
             pos = pos.lerp(self.wall - tg * 0.006, pierce)     # tip 1.4 cm out through the wall
         z = tg; x = z.cross(V((0, 0, 1)) if abs(z.z) < 0.95 else V((1, 0, 0))).normalized(); y = z.cross(x)
+        if self.item == 'ring':     # NEW17: the band always faces the front of the body (local x = body front/back axis), never edge-on
+            fb = V((0, 1, 0)); x = (fb - z * fb.dot(z))
+            if x.length < 1e-4: x = V((1, 0, 0)) - z * z.x
+            x = x.normalized(); y = z.cross(x)
         R = Matrix((x, y, z)).transposed().to_4x4()
         base = pos - tg * 0.02          # the bone's middle rides the path
         self.piv.matrix_world = self.frame() @ (Matrix.Translation(base) @ R)
@@ -211,7 +215,8 @@ class Anat:
         k_ = 1.0 + 1.3 * (1.0 - pierce); self.halo.scale = (k_, k_, 3.4 * k_ ** 0.5)     # travel shots: a wider glow so the bone reads among the loops
         if self.item == 'ring':
             for b_, e_ in self.gem_bsdf: b_.inputs['Emission Strength'].default_value = e_ * glow
-            self.halo.scale = (2.9, 2.9, 2.9)
+            self.halo.scale = (2.2, 2.2, 2.2); self.halo.location = (0.0, 0.0, 0.02)     # a soft rim of glow just past the band (r 14 mm), the ring shape stays readable
+            self.hem.inputs['Strength'].default_value = 1.6 * glow
         self.trail.data.bevel_factor_end = max(0.0, min(1.0, fr)); self.trail.hide_render = (not self.on) or trail <= 0.01 or fr < 0.01
         self.tem.inputs['Strength'].default_value = 5.0 * trail
         bc, ec, es = self.rect_col; c0 = V((0.80, 0.26, 0.24)); c1 = V((0.95, 0.06, 0.05)); c = c0.lerp(c1, red)

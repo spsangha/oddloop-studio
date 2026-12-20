@@ -364,6 +364,10 @@ def _belly(kr, G, st, sd, cur, t, s, both, zmin=None):
 HANG = os.environ.get('KW_HG_HANG', '1') not in ('', '0')     # standing free hands relax (with KW_HG_MOTION)
 HANG_CURL = (0.6, 0.45, 0.3, 0.15)       # shares of the lap clip's finger curl tried on a hanging hand (first that clears)
 HANG_TILTS = (0.0, 5.0, 10.0, 15.0, 20.0)   # deg the hand swings out off the thigh about the forward axis (wrist fixed)
+# NEW17 gate (20 Dec): the first-that-clears search can switch curl / tilt between two frames (16 deg finger jump);
+# KW_HG_HANG_CURL / KW_HG_HANG_TILTS pin ONE value for the whole render (no switching, same in every shard)
+if os.environ.get('KW_HG_HANG_CURL'): HANG_CURL = tuple(float(x) for x in os.environ['KW_HG_HANG_CURL'].split(','))
+if os.environ.get('KW_HG_HANG_TILTS'): HANG_TILTS = tuple(float(x) for x in os.environ['KW_HG_HANG_TILTS'].split(','))
 HANG_CLOSE = float(os.environ.get('KW_HG_HANG_CLOSE', '0.8'))
 HANG_BEND = 8.0          # deg the fingers' line bends forward off the forearm (relaxed wrist)
 MOUTH_FWD = float(os.environ.get('KW_HG_MOUTH_FWD', '0.20'))  # m pole forward of the shoulder for a hand at the mouth
