@@ -332,6 +332,7 @@ def draw_frame(base, fi):
         sp = e['spr'](t) if callable(e['spr']) else e['spr']; im = sp.resize((max(1, int(sp.width * s)), max(1, int(sp.height * s))), Image.BILINEAR) if abs(s - 1) > 0.01 else sp
         px = int(x - im.width / 2); py = int(y - im.height / 2)
         px = min(max(px, -20), W - im.width + 20)
+        if px >= W or py >= H or px + im.width <= 0 or py + im.height <= 0: continue
         ov.alpha_composite(im, (max(px, 0), max(py, 0)), (max(0, -px), max(0, -py)))
     base.alpha_composite(ov)
     draw_caption(base, t)
@@ -360,11 +361,11 @@ def main():
     # audio: voice + quiet music, -14 LUFS / -1.5 dBTP
     dur = NF / FPS
     fc = (f'[1:a]volume=0.07,afade=t=in:d=1.0,afade=t=out:st={dur - 2.5}:d=2.5,atrim=0:{dur}[m];'
-          f'[0:a]apad,atrim=0:{dur}[v];[v][m]amix=inputs=2:normalize=0:duration=first[a0];[a0]loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json[a]')
+          f'[0:a]apad,atrim=0:{dur}[v];[v][m]amix=inputs=2:normalize=0:duration=first[a0];[a0]loudnorm=I=-14:TP=-2.0:LRA=11:print_format=json[a]')
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', VO, '-stream_loop', '-1', '-i', MUS, '-filter_complex', fc.replace(':print_format=json', ''), '-map', '[a]', '-ar', '48000', 'mix1.wav'], check=True)
-    r = subprocess.run(['ffmpeg', '-hide_banner', '-i', 'mix1.wav', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr
+    r = subprocess.run(['ffmpeg', '-hide_banner', '-i', 'mix1.wav', '-af', 'loudnorm=I=-14:TP=-2.0:LRA=11:print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr
     j = json.loads(r[r.rindex('{'):r.rindex('}') + 1])
-    ln = f"loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={j['input_i']}:measured_TP={j['input_tp']}:measured_LRA={j['input_lra']}:measured_thresh={j['input_thresh']}:offset={j['target_offset']}:linear=true"
+    ln = f"loudnorm=I=-14:TP=-2.0:LRA=11:measured_I={j['input_i']}:measured_TP={j['input_tp']}:measured_LRA={j['input_lra']}:measured_thresh={j['input_thresh']}:offset={j['target_offset']}:linear=true"
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', 'ov.mp4', '-i', 'mix1.wav', '-af', ln + ',alimiter=limit=0.83:level=false', '-map', '0:v', '-map', '1:a', '-c:v', 'copy',
                     '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-map_metadata', '-1', '-map_chapters', '-1', '-metadata', 'title=', '-metadata', 'encoder=',
                     '-fflags', '+bitexact', '-flags:v', '+bitexact', '-flags:a', '+bitexact', '-movflags', '+faststart', '-shortest', OUT], check=True)

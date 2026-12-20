@@ -67,7 +67,7 @@ SHOTS = [
               (107.34, MP + Vector((1.8, -2.8, 11.5)), MP + Vector((1.9, -0.2, 0)))]),
     ('orb', [(107.35, -100, 38, 0, 13, 0, 34), (111.1, -99, 37, 0, 11, 0, 42), (DUR, -98, 36.2, 0, 8.4, 0, 56)]),
 ]
-SHOT_T = [s[1][0][0] for s in SHOTS] + [DUR]
+SHOT_T = [fr(s[1][0][0]) / FPS for s in SHOTS] + [DUR]  # snapped to whole frames so camera and visibility switch together
 def shot_of(t):
     for i in range(len(SHOTS)):
         if SHOT_T[i] <= t < SHOT_T[i + 1]: return i
