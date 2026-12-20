@@ -719,7 +719,7 @@ class Reel:
                 k = back((t - a0) / 0.4)
                 fr.put(im, x, y - (1 - min(1, k)) * 30, al, anchor=anc, tag='pricetag:' + tg['en'], scale=max(0.3, 0.9 + 0.1 * min(1.2, k)))
             else:
-                im = card_img([(tg['en'], 'xb', 44, C['ink']), (tg['zh'], 'zh', 40, C['teal'])], pad=(28, 14), radius=24, gap=2, accent=C['gold'])
+                im = card_img([(tg['en'], 'xb', tg.get('size', 44), C['ink']), (tg['zh'], 'zh', 40, C['teal'])], pad=(28, 14), radius=24, gap=2, accent=C['gold'])   # opt-in 'size' for a long phrase chip
                 fr.put(im, x, y + (1 - al) * -16, al, anchor=anc, tag='chip:' + tg['en'])
 
     def scene_summary(self, fr, t, sc):

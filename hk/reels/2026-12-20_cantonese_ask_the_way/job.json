@@ -36,16 +36,16 @@
  "no_photo_reason": "owner rule: no real photos or video and no AI images; the whole Reel is drawn in code in Blender (sketch-motion ink method)",
  "lines": [
   {
-   "text": "One Cantonese line to ask the way on any trail.",
-   "zh": "一句廣東話 行山問路用得着",
+   "text": "Ask the way on any trail in Cantonese.",
+   "zh": "行山問路 廣東話點講",
    "caps": [
     [
-     5,
-     "一句廣東話"
+     3,
+     "行山問路"
     ],
     [
      5,
-     "行山問路用得着"
+     "任何山徑都用得"
     ]
    ]
   },
@@ -206,7 +206,8 @@
     "until": "L3-0.05",
     "kind": "chip",
     "en": "M goi, Daai Dung Saan dim haang?",
-    "zh": "唔該，大東山點行？"
+    "zh": "唔該，大東山點行？",
+    "size": 38
    },
    {
     "from": "L3",
@@ -238,7 +239,8 @@
     "pos": [
      56,
      300
-    ]
+    ],
+    "size": 38
    }
   ]
  },
@@ -286,5 +288,11 @@
   "new": "first native Cantonese voice inside a Reel: the phrase is read by a Hong Kong Cantonese voice (zh-HK) between Ava's English lines (opt-in lines[].voice)",
   "from": "20 Dec /root job (B): Quick Reel weekly cycle Sunday F17 say it in Cantonese"
  },
- "sameness": "same sets as today's main Reel by design (owner: reuse the main Reel's sets and renders); new hook (a Cantonese line, not the route), new angle (language tip), LANTERN theme, tips category"
+ "sameness": "same sets as today's main Reel by design (owner: reuse the main Reel's sets and renders); new hook (a Cantonese line, not the route), new angle (language tip), LANTERN theme, tips category",
+ "pill": {
+  "from": 1.3,
+  "until": "L2",
+  "en": "M goi",
+  "zh": "唔該 = excuse me"
+ }
 }
