@@ -42,6 +42,8 @@ wmin, wmax = G.get('words', [48, 62])
 chk(f'word count {wmin}-{wmax}', wmin <= len(words) <= wmax, str(len(words)))
 first = re.split(r'(?<=[.!?])\s', lines[0])[0].split()
 chk('first sentence <= 8 words', len(first) <= 8, f"{len(first)}: {' '.join(first)}")
+_capbad = [n + 1 for n, ln in enumerate(job.get('lines', [])) if ln.get('caps') and sum(c[0] for c in ln['caps']) != len(ln['text'].split())]   # 20 Dec: build.py silently ignores caps that do not add up
+chk('caption chunks (lines[].caps) add up to each line\'s word count', not _capbad, f'lines {_capbad}' if _capbad else 'ok')
 spoken = ' '.join(ln.get('say', ln['text']) for ln in job['lines']).split()   # rate uses what is SAID (HK$129 is 4 spoken words)
 wps = len(spoken) / (json.load(open(f'{D}/words.json'))[-1][2])
 rmin, rmax = G.get('wps', [2.3, 3.2])   # number-heavy scripts read slower; override per job
