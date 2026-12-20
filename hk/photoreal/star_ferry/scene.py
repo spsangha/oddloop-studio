@@ -190,7 +190,7 @@ def ground(x, y):
     c = (x - tm['x0']) / (tm['x1'] - tm['x0']) * (Wd - 1)
     r = (tm['yN'] - y) / (tm['yN'] - tm['yS']) * (H - 1)
     c = min(max(int(round(c)), 0), Wd - 1); r = min(max(int(round(r)), 0), H - 1)
-    return float(max(dem[r, c], 0.0))
+    return float(max(dem[r, c], 0.0)) if dem[r, c] > 3.0 else 0.0
 
 def facade_mat(name, kind, tint):
     m = bpy.data.materials.new(name); m.use_nodes = True
@@ -305,7 +305,8 @@ step = 2
 sub = dem[::step, ::step]; hh, ww = sub.shape
 me = bpy.data.meshes.new('terrain')
 xs = np.linspace(tm['x0'], tm['x1'], ww); ys = np.linspace(tm['yN'], tm['yS'], hh)
-verts = [(float(xs[c]), float(ys[r]), float(max(sub[r, c], -8.0))) for r in range(hh) for c in range(ww)]
+# elevation tiles read the harbour as +0-3 m; push anything that low under the sea so the water shows
+verts = [(float(xs[c]), float(ys[r]), float(sub[r, c]) if sub[r, c] > 3.0 else -12.0) for r in range(hh) for c in range(ww)]
 faces = [(r * ww + c, r * ww + c + 1, (r + 1) * ww + c + 1, (r + 1) * ww + c) for r in range(hh - 1) for c in range(ww - 1)]
 me.from_pydata(verts, [], faces); me.update()
 for p in me.polygons: p.use_smooth = True
