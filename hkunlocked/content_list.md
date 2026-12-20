@@ -92,6 +92,7 @@ Main Reel, 3-week cycle (Week A from Sat 19 Dec, Week B from Sat 26 Dec, Week C 
 | Fri (event) | F1 deal alert | F8 this vs that | F11 POV |
 Quick Reel, weekly cycle (every quick type within 7 days): Sat F9 guess the price, Sun F17 say it in Cantonese, Mon F22 fact drop, Tue F19 skit, Wed F9 guess the place, Thu F19 skit or F22 fact, Fri F15 this weekend in HK. F23 save-this calendar replaces the quick Reel on the last day of each month (first: Thu 31 Dec). F20 news replaces the quick Reel whenever useful news breaks.
 - USED 2026-12-19 quick Sat F9 guess the price: lowu_fare_guess (Sheung Shui to Lo Wu fare, 20:30)
+- USED 2026-12-20 quick Sun F17 say it in Cantonese: cantonese_ask_the_way (唔該，大東山點行？ ask the way on a trail, 20:30)
 F25 Facebook compilation every Sunday 20:00.
 Coverage: all quick types by Fri 25 Dec, the calendar on 31 Dec, every main type by Fri 8 Jan 2027 (21 days). Log each day's types in the USED notes; the Sunday review checks nothing was skipped and moves any missed type into the next week.
 
