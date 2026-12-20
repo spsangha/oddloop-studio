@@ -1,165 +1,94 @@
 {
+ "mode": "continuous",
  "out": "HKUnlocked_week_2026-12-14_20_facebook.mp4",
  "left_out": {
   "2026-12-15_tim_ho_wan_ssp": "card-only deal (Citi cards issued in HK), not open to everyone; owner rule: no card-only deals",
   "note": "Ocean Park HK$50 sold out (owner 20 Dec): chapter (card + Reel) removed, never repost the deal",
   "2026-12-16_op50_how_to_buy": "SOLD OUT (owner 20 Dec 2026); the Reel explains how to buy, so it is cut"
  },
+ "intro": {
+  "en": "This week on HK Unlocked: 9 ways to save",
+  "zh": "本週9個慳錢方法"
+ },
+ "outro": {
+  "en": "Which one helped you most? Comment below",
+  "zh": "邊條最幫到你？留言話我知",
+  "y": 1440
+ },
  "items": [
   {
-   "title": "Intro / 開場",
-   "card": {
-    "kind": "list",
-    "kicker": "Sunday compilation · this week",
-    "en": "This week on HK Unlocked",
-    "zh": "今個星期精選",
-    "rows": [
-     [
-      "Disneyland: 2 visits",
-      "迪士尼入園兩次"
-     ],
-     [
-      "Nan Lian Garden: free",
-      "南蓮園池 免費"
-     ],
-     [
-      "AIA Carnival: pay less",
-      "友邦嘉年華點樣慳"
-     ],
-     [
-      "Macau: bus or ferry",
-      "去澳門：金巴定坐船"
-     ],
-     [
-      "WestK Christmas: free",
-      "西九聖誕 免費"
-     ],
-     [
-      "Shenzhen trip mistakes",
-      "深圳一日遊伏位"
-     ],
-     [
-      "Guess the fare to Lo Wu",
-      "估車費：去羅湖"
-     ],
-     [
-      "Sunset Peak: the route",
-      "大東山芒草路線"
-     ],
-     [
-      "Say it in Cantonese",
-      "廣東話點講"
-     ]
-    ],
-    "vo": "hk/compilations/2026-12-20_week/vo9/00.wav"
+   "title": "1. Disneyland: 2 visits for HK$879 (some dates ended) / 迪士尼入園兩次$879（部分日期已過）",
+   "clip": "hk/reels/2026-12-14_disneyland_879/HKUnlocked_disneyland_879.mp4",
+   "banner": {
+    "en": "Disneyland: 2 visits",
+    "zh": "迪士尼入園兩次"
    }
   },
   {
-   "title": "1. Disneyland: 2 visits for HK$879 (some dates ended) / 迪士尼入園兩次$879（部分日期已過）",
-   "card": {
-    "kicker": "Chapter 1",
-    "en": "Disneyland: 2 visits",
-    "zh": "迪士尼入園兩次",
-    "note": "Some dates have ended",
-    "note_zh": "部分日期已過",
-    "vo": "hk/compilations/2026-12-20_week/vo/01.wav"
-   },
-   "clip": "hk/reels/2026-12-14_disneyland_879/HKUnlocked_disneyland_879.mp4"
-  },
-  {
    "title": "2. Nan Lian Garden: free entry / 南蓮園池 免費入場",
-   "card": {
-    "kicker": "Chapter 2",
+   "clip": "hk/reels/2026-12-16_nan_lian_free/HKUnlocked_nan_lian_free.mp4",
+   "banner": {
     "en": "Nan Lian Garden: free",
-    "zh": "南蓮園池 免費",
-    "vo": "hk/compilations/2026-12-20_week/vo/02.wav"
-   },
-   "clip": "hk/reels/2026-12-16_nan_lian_free/HKUnlocked_nan_lian_free.mp4"
+    "zh": "南蓮園池 免費"
+   }
   },
   {
    "title": "3. AIA Carnival from HK$140: pay less / 友邦嘉年華$140起點樣慳",
-   "card": {
-    "kicker": "Chapter 3",
+   "clip": "hk/reels/2026-12-17_aia_carnival/HKUnlocked_aia_carnival.mp4",
+   "banner": {
     "en": "AIA Carnival: pay less",
-    "zh": "友邦嘉年華點樣慳",
-    "vo": "hk/compilations/2026-12-20_week/vo9/03.wav"
-   },
-   "clip": "hk/reels/2026-12-17_aia_carnival/HKUnlocked_aia_carnival.mp4"
+    "zh": "友邦嘉年華點樣慳"
+   }
   },
   {
    "title": "4. HK to Macau: bridge bus vs ferry / 去澳門：金巴定坐船",
-   "card": {
-    "kicker": "Chapter 4",
+   "clip": "hk/reels/2026-12-17_macau_bridge_vs_ferry/HKUnlocked_macau_bridge_vs_ferry.mp4",
+   "banner": {
     "en": "Macau: bus or ferry?",
-    "zh": "去澳門：金巴定坐船？",
-    "vo": "hk/compilations/2026-12-20_week/vo9/04.wav"
-   },
-   "clip": "hk/reels/2026-12-17_macau_bridge_vs_ferry/HKUnlocked_macau_bridge_vs_ferry.mp4"
+    "zh": "去澳門：金巴定坐船？"
+   }
   },
   {
    "title": "5. WestK Christmas: free entry / 西九聖誕 免費入場",
-   "card": {
-    "kicker": "Chapter 5",
+   "clip": "hk/reels/2026-12-18_westk_christmas_free/HKUnlocked_westk_christmas_free.mp4",
+   "banner": {
     "en": "WestK Christmas: free",
-    "zh": "西九聖誕 免費",
-    "vo": "hk/compilations/2026-12-20_week/vo9/05.wav"
-   },
-   "clip": "hk/reels/2026-12-18_westk_christmas_free/HKUnlocked_westk_christmas_free.mp4"
+    "zh": "西九聖誕 免費"
+   }
   },
   {
    "title": "6. 3 mistakes on your first Shenzhen trip / 第一次深圳一日遊 3個伏位",
-   "card": {
-    "kicker": "Chapter 6",
+   "clip": "hk/reels/2026-12-19_shenzhen_3_mistakes/HKUnlocked_shenzhen_3_mistakes.mp4",
+   "banner": {
     "en": "Shenzhen: 3 mistakes",
-    "zh": "深圳一日遊 3個伏位",
-    "vo": "hk/compilations/2026-12-20_week/vo9/06.wav"
-   },
-   "clip": "hk/reels/2026-12-19_shenzhen_3_mistakes/HKUnlocked_shenzhen_3_mistakes.mp4"
+    "zh": "深圳一日遊 3個伏位"
+   }
   },
   {
    "title": "7. Guess the fare: Sheung Shui to Lo Wu / 估車費：上水去羅湖",
-   "card": {
-    "kicker": "Chapter 7",
+   "clip": "hk/reels/2026-12-19_lowu_fare_guess/HKUnlocked_lowu_fare_guess.mp4",
+   "banner": {
     "en": "Guess the fare to Lo Wu",
-    "zh": "估車費：去羅湖",
-    "vo": "hk/compilations/2026-12-20_week/vo9/07.wav"
-   },
-   "clip": "hk/reels/2026-12-19_lowu_fare_guess/HKUnlocked_lowu_fare_guess.mp4"
+    "zh": "估車費：去羅湖"
+   }
   },
   {
    "title": "8. Sunset Peak silvergrass: the route / 大東山芒草 港鐵出發路線",
-   "card": {
-    "kicker": "Chapter 8",
+   "clip": "hk/reels/2026-12-20_sunset_peak_route/HKUnlocked_sunset_peak_route.mp4",
+   "banner": {
     "en": "Sunset Peak: the route",
-    "zh": "大東山芒草 路線",
-    "vo": "hk/compilations/2026-12-20_week/vo9/08.wav"
-   },
-   "clip": "hk/reels/2026-12-20_sunset_peak_route/HKUnlocked_sunset_peak_route.mp4"
+    "zh": "大東山芒草 路線"
+   }
   },
   {
    "title": "9. Say it in Cantonese: ask the way / 廣東話點講：行山問路",
-   "card": {
-    "kicker": "Chapter 9",
+   "clip": "hk/reels/2026-12-20_cantonese_ask_the_way/HKUnlocked_cantonese_ask_the_way.mp4",
+   "banner": {
     "en": "Say it in Cantonese",
-    "zh": "廣東話點講",
-    "vo": "hk/compilations/2026-12-20_week/vo9/09.wav"
-   },
-   "clip": "hk/reels/2026-12-20_cantonese_ask_the_way/HKUnlocked_cantonese_ask_the_way.mp4"
-  },
-  {
-   "title": "Comment / 留言",
-   "card": {
-    "kicker": "Thanks for watching",
-    "en": "Which one helped you most?",
-    "zh": "邊條最幫到你？留言話我知",
-    "credit": [
-     "Animation drawn in code by HK Unlocked (Blender)",
-     "Map data © OpenStreetMap contributors (ODbL)"
-    ],
-    "vo": "hk/compilations/2026-12-20_week/vo/11.wav"
+    "zh": "廣東話點講"
    }
   }
  ],
  "note": "14-20 Dec 2026 week; Tim Ho Wan (15 Dec, Citi card-only deal) left out",
- "rev": "20 Dec 13:00: Ocean Park chapter removed, nine chapters, cards re-voiced"
+ "rev": "20 Dec 13:30: continuous mode (owner): no static cards, Reels back to back with 0.3 s crossfades, overlay banners, Reel CTAs/end cards trimmed"
 }

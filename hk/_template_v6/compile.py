@@ -7,6 +7,8 @@ import json, os, subprocess, sys
 from PIL import Image, ImageDraw, ImageFont
 D = os.path.abspath(sys.argv[1]); ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 job = json.load(open(f'{D}/comp.json')); W, H = 1080, 1920
+if job.get('mode') == 'continuous':   # owner rule 20 Dec 2026: compilations run continuously, no static cards
+    sys.argv = [os.path.join(os.path.dirname(__file__), 'compile_cont.py'), D]; exec(open(sys.argv[0]).read()); sys.exit(0)
 INK, TEAL, GOLD, PAPER, MUTE, RED = (14, 33, 46), (11, 79, 92), (255, 201, 60), (248, 245, 238), (110, 120, 124), (196, 52, 44)
 FB = f'{ROOT}/hk/fonts/Montserrat-ExtraBold.ttf'; FS = f'{ROOT}/hk/fonts/Montserrat-SemiBold.ttf'
 ZH = next(p for p in ('/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc', '/usr/share/fonts/noto-cjk/NotoSansCJK-Bold.ttc') if os.path.exists(p))

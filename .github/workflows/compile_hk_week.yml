@@ -28,4 +28,5 @@ jobs:
             hk/compilations/${{ steps.f.outputs.folder }}/*.mp4
             hk/compilations/${{ steps.f.outputs.folder }}/chapters.txt
             hk/compilations/${{ steps.f.outputs.folder }}/cards/
+            hk/compilations/${{ steps.f.outputs.folder }}/qa/
           retention-days: 14
