@@ -214,6 +214,10 @@ class Anat:
         self.hem.inputs['Strength'].default_value = 6.0 * glow
         k_ = 1.0 + 1.3 * (1.0 - pierce); self.halo.scale = (k_, k_, 3.4 * k_ ** 0.5)     # travel shots: a wider glow so the bone reads among the loops
         if self.item == 'ring':
+            if not getattr(self, '_ring_see', False):     # gate 2 stills: 4 layers at alpha .55 hid the ring -> ghostier X-ray walls / bones for the ring Short
+                for g_, a_ in (('eso', 0.40), ('sto', 0.30), ('small', 0.22), ('colon', 0.24), ('rectum', 0.26), ('ribs', 0.17), ('pelvis', 0.15)):
+                    L.bsdf(self.m[g_]).inputs['Alpha'].default_value = a_
+                self._ring_see = True
             for b_, e_ in self.gem_bsdf: b_.inputs['Emission Strength'].default_value = e_ * glow
             self.halo.scale = (2.2, 2.2, 2.2); self.halo.location = (0.0, 0.0, 0.02)     # a soft rim of glow just past the band (r 14 mm), the ring shape stays readable
             self.hem.inputs['Strength'].default_value = 1.6 * glow
