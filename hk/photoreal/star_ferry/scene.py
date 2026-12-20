@@ -156,11 +156,11 @@ bpy.ops.mesh.primitive_plane_add(size=2)
 sea = bpy.context.active_object
 oc = sea.modifiers.new('ocean', 'OCEAN')
 oc.geometry_mode = 'GENERATE'
-oc.resolution = 18
-oc.spatial_size = 50
-oc.repeat_x = oc.repeat_y = 8
-oc.wave_scale = 1.6
-oc.choppiness = 1.6
+oc.resolution = 24
+oc.spatial_size = 500
+oc.repeat_x = oc.repeat_y = 1
+oc.wave_scale = 0.25
+oc.choppiness = 1.0
 oc.wind_velocity = 9
 oc.wave_alignment = 0.4
 oc.use_normals = True
@@ -168,12 +168,15 @@ for p in sea.data.polygons: p.use_smooth = True
 wm = bpy.data.materials.new('sea'); wm.use_nodes = True
 nt = wm.node_tree; b = nt.nodes['Principled BSDF']
 b.inputs['Base Color'].default_value = (0.012, 0.035, 0.035, 1)
-b.inputs['Roughness'].default_value = 0.06
+b.inputs['Roughness'].default_value = 0.10
 b.inputs['IOR'].default_value = 1.333
 # fine ripples on top of the ocean geometry
 tex = nt.nodes.new('ShaderNodeTexNoise'); tex.inputs['Scale'].default_value = 0.35; tex.inputs['Detail'].default_value = 10; tex.inputs['Roughness'].default_value = 0.65
 bump = nt.nodes.new('ShaderNodeBump'); bump.inputs['Strength'].default_value = 0.45
-nt.links.new(tex.outputs['Fac'], bump.inputs['Height']); nt.links.new(bump.outputs['Normal'], b.inputs['Normal'])
+tex2 = nt.nodes.new('ShaderNodeTexNoise'); tex2.inputs['Scale'].default_value = 4.0; tex2.inputs['Detail'].default_value = 6
+bump2 = nt.nodes.new('ShaderNodeBump'); bump2.inputs['Strength'].default_value = 0.25
+nt.links.new(tex.outputs['Fac'], bump.inputs['Height']); nt.links.new(tex2.outputs['Fac'], bump2.inputs['Height'])
+nt.links.new(bump.outputs['Normal'], bump2.inputs['Normal']); nt.links.new(bump2.outputs['Normal'], b.inputs['Normal'])
 sea.data.materials.append(wm)
 # far water out to the skyline (flat + bump)
 bpy.ops.mesh.primitive_plane_add(size=9000, location=(0, 0, -0.05))
@@ -205,15 +208,15 @@ def facade_mat(name, kind, tint):
     br.inputs['Scale'].default_value = 1.0
     nt.links.new(cb.outputs['Vector'], br.inputs['Vector'])
     if kind == 'glass':
-        br.inputs['Brick Width'].default_value = 1.5; br.inputs['Row Height'].default_value = 3.6
-        br.inputs['Mortar Size'].default_value = 0.12
+        br.inputs['Brick Width'].default_value = 1.5; br.inputs['Row Height'].default_value = 3.8
+        br.inputs['Mortar Size'].default_value = 0.45
         br.inputs['Color1'].default_value = (*tint, 1); br.inputs['Color2'].default_value = (*[c * 1.25 for c in tint], 1)
-        br.inputs['Mortar'].default_value = (0.30, 0.31, 0.32, 1)
+        br.inputs['Mortar'].default_value = (0.55, 0.56, 0.56, 1)
         b.inputs['Metallic'].default_value = 0.7; b.inputs['Roughness'].default_value = 0.10
     else:
-        br.inputs['Brick Width'].default_value = 2.2; br.inputs['Row Height'].default_value = 3.0
-        br.inputs['Mortar Size'].default_value = 0.75
-        br.inputs['Color1'].default_value = (0.05, 0.06, 0.07, 1); br.inputs['Color2'].default_value = (0.10, 0.10, 0.10, 1)
+        br.inputs['Brick Width'].default_value = 3.0; br.inputs['Row Height'].default_value = 3.0
+        br.inputs['Mortar Size'].default_value = 0.8
+        br.inputs['Color1'].default_value = (0.015, 0.018, 0.022, 1); br.inputs['Color2'].default_value = (0.04, 0.04, 0.045, 1)
         br.inputs['Mortar'].default_value = (*tint, 1)
         b.inputs['Roughness'].default_value = 0.55
     # large-scale variation so blocks of the same palette do not look identical
@@ -352,7 +355,7 @@ d = (LOOK - CAM); d.z = 0; d.normalize()
 FP = CAM + d * 62
 ferry.location = (FP.x, FP.y, 0.05)
 ferry.rotation_euler = (0.0, 0.006, math.atan2(d.y, d.x) + math.radians(38))
-sea.location = (FP.x, FP.y, 0)  # ocean mesh is centred on its origin
+sea.location = ((FP.x + CAM.x) / 2, (FP.y + CAM.y) / 2, 0)  # ocean mesh is centred on its origin
 far.location = (CAM.x, CAM.y, -0.05)
 
 # ---------------- haze (mist pass in the compositor) ----------------
@@ -374,10 +377,10 @@ ct.links.new(m2.outputs[0], mix.inputs['Fac'])
 ct.links.new(rl.outputs['Image'], mix.inputs[1])
 # light art finish: painterly smoothing + soft ink edges, mixed lightly over the render
 kw = ct.nodes.new('CompositorNodeKuwahara'); kw.variation = 'ANISOTROPIC'
-try: kw.inputs['Size'].default_value = 3
-except Exception: kw.size = 3
+try: kw.inputs['Size'].default_value = 2
+except Exception: kw.size = 2
 ct.links.new(mix.outputs[0], kw.inputs['Image'])
-paint = ct.nodes.new('CompositorNodeMixRGB'); paint.inputs['Fac'].default_value = 0.35
+paint = ct.nodes.new('CompositorNodeMixRGB'); paint.inputs['Fac'].default_value = 0.25
 ct.links.new(mix.outputs[0], paint.inputs[1]); ct.links.new(kw.outputs[0], paint.inputs[2])
 sob = ct.nodes.new('CompositorNodeFilter'); sob.filter_type = 'SOBEL'
 bw = ct.nodes.new('CompositorNodeRGBToBW'); ct.links.new(mix.outputs[0], sob.inputs['Image']); ct.links.new(sob.outputs[0], bw.inputs[0])
