@@ -598,6 +598,12 @@ def fr_pass(G, kr):
 # +-WDEV_KEEP; the palm stays in its plane (flat on the desk), props held by that hand turn with it.
 WDEV_DEFAULT = 'Sam,Ruth'
 WDEV_KEEP = float(os.environ.get('KW_HG_WDEV_KEEP', '25'))
+WDEV_KEEP_BY = {}                                     # per-character keep (deg), env KW_HG_WDEV_KEEP_<NAME> wins
+
+
+def wdev_keep(name):
+    v = os.environ.get('KW_HG_WDEV_KEEP_' + name.upper())
+    return float(v) if v else WDEV_KEEP_BY.get(name, WDEV_KEEP)
 
 
 def wdev_on(name):
@@ -626,8 +632,9 @@ def wdev_pass(G, kr, shot):
         fy = Fp.col[1]; dev = math.degrees(math.atan2(fy.dot(Hp.col[0]), fy.dot(Hp.col[1])))
         devr = math.degrees(math.atan2(Fr.col[1].dot(Hr.col[0]), Fr.col[1].dot(Hr.col[1])))
         d = (dev - devr + 180) % 360 - 180
-        if abs(d) <= WDEV_KEEP: continue
-        th = math.copysign(WDEV_KEEP, d) - d; W = Hm.translation.copy()
+        kp = wdev_keep(G.p.name)
+        if abs(d) <= kp: continue
+        th = math.copysign(kp, d) - d; W = Hm.translation.copy()
         D = Matrix.Translation(W) @ Matrix.Rotation(math.radians(th), 4, Hp.col[2]) @ Matrix.Translation(-W)
         for nm in _hand_chain(G, sd): mats[nm] = D @ (R @ rig.pose.bones[nm].matrix)
         turn[sd] = D
