@@ -184,6 +184,7 @@ class Graft:
         fb0 = None
         if fr_on(self.p.name) and getattr(self, 'ftw_basis', None) is not None: fr_pass(self, kr)
         fb0 = fp_lift(self, kr, shot) if getattr(self, 'fp_on', False) else None
+        if sp_on(self.p.name) and getattr(self, 'ftw_basis', None) is not None: sp_pass(self, kr)
         if arm_on(self.p.name) and getattr(self, 'ftw_basis', None) is not None:
             fbk = dict(getattr(self, '_fb0', {})) if fb0 is None else fb0
             if arm_pass(self, kr, shot): fb0 = fbk
@@ -389,9 +390,9 @@ def b0_pass(G, kr):
 # W1 (20 Dec, wrist twist items): the kit puts the whole pronation / supination into the wrist (MakeHuman wrist vs
 # lowerarm02), so the HG hand turns up to 166 deg on the forearm.  In a real arm the turn happens in the forearm, so the
 # twist beyond +-FTW_KEEP moves onto the HG forearm (about its own axis); the hand and fingers keep their world pose.
-FTW_DEFAULT = 'Sam,Howard,Ben,Maya'      # W1 PASS 20 Dec (Sam); other characters one at a time
+FTW_DEFAULT = 'Sam,Howard,Ben,Maya,Ruth'      # W1 PASS 20 Dec (Sam); other characters one at a time
 FTW_KEEP = float(os.environ.get('KW_HG_FTW_KEEP', '30'))
-FTW_KEEP_BY = {}       # per character (retry 20 Dec): Ruth's sweater sleeve needs a smaller forearm turn
+FTW_KEEP_BY = {'Ruth': 45}     # per character (retry 20 Dec): Ruth's sweater sleeve needs a smaller forearm turn
 
 
 def ftw_keep(name):
@@ -635,6 +636,76 @@ def wdev_pass(G, kr, shot):
         if h.kind == 'hold':
             ob = kr.FX.props.get(h.prop)
             if ob is not None: ob.matrix_world = turn[j[1]] @ ob.matrix_world
+    return True
+
+
+# ---------------------------------------------------------------- S1 spine curve (lower-back + S-curve vs the HG pose)
+# Body check 18 Dec: the kit bends the HG lower back 10-13 deg forward (HG pose ~0-2.5) and the S-curve (upper minus
+# lower back sag) reads -13..-17 (HG -2..-5). Each frame, before the props: the chain from spine.001 up turns about the
+# person's left axis at the spine.001 head until the lower-back sag is the HG value, then the chain from spine.002 up
+# turns at its head until the S-curve is the HG value. The legs / pelvis stay; both arms are put back on the same wrist
+# world positions by a 2-bone arm IK (elbow towards its old world spot), the hands keep their world rotation.
+SP_DEFAULT = ''
+SP_HG = {'Sam': (0.1, -2.2), 'Ruth': (0.0, -2.0), 'Ben': (2.5, -5.3), 'Remy': (2.2, -4.7), 'Howard': (1.8, -4.4), 'Maya': (3.0, -4.5)}   # Maya: lower back not open (HG value not logged), 3.0 keeps her trunk lean
+
+
+def sp_on(name):
+    v = os.environ.get('KW_HG_SP', SP_DEFAULT).strip()
+    if v in ('', '0'): return False
+    return v == 'all' or name in [x.strip() for x in re.split('[,+]', v)]
+
+
+def _chain_from(G, top):
+    par = G.hg_parent
+    def under(n):
+        while n in par:
+            n = par[n]
+            if n == top: return True
+        return False
+    return [top] + [n for n in G.rig.pose.bones.keys() if under(n)]
+
+
+def sp_pass(G, kr):
+    tg = SP_HG.get(G.p.name)
+    rig = G.rig; R = rig.matrix_world
+    if tg is None or any(b not in rig.pose.bones for b in ('spine.001', 'spine.002', 'neck', 'thigh.L', 'thigh.R')): return False
+    bpy.context.view_layer.update()
+    W = lambda n: R @ rig.pose.bones[n].matrix
+    P = (W('thigh.L').translation + W('thigh.R').translation) / 2
+    l = W('thigh.L').translation - W('thigh.R').translation; l.z = 0; l.normalize(); up = V((0, 0, 1)); f = l.cross(up)
+    sag = lambda a, b: math.degrees(math.atan2((b - a).dot(f), (b - a).dot(up)))
+    O1 = W('spine.001').translation.copy(); M = W('spine.002').translation.copy(); N = W('neck').translation.copy()
+    rot = lambda ang, O: Matrix.Translation(O) @ Matrix.Rotation(math.radians(ang), 4, l) @ Matrix.Translation(-O)
+    lumb0, s0 = sag(P, M), sag(M, N) - sag(P, M); a1 = 0.0
+    if tg[0] is not None:
+        for _ in range(4):           # Newton on the lower-back sag (pivot above the hip line: not 1:1)
+            Mx = rot(a1, O1) @ M; e = sag(P, Mx) - tg[0]
+            if abs(e) < 0.2: break
+            Md = rot(a1 + 0.5, O1) @ M; k = (sag(P, Md) - sag(P, Mx)) / 0.5
+            if abs(k) < 1e-3: break
+            a1 -= e / k
+    D1 = rot(a1, O1); M1 = D1 @ M; N1 = D1 @ N
+    e2 = (sag(M1, N1) - sag(P, M1)) - tg[1]; D2 = rot(-e2, M1)       # rotation about l moves the sag 1:1
+    hands = {sd: {n: W(n).copy() for n in _hand_chain(G, sd)} for sd in 'LR' if f'hand.{sd}' in rig.pose.bones}
+    elb0 = {sd: W(f'forearm.{sd}').translation.copy() for sd in hands}
+    up2 = set(_chain_from(G, 'spine.002')); mats = {}
+    for n in _chain_from(G, 'spine.001'):
+        mats[n] = (D2 @ D1 if n in up2 else D1) @ W(n)
+    if os.environ.get('KW_HG_SP_DBG'): print('humgen S1', G.p.name, 'lumbar', round(lumb0, 1), 'S', round(s0, 1), 'turn', round(a1, 1), round(-e2, 1), flush=True)
+    _set_world(G, mats)
+    out = {}
+    for sd, H0 in hands.items():     # arms back on the wrist
+        ua, fa, ha = f'upper_arm.{sd}', f'forearm.{sd}', f'hand.{sd}'
+        Mu, Mf = W(ua), W(fa); S, E = Mu.translation.copy(), Mf.translation.copy(); A = W(ha).translation.copy()
+        A2 = H0[ha].translation.copy(); l1, l2 = (E - S).length, (A - E).length; d = (A2 - S).length
+        d = max(abs(l1 - l2) + 1e-4, min(l1 + l2 - 1e-4, d)); ax = (A2 - S).normalized()
+        Ep = elb0[sd]; pole = (Ep - S) - ax * (Ep - S).dot(ax)      # elbow towards where it was in the world
+        if pole.length < 1e-6: continue
+        pole.normalize(); x = (l1 * l1 - l2 * l2 + d * d) / (2 * d); y = math.sqrt(max(0.0, l1 * l1 - x * x)); E2 = S + ax * x + pole * y
+        def turn(Mx, a0, b0, t):
+            q = a0.normalized().rotation_difference(b0.normalized()).to_matrix(); Nn = (q @ Mx.to_3x3()).to_4x4(); Nn.translation = t; return Nn
+        out[ua] = turn(Mu, E - S, E2 - S, S); out[fa] = turn(Mf, A - E, A2 - E2, E2); out.update(H0)
+    if out: _set_world(G, out)
     return True
 
 
