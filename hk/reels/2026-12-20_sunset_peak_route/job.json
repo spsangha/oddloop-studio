@@ -37,8 +37,12 @@
      "芒草12月初最靚"
     ],
     [
-     6,
-     "漁護署導賞員喺伯公坳"
+     4,
+     "不過漁護署導賞員"
+    ],
+    [
+     4,
+     "喺伯公坳"
     ],
     [
      4,
@@ -56,7 +60,7 @@
      "搭東涌綫去東涌"
     ],
     [
-     5,
+     3,
      "中環出發 八達通$24.3"
     ]
    ]
@@ -71,7 +75,7 @@
      "轉3M巴士去伯公坳"
     ],
     [
-     5,
+     3,
      "星期日車費$19.6"
     ]
    ]
@@ -94,7 +98,7 @@
      "落到南山"
     ],
     [
-     6,
+     5,
      "6.5公里 約3小時"
     ]
    ]
@@ -105,7 +109,7 @@
    "say": "Sunset is five forty-four p.m.: start by noon, bring water and grippy shoes, skip it in a storm warning.",
    "caps": [
     [
-     3,
+     4,
      "日落5:44pm"
     ],
     [
@@ -129,10 +133,10 @@
    "caps": [
     [
      2,
-     "東涌"
+     "港鐵去東涌"
     ],
     [
-     6,
+     7,
      "3M巴士上伯公坳"
     ],
     [
@@ -147,7 +151,21 @@
   },
   {
    "text": "Pak Kung Au or Nam Shan: which way would you climb? Comment below.",
-   "zh": "你會由伯公坳定南山上？留言話我知"
+   "zh": "你會由伯公坳定南山上？留言話我知",
+   "caps": [
+    [
+     6,
+     "伯公坳定南山？"
+    ],
+    [
+     5,
+     "你會由邊頭上？"
+    ],
+    [
+     2,
+     "留言話我知"
+    ]
+   ]
   }
  ],
  "date": "2026-12-20",
@@ -199,8 +217,8 @@
  "pill": {
   "from": 1.4,
   "until": "L3",
-  "en": "Bus 3M · Pak Kung Au",
-  "zh": "3M巴士 · 伯公坳"
+  "en": "Bus 3M",
+  "zh": "3M巴士 → 伯公坳 Pak Kung Au"
  },
  "topic": {
   "place": "Sunset Peak (Tai Tung Shan), Lantau: Lantau Trail Stage 2 from Pak Kung Au to Nam Shan",

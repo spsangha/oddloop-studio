@@ -62,7 +62,7 @@
    "say": "M goi means excuse me. Dim haang: which way?",
    "caps": [
     [
-     4,
+     5,
      "唔該＝excuse me"
     ],
     [
@@ -77,12 +77,16 @@
    "say": "Swap in any place, or ask the A F C D guides at Pak Kung Au.",
    "caps": [
     [
-     5,
+     4,
      "換個地名就用得"
     ],
     [
-     7,
-     "或者問伯公坳漁護署導賞員"
+     4,
+     "或者問漁護署"
+    ],
+    [
+     5,
+     "伯公坳導賞員"
     ]
    ]
   },
@@ -95,7 +99,17 @@
   },
   {
    "text": "Which phrase next? Comment below.",
-   "zh": "下次想學邊句？留言話我知"
+   "zh": "下次想學邊句？留言話我知",
+   "caps": [
+    [
+     3,
+     "下次想學邊句？"
+    ],
+    [
+     2,
+     "留言話我知"
+    ]
+   ]
   }
  ],
  "captions_from": 3.0,
