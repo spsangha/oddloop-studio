@@ -182,6 +182,9 @@ class Graft:
         if getattr(self, 'b0_basis', None): b0_reset(self)
         if os.environ.get('KW_HG_FP_DBG') and 'forearm.R' in self.rig.pose.bones: print('FPDBG pre', tuple(round(1000 * x) for x in self.rig.matrix_world @ self.rig.pose.bones['forearm.R'].head), flush=True)
         fb0 = fp_lift(self, kr, shot) if getattr(self, 'fp_on', False) else None
+        if arm_on(self.p.name) and getattr(self, 'ftw_basis', None) is not None:
+            fbk = dict(getattr(self, '_fb0', {})) if fb0 is None else fb0
+            if arm_pass(self, kr, shot): fb0 = fbk
         _dbg = os.environ.get('KW_HG_FP_DBG')
         def _el(tag):
             if _dbg and 'forearm.R' in self.rig.pose.bones: print('FPDBG', tag, tuple(round(1000 * x) for x in self.rig.matrix_world @ self.rig.pose.bones['forearm.R'].head), tuple(round(1000 * x) for x in self.rig.matrix_world @ self.rig.pose.bones['hand.R'].head), flush=True)
@@ -530,6 +533,119 @@ def fp_lift(G, kr, shot):
     return keep
 
 
+# ---------------------------------------------------------------- A1 standing arm clearance (arms through the torso)
+# Standing / walking, free hands only (no hand job on that side): the kit hangs the HG arms into the torso sides (body
+# check 18 Dec: 30-110 arm verts up to 58 mm inside). On the first standing frame the smallest shoulder opening (about
+# the person's forward axis, 1 deg steps, max ARM_MAX) that brings the arm verts inside the torso to <= ARM_VERTS is
+# found per side; every standing frame turns the whole arm chain by it about the shoulder joint.
+ARM_DEFAULT = ''
+ARM_MAX = float(os.environ.get('KW_HG_ARM_MAX', '12'))
+ARM_VERTS = int(os.environ.get('KW_HG_ARM_VERTS', '10'))
+
+
+def arm_on(name):
+    v = os.environ.get('KW_HG_ARM', ARM_DEFAULT).strip()
+    if v in ('', '0'): return False
+    return v == 'all' or name in [x.strip() for x in re.split('[,+]', v)]
+
+
+def _arm_chain(G, sd):
+    par = G.hg_parent; top = f'upper_arm.{sd}'
+    def under(n):
+        while n in par:
+            n = par[n]
+            if n == top: return True
+        return False
+    return [top] + [n for n in G.rig.pose.bones.keys() if under(n)]
+
+
+def _arm_inside(G):
+    """arm verts (weight > 0.6) more than 3 mm inside the torso surface, per side"""
+    import sys as _s
+    rp = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'runpod')
+    if rp not in _s.path: _s.path.insert(0, rp)
+    import bodycheck_lib as BL
+    B = G.body; co, nr, po = BL.ev(B, masks=False)
+    if len(co) != len(B.data.vertices): return {}
+    if not hasattr(G, '_arm_w'):
+        wt = BL.vg_weights(B, BL.TORSO); G._arm_keep = wt > 0.6
+        G._arm_w = {sd: BL.vg_weights(B, (f'upper_arm.{sd}', f'forearm.{sd}', f'hand.{sd}') + tuple(f'f_{f}.0{j}.{sd}' for f in BL.FINGERS for j in (1, 2, 3))) > 0.6 for sd in 'LR'}
+        G._arm_po = [p for p in po if all(G._arm_keep[i] for i in p)]
+    tt = BL.bvh(co, G._arm_po); out = {}
+    for sd in 'LR':
+        d = BL.signed(co[G._arm_w[sd]], tt, near=0.06); d = d[~np.isnan(d)]
+        out[sd] = int((d < -0.003).sum())
+        if os.environ.get('KW_HG_ARM_DBG'):
+            P = co[G._arm_w[sd]]; dd = BL.signed(P, tt, near=0.06); m = dd < -0.003
+            S = np.array(G.rig.matrix_world @ G.rig.pose.bones[f'upper_arm.{sd}'].head)
+            r = np.linalg.norm(P[m] - S, axis=1) if m.any() else np.zeros(1)
+            G._arm_dbg = f'dist from shoulder cm p10 {100*np.percentile(r,10):.1f} p50 {100*np.percentile(r,50):.1f} p90 {100*np.percentile(r,90):.1f} max_in_mm {-1000*np.nanmin(dd):.1f}'
+    return out
+
+
+def _arm_mats(G, sd, ang):
+    import hg_motion as HM
+    rig = G.rig; R = rig.matrix_world; Lp, Fp, Up = HM._person_axes(G.p)
+    S = (R @ rig.pose.bones[f'upper_arm.{sd}'].matrix).translation.copy()
+    q = Matrix.Rotation(math.radians(ang) * (1 if sd == 'L' else -1), 4, Fp)
+    out = {}
+    for nm in _arm_chain(G, sd):
+        M = R @ rig.pose.bones[nm].matrix
+        out[nm] = Matrix.Translation(S) @ q @ Matrix.Translation(-S) @ M
+    return out
+
+
+def _set_world(G, mats):
+    rig = G.rig; Ri = rig.matrix_world.inverted(); par = G.hg_parent
+    def depth(n): return 0 if n not in par else 1 + depth(par[n])
+    for nm in mats:
+        if nm not in G.ftw_basis: G.ftw_basis[nm] = rig.pose.bones[nm].matrix_basis.copy()
+        if nm.startswith('forearm.'): rig.pose.bones[nm].rotation_mode = 'QUATERNION'
+        for c in rig.pose.bones[nm].constraints:
+            if c.name == 'kw_follow': c.mute = True
+    dl = None
+    for nm in sorted(mats, key=depth):
+        if dl is not None and depth(nm) != dl: bpy.context.view_layer.update()
+        rig.pose.bones[nm].matrix = Ri @ mats[nm]; dl = depth(nm)
+    bpy.context.view_layer.update()
+    fb0 = getattr(G, '_fb0', None)
+    if fb0 is not None:
+        for sd in 'LR':
+            if f'forearm.{sd}' in mats and sd in fb0: fb0[sd] = rig.pose.bones[f'forearm.{sd}'].rotation_quaternion.copy()
+
+
+def arm_pass(G, kr, shot):
+    """A1 (after fp_lift, before the props go on the HG grip): standing free arms out of the torso"""
+    if fp_base(G, shot) != 'stand': return False
+    ra = G.ra; busy = {j[1] for j in getattr(kr, '_hand_jobs', []) if j[0] is ra and j[8] is not None}
+    sides = [sd for sd in 'LR' if sd not in busy and f'upper_arm.{sd}' in G.rig.pose.bones]
+    if not sides: return False
+    G.arm_abd = getattr(G, 'arm_abd', {})
+    for sd in sides:
+        if sd in G.arm_abd: continue
+        snap = {nm: G.rig.pose.bones[nm].matrix.copy() for nm in _arm_chain(G, sd)}
+        n0 = _arm_inside(G).get(sd, 0); a = 0.0; n = n0
+        while n > ARM_VERTS and a < ARM_MAX:
+            a += 1.0; _set_world(G, _arm_mats_from(G, sd, snap, a)); n = _arm_inside(G).get(sd, 0)
+            if os.environ.get('KW_HG_ARM_DBG'): print('A1DBG', sd, a, n, getattr(G, '_arm_dbg', ''), flush=True)
+        _set_world(G, {nm: G.rig.matrix_world @ M for nm, M in snap.items()})
+        G.arm_abd[sd] = a
+        print(f'humgen {G.p.name}: A1 {sd} arm opened {a:.0f} deg (arm verts in torso {n0} -> {n})', flush=True)
+    mats = {}
+    for sd in sides:
+        if G.arm_abd.get(sd): mats.update(_arm_mats(G, sd, G.arm_abd[sd]))
+    if not mats: return False
+    _set_world(G, mats); return True
+
+
+def _arm_mats_from(G, sd, snap, ang):
+    import hg_motion as HM
+    R = G.rig.matrix_world; Lp, Fp, Up = HM._person_axes(G.p)
+    S = (R @ snap[f'upper_arm.{sd}']).translation.copy()
+    q = Matrix.Rotation(math.radians(ang) * (1 if sd == 'L' else -1), 4, Fp)
+    return {nm: Matrix.Translation(S) @ q @ Matrix.Translation(-S) @ (R @ M) for nm, M in snap.items()}
+
+
 def fp_pass(G, kr, shot=None):
     """seated and other non-standing bases: 2-bone HG leg IK per planted foot (two passes: the shoe heel also rides on the shin)"""
     if shot is not None and fp_base(G, shot) == 'stand': return
@@ -760,6 +876,7 @@ def graft(kr, ra, role):
     bpy.context.view_layer.update()
     G.fit = {hb: (mb, (p.rig.matrix_world @ p.pb(mb).matrix).inverted() @ W) for hb, (mb, W) in fit.items()}
     G.ftw_on = ftw_on(p.name); G.fp_on = fp_on(p.name)
+    if arm_on(p.name): G.ftw_basis = getattr(G, 'ftw_basis', None) or {}; print(f'humgen {p.name}: A1 standing free arms out of the torso', flush=True)
     if G.fp_on: G.ftw_basis = getattr(G, 'ftw_basis', {}); print(f'humgen {p.name}: F1 planted feet to the floor (HG leg IK)', flush=True)
     if G.ftw_on: G.ftw_basis = {}; print(f'humgen {p.name}: W1 forearm takes the wrist twist (keep {FTW_KEEP:.0f} deg)', flush=True)
     if b0_on(p.name):
