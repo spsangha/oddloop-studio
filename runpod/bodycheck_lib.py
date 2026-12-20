@@ -127,10 +127,10 @@ def floor_z(rig, meshes, x, y, z0):
     """first surface below (x, y, z0) that is not the person; None = no scene floor (HG sandbox scene: floor z = 0)"""
     S = bpy.context.scene; dg = bpy.context.evaluated_depsgraph_get(); mine = {o.name for o in meshes} | {rig.name}
     org = V((x, y, z0)); hide = []
-    for _ in range(6):
+    for _ in range(24):      # 0.2 mm steps past the person's own hits: a 1 mm step skipped a rug top level with the sole
         hit, loc, n, i, ob, M = S.ray_cast(dg, org, V((0, 0, -1)))
         if not hit: return None
-        if ob.name in mine or ob.hide_render: org = loc - V((0, 0, 0.001)); continue
+        if ob.name in mine or ob.hide_render: org = loc - V((0, 0, 0.0002)); continue
         return loc.z
     return None
 

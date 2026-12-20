@@ -319,7 +319,7 @@ def frame(kr, shot, t, cloth=None, tips=None, only=None, cloth_each=None):
                 ii = gi.get(f'_shoe_{sd}')
                 if ii is None or not len(ii): continue
                 zmin = float(X[ii, 2].min()); fh = W(f'foot.{sd}')
-                h = HM._ray(kr, G, fh + V((0, 0, 0.05)), V((0, 0, -1)), 0.6, big=0.8)
+                h = HM._ray(kr, G, fh + V((0, 0, 0.05)), V((0, 0, -1)), 0.6, big=0.8, step=0.0002)
                 if h is not None: rec[f'sole_{sd}_mm'] = round(1000 * (zmin - h[0].z), 1)
         except Exception as e:
             import traceback; rec['skin_err'] = repr(e)[:120]; traceback.print_exc()

@@ -189,17 +189,17 @@ def _person_axes(p):
     return R3 @ V((1, 0, 0)), R3 @ V((0, -1, 0)), V((0, 0, 1))      # Lp (person's left), Fp (forward), Up
 
 
-def _ray(kr, G, o, d, dist, big=0.0):
+def _ray(kr, G, o, d, dist, big=0.0, step=0.002):
     """first hit on the scene that is NOT this person's own mesh (and, with big > 0, not a small prop: both footprint
     sides under `big` m, e.g. bottles or a mug standing on the desk) -> (loc, normal, obj) or None"""
     sc = bpy.context.scene; dg = bpy.context.evaluated_depsgraph_get(); own = set(o_.name for o_ in G.p.parts) | {G.body.name}
     oo = o.copy()
-    for _ in range(6):
+    for _ in range(6 if step >= 0.002 else 16):
         hit, loc, nr, _i, ob, _m = sc.ray_cast(dg, oo, d, distance=dist)
         if not hit: return None
         if ob.name not in own and not ob.name.endswith('_kwarmc') and not ob.hide_render and not (big and max(ob.dimensions.x, ob.dimensions.y) < big):
             return loc, nr, ob
-        oo = loc + d * 0.002
+        oo = loc + d * step
     return None
 
 
@@ -1159,7 +1159,8 @@ def _soles(kr, G):
     for sd in 'LR':
         if not zs[sd]: continue
         fh = G.rig.matrix_world @ G.rig.pose.bones[f'foot.{sd}'].head
-        h = _ray(kr, G, fh + V((0, 0, 0.05)), V((0, 0, -1)), 0.6, big=0.8)
+        import heads_hg as _hh_          # F1 on: fine ray steps (a 2 mm step skipped a rug top level with the sole)
+        h = _ray(kr, G, fh + V((0, 0, 0.05)), V((0, 0, -1)), 0.6, big=0.8, step=0.0002 if _hh_.fp_on(G.p.name) else 0.002)
         if h is not None: out[sd] = min(zs[sd]) - h[0].z
     return out
 

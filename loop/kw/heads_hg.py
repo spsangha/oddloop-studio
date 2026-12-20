@@ -180,11 +180,20 @@ class Graft:
         """after kwfx placed the props: HG finger curls + props on the HG grip; clipboard on the left palm, pen tip on the paper."""
         if getattr(self, 'ftw_basis', None): ftw_reset(self)
         if getattr(self, 'b0_basis', None): b0_reset(self)
-        if getattr(self, 'fp_on', False): fp_lift(self, kr, shot)
+        if os.environ.get('KW_HG_FP_DBG') and 'forearm.R' in self.rig.pose.bones: print('FPDBG pre', tuple(round(1000 * x) for x in self.rig.matrix_world @ self.rig.pose.bones['forearm.R'].head), flush=True)
+        fb0 = fp_lift(self, kr, shot) if getattr(self, 'fp_on', False) else None
+        _dbg = os.environ.get('KW_HG_FP_DBG')
+        def _el(tag):
+            if _dbg and 'forearm.R' in self.rig.pose.bones: print('FPDBG', tag, tuple(round(1000 * x) for x in self.rig.matrix_world @ self.rig.pose.bones['forearm.R'].head), tuple(round(1000 * x) for x in self.rig.matrix_world @ self.rig.pose.bones['hand.R'].head), flush=True)
+        _el('lift')
         _dress_can(kr)
         self.apply_contacts(kr, shot)
+        _el('contacts')
+        if fb0 is not None: self._fb0 = fb0       # F1: the G6 forearm roll used the lifted forearm this frame only
         if getattr(self, 'b0_basis', None): b0_pass(self, kr)
+        _el('b0')
         if getattr(self, 'ftw_basis', None) is not None and getattr(self, 'ftw_on', True): ftw_pass(self)
+        _el('ftw')
         if getattr(self, 'fp_on', False): fp_pass(self, kr, shot)
         if getattr(self, 'board', None) is None: return
         ra = self.ra
@@ -479,7 +488,7 @@ def fp_floor_gaps(G, kr):
     for sd in ('L', 'R'):
         if soles.get(sd) is None or f'foot.{sd}' not in rig.pose.bones: continue
         A = (R @ rig.pose.bones[f'foot.{sd}'].matrix).translation
-        hit = HM._ray(kr, G, A + V((0, 0, 0.05)), V((0, 0, -1)), 0.6, big=0.8)
+        hit = HM._ray(kr, G, A + V((0, 0, 0.05)), V((0, 0, -1)), 0.6, big=0.8, step=0.0002)
         if hit is not None: out[sd] = soles[sd] - hit[0].z
         if hit is not None and os.environ.get('KW_HG_FP_DBG'): print('humgen FP hit', sd, hit[2].name, round(1000 * hit[0].z, 1), 'sole', round(1000 * soles[sd], 1), flush=True)
     return out
@@ -503,6 +512,7 @@ def fp_lift(G, kr, shot):
     def depth(n): return 0 if n not in par else 1 + depth(par[n])
     for nm in names:
         if nm not in G.ftw_basis: G.ftw_basis[nm] = rig.pose.bones[nm].matrix_basis.copy()
+        if nm.startswith('forearm.'): rig.pose.bones[nm].rotation_mode = 'QUATERNION'
         for c in rig.pose.bones[nm].constraints:
             if c.name == 'kw_follow': c.mute = True
     dl = None
@@ -510,7 +520,13 @@ def fp_lift(G, kr, shot):
         if dl is not None and depth(nm) != dl: bpy.context.view_layer.update()
         rig.pose.bones[nm].matrix = Ri @ cur[nm]; dl = depth(nm)
     bpy.context.view_layer.update()
+    # the G6 forearm roll (_forearm_twist) rebuilds the forearm from its cached basis: give it the lifted one for this frame
+    keep = dict(getattr(G, '_fb0', {})); G._fb0 = dict(keep)
+    for sd in 'LR':
+        fb = rig.pose.bones.get(f'forearm.{sd}')
+        if fb is not None and f'forearm.{sd}' in names and sd in keep: G._fb0[sd] = fb.rotation_quaternion.copy()
     if os.environ.get('KW_HG_FP_DBG'): print('humgen FP stand gaps now', {k: round(1000 * v, 1) for k, v in fp_floor_gaps(G, kr).items()}, 'footz', round(1000 * (R @ rig.pose.bones['foot.L'].matrix).translation.z, 1), flush=True)
+    return keep
 
 
 def fp_pass(G, kr, shot=None):
@@ -532,7 +548,7 @@ def _fp_ik(G, kr, it):
         Mt, Ms, Mf = (R @ rig.pose.bones[b].matrix for b in (th, sh, ft))
         H, K, A = Mt.translation.copy(), Ms.translation.copy(), Mf.translation.copy()
         if it == 0: G._fp_last[sd] = A.copy()
-        hit = HM._ray(kr, G, A + V((0, 0, 0.05)), V((0, 0, -1)), 0.6, big=0.8)
+        hit = HM._ray(kr, G, A + V((0, 0, 0.05)), V((0, 0, -1)), 0.6, big=0.8, step=0.0002)
         if hit is None: continue
         gap = soles[sd] - hit[0].z
         planted = sd not in last or (A - last[sd]).length < 0.004
