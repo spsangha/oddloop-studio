@@ -1,0 +1,703 @@
+{
+ "slug": "sunset_peak_route",
+ "voice": {
+  "voice": "en-US-AvaNeural",
+  "rate": "+4%",
+  "fx": "b2",
+  "gaps": {
+   "default": 0.25,
+   "inner": 0.3
+  },
+  "max_silence": 0.28,
+  "silence_rms": 0.03
+ },
+ "lines": [
+  {
+   "text": "Sunset Peak silvergrass: the route from MTR.",
+   "zh": "大東山芒草 由港鐵出發路線",
+   "say": "Sunset Peak silvergrass: the route from the M T R.",
+   "caps": [
+    [
+     3,
+     "大東山芒草"
+    ],
+    [
+     4,
+     "由港鐵出發點去"
+    ]
+   ]
+  },
+  {
+   "text": "Past its early-December peak, but AFCD guides are at Pak Kung Au weekends until January 1.",
+   "zh": "芒草高峰已過 漁護署伯公坳導賞 週末做到1月1日",
+   "say": "Past its early-December peak, but A F C D guides are at Pak Kung Au weekends until January first.",
+   "caps": [
+    [
+     4,
+     "芒草12月初最靚"
+    ],
+    [
+     6,
+     "漁護署導賞員喺伯公坳"
+    ],
+    [
+     4,
+     "逢週末 做到1月1日"
+    ]
+   ]
+  },
+  {
+   "text": "Tung Chung Line to Tung Chung: HK$24.3 from Central.",
+   "zh": "東涌綫去東涌 中環出發八達通$24.3",
+   "say": "Tung Chung Line to Tung Chung: twenty-four dollars thirty from Central.",
+   "caps": [
+    [
+     6,
+     "搭東涌綫去東涌"
+    ],
+    [
+     5,
+     "中環出發 八達通$24.3"
+    ]
+   ]
+  },
+  {
+   "text": "Bus 3M to Pak Kung Au: HK$19.6 on Sundays.",
+   "zh": "轉3M巴士去伯公坳 星期日$19.6",
+   "say": "Bus three M to Pak Kung Au: nineteen dollars sixty on Sundays.",
+   "caps": [
+    [
+     6,
+     "轉3M巴士去伯公坳"
+    ],
+    [
+     5,
+     "星期日車費$19.6"
+    ]
+   ]
+  },
+  {
+   "text": "Lantau Trail Stage 2, over the 869 m top to Nam Shan: 6.5 km, about 3 hours.",
+   "zh": "鳳凰徑第二段 經869米山頂落南山 6.5公里 約3小時",
+   "say": "Lantau Trail Stage 2, over the eight-sixty-nine metre top, to Nam Shan: six point five kilometres, about three hours.",
+   "caps": [
+    [
+     4,
+     "鳳凰徑第二段"
+    ],
+    [
+     5,
+     "經869米大東山頂"
+    ],
+    [
+     3,
+     "落到南山"
+    ],
+    [
+     6,
+     "6.5公里 約3小時"
+    ]
+   ]
+  },
+  {
+   "text": "Sunset is 5:44 pm: start by noon, bring water and grippy shoes, skip it in a storm warning.",
+   "zh": "日落5:44pm 中午前起步 帶夠水 著防滑鞋 有暴雨或雷暴警告就唔好去",
+   "say": "Sunset is five forty-four p.m.: start by noon, bring water and grippy shoes, skip it in a storm warning.",
+   "caps": [
+    [
+     3,
+     "日落5:44pm"
+    ],
+    [
+     3,
+     "中午前起步"
+    ],
+    [
+     5,
+     "帶夠水 著防滑鞋"
+    ],
+    [
+     6,
+     "有暴雨或雷暴警告 唔好去"
+    ]
+   ]
+  },
+  {
+   "text": "Tung Chung, bus 3M up to Pak Kung Au, hike to Nam Shan, 3M back.",
+   "zh": "港鐵去東涌 3M上伯公坳 行去南山 3M返東涌",
+   "say": "Tung Chung, bus three M up to Pak Kung Au, hike to Nam Shan, three M back.",
+   "caps": [
+    [
+     2,
+     "東涌"
+    ],
+    [
+     6,
+     "3M巴士上伯公坳"
+    ],
+    [
+     4,
+     "行山去南山"
+    ],
+    [
+     2,
+     "3M返東涌"
+    ]
+   ]
+  },
+  {
+   "text": "Pak Kung Au or Nam Shan: which way would you climb? Comment below.",
+   "zh": "你會由伯公坳定南山上？留言話我知"
+  }
+ ],
+ "date": "2026-12-20",
+ "format": "map",
+ "look": "map_day",
+ "theme": "HARBOUR",
+ "category": "guide",
+ "out": "HKUnlocked_sunset_peak_route.mp4",
+ "format_row": 1,
+ "route_guide": true,
+ "content_format": "F24 Route map (FORMAT CYCLE week A, Sunday)",
+ "opener_pattern": "Place + season hook, then the route from MTR step by step on an animated map",
+ "no_photo_reason": "owner rule: no real photos or video and no AI images; the whole Reel is drawn in code in Blender (sketch-motion ink method) with an OSM map beat",
+ "captions_from": 3.0,
+ "tail": 0.85,
+ "music": null,
+ "foley": true,
+ "zh_min": 44,
+ "credits": [
+  "Animation drawn in code by HK Unlocked (Blender)",
+  "Map data © OpenStreetMap contributors (ODbL)"
+ ],
+ "gate": {
+  "dur": [
+   30,
+   45
+  ],
+  "words": [
+   80,
+   110
+  ]
+ },
+ "headline": {
+  "en": "Sunset Peak: {route from MTR}",
+  "zh": "大東山芒草 {港鐵出發路線}",
+  "until": 2.6,
+  "max_w": 760,
+  "size_en": 68,
+  "width": 830
+ },
+ "proof_at": 0.5,
+ "caveat": {
+  "at": 0.5,
+  "text": "Late season · hike 6.5 km",
+  "zh": "芒草季尾 · 行山6.5公里",
+  "tag": "caveat",
+  "until": "L2+0.4"
+ },
+ "pill": {
+  "from": 1.4,
+  "until": "L3",
+  "en": "Bus 3M · Pak Kung Au",
+  "zh": "3M巴士 · 伯公坳"
+ },
+ "topic": {
+  "place": "Sunset Peak (Tai Tung Shan), Lantau: Lantau Trail Stage 2 from Pak Kung Au to Nam Shan",
+  "angle": "late-season silvergrass route from MTR: Tung Chung Line to Tung Chung (HK$24.3 from Central, adult Octopus), NLB 3M to Pak Kung Au (HK$19.6 Sundays/holidays, HK$12.5 weekdays), Lantau Trail Stage 2 over the 869 m summit to Nam Shan (6.5 km, about 3 h), 3M back; AFCD silvergrass interpretation at Pak Kung Au weekends until 1 Jan 2027; sunset 5:44 pm 20 Dec; safety: start by noon, water, grippy shoes, no hiking in storm warnings",
+  "category": "hike",
+  "tags": [
+   "sunset peak",
+   "silvergrass",
+   "lantau trail stage 2",
+   "pak kung au",
+   "nlb 3m"
+  ]
+ },
+ "improve": {
+  "fixes": "owner 20 Dec rules: season checked on AFCD before the topic was kept (interpretation at Pak Kung Au to 1 Jan 2027); every on-screen number spoken; hike safety line (daylight, water, shoes, warnings); fares from MTR open data and NLB open data on the day; fresh deal search (none open to everyone)",
+  "new": "first mountain set in the Blender ink method: a silvergrass ridge with swaying plumes, the Sunset Peak stone huts, hikers on the stone steps, a Tung Chung Line train along the coast, the 3M bus climbing to Pak Kung Au with the AFCD guide stand, and a trailhead board with the sunset clock",
+  "from": "20 Dec /root job (A): DATED SCHEDULE Sun 20 Dec, FORMAT CYCLE week A Sunday F24"
+ },
+ "sameness": "checked vs 2026-12-19 lowu_fare_guess (TILE), 2026-12-19 shenzhen_3_mistakes (TRAIL), 2026-12-18 westk_christmas_free (MARKET), 2026-12-17 macau_bridge_vs_ferry (TRAM), 2026-12-17 aia_carnival (FESTIVE): first mountain ridge, silvergrass and stone-hut sets; HARBOUR theme not in the last five",
+ "palette": [
+  "2f5d9a",
+  "c8443a",
+  "7fa6a0",
+  "24518a",
+  "e3a83a"
+ ],
+ "plate": {
+  "file": "blender/plates/%04d.png",
+  "made_by": "HK Unlocked, Blender",
+  "frames": 489,
+  "keys": [
+   [
+    0,
+    0
+   ],
+   [
+    "L7",
+    488
+   ]
+  ],
+  "tags": [
+   {
+    "from": 3.37,
+    "until": 5.45,
+    "kind": "chip",
+    "en": "Peak was early December",
+    "zh": "芒草高峰：12月初"
+   },
+   {
+    "from": 5.54,
+    "until": 9.4,
+    "kind": "chip",
+    "en": "AFCD guides at Pak Kung Au, weekends to 1 Jan",
+    "zh": "漁護署伯公坳導賞 週末至1月1日",
+    "pos": [
+     56,
+     300
+    ]
+   },
+   {
+    "from": 9.5,
+    "until": 13.7,
+    "kind": "chip",
+    "en": "Tung Chung Line: $24.3 from Central",
+    "zh": "東涌綫 中環出發$24.3"
+   },
+   {
+    "from": 13.79,
+    "until": 17.7,
+    "kind": "chip",
+    "en": "Bus 3M: $19.6 on Sundays",
+    "zh": "3M巴士 星期日$19.6"
+   },
+   {
+    "from": 17.82,
+    "until": 19.9,
+    "kind": "chip",
+    "en": "Lantau Trail Stage 2",
+    "zh": "鳳凰徑第二段"
+   },
+   {
+    "from": 19.99,
+    "until": 22.3,
+    "kind": "chip",
+    "en": "Over the 869 m top",
+    "zh": "經869米山頂"
+   },
+   {
+    "from": 22.39,
+    "until": 25.25,
+    "kind": "chip",
+    "en": "6.5 km, about 3 hours",
+    "zh": "6.5公里 約3小時",
+    "pos": [
+     56,
+     300
+    ]
+   },
+   {
+    "from": 25.35,
+    "until": 28.8,
+    "kind": "chip",
+    "en": "Sunset 5:44 pm: start by noon",
+    "zh": "日落5:44pm 中午前起步"
+   },
+   {
+    "from": 28.91,
+    "until": 30.8,
+    "kind": "chip",
+    "en": "Water + grippy shoes",
+    "zh": "帶夠水 著防滑鞋"
+   },
+   {
+    "from": 30.86,
+    "until": 32.45,
+    "kind": "chip",
+    "en": "Storm warning? Skip it",
+    "zh": "有暴雨或雷暴警告 唔好去"
+   }
+  ],
+  "vignette": 0.22
+ },
+ "map": {
+  "area": "hkmacau",
+  "view": [
+   113.45,
+   21.95,
+   114.25,
+   22.55
+  ],
+  "mpp": 40,
+  "route": [],
+  "extra_routes": [
+   {
+    "from": "L7+0.1",
+    "dur": 0.9,
+    "pts": [
+     [
+      114.1577,
+      22.2847
+     ],
+     [
+      114.1617,
+      22.3045
+     ],
+     [
+      114.1604,
+      22.3178
+     ],
+     [
+      114.1537,
+      22.3266
+     ],
+     [
+      114.1262,
+      22.3484
+     ],
+     [
+      114.1075,
+      22.3585
+     ],
+     [
+      114.075,
+      22.352
+     ],
+     [
+      114.06,
+      22.35
+     ],
+     [
+      114.0289,
+      22.3317
+     ],
+     [
+      113.99,
+      22.31
+     ],
+     [
+      113.96,
+      22.297
+     ],
+     [
+      113.9416,
+      22.2893
+     ]
+    ]
+   },
+   {
+    "from": "L7+1.05",
+    "dur": 1.0,
+    "pts": [
+     [
+      113.9396,
+      22.2903
+     ],
+     [
+      113.9432,
+      22.2937
+     ],
+     [
+      113.9473,
+      22.2907
+     ],
+     [
+      113.9449,
+      22.2873
+     ],
+     [
+      113.9405,
+      22.2818
+     ],
+     [
+      113.9369,
+      22.2789
+     ],
+     [
+      113.9334,
+      22.2764
+     ],
+     [
+      113.9342,
+      22.2709
+     ],
+     [
+      113.9366,
+      22.2655
+     ],
+     [
+      113.9382,
+      22.2615
+     ],
+     [
+      113.9401,
+      22.2577
+     ],
+     [
+      113.9403,
+      22.2535
+     ],
+     [
+      113.9424,
+      22.2491
+     ]
+    ]
+   },
+   {
+    "from": "L7+2.95",
+    "dur": 1.1,
+    "pts": [
+     [
+      113.9426,
+      22.2489
+     ],
+     [
+      113.948,
+      22.253
+     ],
+     [
+      113.9528,
+      22.2572
+     ],
+     [
+      113.958,
+      22.256
+     ],
+     [
+      113.9667,
+      22.2566
+     ],
+     [
+      113.978,
+      22.256
+     ],
+     [
+      113.9875,
+      22.2561
+     ]
+    ]
+   }
+  ],
+  "camera": [
+   [
+    0,
+    114.05,
+    22.31,
+    26
+   ],
+   [
+    "L7",
+    114.05,
+    22.31,
+    26
+   ],
+   [
+    "L7+0.9",
+    114.04,
+    22.31,
+    26
+   ],
+   [
+    "L7+2.1",
+    113.962,
+    22.268,
+    10
+   ],
+   [
+    "L8",
+    113.962,
+    22.268,
+    10
+   ],
+   [
+    "end",
+    113.962,
+    22.268,
+    10
+   ]
+  ],
+  "progress": [
+   [
+    0,
+    0.0
+   ],
+   [
+    "end",
+    0.0
+   ]
+  ],
+  "pins": [
+   {
+    "at": [
+     114.1577,
+     22.2847
+    ],
+    "col": "teal",
+    "from": "L7"
+   },
+   {
+    "at": [
+     113.9416,
+     22.2893
+    ],
+    "col": "gold",
+    "from": "L7+0.95"
+   },
+   {
+    "at": [
+     113.9426,
+     22.2489
+    ],
+    "col": "teal",
+    "from": "L7+2.0"
+   },
+   {
+    "at": [
+     113.9875,
+     22.2561
+    ],
+    "col": "gold",
+    "from": "L7+3.9"
+   }
+  ],
+  "labels": [
+   {
+    "en": "Central",
+    "zh": "中環",
+    "at": [
+     114.1577,
+     22.2847
+    ],
+    "off": [
+     0,
+     -80
+    ],
+    "anchor": "mb",
+    "size": 48,
+    "from": "L7",
+    "until": "L7+1.3"
+   },
+   {
+    "en": "Tung Chung",
+    "zh": "東涌",
+    "at": [
+     113.9416,
+     22.2893
+    ],
+    "off": [
+     0,
+     -60
+    ],
+    "anchor": "mb",
+    "size": 48,
+    "from": "L7+0.95",
+    "until": "L8"
+   },
+   {
+    "en": "Pak Kung Au · bus 3M",
+    "zh": "伯公坳 · 3M巴士",
+    "at": [
+     113.9426,
+     22.2489
+    ],
+    "off": [
+     0,
+     50
+    ],
+    "anchor": "mt",
+    "size": 48,
+    "from": "L7+2.0",
+    "until": "L8"
+   },
+   {
+    "en": "Sunset Peak 869 m",
+    "zh": "大東山 869米",
+    "at": [
+     113.9528,
+     22.2572
+    ],
+    "off": [
+     0,
+     -50
+    ],
+    "anchor": "mb",
+    "size": 48,
+    "from": "L7+3.4",
+    "until": "L8"
+   },
+   {
+    "en": "Nam Shan",
+    "zh": "南山",
+    "at": [
+     113.9875,
+     22.2561
+    ],
+    "off": [
+     0,
+     50
+    ],
+    "anchor": "mt",
+    "size": 48,
+    "from": "L7+3.9",
+    "until": "L8"
+   }
+  ],
+  "waves": 1.0,
+  "north_land": true
+ },
+ "scenes": [
+  {
+   "from": 0,
+   "kind": "plate"
+  },
+  {
+   "from": "L7",
+   "kind": "map"
+  },
+  {
+   "from": "L8",
+   "kind": "summary",
+   "big": false,
+   "title_en": "Sunset Peak route",
+   "title_zh": "大東山路線",
+   "rows": [
+    {
+     "en": "Tung Chung Line, Central → Tung Chung",
+     "zh": "東涌綫 中環→東涌",
+     "value": "$24.3"
+    },
+    {
+     "en": "Bus 3M → Pak Kung Au, Sunday",
+     "zh": "3M巴士→伯公坳 星期日",
+     "value": "$19.6"
+    },
+    {
+     "en": "Lantau Trail Stage 2, about 3 h",
+     "zh": "鳳凰徑第二段 約3小時",
+     "value": "6.5 km"
+    },
+    {
+     "en": "Sunset 5:44 pm, start by noon",
+     "zh": "日落5:44pm 中午前起步"
+    },
+    {
+     "en": "Water, grippy shoes, no storm warning",
+     "zh": "帶水 防滑鞋 有警告唔好去"
+    },
+    {
+     "en": "AFCD guides weekends to 1 Jan",
+     "zh": "漁護署導賞 週末至1月1日"
+    }
+   ],
+   "foot": "Checked 20 Dec 2026 · AFCD · MTR · NLB · HKO · OSM",
+   "cam": [
+    113.962,
+    22.268,
+    10
+   ]
+  }
+ ]
+}
