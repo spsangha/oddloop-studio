@@ -1,0 +1,112 @@
+name: Render an HK Unlocked long episode
+# Long-form episode (10-12 min) in two masters from one edit: Facebook 1080x1920 (v) and YouTube 1920x1080 (h).
+# Engine: hk/long/engine. Episode script: hk/long/<folder>/episode.py. Voice is made here (edge-tts, Ava +4%, B2 chain).
+on:
+  workflow_dispatch:
+    inputs:
+      folder: {description: 'Episode folder under hk/long, e.g. 2026-12-30_guangzhou', required: true}
+      shards: {description: 'Shards per format', required: false, default: '4'}
+env:
+  EP: hk/long/${{ github.event.inputs.folder }}/episode.py
+  ENG: hk/long/engine
+jobs:
+  voice:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    outputs:
+      shards: ${{ steps.m.outputs.shards }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Packages
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends ffmpeg python3-numpy
+          /usr/bin/python3 -m pip install --quiet --user --break-system-packages edge-tts==7.3.1
+      - name: Voice
+        run: |
+          /usr/bin/python3 $ENG/voice.py $EP out/vo
+          ls -la out/vo/vo.wav out/vo/timing.json
+      - id: m
+        run: python3 -c "import json;n=int('${{ github.event.inputs.shards }}');print('shards='+json.dumps(list(range(n))))" >> $GITHUB_OUTPUT
+      - uses: actions/upload-artifact@v4
+        with:
+          name: voice
+          retention-days: 30
+          path: |
+            out/vo/vo.wav
+            out/vo/timing.json
+  render:
+    needs: voice
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: true
+      matrix:
+        fmt: [v, h]
+        k: ${{ fromJson(needs.voice.outputs.shards) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Packages and fonts
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends ffmpeg fonts-noto-cjk python3-cairo python3-numpy python3-pil
+          sudo mkdir -p /usr/local/share/fonts/asi-document && sudo cp hk/fonts/*.ttf /usr/local/share/fonts/asi-document/ && fc-cache -f >/dev/null
+      - uses: actions/download-artifact@v4
+        with: {name: voice, path: vo}
+      - name: Render shard
+        run: |
+          mkdir -p sh
+          K=$(printf %02d ${{ matrix.k }})
+          /usr/bin/python3 $ENG/render.py $EP vo/timing.json ${{ matrix.fmt }} shard ${{ matrix.k }} ${{ github.event.inputs.shards }} sh/${{ matrix.fmt }}_$K.mp4
+          ls -la sh
+      - uses: actions/upload-artifact@v4
+        with: {name: 'shard_${{ matrix.fmt }}_${{ matrix.k }}', path: sh/*.mp4, retention-days: 3}
+  finish:
+    needs: render
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Packages and fonts
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends ffmpeg fonts-noto-cjk python3-cairo python3-numpy python3-pil libimage-exiftool-perl
+          sudo mkdir -p /usr/local/share/fonts/asi-document && sudo cp hk/fonts/*.ttf /usr/local/share/fonts/asi-document/ && fc-cache -f >/dev/null
+      - uses: actions/download-artifact@v4
+        with: {name: voice, path: vo}
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'shard_*', path: sh, merge-multiple: true}
+      - name: Mix, masters, thumbnails, QA
+        run: |
+          set -e
+          ls -la sh
+          PY=/usr/bin/python3
+          mkdir -p out/qa
+          MIXDBG=1 $PY $ENG/audio.py $EP vo/timing.json vo/vo.wav mix.wav | tee out/qa/mix_levels.txt
+          $PY $ENG/finish.py vo/timing.json mix.wav sh v out/hkunlocked_guangzhou_facebook_1080x1920.mp4
+          $PY $ENG/finish.py vo/timing.json mix.wav sh h out/hkunlocked_guangzhou_youtube_1920x1080.mp4
+          $PY $ENG/finish.py thumbs $EP vo/timing.json out
+          $PY $ENG/finish.py chapters $EP vo/timing.json | tee out/chapters.txt
+          cp vo/timing.json out/timing.json
+          $PY $ENG/render.py $EP vo/timing.json v lint out/qa/lint_v.json
+          $PY $ENG/render.py $EP vo/timing.json h lint out/qa/lint_h.json
+          ok=0
+          $PY $ENG/qa_long.py script $EP vo/timing.json out/qa/lint_v.json out/qa/lint_h.json out/qa/qa_script.json || ok=1
+          $PY $ENG/qa_long.py media v out/hkunlocked_guangzhou_facebook_1080x1920.mp4 vo/timing.json out/qa || ok=1
+          $PY $ENG/qa_long.py media h out/hkunlocked_guangzhou_youtube_1920x1080.mp4 vo/timing.json out/qa || ok=1
+          exiftool -j out/*.jpg > out/qa/exif_images.json || true
+          ls -la out out/qa
+          echo "QA_FAIL=$ok" >> $GITHUB_ENV
+      - uses: actions/upload-artifact@v4
+        with: {name: masters, path: 'out/*.mp4', retention-days: 90}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qa_and_thumbs
+          retention-days: 90
+          path: |
+            out/*.jpg
+            out/chapters.txt
+            out/timing.json
+            out/qa/
+      - name: QA gate
+        run: test "$QA_FAIL" = 0
