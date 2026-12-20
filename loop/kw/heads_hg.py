@@ -185,6 +185,7 @@ class Graft:
         if fr_on(self.p.name) and getattr(self, 'ftw_basis', None) is not None: fr_pass(self, kr)
         fb0 = fp_lift(self, kr, shot) if getattr(self, 'fp_on', False) else None
         if sp_on(self.p.name) and getattr(self, 'ftw_basis', None) is not None: sp_pass(self, kr)
+        if stw_on(self.p.name) and getattr(self, 'ftw_basis', None) is not None: stw_pass(self, kr, shot)
         if arm_on(self.p.name) and getattr(self, 'ftw_basis', None) is not None:
             fbk = dict(getattr(self, '_fb0', {})) if fb0 is None else fb0
             if arm_pass(self, kr, shot): fb0 = fbk
@@ -707,6 +708,52 @@ def sp_pass(G, kr):
         out[ua] = turn(Mu, E - S, E2 - S, S); out[fa] = turn(Mf, A - E, A2 - E2, E2); out.update(H0)
     if out: _set_world(G, out)
     return True
+
+
+# ---------------------------------------------------------------- L1 standing stance width
+# Body check 18 Dec: standing feet 1.79-1.92 hip widths apart (real 1.3 +- 0.4, HG 1.5). Standing / walking frames: each
+# ankle moves straight in toward the midline (person's left axis) until the stance is STW_MAX hip widths, by a 2-bone
+# HG leg IK with the hip fixed (knee stays in its plane); foot + toes keep their world rotation and height (F1 re-plants).
+STW_DEFAULT = ''
+STW_MAX = float(os.environ.get('KW_HG_STW_MAX', '1.6'))
+
+
+def stw_on(name):
+    v = os.environ.get('KW_HG_STW', STW_DEFAULT).strip()
+    if v in ('', '0'): return False
+    return v == 'all' or name in [x.strip() for x in re.split('[,+]', v)]
+
+
+def _leg_to(G, sd, A2):
+    """2-bone HG leg IK (hip fixed, knee in its plane) putting the ankle on A2; returns world mats"""
+    rig = G.rig; R = rig.matrix_world; par = G.hg_parent
+    th, sh, ft = f'thigh.{sd}', f'shin.{sd}', f'foot.{sd}'
+    Mt, Ms, Mf = (R @ rig.pose.bones[b].matrix for b in (th, sh, ft))
+    H, K, A = Mt.translation.copy(), Ms.translation.copy(), Mf.translation.copy()
+    l1, l2 = (K - H).length, (A - K).length; d = (A2 - H).length
+    d = max(abs(l1 - l2) + 1e-4, min(l1 + l2 - 1e-4, d)); ax = (A2 - H).normalized(); pole = (K - H) - ax * (K - H).dot(ax)
+    if pole.length < 1e-6: return {}
+    pole.normalize(); x = (l1 * l1 - l2 * l2 + d * d) / (2 * d); y = math.sqrt(max(0.0, l1 * l1 - x * x)); K2 = H + ax * x + pole * y
+    def turn(M, a0, a1, t):
+        q = a0.normalized().rotation_difference(a1.normalized()).to_matrix(); N = (q @ M.to_3x3()).to_4x4(); N.translation = t; return N
+    out = {th: turn(Mt, K - H, K2 - H, H), sh: turn(Ms, A - K, A2 - K2, K2)}
+    for n in _chain_from(G, ft):
+        M = R @ rig.pose.bones[n].matrix; M.translation = M.translation + (A2 - A); out[n] = M
+    return out
+
+
+def stw_pass(G, kr, shot):
+    if fp_base(G, shot) != 'stand': return False
+    rig = G.rig; R = rig.matrix_world; bpy.context.view_layer.update()
+    W = lambda n: (R @ rig.pose.bones[n].matrix).translation
+    hl, hr, al, ar = W('thigh.L'), W('thigh.R'), W('foot.L'), W('foot.R')
+    l = hl - hr; l.z = 0; l.normalize(); hw = abs((hl - hr).dot(l)); w = (al - ar).dot(l)
+    if hw < 1e-4 or w / hw <= STW_MAX: return False
+    dv = l * ((w - STW_MAX * hw) / 2)
+    mats = {}; mats.update(_leg_to(G, 'L', al - dv)); mats.update(_leg_to(G, 'R', ar + dv))
+    if os.environ.get('KW_HG_STW_DBG'): print('humgen L1', G.p.name, 'stance', round(w / hw, 2), '->', STW_MAX, 'move mm', round(1000 * dv.length, 1), flush=True)
+    if mats: _set_world(G, mats)
+    return bool(mats)
 
 
 # ---------------------------------------------------------------- A1 standing arm clearance (arms through the torso)
