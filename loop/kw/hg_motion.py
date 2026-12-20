@@ -755,6 +755,9 @@ def _solve(kr, G, st, sd, q, mode, cur, t):
     W = cur[f'hand.{sd}'].translation
     h = _hand(q, sd)
     if h is not None and h.part == 'mouth':
+        if DRINK and getattr(h, 'prop', None) == 'can':
+            r_ = _drink_bottle(G, st, sd, cur, S, Lu, Lf, s)
+            if r_ is not None: return r_
         return _mouth(G, st, sd, cur, S, Lu, Lf, s)
     else:
         P = S + Lp * sg * 0.20 - Up * 0.50 - Fp * 0.10
@@ -797,6 +800,183 @@ def _mouth(G, st, sd, cur, S, Lu, Lf, s):
     if os.environ.get('KW_HG_MOTION_DBG'):
         u = (E - S).normalized(); print(f'hg_motion mouth {G.p.name} {sd}: upper arm {math.degrees(math.asin(max(-1, min(1, -u.dot(Up))))):.0f} deg below horizontal, fwd {u.dot(Fp):.2f}')
     return out
+
+
+# ------------------------------------------------------------------ named motion drink_bottle (assets/hg_pose/drink_bottle.json)
+DRINK = os.environ.get('KW_HG_DRINK', '')          # 'drink_bottle' = the bottle grip below for KW.hand.hold('can', where='mouth')
+_DB = {}
+
+
+def _db():
+    if not _DB:
+        for d in POSE_DIRS:
+            f = os.path.join(d, DRINK + '.json')
+            if os.path.isfile(f): _DB.update(json.load(open(f))); break
+    return _DB
+
+
+def _wrap(chain, piv_axis, goal, c0, az, lo=-90.0, hi=115.0):
+    """curl one finger: for each joint in order, turn that bone and the ones after it about the bottle axis direction
+    (through the joint head) until the bone line comes within `goal` of the bottle axis (bisection, smallest angle)"""
+    def radial(p_): v = p_ - c0; return (v - az * v.dot(az)).length
+    def seg_min(M, ln): return min(radial(M @ V((0, ln * x, 0))) for x in (0.25, 0.5, 0.75, 1.0))
+    for j in range(len(chain)):
+        nm, ln = chain[j][0], chain[j][2]; gj = goal[j] if isinstance(goal, (list, tuple)) else goal
+        Mj = chain[j][1]; piv = Mj.translation.copy(); y = Mj.col[1].to_3d().normalized()
+        h = (az - y * az.dot(y))
+        if h.length < 1e-6: continue
+        h.normalize()
+        if seg_min(Matrix.Translation(piv) @ Matrix.Rotation(math.radians(3), 4, h) @ Matrix.Translation(-piv) @ Mj, ln) > seg_min(Mj, ln): h = -h
+        def rotd(a): return Matrix.Translation(piv) @ Matrix.Rotation(math.radians(a), 4, h) @ Matrix.Translation(-piv)
+        f = lambda a: seg_min(rotd(a) @ Mj, ln) - gj
+        if f(0.0) <= 0:
+            a_lo, a_hi = lo, 0.0
+            if f(a_lo) <= 0: a = a_lo
+            else:
+                for _ in range(16):
+                    m = 0.5 * (a_lo + a_hi)
+                    if f(m) > 0: a_lo = m
+                    else: a_hi = m
+                a = a_lo
+        else:
+            a_lo, a_hi = 0.0, hi
+            if f(a_hi) > 0: a = a_hi
+            else:
+                for _ in range(16):
+                    m = 0.5 * (a_lo + a_hi)
+                    if f(m) > 0: a_lo = m
+                    else: a_hi = m
+                a = a_lo
+        Rm = rotd(a)
+        for k in range(j, len(chain)): chain[k] = (chain[k][0], Rm @ chain[k][1], chain[k][2])
+    return chain
+
+
+def _thumb_fit(chain, goals, c0, az):
+    """thumb onto the bottle by a small grid search: swing of the whole thumb about the bottle-axis direction at its base
+    (-40..40 deg), then flexion of thumb.02 and thumb.03 about their own bone X axis (-15..90 deg, sign = toward the
+    bottle); cost = bone lines inside their goal radius (penetration, heavy) + tip off its goal radius (touch)"""
+    def radial(p_): v = p_ - c0; return (v - az * v.dot(az)).length
+    def rot_about(M, piv, ax, a): return Matrix.Translation(piv) @ Matrix.Rotation(math.radians(a), 4, ax) @ Matrix.Translation(-piv) @ M
+    M1, M2, M3 = (c[1] for c in chain); l1, l2, l3 = (c[2] for c in chain)
+    piv1 = M1.translation.copy(); y1 = M1.col[1].to_3d().normalized(); h1 = az - y1 * az.dot(y1)
+    h1 = h1.normalized() if h1.length > 1e-6 else M1.col[0].to_3d().normalized()
+    def tip(M, ln): return M @ V((0, ln, 0))
+    def fsign(M, ln, sub):          # flexion sign about local X: the one that brings this bone's tip toward the axis
+        x = M.col[0].to_3d().normalized(); piv = M.translation.copy()
+        rp = radial(tip(rot_about(M, piv, x, 8.0), ln)); rm = radial(tip(rot_about(M, piv, x, -8.0), ln))
+        return 1.0 if rp < rm else -1.0
+    sg2 = fsign(M2, l2, None); sg3 = fsign(M3, l3, None)
+    best = None
+    for a1 in range(-40, 41, 5):
+        R1 = Matrix.Translation(piv1) @ Matrix.Rotation(math.radians(a1), 4, h1) @ Matrix.Translation(-piv1)
+        A1, A2, A3 = R1 @ M1, R1 @ M2, R1 @ M3
+        pen1 = max(0.0, goals[0] - min(radial(A1 @ V((0, l1 * x, 0))) for x in (0.5, 0.75, 1.0)))
+        for a2 in range(-15, 91, 7):
+            x2 = A2.col[0].to_3d().normalized(); p2 = A2.translation.copy()
+            B2 = rot_about(A2, p2, x2, sg2 * a2); B3 = rot_about(A3, p2, x2, sg2 * a2)
+            pen2 = max(0.0, goals[1] - min(radial(B2 @ V((0, l2 * x, 0))) for x in (0.5, 1.0)))
+            for a3 in range(-15, 91, 7):
+                x3 = B3.col[0].to_3d().normalized(); p3 = B3.translation.copy()
+                C3 = rot_about(B3, p3, x3, sg3 * a3)
+                rs = [radial(C3 @ V((0, l3 * x, 0))) for x in (0.5, 1.0)]
+                pen3 = max(0.0, goals[2] - min(rs))
+                cost = 1e4 * (pen1 ** 2 + pen2 ** 2 + pen3 ** 2) + 1e3 * (rs[-1] - goals[2]) ** 2 + 1e-6 * (a2 * a2 + a3 * a3 + a1 * a1)
+                if best is None or cost < best[0]: best = (cost, A1, B2, C3)
+    _, A1, B2, C3 = best
+    return [(chain[0][0], A1, l1), (chain[1][0], B2, l2), (chain[2][0], C3, l3)]
+
+
+def _drink_pose(G, st, sd, cur, S, Lu, Lf, s, ob, phi, P, D):
+    """hand + fingers for one roll angle phi (deg) of the hand round the bottle -> (out, info) or None (out of reach)"""
+    import heads_hg as HH
+    r = HH.GRIP['can'][0]; M = ob.matrix_world.normalized(); c0 = M.translation.copy(); az = M.to_3x3().col[2].normalized()
+    Lp, Fp, Up = _person_axes(G.p); sg = 1.0 if sd == 'L' else -1.0
+    ud = (-Up - az * (-Up).dot(az)).normalized(); uo = az.cross(ud).normalized()
+    if uo.dot(Lp * sg) < 0: uo = -uo
+    n = (ud * math.cos(math.radians(phi)) + uo * math.sin(math.radians(phi))).normalized()
+    axL, yL, pnL = st.ax[sd], V((0, 1, 0)), st.pn[sd]
+    Ml = Matrix((axL, yL, pnL)).transposed(); hs = 1.0 if Ml.determinant() > 0 else -1.0
+    axW = az; pnW = -n; yW = (pnW.cross(axW) * hs).normalized()
+    H = Matrix((axW, yW, pnW)).transposed() @ Ml.inverted()
+    W = c0 + az * D['zg'] + n * (r + D['dpalm'] * s / 0.873) - H @ (st.pc[sd] * s)
+    out, E, W2 = _chain(G, st, sd, S, W, H, P, Lu, Lf, s, None, cur, tw_lo=MOUTH_TWLO, ftw=FTW_MOUTH)
+    if (W2 - W).length > 0.003: return None
+    out[f'hand.{sd}'] = _M(H, W, s)
+    for b in FING:
+        nm = f'{b}.{sd}'; pn_ = st.par[nm]; out[nm] = out[pn_] @ (st.rest[pn_].inverted() @ st.rest[nm])
+    ln = lambda nm: G.rig.data.bones[nm].length * s
+    gf = r + D['fing_pad'] * s / 0.873; gt = r + D['thumb_pad'] * s / 0.873
+    for f in ('f_index', 'f_middle', 'f_ring', 'f_pinky'):
+        ch = [(f'{f}.0{k}.{sd}', out[f'{f}.0{k}.{sd}'], ln(f'{f}.0{k}.{sd}')) for k in (1, 2, 3)]
+        for nm, Mx, _ in _wrap(ch, None, gf, c0, az): out[nm] = Mx
+    if os.environ.get('KW_HG_DRINK_DBG'):
+        def rad_(p_): v = p_ - c0; return (v - az * v.dot(az)).length
+        for f in ('f_index', 'f_middle', 'f_ring', 'f_pinky'):
+            print('drinkdbg', phi, f, [(round(1000 * rad_(out[f'{f}.0{k}.{sd}'].translation)), round(1000 * rad_(out[f'{f}.0{k}.{sd}'] @ V((0, ln(f'{f}.0{k}.{sd}'), 0))))) for k in (1, 2, 3)], 'goal', round(1000 * gf), 'c0', tuple(round(x, 3) for x in c0), 'az', tuple(round(x, 3) for x in az))
+    # thumb: the whole thumb first swung to run round the bottle the OTHER way (opposite the fingers), a little toward
+    # the opening, then each joint curls onto the bottle
+    t1 = f'thumb.01.{sd}'; piv = out[t1].translation.copy(); yt = out[t1].col[1].to_3d().normalized()
+    rv = piv - c0; rv = (rv - az * rv.dot(az)).normalized(); tg = az.cross(rv).normalized()
+    if tg.dot(yW) > 0: tg = -tg
+    bt = math.radians(D['thumb_beta']); dt = (tg * math.cos(bt) + az * math.sin(bt)).normalized()
+    Rt = Matrix.Translation(piv) @ yt.rotation_difference(dt).to_matrix().to_4x4() @ Matrix.Translation(-piv)
+    for k in (1, 2, 3): out[f'thumb.0{k}.{sd}'] = Rt @ out[f'thumb.0{k}.{sd}']
+    ch = [(f'thumb.0{k}.{sd}', out[f'thumb.0{k}.{sd}'], ln(f'thumb.0{k}.{sd}')) for k in (1, 2, 3)]
+    for nm, Mx, _ in _thumb_fit(ch, [r + D.get('thumb_base_pad', 0.02) * s / 0.873, gt, gt], c0, az): out[nm] = Mx
+    if os.environ.get('KW_HG_DRINK_DBG'):
+        print('drinkdbg thumb dt.az', round(dt.dot(az), 2), 'tg.yW', round(tg.dot(yW), 2), [(round(out[f'thumb.0{k}.{sd}'].col[1].to_3d().normalized().dot(az), 2), round(out[f'thumb.0{k}.{sd}'].col[1].to_3d().normalized().dot(tg), 2)) for k in (1, 2, 3)])
+    # scores: wrist twist vs the forearm (gate maths), eyes covered (bone lines inside a cone in front of each eye),
+    # palm toward the mouth (palm normal vs palm -> mouth), elbow height
+    bf, bh = G.rig.data.bones[f'forearm.{sd}'], G.rig.data.bones[f'hand.{sd}']
+    R0 = bf.matrix_local.to_3x3().normalized().transposed() @ bh.matrix_local.to_3x3().normalized()
+    q = (R0.transposed() @ (_rot(out[f'forearm.{sd}']).transposed() @ H)).to_quaternion()
+    tw = abs(math.degrees(2 * math.atan2(q.y, q.w) if q.w >= 0 else 2 * math.atan2(-q.y, -q.w)))
+    pts = [out[nm] @ V((0, ln(nm) * x, 0)) for nm in out if nm.endswith('.' + sd) and nm.split('.')[0] in ('hand', 'palm', 'f_index', 'f_middle', 'f_ring', 'f_pinky', 'thumb') for x in (0.0, 0.5, 1.0)]
+    eye = 1.0
+    for e in ('eyeball.L', 'eyeball.R'):
+        if e not in cur: continue
+        ec = cur[e].translation; g = Fp
+        for p_ in pts:
+            dv = p_ - ec; fw = dv.dot(g)
+            if fw <= 0: continue
+            eye = min(eye, (dv - g * fw).length)
+    pcw = W + H @ (st.pc[sd] * s)        # palm toward the face: palm normal vs palm -> mid-eyes, both square to the bottle
+    ey = [cur[e].translation for e in ('eyeball.L', 'eyeball.R') if e in cur]
+    Hc = (sum(ey, V()) / len(ey)) if ey else (c0 + az * 0.06)
+    tf = Hc - pcw; tf = tf - az * tf.dot(az)
+    pm = math.degrees(pnW.angle(tf.normalized())) if tf.length > 1e-6 else 0.0
+    Ew = out[f'forearm.{sd}'].translation
+    return out, dict(phi=phi, tw=tw, eye=eye, pm=pm, elb_up=(Ew - S).dot(Up))
+
+
+def _drink_bottle(G, st, sd, cur, S, Lu, Lf, s):
+    """named motion drink_bottle: the hand is rigid on the bottle (see assets/hg_pose/drink_bottle.json)"""
+    D = _db(); ob = next((o for o in bpy.data.objects if o.get('kw_hg_can')), None)
+    if not D or ob is None: return None
+    Lp, Fp, Up = _person_axes(G.p); sg = 1.0 if sd == 'L' else -1.0
+    P = S - Up * 0.45 + Fp * MOUTH_FWD + Lp * sg * MOUTH_OUT
+    if D.get('phi') is not None and not os.environ.get('KW_HG_DRINK_SEARCH'):
+        # fixed roll (same on every frame and every shard: no pop at a shard edge)
+        r_ = _drink_pose(G, st, sd, cur, S, Lu, Lf, s, ob, float(D['phi']), P, D)
+        if r_ is not None: _drink_dbg(G, sd, r_[1]); return r_[0]
+    best = None
+    for phi in D['phi_deg']:
+        r_ = _drink_pose(G, st, sd, cur, S, Lu, Lf, s, ob, float(phi), P, D)
+        if r_ is None: continue
+        i = r_[1]
+        cost = max(0.0, D['eye_r'] - i['eye']) * 400 + max(0.0, i['tw'] - D['twist_soft']) / 10 + (0 if i['pm'] < 90 else (i['pm'] - 90) / 10) \
+            + max(0.0, i['elb_up'] + 0.05) * 20
+        if os.environ.get('KW_HG_MOTION_DBG'): print(f"hg_motion drink {sd} phi {phi}: cost {cost:.2f} tw {i['tw']:.0f} eye {1000 * i['eye']:.0f} mm palm-mouth {i['pm']:.0f} elbow {100 * i['elb_up']:.0f} cm")
+        if best is None or cost < best[0]: best = (cost, float(phi), r_)
+    if best is None: return None
+    _drink_dbg(G, sd, best[2][1])
+    return best[2][0]
+
+
+def _drink_dbg(G, sd, i):
+    if os.environ.get('KW_HG_MOTION_DBG'):
+        print(f"hg_motion drink_bottle {G.p.name} {sd}: phi {i['phi']:.0f} wrist twist {i['tw']:.1f} eye clear {1000 * i['eye']:.0f} mm palm->mouth {i['pm']:.0f} deg", flush=True)
 
 
 MOUTH_SLIDE = float(os.environ.get('KW_HG_MOUTH_SLIDE', '0.04'))   # m: the drinking hand slides down the bottle body

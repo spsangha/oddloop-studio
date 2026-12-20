@@ -35,6 +35,7 @@ Nothing in the add-on is needed at render time: the poses are baked to JSON.
 | `sit` at `desk`, no hand ("desk rest", "arms resting") | `desk` | own authored desk rest (no HG desk pose exists; HG sitting poses all have the hands on the thighs) | desk top found by a ray in front of the chest; elbow at the near desk edge, 19 cm off the midline (not splayed); forearm 24 deg inward, wrist on the top; palm down, fingers 34 deg inward, 6 deg down; fingers = clip fingers at 40 %, splay closed 60 % toward the middle finger (`KW_HG_CLOSE`) |
 | `clutch_belly` (one hand, desk or bed) | `belly` | palm-flat-on-stomach target (authored), fingers = clip fingers at 20 % (near flat), splay closed 60 % | torso-only ray (heads_hg ARMC probe: no arms in it) at 9 cm above `spine.001` (`KW_HG_BELLY_UP`, stomach not navel); wrist-end and finger-end points give the hand axis along the belly curve; palm centre 1.6 cm + outermost torso cloth (tee / open coat flap / flannel, sleeves excluded by bone weight) + 4 mm off the skin; at a desk the palm centre stays 7.5 cm above the top |
 | `clutch_belly` both hands (ep_gallstones bed) | `belly` | as above, right hand 3.5 cm higher, left 3 cm lower, side by side | same |
+| `KW.hand.hold('can', where='mouth')` + act DRINK (drinking from a bottle; ep_water Sam: hook_sam, sam_six, loop_sam) | `ik` + named motion **drink_bottle** (`KW_HG_DRINK=drink_bottle`, default in ep_water.py) | `assets/hg_pose/drink_bottle.json` (geometry grip on the HG rest skeleton, HG bone lengths) | bottle stays on the kit can (lips); hand rigid on the bottle at fixed roll phi 15 deg; fingers curled per joint onto the wall, thumb opposite (grid fit); 2-bone chain shoulder -> that wrist, mouth pole. Gate: grip_each_mm (5 tips) < 5, in_prop_mm ~0, palm_gap_mm < 5, wrist twist < 60, eye_clear_px > 0 |
 | any other hand job (clipboard / tablet, write, hold, touch face, phone...) | `ik` | kit hand + fingers unchanged (props, finger contacts, clipboard and pen stay exact) | only upper arm + forearm re-solved: 2-bone IK shoulder -> kit wrist, pole out/down/back (elbow close to the body); out-of-reach -> keep the kit arm (never detach a prop) |
 | `stand`, `walk`, `lie`, `drive` | `kit` | unchanged | unchanged |
 
@@ -160,6 +161,27 @@ Results (sandbox, PCT 40; before = ac0039c cast sheet stills): see the round-4 r
 `/tmp/kws/pose_ab/maya_hips_r4.jpg`. No visible jeans through the tee on Maya on T1, T15-T18, T25-T27 (kit and
 KW_HG_MOTION), a scratch walk test (street, 3 sides) and ep_massagescurvy 30/90/390/635. Ben T25 and Howard
 ep_gallstones f708 gates unchanged.
+
+## drink_bottle (20 Dec, owner 19 Dec 11:15 HKT: bad bottle grip in the water Short 0-3 s and 24-25.5 s)
+
+Old mouth hand: kit grip (MakeHuman finger lengths) rotated about the index tip to the lips, then thumb / finger patches:
+hand over the eye, grip at the neck, back of the hand to the camera, fingers floating or inside the bottle (frame 600:
+twist 41.6 deg, thumb/index/middle 3.3/2.4/1.2 mm, ring and pinky not checked). New named motion `drink_bottle`
+(`hg_motion._drink_bottle`, `_drink_pose`, `_wrap`, `_thumb_fit`):
+1. bottle frame from the kit can (`kw_hg_can`): centre c0, axis az (toward the opening), radius `GRIP['can'][0]`.
+2. hand frame: index -> pinky along az, palm normal = -n with n at roll `phi` round the bottle (0 = below), palm centre
+   at r + `dpalm` from the axis, `zg` along the axis; arm by `_chain` (HG lengths, MOUTH pole, FTW_MOUTH forearm twist).
+3. fingers: each joint in turn rotates (with the bones after it) about the bottle-axis direction until its bone line is
+   r + `fing_pad` from the axis (bisection, -90..115 deg).
+4. thumb: swung round the bottle the other way (opposite the fingers, `thumb_beta` toward the opening), then a grid
+   search (base swing -40..40, flexion of thumb.02 / .03 -15..90 about their X axis toward the bottle): no bone line
+   inside its pad (`thumb_base_pad`, `thumb_pad`), tip on its pad.
+5. scores for the roll search (`KW_HG_DRINK_SEARCH=1`, phi_deg list): wrist twist vs the forearm, eye clearance (hand
+   bone lines in front of each eye), palm -> mid-eyes angle, elbow height. Fixed `phi` 15 written to the JSON.
+kwgate (holding side): `grip_each_mm` = thumb + 4 fingertips, `palm_gap_mm` (heel + metacarpal skin), `palm_hollow_mm`,
+`eye_clear_px` (camera: hand verts nearer than the eye, px at 1080 wide).
+Result Sam (10 frames over the three drinking shots): tips 0.0-4.1 mm, skin in bottle 0.2 mm, palm 4.9 mm, wrist twist
+27-37 deg, eyes clear by 121-326 px, lips 0.4-1.7 mm. Other characters / bottles: same JSON, check the gate first.
 
 ## Not right yet
 

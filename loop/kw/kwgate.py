@@ -23,6 +23,7 @@ try:
 except ImportError:
     np = None
 
+GRIP_TIPS = ('thumb', 'f_index', 'f_middle', 'f_ring', 'f_pinky')     # S1 (owner 19 Dec): every finger and the thumb on the bottle
 LIM = dict(foot_slide_mm=10.0, jump_deg=8.0, jump_fing_deg=8.0, wrist_twist_deg=60.0, splay_deg=40.0, in_body_mm=0.0,
            in_prop_mm=0.0, grip_gap_mm=5.0, lip_gap_mm=5.0, cloth=0.05)
 BODY = ('spine', 'spine.001', 'spine.002', 'spine.003', 'spine.004', 'spine.005', 'spine.006')
@@ -261,7 +262,7 @@ def frame(kr, shot, t, cloth=None, tips=None, only=None, cloth_each=None):
                         if dd_[j_] > inside:
                             inside = float(dd_[j_]); vid = int(hand_ids[sd][j_])
                             rec['in_prop_part'] = next((f'{k}' for k, v in sorted(gi.items(), key=lambda kv: kv[0].startswith('hand')) if not k.startswith('_') and vid in set(v.tolist())), '?')
-                    for b in ('thumb', 'f_index', 'f_middle'):
+                    for b in GRIP_TIPS:
                         ii = gi.get(f'{b}.03.{sd}')
                         if ii is None or not len(ii): continue
                         Q_ = X[ii] @ Mi[:3, :3].T + Mi[:3, 3]; z_ = (Q_[:, 2] > -0.13) & (Q_[:, 2] < 0.07)
@@ -271,6 +272,31 @@ def frame(kr, shot, t, cloth=None, tips=None, only=None, cloth_each=None):
                 if hold_sd and min(best[hold_sd]) < 0.02:
                     rec['grip_gap_mm'] = round(1000 * max(0.0, max(best[hold_sd])), 1); rec['grip_sd'] = hold_sd
                 rec['in_prop_mm'] = round(1000 * max(0.0, inside), 1)
+                if hold_sd:
+                    # palm on the bottle (palm skin -> bottle wall, mm) and the eyes clear of the hand in the camera
+                    # palm_gap_mm: nearest palm skin (heel + metacarpal pads, bones hand + palm.01-04); palm_hollow_mm: metacarpal pads only
+                    for key_, bl_ in (('palm_gap_mm', ['hand'] + [f'palm.0{k}' for k in (1, 2, 3, 4)]), ('palm_hollow_mm', [f'palm.0{k}' for k in (1, 2, 3, 4)])):
+                        pi_ = np.concatenate([gi.get(f'{b_}.{hold_sd}', np.zeros(0, int)) for b_ in bl_])
+                        if not len(pi_): continue
+                        Q_ = X[pi_] @ Mi[:3, :3].T + Mi[:3, 3]; z_ = (Q_[:, 2] > -0.125) & (Q_[:, 2] < 0.05)
+                        if z_.any(): rec[key_] = round(1000 * float((np.hypot(Q_[z_, 0], Q_[z_, 1]) - r).min()), 1)
+                    try:
+                        import bpy; from bpy_extras.object_utils import world_to_camera_view
+                        sc = bpy.context.scene; cam = sc.camera; rx = sc.render.resolution_x * sc.render.resolution_percentage / 100.0
+                        ry = sc.render.resolution_y * sc.render.resolution_percentage / 100.0; k_ = 1080.0 / max(rx, 1)
+                        hv_ = X[hand_ids[hold_sd]][::3]; worst_ = 1e9
+                        for e_ in ('eyeball.L', 'eyeball.R'):
+                            if e_ not in G.rig.pose.bones: continue
+                            ec = G.rig.matrix_world @ G.rig.pose.bones[e_].head; pe = world_to_camera_view(sc, cam, ec)
+                            if not (0 <= pe.x <= 1 and 0 <= pe.y <= 1 and pe.z > 0): continue
+                            for q_ in hv_:
+                                pq = world_to_camera_view(sc, cam, V(tuple(q_)))
+                                if pq.z <= 0 or pq.z >= pe.z: continue
+                                d_ = math.hypot((pq.x - pe.x) * rx, (pq.y - pe.y) * ry) * k_
+                                worst_ = min(worst_, d_)
+                        if worst_ < 1e9: rec['eye_clear_px'] = round(worst_, 1)
+                    except Exception as e:
+                        rec['eye_err'] = repr(e)[:60]
                 hv = gi.get('_head')
                 if hv is not None and len(hv):
                     rim = np.array([list(bo.matrix_world @ V((0.028 * math.cos(a_), 0.028 * math.sin(a_), ztop))) for a_ in [i * math.tau / 16 for i in range(16)]])

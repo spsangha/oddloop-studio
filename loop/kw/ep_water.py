@@ -10,6 +10,7 @@ import sys, os, math; sys.path.insert(0, os.path.dirname(os.path.abspath(__file_
 # body check 18 Dec: the desk-rest wrist is a candy-wrapper risk -> Sam's free hands use HG's own recorded
 # sitting idle clip (HG_Sitting_Idle_Loop, hands in the lap); the drinking hand keeps the mouth contact IK
 os.environ.setdefault('KW_HG_DESK', 'lap')
+os.environ.setdefault('KW_HG_DRINK', 'drink_bottle')   # Sam's bottle grip (named motion, assets/hg_pose/drink_bottle.json; S1/S2 20 Dec)
 import kwkit as KW
 HERE = os.path.dirname(os.path.abspath(__file__))
 ep = KW.Episode('ep_water', injury='six liters of water',
