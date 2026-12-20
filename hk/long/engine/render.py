@@ -133,7 +133,7 @@ def pop_box(c, X, l, t):
     a = eob((t - l['vs'] - 0.35) / 0.45)
     if a <= 0: return
     if L.P:
-        x, y, w = (90, 530, 760) if k == 'tl' else (70, 1010, 830) if k == 'kit' else (70, 352, 830)
+        x, y, w = (90, 530, 760) if k == 'tl' else (70, 984, 830) if k == 'kit' else (70, 352, 830)
     else: x, y, w = (1160, 676, 700) if k in ('tl', 'num') else (1160, 104, 700)
     h = 168
     c.save(); c.translate(x + (1 - a) * -60, y); c.rotate(-0.012)

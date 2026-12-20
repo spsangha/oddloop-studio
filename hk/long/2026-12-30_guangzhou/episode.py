@@ -350,8 +350,8 @@ ln(8, "The other way, the last train from West Kowloon to Guangzhou South leaves
 ln(8, "Timetables change, so check 12306 or the MTR app on the day.", "時間表會變，出發當日記得喺12306或港鐵App再查。",
    {'k': 'steps', 'items': [("Timetables change", "時間表會變", 'cal'), ("Check 12306", "查12306", 'phone'), ("Or the MTR app", "或者港鐵App", 'phone')], 'hi': 1},
    say="Timetables change, so check 1 2 3 0 6, or the MTR app, on the day.", src=['td'])
-ln(8, "10:33 pm, West Kowloon. Another 11 dollars on the MTR, and Kit is home.", "晚上10:33，西九龍。再搭港鐵11元，阿Kit返到屋企。",
-   {'k': 'kit', 'set': 'home', 'pose': 'sleep', 'night': True, 'tag': ("Home", "返到屋企")}, hud={'clock': '22:33'}, src=['tt', 'mtrfare'])
+ln(8, "10:33 pm, West Kowloon. With the 251 dollar ticket home and 11 more on the MTR, Kit has spent 928.", "晚上10:33，西九龍。加埋251元回程車票，再搭港鐵11元，阿Kit總共使咗928元。",
+   {'k': 'kit', 'set': 'home', 'pose': 'sleep', 'night': True, 'tag': ("Spent HK$928", "已用928元")}, hud={'clock': '22:33', 'spend': 928}, src=['tt', 'fare', 'mtrfare'])
 
 # ---------------- 9 bill ----------------
 ln(9, "Chapter 9: the bill.", "第9章：埋單。", {'k': 'chap'}, pause=0.4)
