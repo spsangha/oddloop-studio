@@ -74,9 +74,15 @@ for i, it in enumerate(job['items']):
     if it.get('title'): chapters.append((t, it['title']))
     parts.append(out); t += dur(out)
     if it.get('clip'):
-        out = f'{D}/tmp/{i:02d}b.mp4'
-        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f"{ROOT}/{it['clip']}", '-vf', 'scale=1080:1920:flags=lanczos,setsar=1,fps=30',
-                        '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000'] + V + [out], check=True)
+        out = f'{D}/tmp/{i:02d}b.mp4'; src = f"{ROOT}/{it['clip']}"
+        # 20 Dec owner fix: cut a Reel's silent tail (its end-card hold) to 0.35 s after the last sound, so no gap > 0.6 s between chapters
+        sd = subprocess.run(['ffmpeg', '-nostats', '-i', src, '-af', 'silencedetect=n=-45dB:d=0.3', '-f', 'null', '-'], capture_output=True, text=True).stderr
+        import re as _re; st = [float(x) for x in _re.findall(r'silence_start: ([0-9.]+)', sd)]; en = [float(x) for x in _re.findall(r'silence_end: ([0-9.]+)', sd)]
+        L = dur(src); tail = st[-1] if st and (len(st) > len(en) or en[-1] >= L - 0.05) else None
+        tcut = ['-t', f'{tail + 0.35:.3f}'] if tail is not None and L - tail > 0.6 else []
+        print(it['clip'], 'len', round(L, 2), 'tail silence from', tail, 'cut', tcut)
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', src] + tcut + [ '-vf', 'scale=1080:1920:flags=lanczos,setsar=1,fps=30',
+                        '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000' + (f',afade=t=out:st={tail + 0.2:.3f}:d=0.15' if tcut else '')] + V + [out], check=True)
         parts.append(out); t += dur(out)
 open(f'{D}/tmp/list.txt', 'w').write(''.join(f"file '{p}'\n" for p in parts))
 final = f"{D}/{job['out']}"
