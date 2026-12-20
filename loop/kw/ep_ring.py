@@ -118,6 +118,7 @@ def frame_hook(rt, t):
         bpy.context.view_layer.update()
         import collections as _co
         cnt = _co.Counter(o.users_collection[0].name if o.users_collection else '-' for o in bpy.context.scene.objects if o.type in ('MESH', 'CURVE', 'LIGHT') and not o.hide_render and o.visible_get())
+        print('hg_motion DBGSC', round(t, 3), sorted(f'{o.name}:{o.type}:{getattr(o.data, "energy", "")}' for o in bpy.context.scene.collection.objects if not o.hide_render))
         lc = {c.name: c.hide_render for c in bpy.data.collections if c.hide_render is False}
         print('hg_motion DBGVIS', round(t, 3), dict(sorted(cnt.items())), 'world', bpy.context.scene.world.name if bpy.context.scene.world else '-', 'exp', round(bpy.context.scene.view_settings.exposure, 3))
 ep.frame_hook = frame_hook
