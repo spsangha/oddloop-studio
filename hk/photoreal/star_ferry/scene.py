@@ -156,10 +156,10 @@ bpy.ops.mesh.primitive_plane_add(size=2)
 sea = bpy.context.active_object
 oc = sea.modifiers.new('ocean', 'OCEAN')
 oc.geometry_mode = 'GENERATE'
-oc.resolution = 14
+oc.resolution = 16
 oc.spatial_size = 80
 oc.repeat_x = oc.repeat_y = 4
-oc.wave_scale = 0.55
+oc.wave_scale = 0.9
 oc.choppiness = 1.1
 oc.wind_velocity = 9
 oc.wave_alignment = 0.4
@@ -216,7 +216,24 @@ def facade_mat(name, kind, tint):
         br.inputs['Color1'].default_value = (0.05, 0.06, 0.07, 1); br.inputs['Color2'].default_value = (0.10, 0.10, 0.10, 1)
         br.inputs['Mortar'].default_value = (*tint, 1)
         b.inputs['Roughness'].default_value = 0.55
-    nt.links.new(br.outputs['Color'], b.inputs['Base Color'])
+    # large-scale variation so blocks of the same palette do not look identical
+    nz = nt.nodes.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value = 0.015
+    nt.links.new(co.outputs['Object'], nz.inputs['Vector'])
+    mr2 = nt.nodes.new('ShaderNodeMapRange'); mr2.inputs['To Min'].default_value = 0.75; mr2.inputs['To Max'].default_value = 1.2
+    nt.links.new(nz.outputs['Fac'], mr2.inputs['Value'])
+    mul = nt.nodes.new('ShaderNodeMix'); mul.data_type = 'RGBA'; mul.blend_type = 'MULTIPLY'; mul.inputs['Factor'].default_value = 1.0
+    nt.links.new(br.outputs['Color'], mul.inputs[6]); nt.links.new(mr2.outputs['Result'], mul.inputs[7])
+    nt.links.new(mul.outputs[2], b.inputs['Base Color'])
+    # a few warm lit windows (early evening)
+    lw = nt.nodes.new('ShaderNodeTexBrick'); lw.offset = 0.0
+    for k in ('Brick Width', 'Row Height', 'Mortar Size'):
+        lw.inputs[k].default_value = br.inputs[k].default_value
+    lw.inputs['Bias'].default_value = -0.85
+    lw.inputs['Color1'].default_value = (0, 0, 0, 1); lw.inputs['Color2'].default_value = (1, 1, 1, 1)
+    lw.inputs['Mortar'].default_value = (0, 0, 0, 1)
+    nt.links.new(cb.outputs['Vector'], lw.inputs['Vector'])
+    b.inputs['Emission Color'].default_value = (1.0, 0.72, 0.42, 1)
+    nt.links.new(lw.outputs['Color'], b.inputs['Emission Strength'])
     # windows reflect, walls do not
     mr = nt.nodes.new('ShaderNodeMapRange'); mr.inputs['To Min'].default_value = 0.08; mr.inputs['To Max'].default_value = 0.7
     nt.links.new(br.outputs['Fac'], mr.inputs['Value']); nt.links.new(mr.outputs['Result'], b.inputs['Roughness'])
@@ -318,7 +335,7 @@ world = bpy.data.worlds.new('w'); sc.world = world; world.use_nodes = True
 wn = world.node_tree; bg = wn.nodes['Background']
 env = wn.nodes.new('ShaderNodeTexEnvironment'); env.image = bpy.data.images.load(os.path.join(D, 'sky.hdr'))
 mpw = wn.nodes.new('ShaderNodeMapping'); tcw = wn.nodes.new('ShaderNodeTexCoord')
-mpw.inputs['Rotation'].default_value = (0, 0, math.radians(float(os.environ.get('SKYROT', '0'))))
+mpw.inputs['Rotation'].default_value = (0, 0, math.radians(float(open(os.path.join(D, 'skyrot.txt')).read()) if os.environ.get('SKYROT', 'auto') == 'auto' else float(os.environ.get('SKYROT'))))
 wn.links.new(tcw.outputs['Generated'], mpw.inputs['Vector']); wn.links.new(mpw.outputs['Vector'], env.inputs['Vector'])
 wn.links.new(env.outputs['Color'], bg.inputs['Color'])
 bg.inputs['Strength'].default_value = float(os.environ.get('SKYSTR', '1.0'))
@@ -345,11 +362,25 @@ ct = sc.node_tree
 for n in list(ct.nodes): ct.nodes.remove(n)
 rl = ct.nodes.new('CompositorNodeRLayers')
 mix = ct.nodes.new('CompositorNodeMixRGB'); mix.blend_type = 'MIX'
-mix.inputs[2].default_value = (0.62, 0.58, 0.55, 1)
+mix.inputs[2].default_value = (0.80, 0.62, 0.45, 1)
 mul = ct.nodes.new('CompositorNodeMath'); mul.operation = 'MULTIPLY'; mul.inputs[1].default_value = 0.55
 out = ct.nodes.new('CompositorNodeComposite')
 ct.links.new(rl.outputs['Mist'], mul.inputs[0]); ct.links.new(mul.outputs[0], mix.inputs['Fac'])
-ct.links.new(rl.outputs['Image'], mix.inputs[1]); ct.links.new(mix.outputs[0], out.inputs['Image'])
+ct.links.new(rl.outputs['Image'], mix.inputs[1])
+# light art finish: painterly smoothing + soft ink edges, mixed lightly over the render
+kw = ct.nodes.new('CompositorNodeKuwahara'); kw.variation = 'ANISOTROPIC'
+try: kw.inputs['Size'].default_value = 5
+except Exception: kw.size = 5
+ct.links.new(mix.outputs[0], kw.inputs['Image'])
+paint = ct.nodes.new('CompositorNodeMixRGB'); paint.inputs['Fac'].default_value = 0.6
+ct.links.new(mix.outputs[0], paint.inputs[1]); ct.links.new(kw.outputs[0], paint.inputs[2])
+sob = ct.nodes.new('CompositorNodeFilter'); sob.filter_type = 'SOBEL'
+bw = ct.nodes.new('CompositorNodeRGBToBW'); ct.links.new(mix.outputs[0], sob.inputs['Image']); ct.links.new(sob.outputs[0], bw.inputs[0])
+ed = ct.nodes.new('CompositorNodeMath'); ed.operation = 'MULTIPLY'; ed.inputs[1].default_value = 0.35; ed.use_clamp = True
+ct.links.new(bw.outputs[0], ed.inputs[0])
+ink = ct.nodes.new('CompositorNodeMixRGB'); ink.blend_type = 'MIX'; ink.inputs[2].default_value = (0.10, 0.08, 0.07, 1)
+ct.links.new(ed.outputs[0], ink.inputs['Fac']); ct.links.new(paint.outputs[0], ink.inputs[1])
+ct.links.new(ink.outputs[0], out.inputs['Image'])
 
 print('SCENE READY', len(bpy.data.objects), 'objects')
 bpy.ops.render.render(write_still=True)
