@@ -8,6 +8,7 @@ on:
       stills: {description: 'Comma list of plate frames for a draft check (empty = full render)', required: false, default: ''}
       shards: {description: 'Number of shards for the full render', required: false, default: '12'}
       reuse: {description: 'Run id whose plates-* artifacts to reuse (skips Blender; final encode only)', required: false, default: ''}
+      reuse2: {description: 'Optional second run id whose plates-* fill gaps (e.g. a stills run that re-rendered missing frames)', required: false, default: ''}
 env:
   BLENDER: blender-4.2.3-linux-x64
 jobs:
@@ -55,6 +56,7 @@ jobs:
             K=${{ matrix.shard }}; M=${{ github.event.inputs.shards }}; A=$(( K * N / M )); E=$(( (K + 1) * N / M - 1 ))
             echo "shard $K frames $A-$E"; time $B -b -y scene.blend -s $A -e $E -a 2>&1 | grep -E "Saved|Error" | tail -5
             python3 ink.py pass $A $E plates
+            n=$(ls plates | wc -l); echo "plates $n of $(( E - A + 1 ))"; [ "$n" -eq $(( E - A + 1 )) ] || { echo 'missing plates (Blender stopped early)'; exit 1; }
           fi
           ls plates | wc -l
       - uses: actions/upload-artifact@v4
@@ -75,6 +77,14 @@ jobs:
           merge-multiple: true
           path: 'hk/reels/${{ github.event.inputs.folder }}/blender/plates'
           run-id: '${{ github.event.inputs.reuse || github.run_id }}'
+          github-token: '${{ github.token }}'
+      - uses: actions/download-artifact@v4
+        if: github.event.inputs.reuse2 != ''
+        with:
+          pattern: 'plates-*'
+          merge-multiple: true
+          path: 'hk/reels/${{ github.event.inputs.folder }}/blender/plates'
+          run-id: '${{ github.event.inputs.reuse2 }}'
           github-token: '${{ github.token }}'
       - name: System packages
         run: |
