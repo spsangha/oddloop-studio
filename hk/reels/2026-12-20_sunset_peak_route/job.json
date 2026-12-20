@@ -271,8 +271,8 @@
     "from": 5.54,
     "until": 9.4,
     "kind": "chip",
-    "en": "AFCD guides at Pak Kung Au, weekends to 1 Jan",
-    "zh": "漁護署伯公坳導賞 週末至1月1日",
+    "en": "AFCD guides: weekends",
+    "zh": "漁護署導賞 週末至1月1日",
     "pos": [
      56,
      300
@@ -282,7 +282,7 @@
     "from": 9.5,
     "until": 13.7,
     "kind": "chip",
-    "en": "Tung Chung Line: $24.3 from Central",
+    "en": "Tung Chung Line: $24.3",
     "zh": "東涌綫 中環出發$24.3"
    },
    {
