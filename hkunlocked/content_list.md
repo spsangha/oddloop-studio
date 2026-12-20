@@ -17,7 +17,7 @@ The run follows this table for its date. A bigger verified deal that day may sti
 | Date | Type | Topic |
 |---|---|---|
 | Sat 19 Dec | Guangdong | Shenzhen famous day trip from HK (MTR to Lok Ma Chau/Lo Wu, documents, Alipay/WeChat Pay HK) | USED 2026-12-19 shenzhen_3_mistakes (main 12:30, F7 Mistakes to avoid, week A) |
-| Sun 20 Dec | Hike | Sunset Peak silvergrass, last weeks of the season (list 58) |
+| Sun 20 Dec | Hike | Sunset Peak silvergrass, last weeks of the season (list 58) | USED 2026-12-20 sunset_peak_route (main 12:30, F24 Route map, week A; kept, no swap: past peak but AFCD guides at Pak Kung Au weekends to 1 Jan) |
 | Mon 21 Dec | Attraction/event | Merry Balloon Hong Kong at Kai Tak Sports Park (18-27 Dec) |
 | Tue 22 Dec | Eat | Winter Solstice (Dongzhi, 22 Dec): tong yuen and famous dessert shops, prices |
 | Wed 23 Dec | Hidden gem | Stanley Plaza Christmas Market by the sea (18-27 Dec) plus Stanley spots not yet posted |
@@ -84,7 +84,7 @@ Main Reel, 3-week cycle (Week A from Sat 19 Dec, Week B from Sat 26 Dec, Week C 
 | Day | Week A | Week B | Week C |
 |---|---|---|---|
 | Sat (Guangdong) | F7 mistakes to avoid | F10 shopping finds | F8 this vs that | USED week A 2026-12-19 F7 shenzhen_3_mistakes |
-| Sun (hike/beach/family) | F24 route map | F11 POV | F24 route map |
+| Sun (hike/beach/family) | F24 route map | F11 POV | F24 route map | USED week A 2026-12-20 F24 sunset_peak_route |
 | Mon (attraction) | F6 a day for HK$X | F14 locals vs tourists | F21 is it worth it |
 | Tue (eat) | F2 food hero | F12 ranked | F16 you asked |
 | Wed (hidden gem) | F3 skip this, go here | F4 place reveal | F18 then and now |
@@ -185,7 +185,7 @@ Review after 3 weeks: give more days to the types with the most views, saves and
 
 ## 8. Famous hikes (Sun, alternate weeks; owner 18 Dec 2026 12:53 HKT: "Hiking and all?")
 Already posted: Lion Rock, Dragon's Back, Lamma, East Dam. Every hike Reel gives: start and end MTR/bus with fare, time and distance, difficulty, toilets/water, best season and time, the view payoff, and the drawn route map. Check AFCD/HKTB trail pages on the day; mention the weather warning and sunset time. Skip dangerous scrambles (Sharp Peak, Suicide Cliff, Kowloon Peak cliffs).
-58. Sunset Peak silvergrass (Lantau): Dec-Jan season, Pak Kung Au start, bus 3M/23.
+58. Sunset Peak silvergrass (Lantau): Dec-Jan season, Pak Kung Au start, bus 3M/23. USED 2026-12-20 sunset_peak_route (late season; MTR Tung Chung $24.3, NLB 3M $19.6 Sun, Lantau Trail Stage 2 6.5 km)
 59. Tai Mo Shan: HK's highest peak, winter frost and sea of clouds; bus 51 and the road to the top.
 60. Peak Circle Walk (Lugard Road): flat, famous night view, free; bus 15 or Peak Tram.
 61. MacLehose Stage 2 / Tai Long Wan beaches (Sai Kung): the four beaches, minibus 29R or the speedboat.
