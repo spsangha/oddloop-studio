@@ -5,7 +5,8 @@ MP4, SCRIPT = sys.argv[1], sys.argv[2]
 out = {}
 from faster_whisper import WhisperModel
 m = WhisperModel('small.en', device='cpu', compute_type='int8')
-segs, _ = m.transcribe(MP4, word_timestamps=False, beam_size=5)
+pcm = subprocess.run(['ffmpeg', '-v', 'error', '-i', MP4, '-ac', '1', '-ar', '16000', '-f', 's16le', '-'], capture_output=True).stdout
+segs, _ = m.transcribe(np.frombuffer(pcm, np.int16).astype(np.float32) / 32768.0, word_timestamps=False, beam_size=5)
 txt = ' '.join(s.text.strip() for s in segs); out['transcript'] = txt
 NUMS = ['1,200', '3 out of every 4', '3 tornadoes a day', '3,000 miles', '2.2', '10,000', '60 miles', '1.3', '1948', 'Five days']
 norm = lambda s: re.sub(r'[^a-z0-9.]', '', s.lower().replace('three', '3').replace('four', '4').replace('five', '5'))
