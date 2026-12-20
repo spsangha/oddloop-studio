@@ -311,7 +311,9 @@ def piece(name, rings, top, col, step=1):
     bmesh.ops.subdivide_edges(bm, edges=bm.edges[:], cuts=3, use_grid_fill=True)
     bmesh.ops.triangulate(bm, faces=bm.faces[:])
     ex = bmesh.ops.extrude_face_region(bm, geom=bm.faces[:])
-    for v in [e for e in ex['geom'] if isinstance(e, bmesh.types.BMVert)]: v.co.z = -1
+    new = set(e for e in ex['geom'] if isinstance(e, bmesh.types.BMVert))
+    for v in bm.verts:
+        if v not in new: v.co.z = -1
     for v in bm.verts:
         lon, lat, z = v.co.x, v.co.y, v.co.z
         v.co = sph(lon, lat, top + z * (top + 0.06))
@@ -569,7 +571,7 @@ mm = N.new('ShaderNodeMath'); mm.operation = 'MULTIPLY'
 Lk(tc.outputs['Object'], gr.inputs[0]); Lk(gr.outputs[1], mm.inputs[0]); Lk(gv.outputs[0], mm.inputs[1])
 Lk(mm.outputs[0], mx.inputs[0]); Lk(tr.outputs[0], mx.inputs[1]); Lk(em.outputs[0], mx.inputs[2]); Lk(mx.outputs[0], o_.inputs[0])
 vkey(gv, lambda t: 0.75 * ramp(t, 23.3, 24.6) * (0.85 + 0.15 * math.sin(t * 4)) * (1 - 0.5 * ramp(t, 30, 31)), 23, 116, 2)
-gd.data.materials.append(gm); gd.matrix_world = frame_at(-90.5, 25.3, 0.012) @ Matrix.Diag((7.5 * 0.1745, 4.2 * 0.1745, 1, 1)); gd.visible_shadow = False
+gd.data.materials.append(gm); gd.matrix_world = frame_at(-90.5, 25.3, 0.012) @ Matrix.Diagonal((7.5 * 0.1745, 4.2 * 0.1745, 1, 1)); gd.visible_shadow = False
 vis(gd, nwin(23.2))
 # Gulf streams (warm, wet, low)
 GS = [[(-92, 24, 0.06), (-94, 28.5, 0.07), (-96.5, 32.5, 0.08), (-97.5, 36.5, 0.09), (-97, 40, 0.1)],
@@ -621,7 +623,7 @@ for nm in [o.name for o in bpy.data.objects if o.name in ('globe', 'atmo', 'na',
 # ---------------------------------------------------------------- prairie diorama
 DSH = wins_of(9, 13)
 def dobj(o): vis(o, DSH); return o
-bm = bmesh.new(); bmesh.ops.create_cone(bm, cap_ends=True, segments=128, radius1=6.5, radius2=6.5, depth=0.7)
+bm = bmesh.new(); bmesh.ops.create_cone(bm, cap_ends=True, segments=128, radius1=6.5, radius2=6.5, depth=0.7); bm.normal_update()
 for f in bm.faces: f.material_index = 0 if f.normal.z > 0.5 else 1
 me = bpy.data.meshes.new('ground'); bm.to_mesh(me); bm.free()
 field = bpy.data.materials.new('field'); field.use_nodes = True; nt = field.node_tree; N = nt.nodes; Lk = nt.links.new
@@ -688,7 +690,7 @@ wedge.location = D0 + Vector((2.6, 1.5, 0)); spin(wedge, 1.6, SHOT_T[13], SHOT_T
 wd = vortex('wedgedebris', 900, 1.8, 1.2, 2.6, 2.4, 0.18, 0.05, dm, 0.5, 4, 0.9)
 wd.location = D0 + Vector((2.6, 1.5, 0)); vis(wd, [(SHOT_T[13], SHOT_T[14])])
 for k, (x, y, s) in enumerate([(2.6, 1.5, 1.9), (0.0, 2.5, 1.5), (-2.8, 1.2, 1.1), (5.0, 3.0, 1.4)]):
-    c = storm(f'ceil{k}', Matrix.Translation(D0 + Vector((x - 0.5 * s, y, 5.0 - 3.3 * 0.35 * s))) @ Matrix.Diag((s, s, 0.35 * s, 1)), 50 + k, SHOT_T[13] - 1.5, 0.2,
+    c = storm(f'ceil{k}', Matrix.Translation(D0 + Vector((x - 0.5 * s, y, 5.0 - 3.3 * 0.35 * s))) @ Matrix.Diagonal((s, s, 0.35 * s, 1)), 50 + k, SHOT_T[13] - 1.5, 0.2,
               anvil=1.5, wins=[(SHOT_T[13], SHOT_T[14])], dark=True)
 
 # ---------------------------------------------------------------- 1948 desk map
