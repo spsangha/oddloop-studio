@@ -116,6 +116,7 @@ Formats for this series (add to REEL FORMATS):
 | F26 | Cheapest way to X | Fly vs rail vs ferry side by side, all-in price and door-to-door time, a winner | Getaway series, weekly quick or main |
 | F27 | Weekend in X for HK$Y | Transport + one night + food with a running total, documents and payment line | Getaway main Reel |
 | F28 | Cruise check | Price per person (twin share), nights, ports, what's included and extra, how to reach the terminal | Cruise weeks |
+| F29 | Weekly long video (How Hong Kong Got Here) | 10-12 min deep dive, two masters from one edit: Facebook 1080x1920 and YouTube 1920x1080 + 1280x720 thumbnail; traveller door to door with live clock and HK$ counter, 1910-vs-today history, chapters, fact-pops, 3 price quizzes, spend vs budget, EN + 繁中 captions burned in | Every Wednesday 20:00 HKT (plan: long_video_plan.md). Ep 1 Wed 30 Dec 2026: Hong Kong to Guangzhou by high-speed train (2026-12-30_long_guangzhou; re-check trains and fares 28-29 Dec). Ep 2 Wed 6 Jan 2027: the Star Ferry |
 Schedule (from Mon 21 Dec 2026):
 - Every Wednesday QUICK Reel (20:30) = the getaway of the week (F26 or F1 fare alert), rotating fly -> high-speed rail -> ferry -> cruise. This replaces "Wed F9 guess the place" (F9 stays on Saturday).
 - Week B Saturday MAIN Reel (12:30) = a full getaway guide (F27 or F28) instead of the Guangdong slot when the Guangdong topic is not by train or ferry; a Guangdong trip by XRL or ferry counts as both.
