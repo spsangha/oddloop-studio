@@ -178,10 +178,12 @@ class Graft:
 
     def frame(self, kr, shot):
         """after kwfx placed the props: HG finger curls + props on the HG grip; clipboard on the left palm, pen tip on the paper."""
+        if getattr(self, 'ftw_basis', None): ftw_reset(self)
         if getattr(self, 'b0_basis', None): b0_reset(self)
         _dress_can(kr)
         self.apply_contacts(kr, shot)
         if getattr(self, 'b0_basis', None): b0_pass(self, kr)
+        if getattr(self, 'ftw_basis', None) is not None: ftw_pass(self)
         if getattr(self, 'board', None) is None: return
         ra = self.ra
         jobs = [j for j in getattr(kr, '_hand_jobs', []) if ra.a in shot.cast and j[0] is ra and j[8] is not None]
@@ -367,6 +369,65 @@ def b0_pass(G, kr):
     if os.environ.get('KW_HG_MOTION_DBG') or os.environ.get('KW_HG_B0_DBG'): print('humgen B0', p.name, 'target miss mm', dbg, flush=True)
 
 
+# W1 (20 Dec, wrist twist items): the kit puts the whole pronation / supination into the wrist (MakeHuman wrist vs
+# lowerarm02), so the HG hand turns up to 166 deg on the forearm.  In a real arm the turn happens in the forearm, so the
+# twist beyond +-FTW_KEEP moves onto the HG forearm (about its own axis); the hand and fingers keep their world pose.
+FTW_DEFAULT = ''
+FTW_KEEP = float(os.environ.get('KW_HG_FTW_KEEP', '30'))
+
+
+def ftw_on(name):
+    v = os.environ.get('KW_HG_FTW', FTW_DEFAULT).strip()
+    if v in ('', '0'): return False
+    return v == 'all' or name in [x.strip() for x in v.split(',')]
+
+
+def _swing_twist_y(Rrel):
+    q = Rrel.to_quaternion()
+    return math.degrees(2 * math.atan2(q.y, q.w) if q.w >= 0 else 2 * math.atan2(-q.y, -q.w))
+
+
+def ftw_reset(G):
+    rig = G.rig
+    for nm, mb in G.ftw_basis.items():
+        pb = rig.pose.bones[nm]; pb.matrix_basis = mb
+        for c in pb.constraints:
+            if c.name == 'kw_follow': c.mute = False
+    bpy.context.view_layer.update()
+
+
+def ftw_pass(G):
+    rig = G.rig; R = rig.matrix_world; Ri = R.inverted(); par = G.hg_parent; out = {}
+    for sd in ('L', 'R'):
+        fa, ha = f'forearm.{sd}', f'hand.{sd}'
+        if fa not in rig.pose.bones or ha not in rig.pose.bones: continue
+        bf, bh = rig.data.bones[fa], rig.data.bones[ha]
+        R0 = bf.matrix_local.to_3x3().normalized().transposed() @ bh.matrix_local.to_3x3().normalized()
+        Fw = R @ rig.pose.bones[fa].matrix; Hw = (R @ rig.pose.bones[ha].matrix).to_3x3().normalized()
+        tw = _swing_twist_y(R0.transposed() @ (Fw.to_3x3().normalized().transposed() @ Hw))
+        ex = tw - max(-FTW_KEEP, min(FTW_KEEP, tw))
+        if abs(ex) < 0.5: continue
+        def below(n):
+            while n in par:
+                n = par[n]
+                if n == fa: return True
+            return False
+        kids = [n for n in rig.pose.bones.keys() if below(n)]
+        keep = {n: R @ rig.pose.bones[n].matrix for n in kids}
+        ax = Fw.to_3x3().normalized().col[1]
+        M = (Quaternion(ax, math.radians(ex)).to_matrix() @ Fw.to_3x3()).to_4x4(); M.translation = Fw.translation
+        out[fa] = M; out.update(keep)
+        if os.environ.get('KW_HG_FTW_DBG'): print('humgen FTW', sd, 'twist', round(tw, 1), 'to forearm', round(ex, 1), flush=True)
+    if not out: return
+    def depth(n): return 0 if n not in par else 1 + depth(par[n])
+    for nm in out:
+        if nm not in G.ftw_basis: G.ftw_basis[nm] = rig.pose.bones[nm].matrix_basis.copy()
+        for c in rig.pose.bones[nm].constraints:
+            if c.name == 'kw_follow': c.mute = True
+    for nm in sorted(out, key=depth):
+        rig.pose.bones[nm].matrix = Ri @ out[nm]; bpy.context.view_layer.update()
+
+
 def _pt(spec, hg, kr, p, Sim=None):
     k, n = spec.split(':', 1)
     if k == 'm': return sum((_pt('h:' + x, hg, kr, p, Sim) for x in n.split(',')), V()) / len(n.split(','))
@@ -544,6 +605,7 @@ def graft(kr, ra, role):
         c.inverse_matrix = (p.rig.matrix_world @ p.pb(mb).matrix).inverted()
     bpy.context.view_layer.update()
     G.fit = {hb: (mb, (p.rig.matrix_world @ p.pb(mb).matrix).inverted() @ W) for hb, (mb, W) in fit.items()}
+    if ftw_on(p.name): G.ftw_basis = {}; print(f'humgen {p.name}: W1 forearm takes the wrist twist (keep {FTW_KEEP:.0f} deg)', flush=True)
     if b0_on(p.name):
         G.b0_basis = {hb: rig.pose.bones[hb].matrix_basis.copy() for hb in fit if b0_bone(hb) or hb.split('.')[0] == 'shoulder' or B0_SCOPE == 'all'}
         print(f'humgen {p.name}: B0 on (HG bone lengths kept, HG chain + 2-bone IK to the kit wrists / ankles)', flush=True)

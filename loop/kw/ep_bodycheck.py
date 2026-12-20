@@ -13,11 +13,12 @@ ROSTER = dict(
     Sam=dict(role='civilian', look='new8-sam', gender='m', age='old', race='southasian', hair='short02', tee='skyblue'),
     Remy=dict(role='civilian', look='cast-remy', gender='m', age='young', race='black', hair='short02', tee='skyblue'))
 WHO = os.environ.get('KW_BC_WHO', 'Ben'); SHOT = 0.75
+SA = float(os.environ.get('KW_BC_SIDE_ADD', '0'))     # second camera angle for movement clips (20 Dec)
 r = dict(ROSTER[WHO]); ep = KW.Episode('ep_bodycheck', voice_lines=["Body check."], duration=3 * SHOT + 0.1); ep.dev = True
 p = ep.person(WHO, r.pop('role'), r.pop('look'), **r)
-TILES = [('stand', 'street', KW.pose('stand', at='stand', face='calm'), KW.cam.wide(p, side=0, push=0.0)),
-         ('sit_desk', 'room', KW.pose('sit', at='desk', face='calm'), KW.cam.medium(p, side=25, push=0.0)),
-         ('hand_cup', 'room', KW.pose('stand', at='stand', face='calm', right=KW.hand.grip('grip_cup')), KW.cam.medium(p, side=-30, push=0.0))]
+TILES = [('stand', 'street', KW.pose('stand', at='stand', face='calm'), KW.cam.wide(p, side=0 + SA, push=0.0)),
+         ('sit_desk', 'room', KW.pose('sit', at='desk', face='calm'), KW.cam.medium(p, side=25 + SA, push=0.0)),
+         ('hand_cup', 'room', KW.pose('stand', at='stand', face='calm', right=KW.hand.grip('grip_cup')), KW.cam.medium(p, side=-30 + SA, push=0.0))]
 FR = {}
 for i, (nm, set_, pose_, cam_) in enumerate(TILES):
     ep.shot(round(i * SHOT, 3), nm, set=set_, cast={p: pose_}, cam=cam_); FR[nm] = int(round((i * SHOT + SHOT / 2) * KW.FPS)); print('BCFRAME', nm, FR[nm])
