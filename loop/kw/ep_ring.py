@@ -54,7 +54,7 @@ ANAT = {}
 HOOK_B = 3.15          # the X-ray in the news: down near her pelvis (sigmoid / top of the rectum)
 def _anim(name, d):
     return {'ring_hook': [(0.0, {'bone': HOOK_B})], 'loop_xray': [(0.0, {'bone': HOOK_B})],
-            'xray_hook': [(0.0, {'bone': HOOK_B})],
+            'xray_hook': [(0.0, {'bone': HOOK_B, 'glow': 3.0})],     # final-render hook sheet: the ring was lost in the wide torso
             'xr_throat': [(0.0, {'bone': 0.0}), (rel(1, 'slipped', 'xr_throat') - 0.05, {'bone': 0.0}), (d, {'bone': 0.3})],
             'xr_smooth': [(0.0, {'bone': 0.3}), (d, {'bone': 0.42})],
             'model_eso': [(0.0, {'bone': 0.42}), (d - 0.05, {'bone': 1.2})],
@@ -151,18 +151,19 @@ def xs(name, fx, face='neutral', cam=None):
     ep.shot(T[name], name, set='xray', xray=maya, organs=['stomach'], cast={maya: st(face)}, fx=list(fx),
             cam=cam or KW.cam.xray(maya, 'intestines', view='front', dist=0.6))
 FACE = lambda **k: KW.cam.face(maya, **dict(dict(side=-18, push=0.08, aim=(0, 0, 0.06)), **k))
+CMED = lambda **k: KW.cam.medium(maya, **dict(dict(side=-20, push=0.06, dist=0.60, aim=(0, 0, 0.14)), **k))   # final-render check: FACE put the 0.78 caption on her mouth
 MED = lambda **k: KW.cam.medium(maya, **dict(dict(side=-24, push=0.06, dist=0.78, aim=(0, 0, 0.14)), **k))
 
 # ---- 1 HOOK: x-ray, the ring glows down near her pelvis -> her whole torso -> her face (shock) ----------------------------------
 xs('ring_hook', [lab('4 CARATS', 0.0, dd('ring_hook') - 0.05)])
 xs('xray_hook', [lab("FRIEND'S RING", 0.05, dd('xray_hook') - 0.1)])
 t = T['maya_gasp']; ep.shot(t, 'maya_gasp', set='room', cast={maya: desk('surprise', act=KW.act.gasp(at=0.05))},
-                            fx=[lab('SWALLOWED', 0.05, dd('maya_gasp') - 0.1, y=0.90, color='red')], cam=FACE())
+                            fx=[lab('SWALLOWED', 0.05, dd('maya_gasp') - 0.1, y=0.90, color='red')], cam=CMED())
 # ---- 2: a joke at drinks, in her mouth, a sip of wine, it slipped down -------------------------------------------------------
 t = T['maya_joke']; ep.shot(t, 'maya_joke', set='room', cast={maya: desk('laugh')},
                              fx=[lab('JUST A JOKE', 0.05, dd('maya_joke') - 0.1, y=0.90)], cam=MED())
 t = T['maya_sip']; ep.shot(t, 'maya_sip', set='room', cast={maya: desk('smile')},
-                           fx=[lab('IN HER MOUTH', 0.05, dd('maya_sip') - 0.1, y=0.90)], cam=FACE(side=20))
+                           fx=[lab('IN HER MOUTH', 0.05, dd('maya_sip') - 0.1, y=0.90)], cam=CMED(side=20))
 ts_ = rel(1, 'slipped', 'xr_throat')
 xs('xr_throat', [lab('SIP OF WINE', 0.05, ts_ - 0.15), lab('GULP', ts_ - 0.05, dd('xr_throat') - ts_, color='red')])
 ep.sound(T['xr_throat'] + ts_, 'tick', 0.9)
@@ -183,18 +184,18 @@ t = T['doc_sharp']; tb = rel(4, 'batteries', 'doc_sharp'); tm = rel(4, 'magnets'
 ep.shot(t, 'doc_sharp', set='studio', cast={doc: DOC('focus')},
         fx=[lab('SHARP', rel(4, 'sharp', 'doc_sharp') - 0.1, tb - rel(4, 'sharp', 'doc_sharp') - 0.05, color='red'), lab('BATTERIES', tb - 0.05, dd('doc_sharp') - tb - 0.05, color='red')
 ],
-        cam=KW.cam.face(doc, side=14, push=0.08, aim=(0, 0, 0.06)))
+        cam=KW.cam.medium(doc, side=14, push=0.06, dist=0.62, aim=(0, 0, 0.14)))
 t = T['doc_tear']; ep.shot(t, 'doc_tear', set='studio', cast={doc: DOC('talk')},
                            fx=[lab('MAGNETS', 0.05, rel(4, 'can', 'doc_tear') - 0.1, color='red'), lab('TEAR OR BURN', rel(4, 'can', 'doc_tear'), dd('doc_tear') - rel(4, 'can', 'doc_tear') - 0.1, color='red')], cam=KW.cam.medium(doc, side=-14, push=0.06, dist=0.9, aim=(0, 0, 0.12)))
 # ---- 6: a kitchen sieve on every toilet trip; three days later, out it came ---------------------------------------------------
 t = T['maya_sieve']; ep.shot(t, 'maya_sieve', set='room', cast={maya: desk('disgust')},
                              fx=[lab('EVERY TOILET TRIP', 0.05, dd('maya_sieve') - 0.1, y=0.90)], cam=MED(side=20))
 t = T['maya_sieve2']; ep.shot(t, 'maya_sieve2', set='room', cast={maya: desk('disgust')},
-                              fx=[lab('KITCHEN SIEVE', 0.05, dd('maya_sieve2') - 0.1, y=0.90)], cam=FACE(side=-16))
+                              fx=[lab('KITCHEN SIEVE', 0.05, dd('maya_sieve2') - 0.1, y=0.90)], cam=CMED(side=-16))
 xs('xr_out', [lab('3 DAYS', 0.05, dd('xr_out') - 0.1, color='green')])
 # ---- 7: scrubbed with dish soap and handed back -> loop to the frame-0 x-ray ---------------------------------------------------
 t = T['maya_soap']; ep.shot(t, 'maya_soap', set='room', cast={maya: desk('relief')},
-                            fx=[lab('DISH SOAP', 0.05, dd('maya_soap') - 0.1, y=0.90, color='green')], cam=FACE(side=16))
+                            fx=[lab('DISH SOAP', 0.05, dd('maya_soap') - 0.1, y=0.90, color='green')], cam=CMED(side=16))
 xs('loop_xray', [], cam=KW.cam.loop())
 ep.cap_loop = 0.25
 
