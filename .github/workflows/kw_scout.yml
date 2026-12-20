@@ -1,0 +1,24 @@
+name: KW scout (yt-dlp lists and searches)
+# lines input: 'name|target' separated by ';'  target = channel shorts URL or ytsearchN:query. Flat JSON per line.
+on:
+  workflow_dispatch:
+    inputs:
+      lines: {description: "name|target;name|target", required: true}
+      end: {description: playlist end, required: false, default: '30'}
+jobs:
+  scout:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Fetch
+        env: {LINES: '${{ github.event.inputs.lines }}', END: '${{ github.event.inputs.end }}'}
+        run: |
+          python3 -m pip install -q --break-system-packages -U yt-dlp
+          mkdir -p out
+          echo "$LINES" | tr ';' '\n' | while IFS='|' read -r N T; do
+            [ -z "$T" ] && continue
+            yt-dlp --no-warnings --flat-playlist -J --playlist-end "$END" "$T" > "out/$N.json" 2> "out/$N.err" || true
+            python3 -c "import json,sys;j=json.load(open('out/$N.json'));print('$N',len(j.get('entries') or []))" || true
+          done
+      - uses: actions/upload-artifact@v4
+        with: {name: scout, path: out/, retention-days: 3}
