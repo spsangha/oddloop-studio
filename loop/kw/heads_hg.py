@@ -178,8 +178,10 @@ class Graft:
 
     def frame(self, kr, shot):
         """after kwfx placed the props: HG finger curls + props on the HG grip; clipboard on the left palm, pen tip on the paper."""
+        if getattr(self, 'b0_basis', None): b0_reset(self)
         _dress_can(kr)
         self.apply_contacts(kr, shot)
+        if getattr(self, 'b0_basis', None): b0_pass(self, kr)
         if getattr(self, 'board', None) is None: return
         ra = self.ra
         jobs = [j for j in getattr(kr, '_hand_jobs', []) if ra.a in shot.cast and j[0] is ra and j[8] is not None]
@@ -261,6 +263,98 @@ class Graft:
         if on == self._xr: return
         self._xr = on
         for m in self.xray_mods: m.show_render = not on; m.show_viewport = not on
+
+
+# B0 (owner 18 Dec 20:13 HKT, runpod/CHAR_DAILY_LOG.md): HG bones keep HG lengths. The graft fit no longer scales a bone
+# to its MakeHuman twin (k = 1); every frame the limb bones are re-chained in HG's own hierarchy (each head at its HG
+# parent's frame x the HG rest offset), keeping only the ROTATION of the kit follow, and HG's own 2-bone chains reach the
+# kit targets: upper_arm + forearm -> the MakeHuman wrist (pole: its elbow), thigh + shin -> the MakeHuman ankle (pole: its
+# knee).  Spine / neck / head, shoulders and thighs (chain roots) keep the full kit follow.  Per person: KW_HG_B0 = names
+# (comma list), 'all' or '0'; default B0_DEFAULT.
+B0_DEFAULT = ''
+B0_ROOTS = ('shoulder', 'thigh')
+B0_POLE_MIN = 0.02      # m: kit elbow / knee off the shoulder-wrist (hip-ankle) line below this -> anatomical bend direction
+B0_LIMB = {'arm': ('upper_arm', 'forearm', 'hand'), 'leg': ('thigh', 'shin', 'foot')}
+
+
+def b0_on(name):
+    v = os.environ.get('KW_HG_B0', B0_DEFAULT).strip()
+    if v in ('', '0'): return False
+    return v == 'all' or name in [x.strip() for x in v.split(',')]
+
+
+def _b0_rel(rig, child, parent):
+    b, pb_ = rig.data.bones[child], rig.data.bones[parent]
+    return pb_.matrix_local.inverted() @ b.matrix_local
+
+
+def b0_reset(G):
+    """give the B0 bones back to the kit follow (fit basis, follow on), so the kit's contact solve sees the kit pose"""
+    rig = G.rig
+    for nm, mb in G.b0_basis.items():
+        pb = rig.pose.bones[nm]; pb.matrix_basis = mb
+        for c in pb.constraints:
+            if c.name == 'kw_follow': c.mute = False
+    bpy.context.view_layer.update()
+
+
+def b0_pass(G, kr):
+    """B0 per frame (after the kit pose + contacts): rotation from the kit follow, position from the HG chain, 2-bone IK"""
+    rig = G.rig; R = rig.matrix_world; Ri = R.inverted(); p = G.p
+    b0_reset(G); names = list(G.b0_basis)
+    cur = {nm: R @ rig.pose.bones[nm].matrix for nm in names}
+    par = G.hg_parent
+    chain = [nm for nm in names if nm.split('.')[0] not in B0_ROOTS and par.get(nm) in cur]
+    def depth(n): return 0 if par.get(n) not in cur else 1 + depth(par[n])
+    def below(n, top):
+        while n in par:
+            n = par[n]
+            if n == top: return True
+        return False
+    chain.sort(key=depth)
+    rel = getattr(G, '_b0rel', None)
+    if rel is None: rel = G._b0rel = {nm: _b0_rel(rig, nm, par[nm]) for nm in chain}
+    out = {}
+    def rot(nm): return cur[nm].to_3x3().normalized()
+    def mk(R3, t, s):
+        M = R3.to_4x4() @ Matrix.Scale(s, 4); M.translation = t; return M
+    def put(nm, R3):
+        Mp = out.get(par[nm], cur[par[nm]]); out[nm] = mk(R3, (Mp @ rel[nm]).translation, cur[nm].to_3x3().col[1].length)
+    for nm in chain: put(nm, rot(nm))
+    dbg = []
+    for sd in 'LR':
+        for kind, (a, b, c) in B0_LIMB.items():
+            a, b, c = f'{a}.{sd}', f'{b}.{sd}', f'{c}.{sd}'
+            if any(x not in cur for x in (a, b, c)) or b not in rel or c not in rel: continue
+            tw, pl = (f'wrist.{sd}', f'lowerarm01.{sd}') if kind == 'arm' else (f'foot.{sd}', f'lowerleg01.{sd}')
+            if p.rig.pose.bones.get(tw) is None or p.rig.pose.bones.get(pl) is None: continue
+            T, P = kr.bw(p, tw), kr.bw(p, pl)
+            Ma = out.get(a, cur[a]); S = Ma.translation.copy(); s = Ma.to_3x3().col[1].length
+            Lu = rel[b].translation.length * s; Lf = rel[c].translation.length * s
+            d = T - S; D = min(max(d.length, abs(Lu - Lf) * 1.02 + 1e-4), (Lu + Lf) * 0.9995); dn = d.normalized()
+            x = (Lu * Lu + D * D - Lf * Lf) / (2 * D); h = math.sqrt(max(Lu * Lu - x * x, 0.0))
+            v = (P - S) - dn * (P - S).dot(dn)
+            if v.length < B0_POLE_MIN:             # near-straight kit limb: bend the way a real elbow / knee bends
+                Rp = p.rig.matrix_world.to_3x3().normalized(); Lp_, Fp_ = Rp @ V((1, 0, 0)), Rp @ V((0, -1, 0))
+                sg_ = 1.0 if sd == 'L' else -1.0
+                v = (-Fp_ * 0.8 + Lp_ * sg_ * 0.6) if kind == 'arm' else Fp_
+                v = v - dn * v.dot(dn)
+            v = v.normalized() if v.length > 1e-6 else dn.orthogonal().normalized()
+            E = S + dn * x + v * h; W = S + dn * D
+            Ra = Ma.to_3x3().normalized(); d0 = (Ra @ rel[b].translation).normalized()
+            out[a] = mk(d0.rotation_difference((E - S).normalized()).to_matrix() @ Ra, S, s)
+            put(b, rot(b)); Rb = out[b].to_3x3().normalized(); d1 = (Rb @ rel[c].translation).normalized()
+            put(b, d1.rotation_difference((W - E).normalized()).to_matrix() @ Rb)
+            dl = out[b].to_3x3().normalized() @ rot(b).inverted()   # the hand / foot keeps its kit angle to the forearm / shin
+            for nm in chain:                       # everything below the IK pair rides on it (HG lengths)
+                if below(nm, b): put(nm, dl @ rot(nm))
+            dbg.append((a, round(1000 * (T - W).length, 1)))
+    for nm in out:
+        for c in rig.pose.bones[nm].constraints:
+            if c.name == 'kw_follow': c.mute = True
+    for nm in sorted(out, key=depth): rig.pose.bones[nm].matrix = Ri @ out[nm]
+    bpy.context.view_layer.update()
+    if os.environ.get('KW_HG_MOTION_DBG') or os.environ.get('KW_HG_B0_DBG'): print('humgen B0', p.name, 'target miss mm', dbg, flush=True)
 
 
 def _pt(spec, hg, kr, p, Sim=None):
@@ -395,6 +489,7 @@ def graft(kr, ra, role):
         if eb is None or eb.parent is None: continue
         pr = rig.data.edit_bones.new('kwp_' + hb); pr.head, pr.tail, pr.roll = eb.head.copy(), eb.tail.copy(), eb.roll
         pr.parent = eb.parent; pr.use_deform = False; probes[hb] = pr.name
+    G.hg_parent = {hb: rig.data.edit_bones[hb].parent.name for hb in MAP if rig.data.edit_bones.get(hb) is not None and rig.data.edit_bones[hb].parent is not None}
     for hb in MAP:
         eb = rig.data.edit_bones.get(hb)
         if eb: eb.use_connect = False; eb.parent = None
@@ -420,7 +515,7 @@ def graft(kr, ra, role):
         if f is None: W = Mr
         else:
             A, A2 = _pt(f[0], rig, kr, p, Sim), _pt(f[1], None, kr, p); B, B2 = _pt(f[2], rig, kr, p, Sim), _pt(f[3], None, kr, p)
-            q = (B - A).rotation_difference(B2 - A2); k = (B2 - A2).length / max((B - A).length, 1e-6) if f[4] else 1.0
+            q = (B - A).rotation_difference(B2 - A2); k = (B2 - A2).length / max((B - A).length, 1e-6) if f[4] and not b0_on(p.name) else 1.0
             W = Matrix.Translation(A2) @ q.to_matrix().to_4x4() @ Matrix.Scale(k, 4) @ Matrix.Translation(-A) @ Mr
         sd_ = hb[-1]
         if ARM_SHIFT.get((p.name, sd_)) and hb.endswith('.' + sd_) and hb.split('.')[0] in ARM_CHAIN:
@@ -439,6 +534,9 @@ def graft(kr, ra, role):
         c.inverse_matrix = (p.rig.matrix_world @ p.pb(mb).matrix).inverted()
     bpy.context.view_layer.update()
     G.fit = {hb: (mb, (p.rig.matrix_world @ p.pb(mb).matrix).inverted() @ W) for hb, (mb, W) in fit.items()}
+    if b0_on(p.name):
+        G.b0_basis = {hb: rig.pose.bones[hb].matrix_basis.copy() for hb in fit}
+        print(f'humgen {p.name}: B0 on (HG bone lengths kept, HG chain + 2-bone IK to the kit wrists / ankles)', flush=True)
     # 13 Dec (Ruth teeth through the lips): HG ships jaw / jaw_upper / eyeballs / breasts / toes with inherit_scale NONE, so
     # with a global scale != 1 the teeth and eyes kept full size (Ruth 0.877: incisors 11 mm proud -> no lips).  Deform bones
     # follow the fitted scale; facs_control (driver controls) stays as shipped.
