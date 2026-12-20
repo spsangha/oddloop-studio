@@ -2,7 +2,7 @@
 """HK Unlocked weekly Facebook compilation: chapter cards (bilingual, v6 card look) + the week's Reels, loudness matched.
 usage: python3 compile.py <comp_folder>   (comp.json inside; paths relative to the repo root)
 Writes <comp_folder>/<out>, chapters.txt, cards/*.png. Every clip is re-encoded to 1080x1920 30 fps, its audio
-loudnorm'd to -14 LUFS / -1.5 dBTP; cards carry silence. No metadata is copied (map_metadata -1)."""
+loudnorm'd to -14 LUFS / -1.5 dBTP; cards carry their own short spoken line (comp.json card.vo). No metadata is copied (map_metadata -1)."""
 import json, os, subprocess, sys
 from PIL import Image, ImageDraw, ImageFont
 D = os.path.abspath(sys.argv[1]); ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
@@ -62,10 +62,15 @@ V = ['-c:v', 'libx264', '-preset', 'medium', '-b:v', '1500k', '-maxrate', '2200k
      '-c:a', 'aac', '-b:a', '128k', '-ar', '48000', '-ac', '2', '-map_metadata', '-1', '-map_chapters', '-1']
 def dur(p): return float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', p], capture_output=True, text=True).stdout)
 for i, it in enumerate(job['items']):
-    png = f'{D}/cards/{i:02d}.png'; card(it['card'], png); cd = it['card'].get('dur', 2.5)
+    png = f'{D}/cards/{i:02d}.png'; card(it['card'], png); vo = it['card'].get('vo')
+    # 20 Dec owner fix: every card is spoken (Ava +4% b2, voice from 0.03 s), card length = its voice + 0.25 s, no silent cards
+    cd = round(max(1.5, dur(f'{ROOT}/{vo}') + 0.25), 3) if vo else it['card'].get('dur', 2.5)
+    aud = ['-i', f'{ROOT}/{vo}'] if vo else ['-f', 'lavfi', '-t', str(cd), '-i', 'anullsrc=r=48000:cl=stereo']
+    fi = 0.08 if i == 0 else 0.15
     out = f'{D}/tmp/{i:02d}a.mp4'
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-loop', '1', '-t', str(cd), '-i', png, '-f', 'lavfi', '-t', str(cd), '-i', 'anullsrc=r=48000:cl=stereo',
-                    '-vf', f'fade=in:st=0:d=0.25,fade=out:st={cd - 0.25}:d=0.25,format=yuv420p', '-shortest'] + V + [out], check=True)
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-loop', '1', '-t', str(cd), '-i', png] + aud +
+                   ['-vf', f'fade=in:st=0:d={fi},fade=out:st={cd - 0.15}:d=0.15,format=yuv420p',
+                    '-af', f'aresample=48000,aformat=channel_layouts=stereo,apad,atrim=0:{cd}', '-t', str(cd)] + V + [out], check=True)
     if it.get('title'): chapters.append((t, it['title']))
     parts.append(out); t += dur(out)
     if it.get('clip'):
