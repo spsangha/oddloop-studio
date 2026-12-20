@@ -725,7 +725,7 @@ def sp_pass(G, kr):
 # Body check 18 Dec: standing feet 1.79-1.92 hip widths apart (real 1.3 +- 0.4, HG 1.5). Standing / walking frames: each
 # ankle moves straight in toward the midline (person's left axis) until the stance is STW_MAX hip widths, by a 2-bone
 # HG leg IK with the hip fixed (knee stays in its plane); foot + toes keep their world rotation and height (F1 re-plants).
-STW_DEFAULT = 'Ruth'
+STW_DEFAULT = 'Ruth,Remy,Ben'
 STW_MAX = float(os.environ.get('KW_HG_STW_MAX', '1.6'))
 
 
