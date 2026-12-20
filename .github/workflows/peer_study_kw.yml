@@ -17,7 +17,7 @@ jobs:
           mkdir -p out
           while read -r C ID; do
             [ -z "$ID" ] && continue; D=out/${C}_$ID; mkdir -p $D
-            yt-dlp --no-warnings --write-info-json --write-auto-subs --write-subs --sub-langs 'en.*,en' --sub-format vtt \
+            yt-dlp --no-warnings --extractor-args 'youtube:player_client=tv_simply,mweb,web_embedded,android_vr' --write-info-json --write-auto-subs --write-subs --sub-langs 'en.*,en' --sub-format vtt \
               -f 'worst[height>=360]/worst' -o "$D/v.%(ext)s" "https://www.youtube.com/shorts/$ID" 2>&1 | tail -3 || true
             V=$(ls $D/v.mp4 $D/v.webm 2>/dev/null | head -1)
             if [ -n "$V" ]; then
