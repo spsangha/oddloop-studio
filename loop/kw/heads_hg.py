@@ -450,6 +450,7 @@ def ftw_pass(G):
 # (-120..-2 mm) is lifted, a floating PLANTED foot (+2..+60 mm, moved < 4 mm since the last frame) is lowered, by a 2-bone
 # HG leg IK with the hip fixed (knee stays in its plane); the foot and toes keep their world rotation.
 FP_DEFAULT = ''
+FP_FLOAT_MAX = float(os.environ.get('KW_HG_FP_FLOAT', '0.12'))    # m: a floating planted foot is lowered up to this
 
 
 def fp_on(name):
@@ -552,7 +553,7 @@ def _fp_ik(G, kr, it):
         if hit is None: continue
         gap = soles[sd] - hit[0].z
         planted = sd not in last or (A - last[sd]).length < 0.004
-        if not (-0.12 < gap < -0.002 or (0.002 < gap < 0.06 and planted)): continue
+        if not (-0.12 < gap < -0.002 or (0.002 < gap < FP_FLOAT_MAX and planted)): continue
         A2 = A + V((0, 0, -gap)); l1, l2 = (K - H).length, (A - K).length; d = (A2 - H).length
         d = max(abs(l1 - l2) + 1e-4, min(l1 + l2 - 1e-4, d))
         ax = (A2 - H).normalized(); pole = (K - H) - ax * (K - H).dot(ax)
