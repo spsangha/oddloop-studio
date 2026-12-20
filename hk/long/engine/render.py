@@ -73,6 +73,12 @@ def art(c, X, t):
         c.push_group(); draw_scene(c, X, l, t); c.pop_group_to_source(); c.paint_with_alpha(ez((t - sh['t0']) / XF))
     else:
         draw_scene(c, X, l, t)
+    # soft daylight sheen that drifts slowly across the picture (keeps every frame alive; about 6% at its centre)
+    c.identity_matrix()
+    gx = ax + aw * (0.5 + 0.45 * math.sin(t * 0.31)); gy = ay + ah * (0.45 + 0.35 * math.cos(t * 0.23))
+    rg = cairo.RadialGradient(gx, gy, 0, gx, gy, 0.55 * max(aw, ah))
+    rg.add_color_stop_rgba(0, 1, 0.97, 0.9, 0.07); rg.add_color_stop_rgba(1, 1, 0.97, 0.9, 0)
+    c.rectangle(ax, ay, aw, ah); c.set_source(rg); c.fill()
     c.restore()
     return l
 
