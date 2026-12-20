@@ -82,7 +82,7 @@ B0 comes before every other item (it removes the cause of most B1 rows); do not 
 | B1aw | Howard kit graft: right leg bones length change: +14.8 % (shin R) vs 0 % (slot rest x graft scale) (<= 2 %; rest/kit). CHAR_BODY_CHECK_2026-12-18 | open |
 | B1ax | Sam kit graft: left leg bones length change: +14.5 % (shin L) vs 0 % (slot rest x graft scale) (<= 2 %; rest/kit). CHAR_BODY_CHECK_2026-12-18 | open |
 | B1ay | Sam kit graft: right leg bones length change: +14.5 % (shin R) vs 0 % (slot rest x graft scale) (<= 2 %; rest/kit). CHAR_BODY_CHECK_2026-12-18 | open |
-| B1az | Ben left wrist twist (deg): -144.0 vs |x| <= 20; HG 1.9 (human wrist range; stand 70.7, sit_desk -144.0, hand_cup 70.4). CHAR_BODY_CHECK_2026-12-18 | open |
+| B1az | Ben left wrist twist (deg): -144.0 vs |x| <= 20; HG 1.9 (human wrist range; stand 70.7, sit_desk -144.0, hand_cup 70.4). CHAR_BODY_CHECK_2026-12-18 | DONE 2026-12-20 (same W1 item as B1ao: Ben both wrists; gate twist stand 70.7->30.4, sit_desk 161.4->22.4, hand_cup 140.4->32.9; sheet kindawild/char_fix/2026-12-20_ben_wrist/W1_ben_contact_cam0.jpg + _cam60.jpg) |
 | B1ba | Maya kit graft: left leg bones length change: -14.1 % (thigh L) vs 0 % (slot rest x graft scale) (<= 2 %; rest/kit). CHAR_BODY_CHECK_2026-12-18 | open |
 | B1bb | Maya kit graft: right leg bones length change: -14.1 % (thigh R) vs 0 % (slot rest x graft scale) (<= 2 %; rest/kit). CHAR_BODY_CHECK_2026-12-18 | open |
 | B1bc | Ben left foot sole to floor: 34.1 mm vs -5..+5 mm (on the floor; stand -12.1 mm, sit_desk 34.1 mm, hand_cup -12.1 mm). CHAR_BODY_CHECK_2026-12-18 | open |
