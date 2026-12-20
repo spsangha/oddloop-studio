@@ -651,7 +651,7 @@ def clump(x, y, z, s=1.0, rr=None, parent=None, wx=0.0):
     rr = rr or R
     if any((x + wx - cx) ** 2 + (y - cy) ** 2 < 9.0 for cx, cy in CAMX): return None
     NCLUMP[0] += 1; i = NCLUMP[0]
-    ob = bpy.data.objects.new(f'clump{i}', GMESH[i % 3]); INK.objects.link(ob)
+    ob = bpy.data.objects.new(f'clump{i}', GMESH[i % 3]); NOINK.objects.link(ob)   # soft wash, no ink: dense outlines read as dead shrubs
     ob.location = (x, y, z); ob.scale = (s, s, s * rr.uniform(0.85, 1.2)); ob.rotation_euler = (0, 0, rr.uniform(0, 6.28))
     if parent: ob.parent = parent
     ph = 0.11 * x + 0.05 * y          # a wind wave rolling along the slope
@@ -899,10 +899,10 @@ BRD = (0, 3.45, 1.85)
 prim('box', 'boardD', BRD, (3.0, 0.08, 1.45), toon('boardd', hx('f3ead4'), mottle=0.03))
 prim('box', 'boardDf', (BRD[0], BRD[1] + 0.02, BRD[2]), (3.15, 0.06, 1.58), WOOD)
 for sx in (-1, 1): prim('box', f'brdleg{sx}', (sx * 2.9, BRD[1], 0.6), (0.1, 0.1, 0.6), WOOD)
-text('brd_t1', '日落 SUNSET 5:44 pm', (BRD[0] + 0.9, BRD[1] - 0.1, BRD[2] + 1.0), 0.34, INKT)
-text('brd_t2', '帶夠水  Water', (BRD[0] + 0.9, BRD[1] - 0.1, BRD[2] + 0.4), 0.28, toon('brdblue', hx('2f5d8a'), mottle=0.0))
-text('brd_t3', '防滑鞋  Grippy shoes', (BRD[0] + 0.9, BRD[1] - 0.1, BRD[2] - 0.15), 0.28, toon('brdgrn', hx('2f6f52'), mottle=0.0))
-text('brd_t4', '有警告唔好去  Storm warning: skip', (BRD[0] + 0.55, BRD[1] - 0.1, BRD[2] - 0.85), 0.24, REDT)
+text('brd_t1', '日落 SUNSET 5:44 pm', (BRD[0] + 0.9, BRD[1] - 0.1, BRD[2] + 0.85), 0.6, INKT)
+text('brd_t2', '帶夠水  Water', (BRD[0] + 0.9, BRD[1] - 0.1, BRD[2] + 0.2), 0.5, toon('brdblue', hx('2f5d8a'), mottle=0.0))
+text('brd_t3', '防滑鞋  Grippy shoes', (BRD[0] + 0.9, BRD[1] - 0.1, BRD[2] - 0.4), 0.5, toon('brdgrn', hx('2f6f52'), mottle=0.0))
+text('brd_t4', '有警告唔好去  Storm warning: skip', (BRD[0] + 0.7, BRD[1] - 0.1, BRD[2] - 1.0), 0.44, REDT)
 for k_ in range(4): bpy.data.objects[f'brd_t{k_ + 1}']['same_idx'] = 'boardD'
 # clock on the board's left: 5:44
 CK = (BRD[0] - 2.05, BRD[1] - 0.1, BRD[2] + 0.15)
@@ -925,8 +925,6 @@ for j, x in enumerate((-2.9, -2.6)):
     prim('cyl', f'bcap{j}', (x, -0.75, 0.83), (0.035, 0.035, 0.025), toon('bcap', hx('2c3e66')), seg=8)
 for j, x in enumerate((-1.75, -1.5)):
     boxes_obj(f'shoe{j}', [(x, -0.4, 0.06, 0.12, 0.3, 0.06, 0), (x, -0.43, 0.13, 0.11, 0.18, 0.05, 1)], [toon('sole', hx('3a3640')), toon('shoeup', hx('d9643a'))])
-st_ = person('sitter', hx('4d7a5a'), hx('34374a'), walk=False, sit=True, rr=random.Random(811), hair='cap', bag='back', seat=0.49)
-st_.location = (-1.95, -0.85, 0); st_.rotation_euler = (0, 0, 0.0)
 for i, (y, x0, d) in enumerate([(-3.0, -12, 1), (-2.2, 6, -1), (-4.2, -2, 1)]):
     x_walker(70 + i, y, x0, d, 1.0, -16.0, 16.0, kid=(i == 2))
 carrier('xw71', random.Random(1))
@@ -945,10 +943,10 @@ C1 = cam('S1', [(0, (14, -4.2, Hc(14) + 1.9), (-60, 1.5, Hc(-60) + 2.5)), (44, (
 C2 = cam('S2', [(45, (BX - 15.5, -7.5, G * -15.5 + 1.9), (BX - 5.0, 8.0, G * -5.0 + 1.5)), (140, (BX - 13.5, -7.0, G * -13.5 + 1.9), (BX - 5.0, 8.0, G * -5.0 + 1.5))], lens=24)  # AFCD guide stand
 xc = lambda f: -44 + 1.04 * (f - 141)
 C3 = cam('S3', [(141, (xc(141), SY - 24, 5.5), (xc(141) + 1, SY + 5, 6.0)), (206, (xc(206), SY - 23, 5.7), (xc(206) + 1, SY + 5, 6.2))], lens=28)      # Tung Chung Line
-C4 = cam('S4', [(207, (BX + 26, -10.5, G * 26 + 2.0), (BX + 3.0, -1.0, G * 3 + 2.2)), (266, (BX + 24.5, -10.0, G * 24.5 + 2.0), (BX + 4.0, -1.0, G * 4 + 2.2))], lens=24)  # bus 3M at the stop
+C4 = cam('S4', [(207, (BX + 31, -2.4, G * 31 + 1.8), (BX + 4.0, -0.6, G * 4 + 1.7)), (266, (BX + 29.5, -2.6, G * 29.5 + 1.8), (BX + 5.0, -0.8, G * 5 + 1.7))], lens=24)  # bus 3M at the stop
 C5 = cam('S5', [(267, (-8, -3.6, Hc(-8) + 1.6), (-32, 0.6, Hc(-32) + 1.3)), (322, (-11, -3.6, Hc(-11) + 1.6), (-35, 0.6, Hc(-35) + 1.3))], lens=24)    # hikers on the steps
 C6 = cam('S5b', [(323, (-18, -12, Hc(-18) + 5.5), (-36, 22, Hc(-36) - 6.0)), (380, (-21, -12, Hc(-21) + 5.7), (-38, 22, Hc(-38) - 6.0))], lens=22)  # stone huts, the sea below
-C7 = cam('S6', [(381, (BX - 1.2, EY - 8.8, 1.75), (BX - 0.6, EY + 3.4, 2.0)), (488, (BX - 0.8, EY - 7.2, 1.8), (BX - 0.6, EY + 3.4, 2.0))], lens=24)  # trailhead board
+C7 = cam('S6', [(381, (BX - 1.0, EY - 7.2, 1.45), (BX - 0.6, EY + 3.4, 1.6)), (488, (BX - 0.8, EY - 6.2, 1.5), (BX - 0.6, EY + 3.4, 1.6))], lens=24)  # trailhead board
 for c in (C1, C3, C5, C6): c.data.clip_end = 3000
 for f, c in ((0, C1), (45, C2), (141, C3), (207, C4), (267, C5), (323, C6), (381, C7)):
     mk = sc.timeline_markers.new(c.name, frame=f); mk.camera = c
