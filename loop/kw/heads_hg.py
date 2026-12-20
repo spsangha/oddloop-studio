@@ -657,7 +657,7 @@ def wdev_pass(G, kr, shot):
 # person's left axis at the spine.001 head until the lower-back sag is the HG value, then the chain from spine.002 up
 # turns at its head until the S-curve is the HG value. The legs / pelvis stay; both arms are put back on the same wrist
 # world positions by a 2-bone arm IK (elbow towards its old world spot), the hands keep their world rotation.
-SP_DEFAULT = ''
+SP_DEFAULT = 'Sam,Ruth'
 SP_HG = {'Sam': (0.1, -2.2), 'Ruth': (0.0, -2.0), 'Ben': (2.5, -5.3), 'Remy': (2.2, -4.7), 'Howard': (1.8, -4.4), 'Maya': (3.0, -4.5)}   # Maya: lower back not open (HG value not logged), 3.0 keeps her trunk lean
 
 
