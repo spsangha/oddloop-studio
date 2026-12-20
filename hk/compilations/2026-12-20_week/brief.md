@@ -1,11 +1,14 @@
 # HK Unlocked weekly Facebook compilation, 14-20 Dec 2026 (Sun 20 Dec, post 20:00 HKT, Facebook only, F25)
 
-Revision 2, 20 Dec 13:00-13:20 HKT: the Ocean Park HK$50 chapter (card + Reel) is removed, because the deal is SOLD OUT and the Reel explains how to buy it. Now nine chapters.
-Revision 1, 20 Dec 12:30: every card spoken, Reel silent tails cut (owner: no sound at the start, about 5 s silent cards).
+Revision 3, 20 Dec 13:30-14:10 HKT (owner: "We need it continuously running"). No static cards at all: the nine Reels play back to back.
+Revision 2 (13:00): the Ocean Park HK$50 chapter (card + Reel) was removed, SOLD OUT. Revision 1 (12:30): spoken cards, Reel tails cut.
 
-- File: HKUnlocked_week_2026-12-14_20_facebook.mp4, 4:15 (255.4 s), 1080x1920, 30 fps, H.264 + AAC. Integrated loudness -14.3 LUFS, true peak -2.9 dBFS. exiftool XMP/C2PA/IPTC/JUMBF/AI = 0.
-- Every card is spoken (Ava +4% b2, pauses inside each line capped at 0.14 s). The voice starts at about 0.05 s. Intro 4.0 s: "This week on HK Unlocked: nine ways to save in Hong Kong." Chapter cards 2.1-2.8 s: "One. Disneyland, two visits." / "Two. Nan Lian Garden, free." / "Three. AIA Carnival: pay less." / "Four. Macau: bus or ferry?" / "Five. WestK Christmas, free." / "Six. Shenzhen: three mistakes." / "Seven. Guess the fare to Lo Wu." / "Eight. Sunset Peak, the route." / "Nine. Say it in Cantonese." End card: "Which one helped you most? Comment below." No music bed.
-- Each Reel's silent tail is cut to 0.35 s after its last sound, with a 0.15 s fade.
-- silencedetect n=-45dB d=0.4: 11 gaps, all 0.40-0.46 s (under 0.6 s), none at the start. They are inside Reels or at card-to-Reel joins.
+- File: HKUnlocked_week_2026-12-14_20_facebook.mp4, 3:20 (200.5 s), 1080x1920, 30 fps, H.264 1.6 Mbps + AAC 128k. Integrated -14.0 LUFS, LRA 1.4 LU, true peak -1.6 dBFS. exiftool XMP/C2PA/IPTC/JUMBF/AI = 0.
+- Opens straight on Reel 1's animation (its own voice from 0.03 s). Intro overlay banner, top, 0-3.0 s: "This week on HK Unlocked: 9 ways to save / 本週9個慳錢方法". No extra voice is added.
+- Each Reel gets a small top banner (slides in and out, 2.5 s) at its start: "k/9 title / 中文", placed above the Reel's own text boxes.
+- Each Reel is cut in the pause before its last line (the "Comment below" CTA), so its CTA, end card and held last frames never play. The join to the next Reel is a 0.3 s video crossfade plus a 0.3 s audio overlap.
+- Short holds inside the Reels (map and summary pauses) get a slow 0.6 %/s push-in only while they hold, so motion never stops.
+- Ending: the last Reel (Cantonese) ends on motion with the CTA overlay "Which one helped you most? Comment below / 邊條最幫到你？留言話我知" at the bottom for the last 3 s. No white card, no black frame.
+- Checks (qa/checks.txt): freezedetect n=0.003 d=0.6 found none. silencedetect n=-45dB d=0.4 found none, and the first sound is at 0.03 s. qa/contact_5s.jpg has a frame every 5 s; qa/frames_joins_banners.jpg has frames at every join, banner, the end CTA and the last frame. No banner covers Reel text.
 - Left out: 15 Dec Tim Ho Wan (Citi card-only deal); 16 Dec Ocean Park HK$50 (SOLD OUT, never repost).
-- Built by hk/_template_v6/compile.py from hk/compilations/2026-12-20_week/comp.json (card voices in vo/ and vo9/). Run 50582613290 (commit 1403ef5). Earlier runs: 50581790700 (10 chapters, SOLD OUT card) and 50575687356 (first version).
+- Built by hk/_template_v6/compile_cont.py ("mode": "continuous" in comp.json). Run 50584162092 (commit abf93b3). Earlier runs: 50582613290, 50581790700, 50575687356.

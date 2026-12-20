@@ -1,0 +1,24 @@
+1/9 hk/reels/2026-12-14_disneyland_879/HKUnlocked_disneyland_879.mp4 src 24.50s cut at 20.033s (prev word ends 19.883, CTA "Who are you taking? Comment below." at 20.063); holds [(17.28, 18.35)]
+2/9 hk/reels/2026-12-16_nan_lian_free/HKUnlocked_nan_lian_free.mp4 src 24.63s cut at 19.400s (prev word ends 19.244, CTA "Pavilion or halls first? Comment below." at 19.424); holds [(15.52, 16.72), (17.02, 18.05), (17.68, 18.85), (18.35, 19.4)]
+3/9 hk/reels/2026-12-17_aia_carnival/HKUnlocked_aia_carnival.mp4 src 25.37s cut at 21.133s (prev word ends 20.968, CTA "Which day will you go? Comment below." at 21.148); holds [(18.25, 19.35), (19.88, 21.13)]
+4/9 hk/reels/2026-12-17_macau_bridge_vs_ferry/HKUnlocked_macau_bridge_vs_ferry.mp4 src 25.90s cut at 22.700s (prev word ends 22.580, CTA "Bus or ferry? Comment below." at 22.738); holds []
+5/9 hk/reels/2026-12-18_westk_christmas_free/HKUnlocked_westk_christmas_free.mp4 src 23.83s cut at 20.833s (prev word ends 20.700, CTA "Which night will you go? Comment below." at 20.850); holds [(15.32, 16.62), (18.55, 19.58), (19.28, 20.83)]
+6/9 hk/reels/2026-12-19_shenzhen_3_mistakes/HKUnlocked_shenzhen_3_mistakes.mp4 src 38.40s cut at 34.967s (prev word ends 34.820, CTA "Which mistake nearly got you? Comment below." at 34.997); holds []
+7/9 hk/reels/2026-12-19_lowu_fare_guess/HKUnlocked_lowu_fare_guess.mp4 src 14.34s cut at 11.367s (prev word ends 11.106, CTA "Save this for your Shenzhen trip." at 11.809); holds []
+8/9 hk/reels/2026-12-20_sunset_peak_route/HKUnlocked_sunset_peak_route.mp4 src 42.44s cut at 37.667s (prev word ends 37.548, CTA "Pak Kung Au or Nam Shan: which way would you climb? Comment below." at 37.688); holds [(3.85, 4.92), (6.58, 7.58), (13.85, 14.85), (34.52, 35.65), (36.38, 37.67)]
+9/9 hk/reels/2026-12-20_cantonese_ask_the_way/HKUnlocked_cantonese_ask_the_way.mp4 src 17.71s cut at 14.800s (prev word ends 14.720, CTA "Which phrase next? Comment below." at 14.845); holds []
+total 200.5 s; starts [0.0, 19.73, 38.83, 59.67, 82.07, 102.6, 137.27, 148.33, 185.7]
+0:00 1. Disneyland: 2 visits for HK$879 (some dates ended) / 迪士尼入園兩次$879（部分日期已過）
+0:19 2. Nan Lian Garden: free entry / 南蓮園池 免費入場
+0:38 3. AIA Carnival from HK$140: pay less / 友邦嘉年華$140起點樣慳
+0:59 4. HK to Macau: bridge bus vs ferry / 去澳門：金巴定坐船
+1:22 5. WestK Christmas: free entry / 西九聖誕 免費入場
+1:42 6. 3 mistakes on your first Shenzhen trip / 第一次深圳一日遊 3個伏位
+2:17 7. Guess the fare: Sheung Shui to Lo Wu / 估車費：上水去羅湖
+2:28 8. Sunset Peak silvergrass: the route / 大東山芒草 港鐵出發路線
+3:05 9. Say it in Cantonese: ask the way / 廣東話點講：行山問路
+
+freezedetect n=0.003 d=0.6: none
+silencedetect n=-45dB d=0.4: none
+first sound (silence at start): ['silence_start: 0', 'silence_end: 0.0292917']
+loudness: I:         -14.0 LUFS | LRA:         1.4 LU | Peak:       -1.6 dBFS
