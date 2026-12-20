@@ -100,6 +100,9 @@ def build(rt):
     ra = rt.actors[maya]; p = ra.p
     rt.reset(p); rt.rig_at(p, (0, 0, 0), 0); bpy.context.view_layer.update()
     ANAT['a'] = kwanat.Anat(rt, ra, item='ring'); rt.reset(p); bpy.context.view_layer.update()
+    if not hasattr(rt, 'RIM'):     # final check 20 Dec: kwrun made its back-rim light on the 1st frame of each render process -> that frame rendered without it (darker x-ray, one-frame flicker every 6 frames)
+        Ld = bpy.data.lights.new('kw_rim_back', 'AREA'); Ld.size = 0.7; Ld.color = (0.85, 0.93, 1.0)
+        rt.RIM = bpy.data.objects.new('kw_rim_back', Ld); rt.S.collection.objects.link(rt.RIM); rt.RIM.hide_render = True
 ep.build_hook = build
 def frame_hook(rt, t):
     import bpy
@@ -114,13 +117,6 @@ def frame_hook(rt, t):
     st_ = _state(sh.name, t - sh.t, sh.length) if on else None
     A.set(trail=0.0, hide=AHIDE.get(sh.name, ()), **(st_ or {'bone': 0.0}))
     rt.CAM.data.dof.use_dof = not on          # x-ray scans read flat: no blur on the near labels
-    if os.environ.get('KW_DBGVIS', '1'):
-        bpy.context.view_layer.update()
-        import collections as _co
-        cnt = _co.Counter(o.users_collection[0].name if o.users_collection else '-' for o in bpy.context.scene.objects if o.type in ('MESH', 'CURVE', 'LIGHT') and not o.hide_render and o.visible_get())
-        print('hg_motion DBGSC', round(t, 3), sorted(f'{o.name}:{o.type}:{getattr(o.data, "energy", "")}' for o in bpy.context.scene.collection.objects if not o.hide_render))
-        lc = {c.name: c.hide_render for c in bpy.data.collections if c.hide_render is False}
-        print('hg_motion DBGVIS', round(t, 3), dict(sorted(cnt.items())), 'world', bpy.context.scene.world.name if bpy.context.scene.world else '-', 'exp', round(bpy.context.scene.view_settings.exposure, 3))
 ep.frame_hook = frame_hook
 CLOTH = {}
 def _cloth_glass(rt, on, incast=True):
