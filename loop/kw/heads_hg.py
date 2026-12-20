@@ -188,6 +188,7 @@ class Graft:
         if stw_on(self.p.name) and getattr(self, 'ftw_basis', None) is not None: stw_pass(self, kr, shot)
         if shin_on(self.p.name) and getattr(self, 'ftw_basis', None) is not None: shin_pass(self, kr, shot)
         if elb_on(self.p.name) and getattr(self, 'ftw_basis', None) is not None: elb_pass(self, kr, shot)
+        if eb_on(self.p.name) and getattr(self, 'ftw_basis', None) is not None: eb_pass(self, kr, shot)
         if arm_on(self.p.name) and getattr(self, 'ftw_basis', None) is not None:
             fbk = dict(getattr(self, '_fb0', {})) if fb0 is None else fb0
             if arm_pass(self, kr, shot): fb0 = fbk
@@ -459,7 +460,7 @@ def ftw_pass(G):
 # Per frame: shoe sole (1st percentile of the evaluated shoe verts per side) vs the floor under the foot; a sunk foot
 # (-120..-2 mm) is lifted, a floating PLANTED foot (+2..+60 mm, moved < 4 mm since the last frame) is lowered, by a 2-bone
 # HG leg IK with the hip fixed (knee stays in its plane); the foot and toes keep their world rotation.
-FP_DEFAULT = 'Sam'
+FP_DEFAULT = 'Sam,Ruth'
 FP_FLOAT_MAX = float(os.environ.get('KW_HG_FP_FLOAT', '0.12'))    # m: a floating planted foot is lowered up to this
 
 
@@ -860,6 +861,45 @@ def elb_pass(G, kr, shot):
     for sd in sides:
         if G.elb_a.get(sd):
             snap = {nm: G.rig.pose.bones[nm].matrix.copy() for nm in _arm_chain(G, sd)}; mats.update(_elb_mats(G, sd, snap, G.elb_a[sd]))
+    if not mats: return False
+    _set_world(G, mats); return True
+
+
+# ---------------------------------------------------------------- E1 standing elbow bend (relaxed arm)
+# Body check 18 Dec: Ruth's standing free arms hang with the elbow nearly locked (4.8 deg, real 26.9 +- 21.6, HG 29.7).
+# Standing frames, free sides: the forearm + hand chain bends forward at the elbow (about the axis across the upper
+# arm and the person's forward axis) until the elbow bend is EB_MIN.
+EB_DEFAULT = ''
+EB_MIN = float(os.environ.get('KW_HG_EB_MIN', '12'))
+
+
+def eb_on(name):
+    v = os.environ.get('KW_HG_EB', EB_DEFAULT).strip()
+    if v in ('', '0'): return False
+    return v == 'all' or name in [x.strip() for x in re.split('[,+]', v)]
+
+
+def eb_pass(G, kr, shot):
+    import hg_motion as HM
+    if fp_base(G, shot) != 'stand': return False
+    rig = G.rig; R = rig.matrix_world; ra = G.ra; Lp, Fp, Up = HM._person_axes(G.p)
+    busy = {j[1] for j in getattr(kr, '_hand_jobs', []) if j[0] is ra and j[8] is not None}
+    bpy.context.view_layer.update(); mats = {}
+    for sd in 'LR':
+        if sd in busy or f'forearm.{sd}' not in rig.pose.bones: continue
+        S, E, Wr = ((R @ rig.pose.bones[n].matrix).translation.copy() for n in (f'upper_arm.{sd}', f'forearm.{sd}', f'hand.{sd}'))
+        u, v = S - E, Wr - E; flex = 180 - math.degrees(u.angle(v))
+        if flex >= EB_MIN: continue
+        ax = (E - S).cross(V(Fp)); ax.normalize()
+        def wr(a): return (Matrix.Translation(E) @ Matrix.Rotation(math.radians(a), 4, ax) @ Matrix.Translation(-E)) @ Wr
+        sgn = 1.0 if (wr(5) - Wr).dot(V(Fp)) > 0 else -1.0
+        a = 0.0
+        while a < 40:
+            a += 0.5; v2 = wr(sgn * a) - E
+            if 180 - math.degrees(u.angle(v2)) >= EB_MIN: break
+        D = Matrix.Translation(E) @ Matrix.Rotation(math.radians(sgn * a), 4, ax) @ Matrix.Translation(-E)
+        for n in _chain_from(G, f'forearm.{sd}'): mats[n] = D @ (R @ rig.pose.bones[n].matrix)
+        if os.environ.get('KW_HG_EB_DBG'): print('humgen E1', G.p.name, sd, 'elbow', round(flex, 1), '->', EB_MIN, 'turn', sgn * a, flush=True)
     if not mats: return False
     _set_world(G, mats); return True
 
