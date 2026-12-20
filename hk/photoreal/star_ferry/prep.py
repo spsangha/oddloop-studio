@@ -78,3 +78,14 @@ files = json.loads(get(f'https://api.polyhaven.com/files/{hid}'))
 url = files['hdri']['4k']['hdr']['url']
 open('data/sky.hdr', 'wb').write(get(url))
 print('hdri', hid, os.path.getsize('data/sky.hdr'))
+# find the sun in the HDRI and work out the rotation that puts it at the real compass bearing
+im = cv2.imread('data/sky.hdr', cv2.IMREAD_ANYDEPTH | cv2.IMREAD_COLOR)
+lum = im.sum(axis=2); lum = cv2.GaussianBlur(lum, (31, 31), 0)
+r, c = np.unravel_index(np.argmax(lum), lum.shape)
+u = (c + 0.5) / lum.shape[1]; elev = 90 - (r + 0.5) / lum.shape[0] * 180
+bearing = float(os.environ.get('SUNBEARING', '255'))
+alpha = 2 * math.pi * (u - 0.5); gamma = math.pi + alpha  # Blender: u = 0.5 - atan2(y,-x)/2pi
+psi = math.atan2(math.cos(math.radians(bearing)), math.sin(math.radians(bearing)))
+rot = math.degrees(gamma - psi)
+open('data/skyrot.txt', 'w').write(str(rot))
+print('sun u', round(u, 3), 'elev', round(elev, 1), 'rotation', round(rot, 1))
