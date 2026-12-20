@@ -117,7 +117,7 @@ def frame_hook(rt, t):
     if os.environ.get('KW_DBGVIS', '1'):
         bpy.context.view_layer.update()
         vis = sorted(f"{o.name}|{'/'.join(sl.material.name if sl.material else '-' for sl in o.material_slots)}|{o.visible_get()}|{o.hide_render}" for o in bpy.context.scene.objects if o.type in ('MESH', 'CURVE') and not o.hide_render)
-        print('DBGVIS', round(t, 3), len(vis)); [print('DBGV', round(t, 3), v) for v in vis]
+        print('hg_motion DBGVIS', round(t, 3), len(vis)); [print('hg_motion DBGV', round(t, 3), v) for v in vis]
 ep.frame_hook = frame_hook
 CLOTH = {}
 def _cloth_glass(rt, on, incast=True):
