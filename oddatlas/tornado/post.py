@@ -171,7 +171,7 @@ LINES = []  # (t0, t1, anchors list, color, width, dash, closed, grow)
 def line(t0, t1, names, col, w=10, dash=False, closed=False, grow=0.8, fill=None):
     LINES.append(dict(t0=t0, t1=t1, names=names, col=col, w=w, dash=dash, closed=closed, grow=grow, fill=fill))
 
-add(0.0, 6.9, card(['1,200 TORNADOES', 'EVERY YEAR'], WHITE, NAVY, 92, icon=lambda s: ic_funnel(s, (70, 76, 95))), (540, 330))
+add(0.0, 6.9, card(['1,200 TORNADOES', 'EVERY YEAR'], WHITE, NAVY, 80, icon=lambda s: ic_funnel(s, (70, 76, 95))), (540, 330))
 add(0.0, 6.9, pill('USA', RED, flags=('us',), size=60), 'us', dy=-60)
 add(3.9, 6.9, card(['3 OUT OF 4', "OF EARTH'S", 'TORNADOES'], NAVY, WHITE, 68, icon=ic_pie), (560, 930))
 add(6.96, 9.1, burst('WHY THE USA?', GOLD, 92), (540, 420))
@@ -212,8 +212,8 @@ line(55.56, 64.62, [f'pl{i}' for i in range(9)], GOLD, 8, dash=True, closed=True
 line(58.4, 61.0, ['ew0', 'ew1'], RED, 10, dash=True, grow=0.6)
 add(58.9, 61.0, pill('NO EAST-WEST WALL', RED, size=52, icon=ic_x), 'ew0', dx=260, dy=90)
 add(60.98, 64.62, burst('CRASH!', GOLD, 100), (540, 400))
-add(62.48, 64.62, pill('AGAIN', NAVY, size=52), (260, 640))
-add(63.01, 64.62, pill('AND AGAIN', NAVY, size=52), (800, 700))
+add(62.48, 64.62, pill('AGAIN', NAVY, size=52), (250, 1080))
+add(63.01, 64.62, pill('AND AGAIN', NAVY, size=52), (800, 1150))
 add(63.8, 64.62, pill('EVERY SPRING', (230, 90, 150), size=58, icon=ic_flower), (540, 1120))
 add(64.63, 67.6, burst('PLOT TWIST', (255, 110, 150), 100), (540, 330))
 add(66.2, 69.08, pill('ENGLAND', RED, size=56, flags=('gb-eng',)), 'eng', dy=-110)
@@ -254,7 +254,7 @@ add(104.84, 107.34, card(['FIRST OFFICIAL', 'TORNADO FORECAST'], NAVY, WHITE, 64
 add(107.35, DUR := C['duration'], pill('WARM SEA', ORANGE, size=48, icon=lambda s: ic_drop(s, WHITE)), 'r_gulf', dy=40)
 add(108.55, DUR, pill('DRY MOUNTAINS', TAN, size=48, icon=lambda s: ic_mtn(s, WHITE)), 'r_rock', dy=40)
 add(109.45, DUR, pill('FAST WINDS', BLUE, size=48, icon=lambda s: ic_wind(s, WHITE)), 'r_jet', dy=-150)
-add(110.27, DUR, pill('FLAT LAND', GREEN, size=48, icon=lambda s: ic_flat(s, WHITE)), 'r_plain', dy=110)
+add(110.27, DUR, pill('FLAT LAND', GREEN, size=48, icon=lambda s: ic_flat(s, WHITE)), 'r_plain', dy=250)
 add(112.22, DUR, card(['TORNADO ALLEY'], RED, WHITE, 96), (540, 260))
 add(113.62, DUR, card(['SEEN ONE WHERE', 'YOU LIVE?'], NAVY, WHITE, 70, icon=ic_chat), (540, 1640))
 

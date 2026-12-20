@@ -478,14 +478,14 @@ def cloud_mat():
     global CLOUD
     if CLOUD is None: CLOUD = mat('cloud', (0.97, 0.97, 1.0), 1.0, 0.18)
     return CLOUD
-def storm(name, M_, seed, t_on, grow=1.4, anvil=1.0, wins=None, dark=False):
+def storm(name, M_, seed, t_on, grow=1.4, anvil=1.0, wins=None, dark=False, tower=9, nanv=14):
     """cartoon storm cloud: cluster of soft spheres (tower + flat anvil)"""
     rng = np.random.default_rng(seed); bm = bmesh.new()
     def ball(c, r, sz=(1, 1, 1)):
         bmesh.ops.create_icosphere(bm, subdivisions=3, radius=r, matrix=Matrix.Translation(c) @ Matrix.Diagonal((*sz, 1)))
-    for k in range(9):
+    for k in range(tower):
         ball((rng.normal(0, 0.22), rng.normal(0, 0.22), 0.45 + k * 0.36), 0.75 - k * 0.03)
-    for k in range(14):
+    for k in range(nanv):
         a = rng.uniform(0, 6.28); r = rng.uniform(0.2, 1.5) * anvil
         ball((math.cos(a) * r + 0.45 * anvil, math.sin(a) * r * 0.75, 3.35 + rng.normal(0, 0.1)), 0.62, (1.5, 1.2, 0.5))
     me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free(); me.shade_smooth()
@@ -605,13 +605,13 @@ tf = funnel('bigfunnel', 3.0, 0.08, 0.85, (0.45, 0.45, 0.5), bend=0.5, alpha=0.9
 tfroot = bpy.data.objects.new('tfroot', None); sc.collection.objects.link(tfroot); tfroot.matrix_world = frame_at(-98, 36.2, 0.0, 1.0)
 tf.parent = tfroot; tf.location = (0, 0, 0)
 spin(tf, 2.6, SHOT_T[16], DUR)
-key_fn(tf, 'scale', lambda t: (0.3 * ss((t - 111.1) / 1.2) + 1e-4,) * 3, 111.0, 112.5)
+key_fn(tf, 'scale', lambda t: (0.42 * ss((t - 111.1) / 1.2) + 1e-4,) * 3, 111.0, 112.5)
 vis(tf, [(111.05, DUR)])
 dm = mat('dust', (0.55, 0.42, 0.3), 1.0, 0.1)
 dv = vortex('recapdebris', 300, 1.4, 0.2, 0.75, 3.5, 0.25, 0.022, dm, 0.5, 3, 0.8)
 dv.matrix_world = frame_at(-98, 36.2, 0.0, 0.3); key_fn(dv, 'scale', lambda t: (0.3 * ss((t - 111.4) / 1.0) + 1e-4,) * 3, 111.3, 112.6)
 vis(dv, [(111.3, DUR)])
-storm('alleycloud', frame_at(-98.3, 36.3, 0.55, 0.36, 0.4), 31, 110.6, 1.2, anvil=1.7)
+storm('alleycloud', frame_at(-98.3, 36.3, 1.0, 0.36, 0.4), 31, 110.6, 1.2, anvil=1.7)
 # Europe: Mediterranean warm air and northern cold air both stopped by the Alps
 EU_W = [(SHOT_T[14], SHOT_T[15])]
 for i, pth in enumerate([[(4.5, 39.5, 0.06), (6.5, 42, 0.07), (8.5, 44.2, 0.1), (9.5, 45.1, 0.14)], [(11.5, 39.0, 0.06), (11.0, 42.0, 0.07), (10.6, 44.4, 0.12), (10.5, 45.3, 0.15)]]):
@@ -690,9 +690,8 @@ wedge = funnel('wedge', 4.6, 0.95, 2.1, (0.42, 0.42, 0.48), bend=0.15, alpha=0.9
 wedge.location = D0 + Vector((2.6, 1.5, 0)); spin(wedge, 1.6, SHOT_T[13], SHOT_T[14]); vis(wedge, [(SHOT_T[13], SHOT_T[14])])
 wd = vortex('wedgedebris', 900, 1.8, 1.2, 2.6, 2.4, 0.18, 0.05, dm, 0.5, 4, 0.9)
 wd.location = D0 + Vector((2.6, 1.5, 0)); vis(wd, [(SHOT_T[13], SHOT_T[14])])
-for k, (x, y, s) in enumerate([(2.6, 1.8, 2.0), (-0.2, 2.6, 1.7), (-2.8, 1.6, 1.3), (5.0, 3.0, 1.5), (-5.0, 3.2, 1.3)]):
-    c = storm(f'ceil{k}', Matrix.Translation(D0 + Vector((x - 0.6 * s, y, 4.6 - 3.35 * 0.3 * s))) @ Matrix.Diagonal((s * 1.2, s, 0.3 * s, 1)), 50 + k, SHOT_T[13] - 1.5, 0.2,
-              anvil=1.8, wins=[(SHOT_T[13], SHOT_T[14])], dark=True)
+storm('deck', Matrix.Translation(D0 + Vector((0.0, 2.0, 4.7 - 3.35 * 0.55))) @ Matrix.Diagonal((2.2, 1.6, 0.55, 1)), 50, SHOT_T[13] - 1.5, 0.2,
+      anvil=2.6, wins=[(SHOT_T[13], SHOT_T[14])], dark=True, tower=0, nanv=60)
 
 # ---------------------------------------------------------------- 1948 desk map
 MSH = wins_of(15)
