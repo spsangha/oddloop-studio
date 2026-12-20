@@ -187,6 +187,7 @@ class Graft:
         if sp_on(self.p.name) and getattr(self, 'ftw_basis', None) is not None: sp_pass(self, kr)
         if stw_on(self.p.name) and getattr(self, 'ftw_basis', None) is not None: stw_pass(self, kr, shot)
         if shin_on(self.p.name) and getattr(self, 'ftw_basis', None) is not None: shin_pass(self, kr, shot)
+        if elb_on(self.p.name) and getattr(self, 'ftw_basis', None) is not None: elb_pass(self, kr, shot)
         if arm_on(self.p.name) and getattr(self, 'ftw_basis', None) is not None:
             fbk = dict(getattr(self, '_fb0', {})) if fb0 is None else fb0
             if arm_pass(self, kr, shot): fb0 = fbk
@@ -807,6 +808,60 @@ def shin_pass(G, kr, shot):
     for n, M in feet.items(): mats[n] = M        # feet exactly where they were
     _set_world(G, mats)
     return True
+
+
+# ---------------------------------------------------------------- A2 standing elbow side gap (relaxed arm hang)
+# Body check 18 Dec: Remy's standing free elbows hang 15-16 cm out from the torso (0.5-12 cm, HG 12.7). On the first
+# standing frame, per free side: the upper arm turns in about the person's forward axis at the shoulder (1 deg steps,
+# max ELB_MAX) until the elbow is ELB_GAP from the torso; the forearm + hand turn back out by ELB_K x that angle at the
+# elbow so the wrist does not swing into the hip. Every standing frame applies the same two turns.
+ELB_DEFAULT = ''
+ELB_GAP = float(os.environ.get('KW_HG_ELB_GAP', '11.5'))
+ELB_MAX = float(os.environ.get('KW_HG_ELB_MAX', '15'))
+ELB_K = float(os.environ.get('KW_HG_ELB_K', '2.0'))
+
+
+def elb_on(name):
+    v = os.environ.get('KW_HG_ELB', ELB_DEFAULT).strip()
+    if v in ('', '0'): return False
+    return v == 'all' or name in [x.strip() for x in re.split('[,+]', v)]
+
+
+def _elb_mats(G, sd, snap, a):
+    import hg_motion as HM
+    R = G.rig.matrix_world; Lp, Fp, Up = HM._person_axes(G.p); sg = 1 if sd == 'L' else -1
+    S = (R @ snap[f'upper_arm.{sd}']).translation.copy()
+    q1 = Matrix.Translation(S) @ Matrix.Rotation(math.radians(-a) * sg, 4, Fp) @ Matrix.Translation(-S)
+    E = q1 @ (R @ snap[f'forearm.{sd}']).translation
+    q2 = Matrix.Translation(E) @ Matrix.Rotation(math.radians(ELB_K * a) * sg, 4, Fp) @ Matrix.Translation(-E)
+    low = set(_chain_from(G, f'forearm.{sd}'))
+    return {nm: (q2 @ q1 if nm in low else q1) @ (R @ M) for nm, M in snap.items()}
+
+
+def elb_pass(G, kr, shot):
+    if fp_base(G, shot) != 'stand': return False
+    BL = _bl(); ra = G.ra; busy = {j[1] for j in getattr(kr, '_hand_jobs', []) if j[0] is ra and j[8] is not None}
+    sides = [sd for sd in 'LR' if sd not in busy and f'upper_arm.{sd}' in G.rig.pose.bones]
+    if not sides: return False
+    G.elb_a = getattr(G, 'elb_a', {})
+    def gap(sd):
+        bpy.context.view_layer.update(); J = BL.joints(G.rig); A = BL.arms_torso(G.rig, G.meshes, J) or {}
+        return (A.get(sd) or {}).get('elbow_to_torso_cm'), (A.get(sd) or {}).get('arm_in_torso_verts')
+    for sd in sides:
+        if sd in G.elb_a: continue
+        snap = {nm: G.rig.pose.bones[nm].matrix.copy() for nm in _arm_chain(G, sd)}
+        g0, n0 = gap(sd); a = 0.0; g, n = g0, n0
+        while g is not None and g > ELB_GAP and a < ELB_MAX:
+            a += 1.0; _set_world(G, _elb_mats(G, sd, snap, a)); g, n = gap(sd)
+        _set_world(G, {nm: G.rig.matrix_world @ M for nm, M in snap.items()})
+        G.elb_a[sd] = a
+        print(f'humgen {G.p.name}: A2 {sd} elbow in {a:.0f} deg (elbow gap {g0} -> {g} cm, arm verts in torso {n0} -> {n})', flush=True)
+    mats = {}
+    for sd in sides:
+        if G.elb_a.get(sd):
+            snap = {nm: G.rig.pose.bones[nm].matrix.copy() for nm in _arm_chain(G, sd)}; mats.update(_elb_mats(G, sd, snap, G.elb_a[sd]))
+    if not mats: return False
+    _set_world(G, mats); return True
 
 
 # ---------------------------------------------------------------- A1 standing arm clearance (arms through the torso)
