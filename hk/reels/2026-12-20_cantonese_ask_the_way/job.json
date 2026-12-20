@@ -1,0 +1,276 @@
+{
+ "voice": {
+  "voice": "en-US-AvaNeural",
+  "rate": "+4%",
+  "fx": "b2",
+  "gaps": {
+   "default": 0.25,
+   "inner": 0.3
+  },
+  "max_silence": 0.28,
+  "silence_rms": 0.03
+ },
+ "look": "map_day",
+ "format": "map",
+ "zh_min": 44,
+ "tail": 0.85,
+ "music": null,
+ "foley": true,
+ "palette": [
+  "2f5d9a",
+  "c8443a",
+  "7fa6a0",
+  "24518a",
+  "e3a83a"
+ ],
+ "proof_at": 0.5,
+ "slug": "cantonese_ask_the_way",
+ "date": "2026-12-20",
+ "theme": "LANTERN",
+ "category": "tips",
+ "out": "HKUnlocked_cantonese_ask_the_way.mp4",
+ "format_row": 2,
+ "route_guide": false,
+ "content_format": "F17 Say it in Cantonese (Quick Reel weekly cycle, Sunday)",
+ "opener_pattern": "One Cantonese line, heard from a native Cantonese voice twice, then where to use it",
+ "no_photo_reason": "owner rule: no real photos or video and no AI images; the whole Reel is drawn in code in Blender (sketch-motion ink method)",
+ "lines": [
+  {
+   "text": "One Cantonese line to ask the way on any trail.",
+   "zh": "一句廣東話 行山問路用得着",
+   "caps": [
+    [
+     5,
+     "一句廣東話"
+    ],
+    [
+     5,
+     "行山問路用得着"
+    ]
+   ]
+  },
+  {
+   "text": "M goi, Daai Dung Saan dim haang?",
+   "zh": "唔該，大東山點行？",
+   "say": "唔該，大東山點行？",
+   "voice": "zh-HK-HiuMaanNeural",
+   "rate": "-12%"
+  },
+  {
+   "text": "M goi means excuse me. Dim haang: which way?",
+   "zh": "唔該＝excuse me 點行＝行邊條路",
+   "say": "M goi means excuse me. Dim haang: which way?",
+   "caps": [
+    [
+     4,
+     "唔該＝excuse me"
+    ],
+    [
+     4,
+     "點行＝行邊條路"
+    ]
+   ]
+  },
+  {
+   "text": "Swap in any place, or ask the AFCD guides at Pak Kung Au.",
+   "zh": "換個地名就用得 或者問伯公坳漁護署導賞員",
+   "say": "Swap in any place, or ask the A F C D guides at Pak Kung Au.",
+   "caps": [
+    [
+     5,
+     "換個地名就用得"
+    ],
+    [
+     7,
+     "或者問伯公坳漁護署導賞員"
+    ]
+   ]
+  },
+  {
+   "text": "M goi, Daai Dung Saan dim haang?",
+   "zh": "唔該，大東山點行？",
+   "say": "唔該，大東山點行？",
+   "voice": "zh-HK-HiuMaanNeural",
+   "rate": "-12%"
+  },
+  {
+   "text": "Which phrase next? Comment below.",
+   "zh": "下次想學邊句？留言話我知"
+  }
+ ],
+ "captions_from": 3.0,
+ "credits": [
+  "Animation drawn in code by HK Unlocked (Blender)"
+ ],
+ "gate": {
+  "dur": [
+   10,
+   20
+  ],
+  "words": [
+   28,
+   50
+  ],
+  "wps": [
+   2.0,
+   3.4
+  ]
+ },
+ "headline": {
+  "en": "Say it in {Cantonese}",
+  "zh": "廣東話{點講}",
+  "until": 2.6,
+  "max_w": 760,
+  "size_en": 72,
+  "width": 830
+ },
+ "caveat": {
+  "at": 0.5,
+  "text": "Ask the way on a trail",
+  "zh": "行山問路",
+  "tag": "caveat",
+  "until": "L2+0.3"
+ },
+ "plate": {
+  "file": "blender/plates/%04d.png",
+  "made_by": "HK Unlocked, Blender",
+  "frames": 489,
+  "keys": [
+   [
+    0,
+    0
+   ],
+   [
+    "L2-0.03",
+    44
+   ],
+   [
+    "L2",
+    45
+   ],
+   [
+    "L3-0.03",
+    110
+   ],
+   [
+    "L3",
+    267
+   ],
+   [
+    "L4-0.03",
+    322
+   ],
+   [
+    "L4",
+    207
+   ],
+   [
+    "L5-0.03",
+    266
+   ],
+   [
+    "L5",
+    111
+   ],
+   [
+    "L6-0.03",
+    140
+   ],
+   [
+    "L6",
+    323
+   ],
+   [
+    "end",
+    380
+   ]
+  ],
+  "vignette": 0.22,
+  "tags": [
+   {
+    "from": "L2",
+    "until": "L3-0.05",
+    "kind": "chip",
+    "en": "M goi, Daai Dung Saan dim haang?",
+    "zh": "唔該，大東山點行？"
+   },
+   {
+    "from": "L3",
+    "until": "L3+1.6",
+    "kind": "chip",
+    "en": "M goi = excuse me",
+    "zh": "唔該"
+   },
+   {
+    "from": "L3+1.65",
+    "until": "L4-0.05",
+    "kind": "chip",
+    "en": "Dim haang = which way?",
+    "zh": "點行"
+   },
+   {
+    "from": "L4",
+    "until": "L5-0.05",
+    "kind": "chip",
+    "en": "Any place: ___ dim haang?",
+    "zh": "換地名：___點行？"
+   },
+   {
+    "from": "L5",
+    "until": "L6-0.05",
+    "kind": "chip",
+    "en": "M goi, Daai Dung Saan dim haang?",
+    "zh": "唔該，大東山點行？",
+    "pos": [
+     56,
+     300
+    ]
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "from": 0,
+   "kind": "plate"
+  },
+  {
+   "from": "L6",
+   "kind": "summary",
+   "on_plate": true,
+   "title_en": "Ask the way",
+   "title_zh": "問路",
+   "y": 420,
+   "rows": [
+    {
+     "en": "M goi, ___ dim haang?",
+     "zh": "唔該，___點行？"
+    },
+    {
+     "en": "M goi = excuse me",
+     "zh": "唔該"
+    },
+    {
+     "en": "Dim haang = which way (on foot)?",
+     "zh": "點行"
+    }
+   ],
+   "foot": "HK Unlocked · Cantonese phrase card · 20 Dec 2026"
+  }
+ ],
+ "topic": {
+  "place": "Cantonese phrase: asking the way on a hiking trail",
+  "angle": "one Cantonese line to ask the way, m goi ... dim haang (excuse me, which way to ...), heard twice from a native Cantonese voice, with the meaning of each part and where to use it (any trail, the AFCD guides at Pak Kung Au)",
+  "category": "tips",
+  "tags": [
+   "cantonese phrase",
+   "ask the way",
+   "say it in cantonese"
+  ]
+ },
+ "improve": {
+  "fixes": "quick Reel reuses the main Reel's Blender plates (encode-only run) and voice setup; phrase repeated so viewers can say it back",
+  "new": "first native Cantonese voice inside a Reel: the phrase is read by a Hong Kong Cantonese voice (zh-HK) between Ava's English lines (opt-in lines[].voice)",
+  "from": "20 Dec /root job (B): Quick Reel weekly cycle Sunday F17 say it in Cantonese"
+ },
+ "sameness": "same sets as today's main Reel by design (owner: reuse the main Reel's sets and renders); new hook (a Cantonese line, not the route), new angle (language tip), LANTERN theme, tips category"
+}

@@ -944,7 +944,9 @@ def voice(D):
     VOICE, RATE = v.get('voice', 'en-US-AvaNeural'), v.get('rate', '+4%')
     say = ' '.join(ln.get('say', ln['text']) for ln in job['lines'])
     open(f'{D}/vo.txt', 'w').write(' '.join(ln['text'] for ln in job['lines']) + '\n')
-    for i in range(6):
+    if any(ln.get('voice') for ln in job['lines']): wb = multi_voice(D, job, VOICE, RATE)
+    else: wb = None
+    for i in range(0 if wb else 6):
         try:
             async def go():
                 c = edge_tts.Communicate(say, VOICE, rate=RATE, boundary='WordBoundary'); wb = []
@@ -957,7 +959,8 @@ def voice(D):
             if os.path.getsize(f'{D}/vo.mp3') > 10000 and wb: break
         except Exception as e: print('tts retry', i + 1, type(e).__name__, flush=True)
         time.sleep(4 * (i + 1))
-    else: sys.exit('voice service gave no audio')
+    else:
+        if not wb: sys.exit('voice service gave no audio')
     fx = v.get('fx', 'b2')     # owner-approved 13 Dec 2026: HK voice = "B2 clearer" (light tint, crisp, no echo); timing unchanged
     if fx == 'b2':
         FC = ("[0:a]aresample=48000,asplit=2[d][r];[r]afftfilt=real='hypot(re,im)':imag='0':win_size=1024:overlap=0.875,"
@@ -979,6 +982,49 @@ def voice(D):
     if gp: words = trim_gaps(D, job, words, gp)
     if v.get('max_silence'): words = cap_silence(D, words, v['max_silence'], v.get('silence_rms', 0.006))
     json.dump(words, open(f'{D}/words.json', 'w')); print('voice ok', VOICE, RATE, 'words', len(words), 'end', words[-1][2])
+
+
+def multi_voice(D, job, VOICE, RATE, pause=0.32):
+    """opt-in lines[].voice / lines[].rate (e.g. a Cantonese phrase read by zh-HK-HiuMaanNeural inside an Ava Reel):
+    each run of lines with the same voice is synthesised on its own, decoded, joined with a short pause and re-encoded
+    to vo.mp3; word boundaries are shifted onto the joined timeline. Lines without a voice keep the job voice."""
+    import edge_tts
+    runs = []
+    for ln in job['lines']:
+        key = (ln.get('voice', VOICE), ln.get('rate', RATE))
+        if runs and runs[-1][0] == key: runs[-1][1].append(ln.get('say', ln['text'])); runs[-1][2].extend(ln['text'].split())
+        else: runs.append((key, [ln.get('say', ln['text'])], ln['text'].split()))
+    pcm, wb, t = [], [], 0.0; sr = 24000
+    for k, ((vc, rt), says, txt) in enumerate(runs):
+        for i in range(6):
+            try:
+                async def go():
+                    c = edge_tts.Communicate(' '.join(says), vc, rate=rt, boundary='WordBoundary'); w_ = []
+                    with open(f'{D}/seg.mp3', 'wb') as f:
+                        async for ch in c.stream():
+                            if ch['type'] == 'audio': f.write(ch['data'])
+                            elif ch['type'] == 'WordBoundary': w_.append([ch['text'], ch['offset'] / 1e7, (ch['offset'] + ch['duration']) / 1e7])
+                    return w_
+                w_ = asyncio.run(go())
+                if os.path.getsize(f'{D}/seg.mp3') > 2000 and w_: break
+            except Exception as e: print('tts retry', i + 1, type(e).__name__, flush=True)
+            time.sleep(4 * (i + 1))
+        else: sys.exit('voice service gave no audio')
+        a = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', f'{D}/seg.mp3', '-ar', str(sr), '-ac', '1', '-f', 'f32le', '-'], capture_output=True).stdout, np.float32)
+        nz = np.nonzero(np.abs(a) > 0.01)[0]; a0 = max(0, nz[0] - int(0.02 * sr)) if k else 0; a1 = min(len(a), nz[-1] + int(0.04 * sr))
+        seg = a[a0:a1]; off = t - a0 / sr
+        if vc != VOICE:      # other-language run: its tokens cannot be matched to the caption words, so spread them over its own audio
+            s0_, e0_ = w_[0][1], w_[-1][2]; st_ = (e0_ - s0_) / len(txt)
+            w_ = [[w, s0_ + st_ * i, s0_ + st_ * (i + 0.85)] for i, w in enumerate(txt)]
+        wb += [[w, round(s0 + off, 3), round(e0 + off, 3)] for w, s0, e0 in w_]
+        pcm.append(seg); t += len(seg) / sr
+        if k < len(runs) - 1: pcm.append(np.zeros(int(pause * sr), np.float32)); t += pause
+        print('voice run', k + 1, vc, rt, len(w_), 'tokens', flush=True)
+    os.remove(f'{D}/seg.mp3'); np.concatenate(pcm).astype(np.float32).tofile(f'{D}/vo.raw')
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(sr), '-ac', '1', '-i', f'{D}/vo.raw', '-c:a', 'libmp3lame', '-b:a', '96k', f'{D}/vo.mp3'], check=True)
+    os.remove(f'{D}/vo.raw')
+    lead = 0.0          # no encoder-delay correction needed beyond the shift computed by voice() from the first word
+    return wb
 
 
 def trim_gaps(D, job, words, gp):
