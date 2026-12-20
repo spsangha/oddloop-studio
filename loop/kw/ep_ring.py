@@ -1,3 +1,4 @@
+import os
 """Kinda Wild Films NEW17 - she swallowed her best friend's 4-carat engagement ring (Adelaide, Australia, 15-18 Dec 2026).
 Mon 21 Dec 2026 "Body Wild" slot.  Cast: Maya (HG f_young_hispanic, the woman who swallowed it) + Howard (doctor, HG m_old_caucasian).
 Case: news.com.au (Naomi Kaplan, 18 Dec 2026) and PEOPLE via Yahoo (Gina Kalsi, 18 Dec 2026): Freya Yaxley put Samantha
@@ -103,12 +104,6 @@ ep.build_hook = build
 def frame_hook(rt, t):
     import bpy
     sh = ep.shot_at(t); A = ANAT['a']; on = sh.set == 'xray'
-    if not ANAT.get('warm') and sh.set == 'xray':     # final check 20 Dec: the 1st render of each 6-frame render process came out darker than the rest
-        ANAT['warm'] = True                            # (one-frame flicker at every chunk start) -> one throwaway warm-up render, then the real one
-        A_ = ANAT['a']; A_.show(True); _cloth_glass(rt, True, maya in sh.cast)
-        st0 = _state(sh.name, t - sh.t, sh.length); A_.set(trail=0.0, hide=AHIDE.get(sh.name, ()), **(st0 or {'bone': 0.0}))
-        rt.CAM.data.dof.use_dof = False; fp_ = bpy.context.scene.render.filepath
-        bpy.ops.render.render(write_still=False); bpy.context.scene.render.filepath = fp_
     if on:
         c_ = bpy.data.collections.get('kw_xray_Maya')
         if c_ is not None:
@@ -119,6 +114,10 @@ def frame_hook(rt, t):
     st_ = _state(sh.name, t - sh.t, sh.length) if on else None
     A.set(trail=0.0, hide=AHIDE.get(sh.name, ()), **(st_ or {'bone': 0.0}))
     rt.CAM.data.dof.use_dof = not on          # x-ray scans read flat: no blur on the near labels
+    if os.environ.get('KW_DBGVIS', '1'):
+        bpy.context.view_layer.update()
+        vis = sorted(f"{o.name}|{'/'.join(sl.material.name if sl.material else '-' for sl in o.material_slots)}|{o.visible_get()}|{o.hide_render}" for o in bpy.context.scene.objects if o.type in ('MESH', 'CURVE') and not o.hide_render)
+        print('DBGVIS', round(t, 3), len(vis)); [print('DBGV', round(t, 3), v) for v in vis]
 ep.frame_hook = frame_hook
 CLOTH = {}
 def _cloth_glass(rt, on, incast=True):
