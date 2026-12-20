@@ -5,8 +5,8 @@ on:
       folder: {description: 'Folder under hk/photoreal', required: true, default: 'star_ferry'}
       samples: {description: 'Cycles samples', required: false, default: '64'}
       res: {description: 'Resolution WxH', required: false, default: '1080x1920'}
-      hdri: {description: 'Poly Haven HDRI id', required: false, default: 'kloofendal_48d_partly_cloudy_puresky'}
-      skyrot: {description: 'Sky rotation degrees', required: false, default: '0'}
+      hdri: {description: 'Poly Haven HDRI id', required: false, default: 'qwantani_sunset_puresky'}
+      skyrot: {description: 'Sky rotation degrees or auto', required: false, default: 'auto'}
       skystr: {description: 'Sky strength', required: false, default: '1.0'}
 env:
   BLENDER: blender-4.2.3-linux-x64
