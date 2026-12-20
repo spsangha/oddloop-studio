@@ -9,7 +9,7 @@ How to use it
 - A real deal found that morning always wins over the list (deals first). Check every price, opening time and offer on the official source on the day it's made; nothing on this list has a checked price yet.
 - Every Reel says who it's for (HKID holders, tourists, students, families or seniors) and what proof to bring. Never single out domestic helpers.
 - Look: drawn 3D (Temple Street method), directions map, B2 voice, no real photos, no neon.
-- Already posted (skip): Ocean Park HK$50, Disneyland HK$879, Brands Expo, Peak by bus 15C, Ngong Ping 360 cabins, Star Ferry HK$4, trams, Mid-Levels Escalator, airport bus A21, Stanley bus 6, Tai Cheong egg tart, HK$1 truffle egg tart, Kung Wo tofu pudding, One Dim Sum, Kwai Chung siu mai, Tai Ping Koon, Temple Street, M+, Kadoorie Farm, Lion Rock, Dragon's Back, Lamma, Turtle Cove, East Dam, Happy Valley races, Peninsula tea, Chiikawa Clinic, Macau light festival, LKF/Wan Chai nights, Kennedy Town court, HKU cheap eats, Pacific Place Christmas.
+- Already posted (skip): Ocean Park HK$50 (SOLD OUT 20 Dec, never repost), Disneyland HK$879, Brands Expo, Peak by bus 15C, Ngong Ping 360 cabins, Star Ferry HK$4, trams, Mid-Levels Escalator, airport bus A21, Stanley bus 6, Tai Cheong egg tart, HK$1 truffle egg tart, Kung Wo tofu pudding, One Dim Sum, Kwai Chung siu mai, Tai Ping Koon, Temple Street, M+, Kadoorie Farm, Lion Rock, Dragon's Back, Lamma, Turtle Cove, East Dam, Happy Valley races, Peninsula tea, Chiikawa Clinic, Macau light festival, LKF/Wan Chai nights, Kennedy Town court, HKU cheap eats, Pacific Place Christmas.
 
 
 ## DATED SCHEDULE 19 Dec 2026 - 3 Jan 2027 (owner 18 Dec 12:54 HKT: "Make a 10-15 days schedule. We don't want to miss anything")
@@ -32,7 +32,7 @@ The run follows this table for its date. A bigger verified deal that day may sti
 | Fri 1 Jan | Event | New Year's Day: Hong Kong Trade Fair at Victoria Park (to 4 Jan) and free things on the holiday |
 | Sat 2 Jan | Guangdong | Zhuhai Chimelong by bridge bus (list 44) or Shenzhen shopping |
 | Sun 3 Jan | Hike | Tai Mo Shan winter frost and sea of clouds (list 59) |
-Next: Ocean Park HK$50 entry day reminder (entry 10 Jan only) around 8 Jan; Lunar New Year markets and fireworks (7 Feb 2027) from late January.
+Next: (dropped: Ocean Park HK$50 is SOLD OUT, owner 20 Dec; no reminder, never repost the deal); Lunar New Year markets and fireworks (7 Feb 2027) from late January.
 
 
 
@@ -96,7 +96,7 @@ Main Reel, 3-week cycle (Week A from Sat 19 Dec, Week B from Sat 26 Dec, Week C 
 Quick Reel, weekly cycle (every quick type within 7 days): Sat F9 guess the price, Sun F17 say it in Cantonese, Mon F22 fact drop, Tue F19 skit, Wed F26 getaway of the week (fly -> high-speed rail -> ferry -> cruise, section 13; from 23 Dec), Thu F19 skit or F22 fact, Fri F15 this weekend in HK. F23 save-this calendar replaces the quick Reel on the last day of each month (first: Thu 31 Dec). F20 news replaces the quick Reel whenever useful news breaks.
 - USED 2026-12-19 quick Sat F9 guess the price: lowu_fare_guess (Sheung Shui to Lo Wu fare, 20:30)
 - USED 2026-12-20 quick Sun F17 say it in Cantonese: cantonese_ask_the_way (唔該，大東山點行？ ask the way on a trail, 20:30)
-F25 Facebook compilation every Sunday 20:00. USED 2026-12-20 F25 2026-12-20_week (14-20 Dec, 10 chapters, 4:55; Tim Ho Wan left out, card-only).
+F25 Facebook compilation every Sunday 20:00. USED 2026-12-20 F25 2026-12-20_week (14-20 Dec, 10 chapters, spoken chapter cards; Ocean Park chapter marked SOLD OUT; Tim Ho Wan left out, card-only).
 Coverage: all quick types by Fri 25 Dec, the calendar on 31 Dec, every main type by Fri 8 Jan 2027 (21 days). Log each day's types in the USED notes; the Sunday review checks nothing was skipped and moves any missed type into the next week.
 
 Techniques to use in every format (Blossom technique data, https://blossai.com/blog/travel-tactic-benchmarks): text hook on screen in the first second, talk to "you", fast cuts synced to the beat, a looping ending. The owner can add a trending sound in the Meta app when posting.
@@ -196,7 +196,7 @@ Schedule (from Mon 21 Dec 2026):
 49. New Year's Eve countdown fireworks: best free spots, MTR and crowd plan.
 50. Lunar New Year flower markets (Victoria Park and others): dates, what to buy.
 51. Lunar New Year parade and fireworks: free spots, timing.
-52. Ocean Park HK$50 tickets: the follow-up Reel once the sale platforms are announced (a separate check is already watching for this).
+52. Ocean Park HK$50 tickets: SOLD OUT (owner 20 Dec 2026). Do not repost the deal or a follow-up. USED 2026-12-16 op50_how_to_buy.
 - Note: AIA Carnival 2026-27 (Central Harbourfront, from 22 Dec) USED 2026-12-17 aia_carnival (owner-ordered extra; how to pay less: online vs gate, off-peak days, free groups)
 
 ## 7. Families and transport hacks (Sun)
