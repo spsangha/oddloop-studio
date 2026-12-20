@@ -351,7 +351,7 @@ d = (LOOK - CAM); d.z = 0; d.normalize()
 FP = CAM + d * 62
 ferry.location = (FP.x, FP.y, 0.05)
 ferry.rotation_euler = (0.0, 0.006, math.atan2(d.y, d.x) + math.radians(38))
-sea.location = (FP.x - 200, FP.y - 200, 0)
+sea.location = (FP.x, FP.y, 0)  # ocean mesh is centred on its origin
 far.location = (CAM.x, CAM.y, -0.05)
 
 # ---------------- haze (mist pass in the compositor) ----------------
