@@ -2,7 +2,8 @@
  "out": "HKUnlocked_week_2026-12-14_20_facebook.mp4",
  "left_out": {
   "2026-12-15_tim_ho_wan_ssp": "card-only deal (Citi cards issued in HK), not open to everyone; owner rule: no card-only deals",
-  "note": "Ocean Park HK$50 sold out (owner 20 Dec): chapter kept with a SOLD OUT note, never repost the deal"
+  "note": "Ocean Park HK$50 sold out (owner 20 Dec): chapter (card + Reel) removed, never repost the deal",
+  "2026-12-16_op50_how_to_buy": "SOLD OUT (owner 20 Dec 2026); the Reel explains how to buy, so it is cut"
  },
  "items": [
   {
@@ -20,10 +21,6 @@
      [
       "Nan Lian Garden: free",
       "南蓮園池 免費"
-     ],
-     [
-      "Ocean Park deal (sold out)",
-      "海洋公園優惠（已售罄）"
      ],
      [
       "AIA Carnival: pay less",
@@ -54,7 +51,7 @@
       "廣東話點講"
      ]
     ],
-    "vo": "hk/compilations/2026-12-20_week/vo/00.wav"
+    "vo": "hk/compilations/2026-12-20_week/vo9/00.wav"
    }
   },
   {
@@ -80,84 +77,72 @@
    "clip": "hk/reels/2026-12-16_nan_lian_free/HKUnlocked_nan_lian_free.mp4"
   },
   {
-   "title": "3. Ocean Park HK$50 tickets: SOLD OUT / 海洋公園$50門票：已售罄",
+   "title": "3. AIA Carnival from HK$140: pay less / 友邦嘉年華$140起點樣慳",
    "card": {
     "kicker": "Chapter 3",
-    "en": "Ocean Park deal",
-    "zh": "海洋公園優惠",
-    "note": "SOLD OUT",
-    "note_zh": "已售罄",
-    "vo": "hk/compilations/2026-12-20_week/vo/03.wav"
-   },
-   "clip": "hk/reels/2026-12-16_op50_how_to_buy/HKUnlocked_op50_how_to_buy.mp4"
-  },
-  {
-   "title": "4. AIA Carnival from HK$140: pay less / 友邦嘉年華$140起點樣慳",
-   "card": {
-    "kicker": "Chapter 4",
     "en": "AIA Carnival: pay less",
     "zh": "友邦嘉年華點樣慳",
-    "vo": "hk/compilations/2026-12-20_week/vo/04.wav"
+    "vo": "hk/compilations/2026-12-20_week/vo9/03.wav"
    },
    "clip": "hk/reels/2026-12-17_aia_carnival/HKUnlocked_aia_carnival.mp4"
   },
   {
-   "title": "5. HK to Macau: bridge bus vs ferry / 去澳門：金巴定坐船",
+   "title": "4. HK to Macau: bridge bus vs ferry / 去澳門：金巴定坐船",
    "card": {
-    "kicker": "Chapter 5",
+    "kicker": "Chapter 4",
     "en": "Macau: bus or ferry?",
     "zh": "去澳門：金巴定坐船？",
-    "vo": "hk/compilations/2026-12-20_week/vo/05.wav"
+    "vo": "hk/compilations/2026-12-20_week/vo9/04.wav"
    },
    "clip": "hk/reels/2026-12-17_macau_bridge_vs_ferry/HKUnlocked_macau_bridge_vs_ferry.mp4"
   },
   {
-   "title": "6. WestK Christmas: free entry / 西九聖誕 免費入場",
+   "title": "5. WestK Christmas: free entry / 西九聖誕 免費入場",
    "card": {
-    "kicker": "Chapter 6",
+    "kicker": "Chapter 5",
     "en": "WestK Christmas: free",
     "zh": "西九聖誕 免費",
-    "vo": "hk/compilations/2026-12-20_week/vo/06.wav"
+    "vo": "hk/compilations/2026-12-20_week/vo9/05.wav"
    },
    "clip": "hk/reels/2026-12-18_westk_christmas_free/HKUnlocked_westk_christmas_free.mp4"
   },
   {
-   "title": "7. 3 mistakes on your first Shenzhen trip / 第一次深圳一日遊 3個伏位",
+   "title": "6. 3 mistakes on your first Shenzhen trip / 第一次深圳一日遊 3個伏位",
    "card": {
-    "kicker": "Chapter 7",
+    "kicker": "Chapter 6",
     "en": "Shenzhen: 3 mistakes",
     "zh": "深圳一日遊 3個伏位",
-    "vo": "hk/compilations/2026-12-20_week/vo/07.wav"
+    "vo": "hk/compilations/2026-12-20_week/vo9/06.wav"
    },
    "clip": "hk/reels/2026-12-19_shenzhen_3_mistakes/HKUnlocked_shenzhen_3_mistakes.mp4"
   },
   {
-   "title": "8. Guess the fare: Sheung Shui to Lo Wu / 估車費：上水去羅湖",
+   "title": "7. Guess the fare: Sheung Shui to Lo Wu / 估車費：上水去羅湖",
    "card": {
-    "kicker": "Chapter 8",
+    "kicker": "Chapter 7",
     "en": "Guess the fare to Lo Wu",
     "zh": "估車費：去羅湖",
-    "vo": "hk/compilations/2026-12-20_week/vo/08.wav"
+    "vo": "hk/compilations/2026-12-20_week/vo9/07.wav"
    },
    "clip": "hk/reels/2026-12-19_lowu_fare_guess/HKUnlocked_lowu_fare_guess.mp4"
   },
   {
-   "title": "9. Sunset Peak silvergrass: the route / 大東山芒草 港鐵出發路線",
+   "title": "8. Sunset Peak silvergrass: the route / 大東山芒草 港鐵出發路線",
    "card": {
-    "kicker": "Chapter 9",
+    "kicker": "Chapter 8",
     "en": "Sunset Peak: the route",
     "zh": "大東山芒草 路線",
-    "vo": "hk/compilations/2026-12-20_week/vo/09.wav"
+    "vo": "hk/compilations/2026-12-20_week/vo9/08.wav"
    },
    "clip": "hk/reels/2026-12-20_sunset_peak_route/HKUnlocked_sunset_peak_route.mp4"
   },
   {
-   "title": "10. Say it in Cantonese: ask the way / 廣東話點講：行山問路",
+   "title": "9. Say it in Cantonese: ask the way / 廣東話點講：行山問路",
    "card": {
-    "kicker": "Chapter 10",
+    "kicker": "Chapter 9",
     "en": "Say it in Cantonese",
     "zh": "廣東話點講",
-    "vo": "hk/compilations/2026-12-20_week/vo/10.wav"
+    "vo": "hk/compilations/2026-12-20_week/vo9/09.wav"
    },
    "clip": "hk/reels/2026-12-20_cantonese_ask_the_way/HKUnlocked_cantonese_ask_the_way.mp4"
   },
@@ -176,5 +161,5 @@
   }
  ],
  "note": "14-20 Dec 2026 week; Tim Ho Wan (15 Dec, Citi card-only deal) left out",
- "rev": "20 Dec 12:50: cut Reel silent tails"
+ "rev": "20 Dec 13:00: Ocean Park chapter removed, nine chapters, cards re-voiced"
 }
