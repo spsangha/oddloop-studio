@@ -325,6 +325,7 @@ bg.inputs['Strength'].default_value = float(os.environ.get('SKYSTR', '1.0'))
 
 # ---------------- camera on the water off Tsim Sha Tsui, looking at Central ----------------
 cam = bpy.data.cameras.new('cam'); cam.lens = 40; cam.sensor_width = 36
+cam.clip_start = 0.1; cam.clip_end = 30000
 co = link(bpy.data.objects.new('cam', cam)); sc.camera = co
 CAM = Vector((250, 400, 3.4)); LOOK = Vector((-330, -1150, 95))
 co.location = CAM
