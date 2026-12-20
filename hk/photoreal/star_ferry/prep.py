@@ -24,14 +24,19 @@ def get(url, data=None, tries=4):
 # ---- buildings ----
 S, W, N, E = 22.268, 114.140, 22.2905, 114.190
 q = f'[out:json][timeout:150];(way["building"]({S},{W},{N},{E}););out tags geom;'
-raw = None
-for ep in ('https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter',
-           'https://maps.mail.ru/osm/tools/overpass/api/interpreter'):
-    try:
-        raw = get(ep, urllib.parse.urlencode({'data': q}).encode(), tries=2); break
-    except SystemExit as e:
-        print(e)
-osm = json.loads(raw)
+osm = None
+import time
+for attempt in range(3):
+    for ep in ('https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter',
+               'https://maps.mail.ru/osm/tools/overpass/api/interpreter', 'https://overpass.private.coffee/api/interpreter'):
+        try:
+            raw = get(ep, urllib.parse.urlencode({'data': q}).encode(), tries=1)
+            osm = json.loads(raw); print('overpass ok', ep); break
+        except BaseException as e:
+            print('overpass fail', ep, str(e)[:80])
+    if osm: break
+    time.sleep(20)
+if not osm: raise SystemExit('no OSM data')
 blds = []
 for el in osm['elements']:
     g = el.get('geometry'); t = el.get('tags', {})
