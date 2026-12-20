@@ -220,7 +220,7 @@ class Anat:
                 self._ring_see = True
             for b_, e_ in self.gem_bsdf: b_.inputs['Emission Strength'].default_value = e_ * glow
             self.halo.scale = (2.2, 2.2, 2.2); self.halo.location = (0.0, 0.0, 0.02)     # a soft rim of glow just past the band (r 14 mm), the ring shape stays readable
-            self.hem.inputs['Strength'].default_value = 1.6 * glow
+            self.hem.inputs['Strength'].default_value = 0.6 * glow     # stills 20 Dec: 1.6 drew a visible bubble round the ring
         self.trail.data.bevel_factor_end = max(0.0, min(1.0, fr)); self.trail.hide_render = (not self.on) or trail <= 0.01 or fr < 0.01
         self.tem.inputs['Strength'].default_value = 5.0 * trail
         bc, ec, es = self.rect_col; c0 = V((0.80, 0.26, 0.24)); c1 = V((0.95, 0.06, 0.05)); c = c0.lerp(c1, red)

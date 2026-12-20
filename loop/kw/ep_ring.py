@@ -63,7 +63,7 @@ def _anim(name, d):
             'xr_pelvis': [(0.0, {'bone': 2.95}), (d - 0.05, {'bone': HOOK_B})],
             'xr_out': [(0.0, {'bone': 3.2}), (d - 0.05, {'bone': 4.0})]}.get(name)
 SIDE = lambda k=1.0, z=0.06: (-0.40 * k, -0.40 * k, z * k)       # HG: front-right 45 deg (the glass back edge reads jagged in profile)
-ACAM = {'ring_hook': ('ring', (-0.12, -0.40, 0.06), 'ring', (-0.10, -0.36, 0.05), 50),     # gate 1 stills: the SIDE cam sat in the gut loops
+ACAM = {'ring_hook': ('ring', (-0.08, -0.28, 0.05), 'ring', (-0.07, -0.25, 0.04), 50),     # gate 1 stills: the SIDE cam sat in the gut loops
         'xray_hook': ('gut', (0.06, -1.10, 0.06), 'gut', (0.04, -1.00, 0.05), 50),             # gate 1 stills: torso only, the label clear of her head
         'xr_throat': ('eso_mid', (-0.50, -0.66, 0.04), 'eso_mid', (-0.42, -0.62, 0.03), 50),
         'xr_smooth': ('eso_mid', (-0.18, -0.25, 0.02), 'eso_mid', (-0.16, -0.22, 0.01), 50),
@@ -72,7 +72,7 @@ ACAM = {'ring_hook': ('ring', (-0.12, -0.40, 0.06), 'ring', (-0.10, -0.36, 0.05)
         'model_int': ('small', (0.06, -0.92, 0.03), 'small', (0.04, -0.85, 0.03), 50),
         'xr_pelvis': ('low+', (0.05, -0.66, 0.08), 'low+', (0.04, -0.58, 0.07), 50),
         'xr_out': ('colon', (0.05, -0.98, 0.05), 'ring', SIDE(0.9), 50),
-        'loop_xray': ('ring', (-0.14, -0.46, 0.07), 'ring', (-0.12, -0.40, 0.06), 50)}
+        'loop_xray': ('ring', (-0.10, -0.34, 0.06), 'ring', (-0.08, -0.28, 0.05), 50)}
 AHIDE = {'ring_hook': ('small', 'pelvis'), 'loop_xray': ('small', 'pelvis'), 'xr_pelvis': ('small',), 'xr_out': ('small',)}      # the hook / loop look through to the ring (small-gut loops off)
 def V3(v):
     from mathutils import Vector; return Vector(v)
