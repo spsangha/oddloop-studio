@@ -773,7 +773,7 @@ def stw_pass(G, kr, shot):
 # smallest drop of the whole followed HG body (1 mm steps, max SHIN_DROP) that gives SHIN_MIN mean shin lean with both
 # ankles where they were is found once (first standing frame); each standing frame the body drops by it and a 2-bone leg
 # IK (hip fixed, knee forward in its plane) puts both ankles back; feet keep their world pose.
-SHIN_DEFAULT = 'Ben,Remy,Maya'
+SHIN_DEFAULT = 'Ben,Remy,Maya,Sam'
 SHIN_MIN = float(os.environ.get('KW_HG_SHIN_MIN', '6.0'))
 SHIN_DROP = float(os.environ.get('KW_HG_SHIN_DROP', '0.04'))
 
