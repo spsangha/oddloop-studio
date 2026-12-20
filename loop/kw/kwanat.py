@@ -64,8 +64,8 @@ def _zslices(vs, n, down=True, axis=2):
 
 
 class Anat:
-    def __init__(self, rt, ra, bone='spine02'):
-        self.rt, self.ra = rt, ra; p = ra.p; self.p = p
+    def __init__(self, rt, ra, bone='spine02', item='bone'):
+        self.rt, self.ra = rt, ra; p = ra.p; self.p = p; self.item = item
         self.c = L.coll(f'kw_anat_{p.name}')
         names = _names(); parts = {}
         for fid, nm in sorted(names.items()):
@@ -154,7 +154,10 @@ class Anat:
         self.bm = L.bsdf(bm)
         import kwprops as KP
         self.piv = bpy.data.objects.new('bp_fb_piv', None); self.c.objects.link(self.piv)
-        self.bone_objs = KP._bone_objs('bp_fb', 0.04, bm, self.c, thick=2.2)
+        if item == 'ring':      # NEW17: a 4-carat marquise engagement ring (about 17.5 x 8.8 mm stone) instead of the fish bone
+            self.bone_objs, self.gem_bsdf = _ring_objs(self.c)
+        else:
+            self.bone_objs = KP._bone_objs('bp_fb', 0.04, bm, self.c, thick=2.2); self.gem_bsdf = None
         for o in self.bone_objs: o.parent = self.piv; o.visible_shadow = False
         hm, self.hem = L.glow('bp_fb_halo', (1.0, 0.75, 0.12), 6.0, alpha=0.10, blend=0.7)
         self.halo = L.sphere('bp_fb_halo', 0.0065, (0, 0, 0), hm, self.c, seg=24, rings=12); self.halo.scale = (1.0, 1.0, 3.4)
@@ -206,6 +209,9 @@ class Anat:
         self.bm.inputs['Emission Strength'].default_value = 9.0 * glow
         self.hem.inputs['Strength'].default_value = 6.0 * glow
         k_ = 1.0 + 1.3 * (1.0 - pierce); self.halo.scale = (k_, k_, 3.4 * k_ ** 0.5)     # travel shots: a wider glow so the bone reads among the loops
+        if self.item == 'ring':
+            for b_, e_ in self.gem_bsdf: b_.inputs['Emission Strength'].default_value = e_ * glow
+            self.halo.scale = (2.9, 2.9, 2.9)
         self.trail.data.bevel_factor_end = max(0.0, min(1.0, fr)); self.trail.hide_render = (not self.on) or trail <= 0.01 or fr < 0.01
         self.tem.inputs['Strength'].default_value = 5.0 * trail
         bc, ec, es = self.rect_col; c0 = V((0.80, 0.26, 0.24)); c1 = V((0.95, 0.06, 0.05)); c = c0.lerp(c1, red)
@@ -218,3 +224,39 @@ class Anat:
     def cam(self, tgt, off, lens=50.0):
         """camera at rest-local target + offset (metres, rest axes), riding the spine bone"""
         F = self.frame(); t = F @ V(tgt); p = F @ (V(tgt) + V(off)); return p, t, lens
+
+
+def _ring_objs(c):
+    """gold band (centre radius 9.5 mm, wire 1.25 mm) in the piv's local y-z plane around (0, 0, 0.02) = the path point,
+    marquise brilliant on top (+y): girdle 17.5 x 8.8 mm, long axis along the band (local z).  Self-lit (x-ray scan look)."""
+    gold = L.mat('bp_ring_gold', (1.0, 0.70, 0.22), 0.22, metal=1.0, emit=(1.0, 0.62, 0.16), es=3.0)
+    gem = L.mat('bp_ring_gem', (0.92, 0.97, 1.0), 0.04, emit=(0.80, 0.92, 1.0), es=6.0, coat=1.0)
+    C0 = V((0.0, 0.0, 0.02)); R = 0.0095; n = 64
+    pts = [tuple(C0 + V((0.0, R * math.cos(2 * math.pi * i / n), R * math.sin(2 * math.pi * i / n)))) for i in range(n)]
+    import kwprops as KP
+    band = KP.ring_tube('bp_ring_band', pts, 0.00125, gold, res=4)
+    for cc in list(band.users_collection): cc.objects.unlink(band)
+    c.objects.link(band)
+    # setting: four little prongs (short gold cylinders) holding the stone
+    a, b = 0.00875, 0.0044; yg = R + 0.0012 + 0.0016; hc, hp = 0.0016, 0.0040; m = 28
+    def outl(k, y):
+        out = []
+        for i in range(m):
+            t = 2 * math.pi * i / m; zz = a * math.cos(t) * k; xx = b * math.sin(t) * math.sqrt(max(0.0, 1 - abs(math.cos(t)))) * 1.25 * k
+            out.append(C0 + V((xx, y, zz)))
+        return out
+    g0 = outl(1.0, yg); g1 = outl(0.58, yg + hc); apex = C0 + V((0.0, yg - hp, 0.0))
+    vs = [tuple(v) for v in g0 + g1] + [tuple(apex)]; fs = []
+    for i in range(m):
+        j = (i + 1) % m
+        fs.append((i, j, m + j, m + i))           # crown facets
+        fs.append((j, i, 2 * m))                  # pavilion
+    fs.append(tuple(range(m, 2 * m)))            # table
+    me = bpy.data.meshes.new('bp_ring_gem'); me.from_pydata(vs, [], fs); me.update()
+    stone = bpy.data.objects.new('bp_ring_gem', me); c.objects.link(stone); me.materials.append(gem)
+    prongs = []
+    for k_, zz in enumerate((a * 0.92, -a * 0.92)):
+        o = L.cyl(f'bp_ring_prong{k_}', 0.0006, 0.0028, tuple(C0 + V((0.0, yg - 0.0004, zz))), gold, c, rot=(90, 0, 0), verts=12); prongs.append(o)
+    for k_, xx in enumerate((b * 0.9, -b * 0.9)):
+        o = L.cyl(f'bp_ring_prongx{k_}', 0.0005, 0.0026, tuple(C0 + V((xx, yg - 0.0004, 0.0))), gold, c, rot=(90, 0, 0), verts=12); prongs.append(o)
+    return [band, stone] + prongs, [(L.bsdf(gold), 3.0), (L.bsdf(gem), 6.0)]
