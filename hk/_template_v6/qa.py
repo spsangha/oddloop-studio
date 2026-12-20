@@ -169,8 +169,10 @@ LOOKS_OK = ('map_day', 'sketch', '3d_mini')   # 3d_mini: our own Blender miniatu
 pl = job.get('plate')                                  # our own pre-rendered animation (e.g. Blender): allowed, never footage
 if pl:
     _pf = [f"{D}/{pl['file'] % i}" for i in range(pl.get('frames', 0))]
-    chk('plate: our own render, "made_by" set, every frame file on disk', bool(pl.get('made_by')) and _pf and all(os.path.exists(x) for x in _pf),
-        f"made_by {pl.get('made_by')!r}, {sum(os.path.exists(x) for x in _pf)}/{len(_pf)} frames")
+    _man = set(open(f'{D}/plates_manifest.txt').read().split()) if os.path.exists(f'{D}/plates_manifest.txt') else set()   # CI encode lists the frames it used
+    _have = sum(os.path.exists(x) or os.path.relpath(x, D) in _man for x in _pf)
+    chk('plate: our own render, "made_by" set, every frame file on disk (or in the CI encode manifest)', bool(pl.get('made_by')) and _pf and _have == len(_pf),
+        f"made_by {pl.get('made_by')!r}, {_have}/{len(_pf)} frames" + (' (CI manifest)' if _man else ''))
 look = job.get('look')
 chk('look named in job.json and in the rotation ' + str(LOOKS_OK), look in LOOKS_OK, str(look))
 try: REGL = [e for e in json.load(open('/home/user/workspace/hkunlocked/used_topics.json')) if 'parked' not in str(e.get('status', ''))]   # parked = built, NOT posted

@@ -94,6 +94,7 @@ jobs:
       - name: Render
         run: |
           D=hk/reels/${{ github.event.inputs.folder }}; ls $D/blender/plates | wc -l
+          (cd $D/blender && ls plates | sed 's#^#blender/plates/#') > $D/plates_manifest.txt   # proof for local qa (plates are 1.4 GB, kept in CI)
           cd hk/_template_v6 && python3 build.py ../reels/${{ github.event.inputs.folder }} render
       - uses: actions/upload-artifact@v4
         with:
@@ -101,4 +102,5 @@ jobs:
           path: |
             hk/reels/${{ github.event.inputs.folder }}/*.mp4
             hk/reels/${{ github.event.inputs.folder }}/timeline.json
+            hk/reels/${{ github.event.inputs.folder }}/plates_manifest.txt
           retention-days: 14
