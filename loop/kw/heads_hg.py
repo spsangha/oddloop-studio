@@ -546,7 +546,7 @@ def fp_lift(G, kr, shot):
 # Body check 18 Dec: every HG shoe stands / sits on its outer edge (roll 5-19 deg, gate |roll| <= 5). Each frame, before
 # F1: the measured shoe roll (bodycheck_lib.feet, inner vs outer sole edge) is turned out of the foot about the foot's own
 # heel-to-toe line at the ankle (foot + toe bones), two passes; the knee and the leg stay where they are.
-FR_DEFAULT = ''
+FR_DEFAULT = 'Sam,Ruth'
 
 
 def fr_on(name):
