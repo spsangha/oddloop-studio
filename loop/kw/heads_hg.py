@@ -374,7 +374,7 @@ def b0_pass(G, kr):
 # W1 (20 Dec, wrist twist items): the kit puts the whole pronation / supination into the wrist (MakeHuman wrist vs
 # lowerarm02), so the HG hand turns up to 166 deg on the forearm.  In a real arm the turn happens in the forearm, so the
 # twist beyond +-FTW_KEEP moves onto the HG forearm (about its own axis); the hand and fingers keep their world pose.
-FTW_DEFAULT = 'Sam'      # W1 PASS 20 Dec (Sam); other characters one at a time
+FTW_DEFAULT = 'Sam,Howard'      # W1 PASS 20 Dec (Sam); other characters one at a time
 FTW_KEEP = float(os.environ.get('KW_HG_FTW_KEEP', '30'))
 
 
