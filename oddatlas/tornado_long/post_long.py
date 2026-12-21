@@ -271,7 +271,8 @@ def outbreak(a, b, hide0=False):
             d.text((32, 80), f'{n}', font=F(XB, 110), fill=RED); d.text((36 + F(XB, 110).getlength(f'{n}') + 10, 128), 'TORNADOES', font=F(XB, 36), fill=INK)
         hr = min(23, int(hh)); mn = int((hh % 1) * 60) if hh < 24 else 59
         d.text((32, 226), f'time of day  {hr:02d}:{mn:02d}', font=F(SB, 30), fill=GREY)
-        d.rounded_rectangle([300, 236, 568, 256], radius=10, fill=LIGHT); d.rounded_rectangle([300, 236, 300 + int(268 * hh / 24), 256], radius=10, fill=RED)
+        bx = 32 + int(F(SB, 30).getlength('time of day  00:00')) + 22   # the bar starts clear of the clock text
+        d.rounded_rectangle([bx, 236, 568, 256], radius=10, fill=LIGHT); d.rounded_rectangle([bx, 236, bx + int((568 - bx) * hh / 24), 256], radius=10, fill=RED)
         return shadowed(im)
     return f
 
