@@ -1,0 +1,190 @@
+name: Odd Atlas tornado long + Shorts
+# Code-built 3D (Blender 4.2 Eevee Next on CPU via Mesa llvmpipe) in parallel shards, then the 2D info layer,
+# music bed, -14 LUFS, metadata strip. Only the final mp4 (plus a small QA pack) is kept as an artifact.
+on:
+  workflow_dispatch:
+    inputs:
+      proj: {description: 'long | shorta | shortb', required: true, default: 'long'}
+      samples: {description: 'Eevee samples', required: false, default: '8'}
+      pct: {description: 'Render size percent', required: false, default: '100'}
+      shards: {description: 'Number of shards (1-40)', required: false, default: '40'}
+      ranges: {description: 'Optional frame ranges to (re)render, e.g. 0-450,900-1300 (split over the shards)', required: false, default: ''}
+      stills: {description: 'Comma frame list: render only these stills', required: false, default: ''}
+      budget: {description: 'Minutes of rendering per shard before it stops and uploads what it has', required: false, default: '320'}
+      finish_run: {description: 'Run id(s) whose segment artifacts are also used by finish (comma list)', required: false, default: ''}
+env:
+  BLENDER: blender-4.2.3-linux-x64
+  TD: oddatlas/tornado_long
+jobs:
+  prep:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        id: ac
+        with: {path: tor_assets, key: "torlong-assets-${{ hashFiles('oddatlas/tornado_long/prep.py', 'oddatlas/tornado_long/prep_long.py') }}"}
+      - name: Data
+        if: steps.ac.outputs.cache-hit != 'true'
+        run: |
+          python3 -m pip install -q --only-binary=:all: numpy pillow scipy
+          cd $TD && python3 prep.py ../../tor_assets && python3 prep_long.py ../../tor_assets && cd ../.. && rm -rf tor_assets/cache && ls -la tor_assets
+      - uses: actions/cache@v4
+        id: bc
+        with: {path: '${{ env.BLENDER }}', key: '${{ env.BLENDER }}'}
+      - name: Blender
+        if: steps.bc.outputs.cache-hit != 'true'
+        run: |
+          for u in https://download.blender.org/release/Blender4.2/$BLENDER.tar.xz https://mirrors.ocf.berkeley.edu/blender/release/Blender4.2/$BLENDER.tar.xz https://ftp.halifax.rwth-aachen.de/blender/release/Blender4.2/$BLENDER.tar.xz; do
+            curl -fsSL --retry 3 -o b.tar.xz "$u" && break; done
+          tar xf b.tar.xz && rm b.tar.xz
+      - id: m
+        run: |
+          python3 -c "n=max(1,min(40,int('${{ github.event.inputs.shards }}')));import json;print('matrix='+json.dumps({'shard':list(range(n))}))" >> $GITHUB_OUTPUT
+      - uses: actions/upload-artifact@v4
+        with: {name: tor-assets, path: tor_assets/, retention-days: 3}
+  render:
+    needs: prep
+    runs-on: ubuntu-24.04
+    timeout-minutes: 345
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.prep.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {name: tor-assets, path: tor_assets}
+      - uses: actions/cache/restore@v4
+        with: {path: '${{ env.BLENDER }}', key: '${{ env.BLENDER }}', fail-on-cache-miss: true}
+      - name: Render shard
+        env: {PCT: '${{ github.event.inputs.pct }}', SAMPLES: '${{ github.event.inputs.samples }}', STILLS: '${{ github.event.inputs.stills }}',
+              RANGES: '${{ github.event.inputs.ranges }}', PROJ_IN: '${{ github.event.inputs.proj }}', BUDGET: '${{ github.event.inputs.budget }}',
+              NSH: '${{ github.event.inputs.shards }}'}
+        run: |
+          sudo apt-get update -qq; sudo apt-get install -y -qq --no-install-recommends xvfb libgl1 libegl1 libgl1-mesa-dri libglx-mesa0 libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 >/dev/null
+          python3 -m pip install -q --only-binary=:all: imageio-ffmpeg
+          FF=$(python3 -c 'import imageio_ffmpeg as f; print(f.get_ffmpeg_exe())')
+          S=${{ matrix.shard }}; START=$(date +%s); export TOR_ASSETS=$PWD/tor_assets FRAMES=$PWD/frames
+          case "$PROJ_IN" in
+            long)   export PROJ=long VO=$PWD/$TD/vo_long; SCRIPT=$TD/long3d.py; RUNDIR=$TD ;;
+            shortb) export PROJ=long VO=$PWD/$TD/vo_long ORIENT=portrait WARP=$PWD/$TD/warp_b.json; SCRIPT=$TD/long3d.py; RUNDIR=$TD ;;
+            shorta) export WARP=$PWD/$TD/warp_a.json ENGINE=EEVEE; SCRIPT=$TD/shorta/tora.py; RUNDIR=$TD/shorta ;;
+          esac
+          XV="xvfb-run -a -s '-screen 0 1280x1024x24'"
+          if [ -n "$STILLS" ]; then
+            L=$(python3 -c "l='$STILLS'.split(',');print(','.join(l[$S::$NSH]))"); [ -z "$L" ] && exit 0
+            xvfb-run -a -s "-screen 0 1280x1024x24" ./$BLENDER/blender -b -P $SCRIPT -- stills $L 2>&1 | grep -E "^Saved [0-9]|Error|Traceback|line [0-9]" | tail -40
+            echo "took $(( $(date +%s) - START ))s"; exit 0
+          fi
+          xvfb-run -a -s "-screen 0 1280x1024x24" ./$BLENDER/blender -b -P $SCRIPT -- cues cues.json 2>&1 | grep -E "^cues|Error|Traceback" | tail -5
+          N=$(python3 -c "import json;print(json.load(open('cues.json'))['frames'])")
+          # this shard's frame list: an even split of ALL frames, or of the given ranges
+          python3 - <<EOF > mine.txt
+          N=$N; S=$S; K=int('$NSH'); R='$RANGES'.strip()
+          fr=[]
+          if R:
+              for p in R.split(','):
+                  a,b=p.split('-'); fr+=range(int(a),min(int(b),N))
+          else: fr=list(range(N))
+          print(' '.join(map(str, fr[len(fr)*S//K:len(fr)*(S+1)//K])))
+          EOF
+          set -- $(cat mine.txt); echo "shard $S: $# frames ($1..${@: -1}) of $N"
+          mkdir -p frames seg
+          while [ $# -gt 0 ]; do
+            if [ $(( ($(date +%s) - START) / 60 )) -ge ${BUDGET:-320} ]; then echo "budget reached"; break; fi
+            A=$1; B=$1; n=0
+            while [ $# -gt 0 ] && [ $n -lt 25 ] && [ $1 -eq $B ]; do B=$(( $1 + 1 )); shift; n=$(( n + 1 )); done
+            xvfb-run -a -s "-screen 0 1280x1024x24" ./$BLENDER/blender -b -P $SCRIPT -- frames $A $B 2>&1 | grep -E "^Saved [0-9]|Error|Traceback" | tail -3
+          done
+          # encode every run of consecutive frames into its own segment seg_<first>_<end>.mp4
+          python3 - <<'EOF' > runs.txt
+          import os
+          f=sorted(int(x[2:7]) for x in os.listdir('frames') if x.endswith('.png'))
+          r=[]
+          for x in f:
+              if r and x==r[-1][1]: r[-1][1]=x+1
+              else: r.append([x,x+1])
+          print('\n'.join(f'{a} {b}' for a,b in r))
+          EOF
+          while read a b; do
+            [ -z "$a" ] && continue
+            $FF -v error -y -framerate 30 -start_number $a -i frames/f_%05d.png -frames:v $(( b - a )) -c:v libx264 -preset medium -crf 13 -pix_fmt yuv420p seg/seg_$(printf %05d $a)_$(printf %05d $b).mp4
+          done < runs.txt
+          cat runs.txt; echo "took $(( $(date +%s) - START ))s"; ls -la seg
+      - uses: actions/upload-artifact@v4
+        with: {name: 'part-${{ matrix.shard }}', path: "${{ github.event.inputs.stills != '' && 'frames/' || 'seg/' }}", retention-days: 7, if-no-files-found: ignore}
+  finish:
+    needs: render
+    if: always() && github.event.inputs.stills == ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'part-*', path: seg, merge-multiple: true}
+      - name: Older segments
+        if: github.event.inputs.finish_run != ''
+        env: {GH_TOKEN: '${{ github.token }}'}
+        run: |
+          for R in $(echo "${{ github.event.inputs.finish_run }}" | tr ',' ' '); do gh run download $R -p 'part-*' -D old_$R || true; find old_$R -name 'seg_*.mp4' -exec cp -n {} seg/ \; ; done
+      - uses: actions/download-artifact@v4
+        with: {name: tor-assets, path: tor_assets}
+      - uses: actions/cache/restore@v4
+        with: {path: '${{ env.BLENDER }}', key: '${{ env.BLENDER }}', fail-on-cache-miss: true}
+      - name: Tools
+        run: |
+          sudo apt-get update -qq; sudo apt-get install -y -qq --no-install-recommends ffmpeg libimage-exiftool-perl xvfb libgl1 libegl1 libgl1-mesa-dri libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 >/dev/null
+          python3 -m pip install -q --break-system-packages numpy pillow || python3 -m pip install -q numpy pillow
+      - name: Finish
+        env: {PROJ_IN: '${{ github.event.inputs.proj }}'}
+        run: |
+          export TOR_ASSETS=$PWD/tor_assets
+          case "$PROJ_IN" in
+            long)   export PROJ=long VO=$PWD/$TD/vo_long; SCRIPT=$TD/long3d.py; POST="$TD/post_long.py"; VOD=$TD/vo_long; OUT=odd_atlas_tornado_long.mp4 ;;
+            shortb) export PROJ=long VO=$PWD/$TD/vo_long ORIENT=portrait WARP=$PWD/$TD/warp_b.json; SCRIPT=$TD/long3d.py; POST="$TD/post_short.py b"; VOD=$TD/vo_sb; OUT=odd_atlas_tornado_shortB.mp4 ;;
+            shorta) export WARP=$PWD/$TD/warp_a.json; SCRIPT=$TD/shorta/tora.py; POST="$TD/post_short.py a"; VOD=$TD/vo_sa; OUT=odd_atlas_tornado_shortA.mp4 ;;
+          esac
+          xvfb-run -a -s "-screen 0 1280x1024x24" ./$BLENDER/blender -b -P $SCRIPT -- cues cues.json 2>&1 | grep -E "^cues|Error|Traceback" | tail -5
+          N=$(python3 -c "import json;print(json.load(open('cues.json'))['frames'])")
+          python3 - <<EOF
+          import os, sys
+          s=sorted(f for f in os.listdir('seg') if f.startswith('seg_'))
+          have=[0]*$N
+          for f in s:
+              a,b=map(int,f[4:-4].split('_'))
+              for k in range(a,min(b,$N)): have[k]=1
+          miss=[]; k=0
+          while k<$N:
+              if not have[k]:
+                  j=k
+                  while j<$N and not have[j]: j+=1
+                  miss.append(f'{k}-{j}'); k=j
+              else: k+=1
+          open('missing.txt','w').write(','.join(miss)); print('segments',len(s),'missing',','.join(miss) or 'none')
+          # concat list in frame order, trimming overlaps
+          out=[]; pos=0
+          for f in sorted(s, key=lambda f:int(f[4:9])):
+              a,b=map(int,f[4:-4].split('_'))
+              if b<=pos: continue
+              out.append((f,max(0,pos-a),b-a)); pos=b
+          with open('list.txt','w') as fh:
+              for f,i0,i1 in out: fh.write(f"file '{os.getcwd()}/seg/{f}'\ninpoint {i0/30:.4f}\noutpoint {i1/30:.4f}\n")
+          sys.exit(1 if miss else 0)
+          EOF
+          ffmpeg -v error -y -f concat -safe 0 -i list.txt -c:v libx264 -preset medium -crf 13 -pix_fmt yuv420p render.mp4
+          mkdir -p fonts; cp hk/fonts/Montserrat-ExtraBold.ttf hk/fonts/Montserrat-SemiBold.ttf hk/fonts/Montserrat-Bold.ttf fonts/
+          ffmpeg -v error -y -i $VOD/vo.flac -ar 48000 -ac 1 $VOD/vo.wav
+          FONTS=$PWD/fonts python3 $POST render.mp4 cues.json $VOD assets/music/ice_flow.mp3 $OUT
+          exiftool -all= -overwrite_original $OUT || true
+          echo "exif tags left: $(exiftool -s -G $OUT | grep -vE 'ExifTool|System|File|QuickTime|Composite' | wc -l)"
+          ffprobe -v error -show_entries format=duration:stream=width,height,r_frame_rate -of compact $OUT
+          ffmpeg -hide_banner -i $OUT -af loudnorm=I=-14:TP=-1.5:print_format=summary -f null - 2>&1 | tail -12
+          mkdir -p pack; cp $OUT pack/; cp gate.txt pack/ 2>/dev/null; cp *.srt pack/ 2>/dev/null; cp -r qa pack/ 2>/dev/null; ls -la pack
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: final, path: pack/, retention-days: 14, if-no-files-found: ignore}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: missing, path: missing.txt, retention-days: 14, if-no-files-found: ignore}
