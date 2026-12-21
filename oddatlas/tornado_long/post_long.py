@@ -285,7 +285,7 @@ def end_prompt():
 E = []
 def add(a, b, spr, where, dx=0, dy=0, fade_in=0.35):
     """where: anchor name (centre on the anchor), (x, y) centre, or ('tl', x, y) top-left / ('tr', x, y) top-right"""
-    E.append(dict(t0=a, t1=b, spr=spr, where=where, dx=dx, dy=dy, fi=fade_in))
+    E.append(dict(t0=a, t1=b, spr=spr, where=where, dx=dx, dy=dy, fi=fade_in, chip=id(spr) in CHIPS))   # decided now: sprite ids can be reused later
 KEEP = []   # (t0, t1, corner anchors): areas no label may touch (e.g. a document's text)
 LINES = []
 def line(a, b, names, col, wd=8, dash=False, closed=False, grow=0.8, fill=None):
@@ -584,10 +584,10 @@ def keepout_gate(pad=10):
     return bad
 def chip_stack_gate():
     """headline chips: never two at once (any alpha)"""
-    ch = sorted([e for e in E if e.get('chip') or id(e['spr']) in CHIPS], key=lambda e: e['t0'])
+    ch = sorted([e for e in E if e.get('chip')], key=lambda e: e['t0'])
     return [(round(a['t0'], 2), round(b['t0'], 2)) for i, a in enumerate(ch) for b in ch[i + 1:] if b['t0'] < a['t1'] - 1e-3]
 def one_chip_at_a_time(move=False):
-    ch = sorted([e for e in E if e.get('chip') or id(e['spr']) in CHIPS], key=lambda e: e['t0'])
+    ch = sorted([e for e in E if e.get('chip')], key=lambda e: e['t0'])
     for a, b in zip(ch, ch[1:]):
         if a['t1'] > b['t0']:
             a['t1'] = b['t0']

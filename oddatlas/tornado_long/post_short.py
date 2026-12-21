@@ -144,12 +144,12 @@ def build_b():
     for k, (wd, tx) in enumerate((('night', 'AT NIGHT'), ('fast', 'FAST-MOVING STORMS'), ('rain', 'HIDDEN BY RAIN, HILLS, TREES'))):
         add(w('They often come at night', wd), nx('They often come at night'), ptag(tx, NAVY, size=40), TOP(450 + k * 115))
     a, b = w('On April 27, 2011', 'had') - 0.5, t1("That's almost nine every hour")
-    add(t0('On April 27, 2011'), nx("It's the biggest tornado"), outbreak(a, b), TOP(320))
+    add(a - 0.1, nx("It's the biggest tornado"), outbreak(a, b), TOP(320))   # appears as the count starts (no long-held 0)
     add(w("That's almost nine every hour", 'nine'), nx("That's almost nine every hour"), ptag('ALMOST 9 EVERY HOUR, ALL DAY', RED, size=40), TOP(660))
     add(t0("It's the biggest tornado"), nx("It's the biggest tornado"), ptitle('BIGGEST OUTBREAK ON RECORD', '209 tornadoes in one day', RED), TOP(680))
 
 (build_a if MODE == 'a' else build_b)()
-for e in P.E: e['chip'] = id(e['spr']) in P.CHIPS
+for e in P.E: e['chip'] = e.get('chip') or id(e['spr']) in P.CHIPS   # (ids are still valid here)
 P.one_chip_at_a_time(move=True)   # one headline chip at a time: a follow-up chip replaces the one before, in its slot
 add(END_T, DUR + 1, end_card(), ('c', W / 2, 1000))
 
@@ -175,7 +175,7 @@ def groups():
     return out
 CAP = groups()
 # the 1948 map shot opens with the baked TEXAS label right under the caption band: lift those two caption lines clear of it
-CAP_LIFT = ([c[0] for c in CAP if 127.6 <= c[0] < 130.3 and c[2][0][0].lower().strip('.,') in ('people', 'this')], 95)
+CAP_LIFT = ([c[0] for c in CAP if MODE == 'a' and 127.6 <= c[0] < 130.3 and c[2][0][0].lower().strip('.,') in ('people', 'this')], 95)
 print('caption lift', CAP_LIFT, flush=True)
 def cap_at(t):
     for i, c in enumerate(CAP):
