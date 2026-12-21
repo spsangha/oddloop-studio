@@ -43,6 +43,7 @@ for J in ${JOBS//,/ }; do
     case $P in
       long)   ENVS="PROJ=long VO=$W/repo/vo_long"; S=$W/repo/long3d.py ;;
       shorta) ENVS="WARP=$W/repo/warp_a.json"; S=$W/repo/shorta/tora.py ;;
+      shortb) ENVS="PROJ=long VO=$W/repo/vo_long ORIENT=portrait WARP=$W/repo/warp_b.json"; S=$W/repo/long3d.py ;;
     esac
     ( env $ENVS TOR_ASSETS=$W/tor_assets PCT=$PCT SAMPLES=$SAMPLES FRAMES=$W/frames/$P $BL -b -P $S -- frames $a $b > w_${P}_$i.log 2>&1; echo "exit $?" >> w_${P}_$i.log ) & PIDS="$PIDS $!"
   done

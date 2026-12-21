@@ -125,20 +125,21 @@ def build_b():
     nx = P.nxt
     add(t0('Tornado Alley is moving'), nx('Tornado Alley is moving'), ptitle('TORNADO ALLEY IS MOVING', None, PURPLE), TOP())
     add(w("For years", 'great'), nx('For years'), ptag('GREAT PLAINS', GREEN), 'gplains')
-    for k, (nm, tx) in enumerate((('tx', 'TEXAS'), ('ok', 'OKLAHOMA'))):
+    # every state name sits beside its own dot with a short leader (never stacked away from the map)
+    for nm, tx, sd, ddx, ddy in (('tx', 'TEXAS', 'd', -60, 10), ('ok', 'OKLAHOMA', 'r', 20, 30)):
         a = w('For years', tx.lower()); add(a, nx('For years'), state_dot(NAVY), nm)
-        add(a, nx('For years'), ptag(tx, NAVY, size=40), TOP(520 + k * 110))
+        P.side_tag(a, nx('For years'), ptag(tx, NAVY, size=40), nm, sd, dx=ddx, dy=ddy)
     add(w('But in 2018', '2018'), nx('But in 2018'), ptitle('2018 STUDY', 'almost 40 years of U.S. tornado records', NAVY), TOP())
     add(t0('Tornadoes fell in parts'), nx('And they rose'), fit(lambda k: dixie_legend()), TOP(300))
-    for k, (nm, tx) in enumerate((('tx', 'TEXAS'), ('ok', 'OKLAHOMA'), ('co', 'COLORADO'))):
+    for nm, tx, sd, ddx, ddy in (('tx', 'TEXAS', 'd', -60, 10), ('ok', 'OKLAHOMA', 'u', 110, -30), ('co', 'COLORADO', 'u', -80, -50)):
         a = w('Tornadoes fell in parts', tx.lower()); add(a, t0('And they rose'), state_dot((60, 110, 230)), nm)
-        add(a, t0('And they rose'), ptag('\u2193 ' + tx, (60, 110, 230), size=40), TOP(520 + k * 110))
-    for k, (nm, tx) in enumerate((('ms', 'MISSISSIPPI'), ('al', 'ALABAMA'), ('ar', 'ARKANSAS'), ('tn', 'TENNESSEE'))):
+        P.side_tag(a, t0('And they rose'), ptag('\u2193 ' + tx, (60, 110, 230), size=40), nm, sd, dx=ddx, dy=ddy)
+    for nm, tx, sd, ddx, ddy in (('ms', 'MISSISSIPPI', 'd', -140, 20), ('al', 'ALABAMA', 'd', 140, 100), ('ar', 'ARKANSAS', 'u', -130, -40), ('tn', 'TENNESSEE', 'u', 130, -40)):
         a = w('And they rose', tx.lower()); add(a, nx('And they rose'), state_dot((225, 50, 40)), nm)
-        add(a, nx('And they rose'), ptag('\u2191 ' + tx, (225, 50, 40), size=40), TOP(520 + k * 110))
+        P.side_tag(a, nx('And they rose'), ptag('\u2191 ' + tx, (225, 50, 40), size=40), nm, sd, dx=ddx, dy=ddy)
     add(w('This southern hot spot', 'dixie'), nx('This southern hot spot'), ptitle('DIXIE ALLEY', 'the southern hot spot', RED, 1.2), TOP())
     add(w('This southern hot spot', 'dixie'), nx('This southern hot spot'), ptag('DIXIE ALLEY', RED, size=44), 'dixie')
-    add(w('The Plains are still', 'plains'), nx('The Plains are still'), ptag('PLAINS: STILL NO. 1', GREEN, size=38), 'gplains')
+    add(w('The Plains are still', 'plains'), nx('The Plains are still'), ptag('PLAINS: STILL NO. 1', GREEN, size=38), 'gplains', dx=-80, dy=-50)   # over the Plains, clear of the Mid-South
     add(w('The Plains are still', 'southeast'), nx('The Plains are still'), ptag('SOUTHEAST: CLOSING THE GAP', RED, size=38), 'se2011', dy=60)
     add(t0('And tornadoes there are harder'), nx('They often come at night'), ptitle('HARDER TO SEE', None, NAVY), TOP())
     for k, (wd, tx) in enumerate((('night', 'AT NIGHT'), ('fast', 'FAST-MOVING STORMS'), ('rain', 'HIDDEN BY RAIN, HILLS, TREES'))):

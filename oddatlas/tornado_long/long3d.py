@@ -362,12 +362,21 @@ def build_world():
         patches[nm] = (p, kb, kr)
     return patches
 
-def decal(name, box, m, alt=0.012, n=(160, 100)):
+def decal(name, box, m, alt=0.012, n=(160, 100), drape=False):
     lo0, lo1, la0, la1 = box
     lons = np.linspace(lo0, lo1, n[0]); lats = np.linspace(la1, la0, n[1])
     LO, LA = np.meshgrid(lons, lats); uv = np.stack([(LO - lo0) / (lo1 - lo0), (LA - la0) / (la1 - la0)], -1)
     h = np.zeros_like(LO)
-    me, U = grid_mesh(name, lons, lats, np.full(LO.shape, R + 0.002 + alt) + 0.0 * h, uv)
+    if drape:   # lie on the relief (boosted North America patch: E1 plus half the Rockies rise), so high Plains never hide it
+        h0 = np.pad(np.clip(np.load(os.path.join(A, 'na_h.npy')), 0, None), 2, mode='edge'); nh = h0[2:-2, 2:-2].copy()
+        for dy_ in range(-2, 3):
+            for dx_ in range(-2, 3): nh = np.maximum(nh, h0[2 + dy_:h0.shape[0] - 2 + dy_, 2 + dx_:h0.shape[1] - 2 + dx_])
+        n0, n1, m0, m1 = REG['na'][:4]
+        iy = np.clip(((m1 - LA) / (m1 - m0) * (nh.shape[0] - 1)).round().astype(int), 0, nh.shape[0] - 1)
+        ix = np.clip(((LO - n0) / (n1 - n0) * (nh.shape[1] - 1)).round().astype(int), 0, nh.shape[1] - 1)
+        mask = np.clip((-101.5 - LO) / 4, 0, 1) * np.clip((LA - 30) / 4, 0, 1) * np.clip((-119 - LO) / -3 + 1, 0, 1)
+        h = nh[iy, ix] * L.MPU * (E1 + 22.5 * mask)
+    me, U = grid_mesh(name, lons, lats, np.full(LO.shape, R + 0.002 + alt) + h, uv)
     o = new_obj(name, me, [m]); o.visible_shadow = False; return o
 def img_decal_mat(name, img, t_in, t_out=None, d=0.8, strength=1.0):
     m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; N = nt.nodes; Lk = nt.links.new
@@ -582,7 +591,7 @@ if PROJ == 'long':
     DX = json.load(open(os.path.join(A, 'dixie.json')))['box']
     TD1 = w('Tornadoes fell', 'fell'); TD2 = w('And they rose', 'rose')
     for nm, img, ta in (('dx_dn', 'dixie_dn.png', TD1), ('dx_up', 'dixie_up.png', TD2)):
-        dd_ = decal(nm, DX, img_decal_mat(nm, img, ta - 0.2, t1('The Great Plains are still') + 0.2, 0.9, 1.1), 0.025)
+        dd_ = decal(nm, DX, img_decal_mat(nm, img, ta - 0.2, t1('The Great Plains are still') + 0.2, 0.9, 1.1), 0.012, n=(288, 192), drape=True)
         vis(dd_, gw(ta - 0.3, t1('The Great Plains are still') + 1.2))
     AP = json.load(open(os.path.join(A, 'apr2011.json')))
     T11a, T11b = w('On April 27, 2011', 'had') - 0.5, t1("That's almost nine every hour")

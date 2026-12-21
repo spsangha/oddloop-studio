@@ -288,6 +288,25 @@ E = []
 def add(a, b, spr, where, dx=0, dy=0, fade_in=0.35):
     """where: anchor name (centre on the anchor), (x, y) centre, or ('tl', x, y) top-left / ('tr', x, y) top-right"""
     E.append(dict(t0=a, t1=b, spr=spr, where=where, dx=dx, dy=dy, fi=fade_in, chip=id(spr) in CHIPS))   # decided now: sprite ids can be reused later
+def side_tag(a, b, spr, nm, side, gap=56, dy=0, dx=0):
+    """a label beside its anchor (side 'l' / 'r': near edge `gap` px from the dot; 'u' / 'd': above / below), with a short leader to the dot"""
+    bb = spr.split()[3].point(lambda v: 255 if v > 40 else 0).getbbox(); bw, bh = bb[2] - bb[0], bb[3] - bb[1]
+    ox = {'l': -(gap + bw / 2), 'r': gap + bw / 2}.get(side, 0) + dx
+    oy = {'u': -(gap + bh / 2), 'd': gap + bh / 2}.get(side, 0) + dy
+    add(a, b, spr, nm, dx=ox, dy=oy); E[-1]['lead'] = nm
+def draw_leaders(d, fi, P_):
+    for e, sp, px, py, al, b in P_:
+        if not e.get('lead'): continue
+        x, y, v = anchor_xy(e['lead'], fi)
+        if not v: continue
+        x0, y0, x1, y1 = px + b[0], py + b[1], px + b[2], py + b[3]
+        qx, qy = min(max(x, x0 + 6), x1 - 6), min(max(y, y0 + 6), y1 - 6)
+        L_ = math.hypot(qx - x, qy - y)
+        if L_ < 20: continue
+        sx, sy = x + (qx - x) * 15 / L_, y + (qy - y) * 15 / L_
+        d.line([(sx, sy), (qx, qy)], fill=(10, 14, 30, int(110 * al)), width=8)
+        d.line([(sx, sy), (qx, qy)], fill=(255, 255, 255, int(255 * al)), width=4)
+
 KEEP = []   # (t0, t1, corner anchors): areas no label may touch (e.g. a document's text)
 LINES = []
 def line(a, b, names, col, wd=8, dash=False, closed=False, grow=0.8, fill=None):
@@ -438,22 +457,22 @@ def build_long():
     # Dixie
     add(w('In 2018, two scientists', '40'), nxt('In 2018, two scientists'), title('ALMOST 40 YEARS OF RECORDS', '1979-2017, U.S. tornado reports', NAVY), TL)
     add(t0('Tornadoes fell in parts'), nxt('And they rose'), dixie_legend(), TL)
-    # states sit ~60 px apart on this map: a dot on each state, its name stacked in a column (no overlaps)
-    for k, (nm, tx) in enumerate((('tx', 'TEXAS'), ('ok', 'OKLAHOMA'), ('co', 'COLORADO'))):
+    # a dot on each state, its name right beside it with a short leader (Plains names to the west, Mid-South names around their dots)
+    for nm, tx, sd, ddy in (('tx', 'TEXAS', 'l', 40), ('ok', 'OKLAHOMA', 'l', 0), ('co', 'COLORADO', 'l', -10)):
         a = w('Tornadoes fell in parts', tx.lower()); add(a, t0('And they rose'), state_dot((60, 110, 230)), nm)
-        add(a, t0('And they rose'), tag('\u2193 ' + tx, (60, 110, 230), size=32), ('tl', 70, 300 + k * 70))
-    for k, (nm, tx) in enumerate((('ms', 'MISSISSIPPI'), ('al', 'ALABAMA'), ('ar', 'ARKANSAS'), ('tn', 'TENNESSEE'))):
+        side_tag(a, t0('And they rose'), tag('\u2193 ' + tx, (60, 110, 230), size=32), nm, sd, dy=ddy)
+    for nm, tx, sd, ddx, ddy in (('ms', 'MISSISSIPPI', 'd', -110, 30), ('al', 'ALABAMA', 'r', 0, 45), ('ar', 'ARKANSAS', 'u', -110, -10), ('tn', 'TENNESSEE', 'r', 0, -35)):
         a = w('And they rose', tx.lower()); add(a, nxt('And they rose'), state_dot((225, 50, 40)), nm)
-        add(a, nxt('And they rose'), tag('\u2191 ' + tx, (225, 50, 40), size=32), ('tl', 70, 300 + k * 70))
+        side_tag(a, nxt('And they rose'), tag('\u2191 ' + tx, (225, 50, 40), size=32), nm, sd, dx=ddx, dy=ddy)
     add(w('This southern hot spot', 'dixie'), nxt('This southern hot spot'), title('DIXIE ALLEY', 'the southern hot spot', RED), TL)
     add(w('This southern hot spot', 'dixie'), nxt('This southern hot spot'), tag('DIXIE ALLEY', RED, size=40), 'dixie')
-    add(w('The Great Plains are still', 'great'), nxt('The Great Plains are still'), tag('GREAT PLAINS: STILL NO. 1', GREEN, size=32), 'gplains')
+    add(w('The Great Plains are still', 'great'), nxt('The Great Plains are still'), tag('GREAT PLAINS: STILL NO. 1', GREEN, size=32), 'gplains', dx=-60, dy=-45)   # over Kansas / Nebraska, west of the Mid-South
     add(w('The Great Plains are still', 'southeast'), nxt('The Great Plains are still'), tag('SOUTHEAST: CLOSING THE GAP', RED, size=32), 'se2011', dy=60)
     add(t0('And tornadoes there are harder'), nxt('They often come at night'), title('HARDER TO SEE', None, NAVY), TL)
     for k, (wd, tx) in enumerate((('night', 'AT NIGHT'), ('fast', 'FAST-MOVING STORMS'), ('rain', 'HIDDEN BY RAIN, HILLS AND TREES'))):
         add(w('They often come at night', wd), nxt('They often come at night'), tag(tx, NAVY, size=32), ('tr', W - 70, 250 + k * 80))
     a, b = w('On April 27, 2011', 'had') - 0.5, t1("That's almost nine every hour")
-    add(t0('On April 27, 2011'), nxt("It's the biggest tornado"), outbreak(a, b), TL)
+    add(t0('On April 27, 2011'), nxt("It's the biggest tornado"), outbreak(a, b, hide0=True), TL)   # date first; the count shows from the first tornado (never '0')
     add(w("That's almost nine every hour", 'nine'), nxt("That's almost nine every hour"), tag('ALMOST 9 EVERY HOUR, FOR 24 HOURS', RED, size=32), ('tr', W - 70, 70))
     add(t0("It's the biggest tornado"), nxt("It's the biggest tornado"), tag('BIGGEST OUTBREAK ON RECORD', RED, size=36), ('tr', W - 70, 70))
     add(t0('So how do you warn'), nxt('So how do you warn'), title('HOW DO YOU WARN PEOPLE?', 'about a storm you can\u2019t see', NAVY), TL)
@@ -550,7 +569,8 @@ def draw_lines(d, fi, t):
 def draw_frame(base, fi):
     t = fi / FPS
     ov = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(ov); draw_lines(d, fi, t)
-    for e, sp, px, py, al, b in placed(fi):
+    P_ = placed(fi); draw_leaders(d, fi, P_)
+    for e, sp, px, py, al, b in P_:
         if al < 0.999:
             sp = sp.copy(); sp.putalpha(sp.split()[3].point(lambda v, al=al: int(v * al)))
         ov.alpha_composite(sp, (max(px, 0), max(py, 0)), (max(0, -px), max(0, -py)))
