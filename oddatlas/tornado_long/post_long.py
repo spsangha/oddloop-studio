@@ -90,10 +90,10 @@ def bignum(num, label, col=RED, sub=None, size=110):
     return panel(rows, accent=col)
 
 # animated sprites (callables of t)
-def counter(a, target, label, col=RED, sub=None, d=1.3, fmt='{:,}'):
+def counter(a, target, label, col=RED, sub=None, d=1.3, fmt='{:,}', step=1):
     cache = {}
     def f(t):
-        v = int(round(target * ss((t - a) / d)))
+        v = int(round(target * ss((t - a) / d) / step)) * step
         if v not in cache: cache[v] = bignum(fmt.format(v), label, col, sub)
         return cache[v]
     return f
@@ -423,8 +423,8 @@ def build_long():
     # Bangladesh
     add(t0('On April 26, 1989'), nxt('On April 26, 1989'), title('APRIL 26, 1989', 'Manikganj district, Bangladesh', RED), TL)
     add(w('On April 26, 1989', 'manikganj'), nxt('About 80,000'), tag('MANIKGANJ', RED, size=32), 'manik', dy=-55)
-    a = w('The World Meteorological', '1,300'); add(a - 0.1, nxt('The World Meteorological'), counter(a, 1300, 'DEATHS', RED, 'World Meteorological Organization', d=1.2, fmt='about {:,}'), TL)
-    a = w('About 80,000', '80,000'); add(a - 0.1, nxt('About 80,000'), counter(a, 80000, 'PEOPLE LEFT WITHOUT HOMES', NAVY, None, d=1.2, fmt='about {:,}'), TL)
+    a = w('The World Meteorological', '1,300'); add(a - 0.1, nxt('The World Meteorological'), counter(a, 1300, 'DEATHS', RED, 'World Meteorological Organization', d=1.2, fmt='ABOUT {:,}', step=50), TL)
+    a = w('About 80,000', '80,000'); add(a - 0.1, nxt('About 80,000'), counter(a, 80000, 'PEOPLE LEFT WITHOUT HOMES', NAVY, None, d=1.2, fmt='ABOUT {:,}', step=1000), TL)
     add(t0('And the recipe was'), nxt('And the recipe was'), title('THE SAME RECIPE', None, ORANGE), TL)
     add(w('Warm, wet air from the Bay', 'bay'), nxt('Warm, wet air from the Bay'), tag('WARM, WET AIR: BAY OF BENGAL', ORANGE, size=30), 'bay', dy=40)
     add(w('Warm, wet air from the Bay', 'hot'), nxt('Warm, wet air from the Bay'), tag('HOT, DRY AIR: INLAND INDIA', TAN, size=30), 'india', dy=-40)

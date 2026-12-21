@@ -181,7 +181,7 @@ jobs:
           echo "exif tags left: $(exiftool -s -G $OUT | grep -vE 'ExifTool|System|File|QuickTime|Composite' | wc -l)"
           ffprobe -v error -show_entries format=duration:stream=width,height,r_frame_rate -of compact $OUT
           ffmpeg -hide_banner -i $OUT -af loudnorm=I=-14:TP=-1.5:print_format=summary -f null - 2>&1 | tail -12
-          mkdir -p pack; cp $OUT pack/; cp gate.txt pack/ 2>/dev/null; cp *.srt pack/ 2>/dev/null; cp -r qa pack/ 2>/dev/null; ls -la pack
+          mkdir -p pack; cp $OUT pack/; cp gate.txt pack/ 2>/dev/null || true; cp *.srt pack/ 2>/dev/null || true; cp -r qa pack/ 2>/dev/null || true; ls -la pack
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: final, path: pack/, retention-days: 14, if-no-files-found: ignore}
