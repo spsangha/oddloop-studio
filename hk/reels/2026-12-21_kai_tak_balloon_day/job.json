@@ -183,7 +183,7 @@
  "theme": "FESTIVE",
  "category": "deal",
  "out": "HKUnlocked_kai_tak_balloon_day.mp4",
- "format_row": 1,
+ "format_row": 4,
  "route_guide": true,
  "content_format": "F6 A day for HK$X (FORMAT CYCLE week A, Monday)",
  "opener_pattern": "Price-first hook (a whole day for HK$94.4), then a running total stop by stop: MTR, ticket, inside, MTR home, free parade, map",
@@ -224,19 +224,18 @@
   "until": "L2+0.4"
  },
  "pill": {
-  "from": "L3",
+  "from": 1.4,
   "until": "L4",
   "en": "Tuen Ma Line",
-  "zh": "屯馬綫 → 啟德站 Kai Tak"
+  "zh": "屯馬綫 → 啟德站"
  },
  "topic": {
   "place": "Merry Balloon Park (大型IP氣球市集), East Village, Kai Tak Sports Park, 18-27 Dec 2026, 10:00-20:00; free Merry Balloon Parade at Dining Cove Sun 27 Dec",
   "angle": "a whole balloon-market day costed from Central: Tuen Ma Line to Kai Tak HK$13.2 (adult Octopus), market admission HK$60 (kids 3-11 HK$40) + HK$8 HK Ticketing fee, 120 min, bounce and tokens extra, MTR home HK$13.2 = HK$94.4; free parade 27 Dec 2:30-4 pm",
-  "category": "festive",
+  "category": "event",
   "tags": [
    "kai tak sports park",
    "merry balloon",
-   "christmas",
    "east village",
    "tuen ma line"
   ]

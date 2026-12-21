@@ -18,7 +18,7 @@ The run follows this table for its date. A bigger verified deal that day may sti
 |---|---|---|
 | Sat 19 Dec | Guangdong | Shenzhen famous day trip from HK (MTR to Lok Ma Chau/Lo Wu, documents, Alipay/WeChat Pay HK) | USED 2026-12-19 shenzhen_3_mistakes (main 12:30, F7 Mistakes to avoid, week A) |
 | Sun 20 Dec | Hike | Sunset Peak silvergrass, last weeks of the season (list 58) | USED 2026-12-20 sunset_peak_route (main 12:30, F24 Route map, week A; kept, no swap: past peak but AFCD guides at Pak Kung Au weekends to 1 Jan) |
-| Mon 21 Dec | Attraction/event | Merry Balloon Hong Kong at Kai Tak Sports Park (18-27 Dec) |
+| Mon 21 Dec | Attraction/event | Merry Balloon Hong Kong at Kai Tak Sports Park (18-27 Dec) | USED 2026-12-21 kai_tak_balloon_day (main 20:30, built late, F6 A day for HK$94.4, week A; free parade 27 Dec included) |
 | Tue 22 Dec | Eat | Winter Solstice (Dongzhi, 22 Dec): tong yuen and famous dessert shops, prices |
 | Wed 23 Dec | Hidden gem | Stanley Plaza Christmas Market by the sea (18-27 Dec) plus Stanley spots not yet posted. QUICK 20:30: F26 first getaway, fly cheap (cheapest verified fare from HK for a New Year weekend) |
 | Thu 24 Dec | Macau | Christmas Eve in Macau: free Christmas spots, from HK by bridge bus |
@@ -88,7 +88,7 @@ Main Reel, 3-week cycle (Week A from Sat 19 Dec, Week B from Sat 26 Dec, Week C 
 |---|---|---|---|
 | Sat (Guangdong / getaway) | F7 mistakes to avoid | F27 weekend in X for HK$Y or F28 cruise check (section 13) | F8 this vs that | USED week A 2026-12-19 F7 shenzhen_3_mistakes |
 | Sun (hike/beach/family) | F24 route map | F11 POV | F24 route map | USED week A 2026-12-20 F24 sunset_peak_route |
-| Mon (attraction) | F6 a day for HK$X | F14 locals vs tourists | F21 is it worth it |
+| Mon (attraction) | F6 a day for HK$X | F14 locals vs tourists | F21 is it worth it | USED week A 2026-12-21 F6 kai_tak_balloon_day |
 | Tue (eat) | F2 food hero | F12 ranked | F16 you asked |
 | Wed (hidden gem) | F3 skip this, go here | F4 place reveal | F18 then and now |
 | Thu (Macau) | F5 10 spots in 20 s | F13 story behind it | F7 mistakes to avoid |
@@ -382,7 +382,7 @@ Dates come from the listed source on 18 Dec 2026; re-check on the official site 
 ### 12a. Dated, coming up (Fri slot or swap into the schedule)
 178. Bounce Fest: giant inflatables on the Great Lawn, West Kowloon Art Park, 18 Dec-3 Jan. https://hongkonghappenings.com/events/
 179. Tai Shue Wan Wonderland at Water World Ocean Park: winter inflatable zone, 19 Dec-28 Feb. https://hongkonghappenings.com/events/
-180. Merry Balloon parade at Kai Tak, 27 Dec (add to the 21 Dec Reel). https://partnernet.hktb.com/middleeast/en/destination/events_festivals/index.html
+180. Merry Balloon parade at Kai Tak, 27 Dec (add to the 21 Dec Reel). https://partnernet.hktb.com/middleeast/en/destination/events_festivals/index.html USED 2026-12-21 kai_tak_balloon_day (free parade beat, Sun 27 Dec 2:30-4 pm, Dining Cove)
 181. Prudential Winter Wonderland on the TST promenade (light shows) and the Lee Gardens Christmas Village with a night parade, to 5 Jan. https://www.discoverhongkong.com/eng/events/hong-kong-winterfest.html
 182. Tai Kwun Circus Plays, 11 Dec-1 Jan. https://partnernet.hktb.com/middleeast/en/destination/events_festivals/index.html
 183. Christmas open-top bus tour (City Sightseeing route H0), to 3 Jan. Same source.
