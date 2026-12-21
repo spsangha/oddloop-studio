@@ -1,0 +1,280 @@
+{
+ "voice": {
+  "voice": "en-US-AvaNeural",
+  "rate": "+4%",
+  "fx": "b2",
+  "gaps": {
+   "default": 0.25,
+   "inner": 0.3
+  },
+  "max_silence": 0.28,
+  "silence_rms": 0.03
+ },
+ "look": "map_day",
+ "format": "map",
+ "zh_min": 44,
+ "tail": 0.85,
+ "music": null,
+ "foley": true,
+ "palette": [
+  "3f8a55",
+  "d0453a",
+  "d9a15a",
+  "2c3e66",
+  "f2c14a"
+ ],
+ "proof_at": 0.5,
+ "slug": "kai_tak_airport_fact",
+ "date": "2026-12-21",
+ "theme": "TRAM",
+ "category": "attraction",
+ "out": "HKUnlocked_kai_tak_airport_fact.mp4",
+ "format_row": 5,
+ "route_guide": false,
+ "content_format": "F22 Fact drop (Quick Reel weekly cycle, Monday)",
+ "opener_pattern": "One surprising fact with a date, then where to see it today by MTR",
+ "no_photo_reason": "owner rule: no real photos or video and no AI images; the whole Reel is drawn in code in Blender (sketch-motion ink method)",
+ "lines": [
+  {
+   "text": "Until 1998, this was Hong Kong's airport.",
+   "zh": "直到1998年 呢度係香港機場",
+   "caps": [
+    [
+     2,
+     "直到1998年"
+    ],
+    [
+     5,
+     "呢度係香港機場"
+    ]
+   ],
+   "say": "Until nineteen ninety-eight, this was Hong Kong's airport."
+  },
+  {
+   "text": "Kai Tak Airport closed on July 6, 1998, after 73 years.",
+   "zh": "啟德機場 1998年7月6日關閉 用咗73年",
+   "caps": [
+    [
+     3,
+     "啟德機場"
+    ],
+    [
+     5,
+     "1998年7月6日關閉"
+    ],
+    [
+     3,
+     "用咗73年"
+    ]
+   ],
+   "say": "Kai Tak Airport closed on July sixth, nineteen ninety-eight, after seventy-three years."
+  },
+  {
+   "text": "Kai Tak Sports Park now stands on its old northern tarmac.",
+   "zh": "啟德體育園 就起喺舊機場北面停機坪",
+   "caps": [
+    [
+     5,
+     "啟德體育園"
+    ],
+    [
+     6,
+     "起喺舊機場北面停機坪"
+    ]
+   ]
+  },
+  {
+   "text": "See it this week: Tuen Ma Line to Kai Tak, Exit D.",
+   "zh": "今個星期去睇 屯馬綫啟德站D出口",
+   "caps": [
+    [
+     4,
+     "今個星期去睇"
+    ],
+    [
+     8,
+     "屯馬綫啟德站D出口"
+    ]
+   ]
+  },
+  {
+   "text": "Ever flown from Kai Tak? Comment below.",
+   "zh": "你有冇喺啟德搭過飛機？留言話我知",
+   "caps": [
+    [
+     5,
+     "你有冇喺啟德搭過飛機？"
+    ],
+    [
+     2,
+     "留言話我知"
+    ]
+   ]
+  }
+ ],
+ "captions_from": 3.0,
+ "credits": [
+  "Animation drawn in code by HK Unlocked (Blender)"
+ ],
+ "gate": {
+  "dur": [
+   10,
+   20
+  ],
+  "words": [
+   28,
+   50
+  ],
+  "wps": [
+   2.0,
+   3.4
+  ]
+ },
+ "headline": {
+  "en": "Kai Tak's {old airport}",
+  "zh": "啟德{舊機場}",
+  "until": 1.2,
+  "max_w": 760,
+  "size_en": 72,
+  "width": 830,
+  "flag": "冷知識 Fact drop"
+ },
+ "caveat": {
+  "at": 2.86,
+  "text": "Kai Tak Airport",
+  "zh": "啟德機場",
+  "tag": "caveat",
+  "until": "L2+0.95"
+ },
+ "plate": {
+  "file": "blender/plates/%04d.png",
+  "made_by": "HK Unlocked, Blender",
+  "frames": 515,
+  "keys": [
+   [
+    0,
+    0
+   ],
+   [
+    "L2-0.03",
+    35
+   ],
+   [
+    "L2",
+    348
+   ],
+   [
+    "L3-0.03",
+    424
+   ],
+   [
+    "L3",
+    36
+   ],
+   [
+    "L4-0.03",
+    133
+   ],
+   [
+    "L4",
+    134
+   ],
+   [
+    "L5-0.03",
+    188
+   ],
+   [
+    "L5",
+    425
+   ],
+   [
+    "end",
+    514
+   ]
+  ],
+  "vignette": 0.22,
+  "tags": [
+   {
+    "from": "L2+1.0",
+    "until": "L2+3.3",
+    "kind": "chip",
+    "en": "Closed 6 July 1998",
+    "zh": "1998年7月6日關閉"
+   },
+   {
+    "from": "L2+3.4",
+    "until": "L3-0.05",
+    "kind": "chip",
+    "en": "73 years of flights",
+    "zh": "用咗73年"
+   },
+   {
+    "from": "L3",
+    "until": "L4-0.05",
+    "kind": "chip",
+    "en": "Old northern tarmac",
+    "zh": "舊機場北面停機坪"
+   },
+   {
+    "from": "L4+0.9",
+    "until": "L5-0.1",
+    "kind": "chip",
+    "en": "Tuen Ma Line: Kai Tak, Exit D",
+    "zh": "屯馬綫 啟德站D出口"
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "from": 0,
+   "kind": "plate"
+  },
+  {
+   "from": "L5",
+   "kind": "summary",
+   "on_plate": true,
+   "big": true,
+   "title_en": "Kai Tak fact",
+   "title_zh": "啟德冷知識",
+   "y": 420,
+   "rows": [
+    {
+     "en": "Kai Tak Airport closed 6 July 1998",
+     "zh": "啟德機場 1998年7月6日關閉"
+    },
+    {
+     "en": "Now: Kai Tak Sports Park",
+     "zh": "而家：啟德體育園"
+    },
+    {
+     "en": "Tuen Ma Line → Kai Tak, Exit D",
+     "zh": "屯馬綫 啟德站D出口"
+    }
+   ],
+   "foot": "Checked 21 Dec 2026 · HKTB · HK Government"
+  }
+ ],
+ "topic": {
+  "place": "Former Kai Tak Airport (closed 1998), the land under today's sports park",
+  "angle": "fact drop: the stadium stands on Hong Kong's old airport; Kai Tak Airport closed 6 July 1998 after 73 years; the sports park is on its former northern tarmac; see it by Tuen Ma Line to Kai Tak Exit D",
+  "category": "attraction",
+  "tags": [
+   "kai tak airport",
+   "fact drop",
+   "old airport",
+   "hong kong history"
+  ]
+ },
+ "improve": {
+  "fixes": "quick Reel reuses the main Reel's Blender plates (local render) and voice setup; one fact, every number spoken",
+  "new": "first F22 fact drop: one dated history fact, then where to see it today",
+  "from": "21 Dec /root job (B): Quick Reel weekly cycle Monday F22 fact drop"
+ },
+ "sameness": "same sets as today's main Reel by design (owner: reuse the main Reel's sets and renders); new hook (the old airport, not the balloon day), new angle (history fact), TRAM theme, attraction category",
+ "pill": {
+  "from": 1.25,
+  "until": "L2-0.12",
+  "en": "Until 1998",
+  "zh": "直到1998年 呢度係機場"
+ }
+}

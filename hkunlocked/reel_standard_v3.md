@@ -129,7 +129,7 @@ Residents get at least every second post. Rotate districts (HK Island / Kowloon 
 ## 6. Caption (Facebook + Instagram, same text)
 Hook line. 3-5 fact lines with prices, dates and hours. Where to book. One question that invites a comment. "Save this and send it to who you're going with." Student tip line when a student price exists. Then a 2-4 line 繁體中文 summary. Photo/video credits (from src/credits.txt). 4-6 hashtags, half English, half Chinese (#香港好去處 #香港周末 #香港美食 #香港旅遊 #香港活動 ...). When affiliate links are live: "Comment <KEYWORD> and I'll send the link" plus the disclosure; until then never promise a link.
 
-## 7. Pre-publish quality gate (all 14 must pass; write PASS/FAIL per line in <build>/qa.md)
+## 7. Pre-publish quality gate (all 18 must pass; write PASS/FAIL per line in <build>/qa.md)
 1. Topic scored 4/5 or better with test 1 passed; not a repeat.
 2. Five hooks written, best chosen by score; hook type logged.
 3. Every price, date, time and eligibility rule checked today on the official site (URL in topic.md); second source for anything not official.
@@ -144,6 +144,10 @@ Hook line. 3-5 fact lines with prices, dates and hours. Where to book. One quest
 12. Watch the full render once at normal speed and compare with _template_v4/example_frames.jpg, /home/user/workspace/growth/peers/hk_ig_sheet.jpg and sections 1 and 1b: would it look at home next to a HolidaySmart, Klook HK or Time Out HK Reel, and does it tell the viewer more? If not, fix the weakest 5 seconds. If it still fails, post nothing and report why.
 13. Owner 21 Dec 2026 (fact and route check): before hand-over, check EVERY sentence of the VO, on-screen text, caption.txt and comment_reply.txt against official sources, including the route logic: which MTR line actually serves which station and where you change (MTR open data mtr_lines_and_stations.csv / the MTR system map), not only the fares. Never pair a line name with a start station it does not serve (e.g. the Tuen Ma Line does not run from Central: Central -> Admiralty -> East Rail Line to Hung Hom -> Tuen Ma Line). Log the route check in sources.md.
 14. Owner 21 Dec 2026 (pill, chip and banner check): every pill, chip and banner may appear ONLY while its own line is spoken (from that line's start to just before the next line), in ONE fixed spot (no pop, slide or jump when another card comes or goes), never carried into the hook or other scenes. Tie times to line markers ("L3", "L4-0.1"), not absolute seconds, so a re-voice keeps them in step. Check every tag's from/until against words.json and the contact sheet before hand-over.
+15. Monetisation (audit 21 Dec 2026, monetisation_policy_audit_2026-12-21.md): no poll, vote or "comment a number" Reels or prompts. One real comment question only; no "comment YES", "tag a friend" or number prompts.
+16. Monetisation: the scene, not the text, carries each beat. At most 1 chip and 1 subtitle line (the bilingual caption pair) on screen at a time; no headline-card or brief Reels (no text-montage look).
+17. Monetisation: no alcohol-, betting- or group-targeted topics (no drinking-focused Reels, no betting tips, never single out a group such as domestic helpers).
+18. Monetisation: vary the template across the two daily Reels. The quick Reel (B) uses a different opening and a different end-card style from the main Reel (A): a different theme/ending object, hook element and card layout.
 
 ## 8. After publishing
 - Confirm the Reel is on both the Facebook Page and Instagram @hkunlocked; log in posted_log.md: date/time HKT, series, title, hook type, topic score, length, visuals count (photos/clips), sources, FB+IG status, rotation used.
