@@ -174,6 +174,9 @@ def groups():
             out.append((cur[0]['t0'], cur[-1]['t1'], [(y['w'], y['t0']) for y in cur])); cur = []
     return out
 CAP = groups()
+# the 1948 map shot opens with the baked TEXAS label right under the caption band: lift those two caption lines clear of it
+CAP_LIFT = ([c[0] for c in CAP if 127.6 <= c[0] < 130.3 and c[2][0][0].lower().strip('.,') in ('people', 'this')], 95)
+print('caption lift', CAP_LIFT, flush=True)
 def cap_at(t):
     for i, c in enumerate(CAP):
         end = CAP[i + 1][0] if i + 1 < len(CAP) else c[1] + 0.6
@@ -187,8 +190,9 @@ def draw_caption(base, t):
         if tot < 960 or sz < 48: break
         sz -= 4
     d = ImageDraw.Draw(base); x = (W - tot) / 2
+    cy = CAP_Y - (CAP_LIFT[1] if any(abs(g[0] - t0) < 0.02 for t0 in CAP_LIFT[0]) else 0)
     for wd, ta in words:
-        d.text((x, CAP_Y), wd, font=f, fill=(255, 214, 60) if t >= ta else WHITE, stroke_width=8, stroke_fill=(10, 14, 30)); x += f.getlength(wd) + sp
+        d.text((x, cy), wd, font=f, fill=(255, 214, 60) if t >= ta else WHITE, stroke_width=8, stroke_fill=(10, 14, 30)); x += f.getlength(wd) + sp
 
 _df = P.draw_frame
 def draw_frame(base, fi):
