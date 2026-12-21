@@ -1,0 +1,578 @@
+{
+ "slug": "kai_tak_balloon_day",
+ "voice": {
+  "voice": "en-US-AvaNeural",
+  "rate": "+4%",
+  "fx": "b2",
+  "gaps": {
+   "default": 0.25,
+   "inner": 0.3
+  },
+  "max_silence": 0.28,
+  "silence_rms": 0.03
+ },
+ "lines": [
+  {
+   "text": "A Kai Tak balloon day for HK$94.4.",
+   "zh": "啟德氣球一日遊 $94.4搞掂",
+   "caps": [
+    [
+     4,
+     "啟德氣球一日遊"
+    ],
+    [
+     3,
+     "$94.4搞掂"
+    ]
+   ],
+   "say": "A Kai Tak balloon day for ninety-four dollars forty."
+  },
+  {
+   "text": "Merry Balloon Park, next to Kai Tak Stadium: 10 am to 8 pm, until December 27.",
+   "zh": "氣球市集 啟德主場館旁 朝10晚8 做到12月27日",
+   "caps": [
+    [
+     3,
+     "Merry Balloon氣球市集"
+    ],
+    [
+     5,
+     "就喺啟德主場館旁邊"
+    ],
+    [
+     5,
+     "朝10晚8"
+    ],
+    [
+     3,
+     "做到12月27日"
+    ]
+   ],
+   "say": "Merry Balloon Park, next to Kai Tak Stadium: ten a.m. to eight p.m., until December twenty-seventh."
+  },
+  {
+   "text": "Tuen Ma Line to Kai Tak: HK$13.2 from Central.",
+   "zh": "屯馬綫去啟德站 中環出發 成人八達通$13.2",
+   "caps": [
+    [
+     6,
+     "搭屯馬綫去啟德站"
+    ],
+    [
+     3,
+     "中環出發 八達通$13.2"
+    ]
+   ],
+   "say": "Tuen Ma Line to Kai Tak: thirteen dollars twenty from Central."
+  },
+  {
+   "text": "Ticket: HK$60, plus an HK$8 fee. Kids 3 to 11: HK$40.",
+   "zh": "門票$60 另加$8手續費 3至11歲小童$40",
+   "caps": [
+    [
+     2,
+     "門票$60"
+    ],
+    [
+     4,
+     "另加$8手續費"
+    ],
+    [
+     5,
+     "3至11歲小童$40"
+    ]
+   ],
+   "say": "Ticket: sixty dollars, plus an eight-dollar fee. Kids three to eleven: forty dollars."
+  },
+  {
+   "text": "Two hours of giant balloons, games and food. Bounce and tokens cost extra.",
+   "zh": "入場兩個鐘 巨型氣球 攤位 美食 彈床同代幣另計",
+   "caps": [
+    [
+     4,
+     "入場玩兩個鐘"
+    ],
+    [
+     4,
+     "巨型氣球 攤位 美食"
+    ],
+    [
+     5,
+     "彈床同代幣另外收費"
+    ]
+   ]
+  },
+  {
+   "text": "MTR home: HK$13.2. Day total: HK$94.4.",
+   "zh": "搭港鐵返屋企$13.2 全日$94.4",
+   "caps": [
+    [
+     3,
+     "港鐵返屋企$13.2"
+    ],
+    [
+     3,
+     "成日總共$94.4"
+    ]
+   ],
+   "say": "M T R home: thirteen dollars twenty. Day total: ninety-four dollars forty."
+  },
+  {
+   "text": "Free: the balloon parade, Sunday December 27, Dining Cove, 2:30 to 4 pm.",
+   "zh": "免費 12月27日星期日 美食海灣氣球巡遊 下午2:30至4點",
+   "caps": [
+    [
+     1,
+     "免費睇"
+    ],
+    [
+     3,
+     "氣球巡遊"
+    ],
+    [
+     3,
+     "12月27日星期日"
+    ],
+    [
+     2,
+     "美食海灣"
+    ],
+    [
+     4,
+     "下午2:30至4點"
+    ]
+   ],
+   "say": "Free: the balloon parade, Sunday, December twenty-seventh, Dining Cove, two-thirty to four p.m."
+  },
+  {
+   "text": "Tuen Ma Line to Kai Tak, Exit D, walk to East Village.",
+   "zh": "屯馬綫啟德站 D出口 行去東營",
+   "caps": [
+    [
+     6,
+     "屯馬綫到啟德站"
+    ],
+    [
+     2,
+     "D出口"
+    ],
+    [
+     4,
+     "行去東營"
+    ]
+   ]
+  },
+  {
+   "text": "Market or free parade? Comment below.",
+   "zh": "去市集定睇免費巡遊？留言話我知",
+   "caps": [
+    [
+     4,
+     "去市集定睇免費巡遊？"
+    ],
+    [
+     2,
+     "留言話我知"
+    ]
+   ]
+  }
+ ],
+ "date": "2026-12-21",
+ "format": "map",
+ "look": "map_day",
+ "theme": "FESTIVE",
+ "category": "deal",
+ "out": "HKUnlocked_kai_tak_balloon_day.mp4",
+ "format_row": 1,
+ "route_guide": true,
+ "content_format": "F6 A day for HK$X (FORMAT CYCLE week A, Monday)",
+ "opener_pattern": "Price-first hook (a whole day for HK$94.4), then a running total stop by stop: MTR, ticket, inside, MTR home, free parade, map",
+ "no_photo_reason": "owner rule: no real photos or video and no AI images; the whole Reel is drawn in code in Blender (sketch-motion ink method) with an OSM map beat",
+ "captions_from": 3.0,
+ "tail": 0.85,
+ "music": null,
+ "foley": true,
+ "zh_min": 44,
+ "credits": [
+  "Animation drawn in code by HK Unlocked (Blender)",
+  "Map data © OpenStreetMap contributors (ODbL)"
+ ],
+ "gate": {
+  "dur": [
+   30,
+   45
+  ],
+  "words": [
+   80,
+   110
+  ]
+ },
+ "headline": {
+  "en": "Kai Tak balloon day: {HK$94.4}",
+  "zh": "啟德氣球一日遊 {$94.4}",
+  "until": 2.6,
+  "max_w": 760,
+  "size_en": 68,
+  "width": 830
+ },
+ "proof_at": 0.5,
+ "caveat": {
+  "at": 0.5,
+  "text": "Ticketed market · to 27 Dec",
+  "zh": "收費市集 · 做到12月27日",
+  "tag": "caveat",
+  "until": "L2+0.4"
+ },
+ "pill": {
+  "from": "L3",
+  "until": "L4",
+  "en": "Tuen Ma Line",
+  "zh": "屯馬綫 → 啟德站 Kai Tak"
+ },
+ "topic": {
+  "place": "Merry Balloon Park (大型IP氣球市集), East Village, Kai Tak Sports Park, 18-27 Dec 2026, 10:00-20:00; free Merry Balloon Parade at Dining Cove Sun 27 Dec",
+  "angle": "a whole balloon-market day costed from Central: Tuen Ma Line to Kai Tak HK$13.2 (adult Octopus), market admission HK$60 (kids 3-11 HK$40) + HK$8 HK Ticketing fee, 120 min, bounce and tokens extra, MTR home HK$13.2 = HK$94.4; free parade 27 Dec 2:30-4 pm",
+  "category": "festive",
+  "tags": [
+   "kai tak sports park",
+   "merry balloon",
+   "christmas",
+   "east village",
+   "tuen ma line"
+  ]
+ },
+ "improve": {
+  "fixes": "every on-screen number spoken (no 18 Dec start date on screen, only 'to 27 Dec'); fee shown with the ticket price; who pays what (adult vs kids 3-11) on screen; caveat that bounce and tokens cost extra",
+  "new": "first daytime Kai Tak set in the Blender ink method: Kai Tak Stadium drum and dome behind the park, five generic giant balloons (bear, cat, star, snowman, gift box) bobbing on tethers, Christmas bounce house with kids, 7 m slide, MTR Kai Tak Station exit D, and a waterfront balloon parade with rope handlers",
+  "from": "21 Dec /root job (A): DATED SCHEDULE Mon 21 Dec, FORMAT CYCLE week A Monday F6"
+ },
+ "sameness": "checked vs 2026-12-20 sunset_peak_route (HARBOUR, mountain), 2026-12-20 cantonese_ask_the_way, 2026-12-19 lowu_fare_guess, 2026-12-18 westk_christmas_free (MARKET), 2026-12-17 aia_carnival (FESTIVE, dusk funfair): daytime, new stadium + giant balloon + bounce/slide + station + parade sets; no rides reused",
+ "palette": [
+  "3f8a55",
+  "d0453a",
+  "d9a15a",
+  "2c3e66",
+  "f2c14a"
+ ],
+ "plate": {
+  "file": "blender/plates/%04d.png",
+  "made_by": "HK Unlocked, Blender",
+  "frames": 515,
+  "keys": [
+   [
+    0,
+    0
+   ],
+   [
+    "L3",
+    134
+   ],
+   [
+    "L4",
+    189
+   ],
+   [
+    "L5",
+    277
+   ],
+   [
+    "L6",
+    348
+   ],
+   [
+    "L7",
+    425
+   ],
+   [
+    "L8",
+    514
+   ]
+  ],
+  "tags": [
+   {
+    "from": 2.5,
+    "until": 5.4,
+    "kind": "chip",
+    "en": "Next to Kai Tak Stadium",
+    "zh": "啟德主場館旁 東營"
+   },
+   {
+    "from": 5.5,
+    "until": 8.8,
+    "kind": "chip",
+    "en": "10 am-8 pm, to 27 Dec",
+    "zh": "朝10晚8 做到12月27日"
+   },
+   {
+    "from": 9.0,
+    "until": 12.5,
+    "kind": "chip",
+    "en": "Tuen Ma Line: $13.2",
+    "zh": "屯馬綫 中環→啟德 $13.2"
+   },
+   {
+    "from": 12.6,
+    "until": 15.6,
+    "kind": "chip",
+    "en": "Ticket $60 + $8 fee",
+    "zh": "門票$60 + $8手續費"
+   },
+   {
+    "from": 15.7,
+    "until": 18.3,
+    "kind": "chip",
+    "en": "Kids 3-11: $40",
+    "zh": "3至11歲小童 $40"
+   },
+   {
+    "from": 18.5,
+    "until": 23.1,
+    "kind": "chip",
+    "en": "2 hours · bounce extra",
+    "zh": "入場兩個鐘 彈床代幣另計"
+   },
+   {
+    "from": 23.2,
+    "until": 25.3,
+    "kind": "chip",
+    "en": "MTR home: $13.2",
+    "zh": "港鐵返屋企 $13.2"
+   },
+   {
+    "from": 25.4,
+    "until": 28.2,
+    "kind": "chip",
+    "en": "Day total: $94.4",
+    "zh": "全日總共 $94.4"
+   },
+   {
+    "from": 28.4,
+    "until": 31.0,
+    "kind": "chip",
+    "en": "Free balloon parade",
+    "zh": "免費氣球巡遊 美食海灣"
+   },
+   {
+    "from": 31.1,
+    "until": 34.2,
+    "kind": "chip",
+    "en": "Sun 27 Dec, 2:30-4 pm",
+    "zh": "12月27日 下午2:30至4點"
+   }
+  ],
+  "vignette": 0.22
+ },
+ "map": {
+  "area": "kaitak",
+  "view": [
+   114.172,
+   22.302,
+   114.222,
+   22.344
+  ],
+  "mpp": 2.0,
+  "route": [],
+  "extra_routes": [
+   {
+    "from": "L8+0.2",
+    "dur": 1.6,
+    "pts": [
+     [
+      114.1989,
+      22.3301
+     ],
+     [
+      114.198,
+      22.3292
+     ],
+     [
+      114.1971,
+      22.3282
+     ],
+     [
+      114.1972,
+      22.327
+     ],
+     [
+      114.1975,
+      22.3258
+     ],
+     [
+      114.1985,
+      22.3245
+     ],
+     [
+      114.1995,
+      22.3228
+     ]
+    ]
+   }
+  ],
+  "camera": [
+   [
+    0,
+    114.1982,
+    22.33,
+    1.6
+   ],
+   [
+    "L8",
+    114.1982,
+    22.33,
+    1.6
+   ],
+   [
+    "L8+2.0",
+    114.1985,
+    22.3267,
+    1.4
+   ],
+   [
+    "L9",
+    114.1985,
+    22.3267,
+    1.4
+   ],
+   [
+    "end",
+    114.1985,
+    22.3267,
+    1.4
+   ]
+  ],
+  "progress": [
+   [
+    0,
+    0.0
+   ],
+   [
+    "end",
+    0.0
+   ]
+  ],
+  "pins": [
+   {
+    "at": [
+     114.1989,
+     22.3301
+    ],
+    "col": "teal",
+    "from": "L8"
+   },
+   {
+    "at": [
+     114.1995,
+     22.3228
+    ],
+    "col": "gold",
+    "from": "L8+1.7"
+   }
+  ],
+  "labels": [
+   {
+    "en": "Kai Tak Station · Exit D",
+    "zh": "啟德站 · D出口",
+    "at": [
+     114.1989,
+     22.3301
+    ],
+    "off": [
+     0,
+     -60
+    ],
+    "anchor": "mb",
+    "size": 48,
+    "from": "L8",
+    "until": "L9"
+   },
+   {
+    "en": "Kai Tak Stadium",
+    "zh": "啟德主場館",
+    "at": [
+     114.1974,
+     22.3222
+    ],
+    "off": [
+     -50,
+     0
+    ],
+    "anchor": "rm",
+    "size": 44,
+    "from": "L8+0.6",
+    "until": "L9"
+   },
+   {
+    "en": "East Village",
+    "zh": "東營",
+    "at": [
+     114.1995,
+     22.3228
+    ],
+    "off": [
+     50,
+     0
+    ],
+    "anchor": "lm",
+    "size": 48,
+    "from": "L8+1.7",
+    "until": "L9"
+   }
+  ],
+  "waves": 1.0,
+  "north_land": true
+ },
+ "scenes": [
+  {
+   "from": 0,
+   "kind": "plate"
+  },
+  {
+   "from": "L8",
+   "kind": "map"
+  },
+  {
+   "from": "L9",
+   "kind": "summary",
+   "big": false,
+   "title_en": "Kai Tak day",
+   "title_zh": "啟德氣球日",
+   "rows": [
+    {
+     "en": "Tuen Ma Line, Central → Kai Tak",
+     "zh": "屯馬綫 中環→啟德",
+     "value": "$13.2"
+    },
+    {
+     "en": "Market ticket, adult · kids 3-11 $40",
+     "zh": "市集門票 成人 · 3至11歲$40",
+     "value": "$60"
+    },
+    {
+     "en": "HK Ticketing fee",
+     "zh": "快達票手續費",
+     "value": "$8"
+    },
+    {
+     "en": "MTR home",
+     "zh": "港鐵返程",
+     "value": "$13.2"
+    },
+    {
+     "en": "Day total, adult",
+     "zh": "成人全日",
+     "value": "$94.4"
+    },
+    {
+     "en": "Free parade: Sun 27 Dec, Dining Cove",
+     "zh": "免費巡遊 12月27日 美食海灣"
+    }
+   ],
+   "foot": "Checked 21 Dec 2026 · Kai Tak Sports Park · MTR · OSM",
+   "cam": [
+    114.1985,
+    22.3267,
+    1.4
+   ]
+  }
+ ]
+}
