@@ -51,19 +51,19 @@
    "say": "Merry Balloon Park, next to Kai Tak Stadium: ten a.m. to eight p.m., until December twenty-seventh."
   },
   {
-   "text": "Tuen Ma Line to Kai Tak: HK$13.2 from Central.",
-   "zh": "屯馬綫去啟德站 中環出發 成人八達通$13.2",
+   "text": "MTR from Central to Kai Tak: HK$13.2.",
+   "zh": "港鐵 中環→啟德 成人八達通$13.2",
    "caps": [
     [
-     6,
-     "搭屯馬綫去啟德站"
+     4,
+     "港鐵中環去啟德"
     ],
     [
      3,
-     "中環出發 八達通$13.2"
+     "八達通$13.2"
     ]
    ],
-   "say": "Tuen Ma Line to Kai Tak: thirteen dollars twenty from Central."
+   "say": "M T R from Central to Kai Tak: thirteen dollars twenty."
   },
   {
    "text": "Ticket: HK$60, plus an HK$8 fee. Kids 3 to 11: HK$40.",
@@ -205,7 +205,8 @@
   "words": [
    80,
    110
-  ]
+  ],
+  "proof_tag": "caveat"
  },
  "headline": {
   "en": "Kai Tak balloon day: {HK$94.4}",
@@ -221,17 +222,17 @@
   "text": "Ticketed market · to 27 Dec",
   "zh": "收費市集 · 做到12月27日",
   "tag": "caveat",
-  "until": "L2+0.4"
+  "until": 2.0
  },
  "pill": {
-  "from": 1.4,
-  "until": "L4",
+  "from": "L3",
+  "until": "L4-0.1",
   "en": "Tuen Ma Line",
   "zh": "屯馬綫 → 啟德站"
  },
  "topic": {
   "place": "Merry Balloon Park (大型IP氣球市集), East Village, Kai Tak Sports Park, 18-27 Dec 2026, 10:00-20:00; free Merry Balloon Parade at Dining Cove Sun 27 Dec",
-  "angle": "a whole balloon-market day costed from Central: Tuen Ma Line to Kai Tak HK$13.2 (adult Octopus), market admission HK$60 (kids 3-11 HK$40) + HK$8 HK Ticketing fee, 120 min, bounce and tokens extra, MTR home HK$13.2 = HK$94.4; free parade 27 Dec 2:30-4 pm",
+  "angle": "a whole balloon-market day costed from Central: MTR Central to Kai Tak HK$13.2 (adult Octopus; change at Admiralty and Hung Hom, then the Tuen Ma Line), market admission HK$60 (kids 3-11 HK$40) + HK$8 HK Ticketing fee, 120 min, bounce and tokens extra, MTR home HK$13.2 = HK$94.4; free parade 27 Dec 2:30-4 pm",
   "category": "event",
   "tags": [
    "kai tak sports park",
@@ -289,71 +290,71 @@
   ],
   "tags": [
    {
-    "from": 2.5,
-    "until": 5.4,
+    "from": "L2+0.07",
+    "until": "L2+2.97",
     "kind": "chip",
     "en": "Next to Kai Tak Stadium",
     "zh": "啟德主場館旁 東營"
    },
    {
-    "from": 5.5,
-    "until": 8.8,
+    "from": "L2+3.07",
+    "until": "L3-0.17",
     "kind": "chip",
     "en": "10 am-8 pm, to 27 Dec",
     "zh": "朝10晚8 做到12月27日"
    },
    {
-    "from": 9.0,
-    "until": 12.5,
+    "from": "L3+0.03",
+    "until": "L4-0.1",
     "kind": "chip",
-    "en": "Tuen Ma Line: $13.2",
-    "zh": "屯馬綫 中環→啟德 $13.2"
+    "en": "MTR Central → Kai Tak: $13.2",
+    "zh": "港鐵 中環→啟德 $13.2"
    },
    {
-    "from": 12.6,
-    "until": 15.6,
+    "from": "L4+0.0",
+    "until": "L4+3.0",
     "kind": "chip",
     "en": "Ticket $60 + $8 fee",
     "zh": "門票$60 + $8手續費"
    },
    {
-    "from": 15.7,
-    "until": 18.3,
+    "from": "L4+3.1",
+    "until": "L5-0.18",
     "kind": "chip",
     "en": "Kids 3-11: $40",
     "zh": "3至11歲小童 $40"
    },
    {
-    "from": 18.5,
-    "until": 23.1,
+    "from": "L5+0.02",
+    "until": "L6-0.09",
     "kind": "chip",
     "en": "2 hours · bounce extra",
     "zh": "入場兩個鐘 彈床代幣另計"
    },
    {
-    "from": 23.2,
-    "until": 25.3,
+    "from": "L6+0.01",
+    "until": "L6+2.11",
     "kind": "chip",
     "en": "MTR home: $13.2",
     "zh": "港鐵返屋企 $13.2"
    },
    {
-    "from": 25.4,
-    "until": 28.2,
+    "from": "L6+2.21",
+    "until": "L7-0.16",
     "kind": "chip",
     "en": "Day total: $94.4",
     "zh": "全日總共 $94.4"
    },
    {
-    "from": 28.4,
-    "until": 31.0,
+    "from": "L7+0.04",
+    "until": "L7+2.64",
     "kind": "chip",
     "en": "Free balloon parade",
     "zh": "免費氣球巡遊 美食海灣"
    },
    {
-    "from": 31.1,
-    "until": 34.2,
+    "from": "L7+2.74",
+    "until": "L8-0.1",
     "kind": "chip",
     "en": "Sun 27 Dec, 2:30-4 pm",
     "zh": "12月27日 下午2:30至4點"
@@ -537,8 +538,8 @@
    "title_zh": "啟德氣球日",
    "rows": [
     {
-     "en": "Tuen Ma Line, Central → Kai Tak",
-     "zh": "屯馬綫 中環→啟德",
+     "en": "MTR, Central → Kai Tak",
+     "zh": "港鐵 中環→啟德",
      "value": "$13.2"
     },
     {

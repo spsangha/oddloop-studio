@@ -703,7 +703,7 @@ class Reel:
             u = (t - self.T(pi['from'])) / 0.35; al = min(1, max(0, u) * 2.5) * min(1, ease((self.T(pi['until']) - t) / 0.3))
             im = card_img([(pi['en'], 'black', 96, C['hi_ink']), (pi['zh'], 'zh', 46, C['hi_ink'])], pad=(40, 10), radius=30, gap=0, bg=C['gold'], align='center')
             yb = SAFE[3] + 24 - (cvim.info['inner'][3] + 30 if cvim else 0)
-            if al > 0: fr.put(im, SAFE[0] - 24, yb, al, anchor='lb', tag='price_pin', scale=max(0.3, 0.85 + 0.15 * back(u)))
+            if al > 0: fr.put(im, SAFE[0] - 24, yb, al, anchor='lb', tag='price_pin')   # owner 21 Dec: fade only, one fixed spot, no pop or jump
         for tg in pl.get('tags', []):
             a0, a1 = self.T(tg['from']), self.T(tg['until']); al = min(ease((t - a0) / 0.25), ease((a1 - t) / 0.25))
             if al <= 0: continue
