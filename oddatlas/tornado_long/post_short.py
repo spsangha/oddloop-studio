@@ -140,7 +140,8 @@ def build_b():
     add(w('This southern hot spot', 'dixie'), nx('This southern hot spot'), ptitle('DIXIE ALLEY', 'the southern hot spot', RED, 1.2), TOP())
     add(w('This southern hot spot', 'dixie'), nx('This southern hot spot'), ptag('DIXIE ALLEY', RED, size=44), 'dixie')
     add(w('The Plains are still', 'plains'), nx('The Plains are still'), ptag('PLAINS: STILL NO. 1', GREEN, size=38), 'gplains', dx=-80, dy=-50)   # over the Plains, clear of the Mid-South
-    add(w('The Plains are still', 'southeast'), nx('The Plains are still'), ptag('SOUTHEAST: CLOSING THE GAP', RED, size=38), 'se2011', dy=60)
+    a = w('The Plains are still', 'southeast'); add(a, nx('The Plains are still'), state_dot((225, 50, 40)), 'se2011')
+    P.side_tag(a, nx('The Plains are still'), ptag('SOUTHEAST: CLOSING THE GAP', RED, size=30), 'se2011', 'd', dx=100)
     add(t0('And tornadoes there are harder'), nx('They often come at night'), ptitle('HARDER TO SEE', None, NAVY), TOP())
     for k, (wd, tx) in enumerate((('night', 'AT NIGHT'), ('fast', 'FAST-MOVING STORMS'), ('rain', 'HIDDEN BY RAIN, HILLS, TREES'))):
         add(w('They often come at night', wd), nx('They often come at night'), ptag(tx, NAVY, size=40), TOP(450 + k * 115))

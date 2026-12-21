@@ -43,7 +43,7 @@ circle_num(a, 1010, 250, 190, '1,200')
 words(a, 60, 470, [('TORNADO', WHITE), ('ALLEY', (255, 214, 60))], 110)
 save(a, os.path.join(OUT, 'thumb_A.jpg'))
 # B: the red zone. Southern U.S. heat map, "3 of 4" circle, 3 words
-b = base(B, crop=(213, 240, 1707, 1080))
+b = base(B, crop=tuple(int(x) for x in os.environ.get('CROP_B', '213,240,1707,1080').split(',')))   # CROP_B: 16:9 box on the 1920x1080 still
 circle_num(b, 1060, 230, 170, '3 OF 4')
 words(b, 50, 500, [("WHY HERE?", WHITE)], 120)
 save(b, os.path.join(OUT, 'thumb_B.jpg'))

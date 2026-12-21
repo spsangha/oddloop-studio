@@ -467,7 +467,8 @@ def build_long():
     add(w('This southern hot spot', 'dixie'), nxt('This southern hot spot'), title('DIXIE ALLEY', 'the southern hot spot', RED), TL)
     add(w('This southern hot spot', 'dixie'), nxt('This southern hot spot'), tag('DIXIE ALLEY', RED, size=40), 'dixie')
     add(w('The Great Plains are still', 'great'), nxt('The Great Plains are still'), tag('GREAT PLAINS: STILL NO. 1', GREEN, size=32), 'gplains', dx=-60, dy=-45)   # over Kansas / Nebraska, west of the Mid-South
-    add(w('The Great Plains are still', 'southeast'), nxt('The Great Plains are still'), tag('SOUTHEAST: CLOSING THE GAP', RED, size=32), 'se2011', dy=60)
+    a = w('The Great Plains are still', 'southeast'); add(a, nxt('The Great Plains are still'), state_dot((225, 50, 40)), 'se2011')   # dot in north Alabama, pill below it along the Gulf coast
+    side_tag(a, nxt('The Great Plains are still'), tag('SOUTHEAST: CLOSING THE GAP', RED, size=32), 'se2011', 'd', dx=60)
     add(t0('And tornadoes there are harder'), nxt('They often come at night'), title('HARDER TO SEE', None, NAVY), TL)
     for k, (wd, tx) in enumerate((('night', 'AT NIGHT'), ('fast', 'FAST-MOVING STORMS'), ('rain', 'HIDDEN BY RAIN, HILLS AND TREES'))):
         add(w('They often come at night', wd), nxt('They often come at night'), tag(tx, NAVY, size=32), ('tr', W - 70, 250 + k * 80))
