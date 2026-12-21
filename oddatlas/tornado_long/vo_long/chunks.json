@@ -1,0 +1,874 @@
+[
+{
+"i": 0,
+"text": "Every year, about 1,200 tornadoes hit the United States.",
+"tag": "p",
+"sec": "hook",
+"t0": 0.25,
+"t1": 4.764
+},
+{
+"i": 1,
+"text": "That's about 3 out of every 4 tornadoes reported on Earth.",
+"tag": "p",
+"sec": "hook",
+"t0": 5.514,
+"t1": 9.308
+},
+{
+"i": 2,
+"text": "That's more than three every single day, in just one country.",
+"tag": "",
+"sec": "hook",
+"t0": 10.058,
+"t1": 13.401
+},
+{
+"i": 3,
+"text": "So why does it get almost all of them?",
+"tag": "",
+"sec": "hook",
+"t0": 13.751,
+"t1": 15.663
+},
+{
+"i": 4,
+"text": "In 1925, a single tornado stayed on the ground for three and a half hours.",
+"tag": "p",
+"sec": "hook",
+"t0": 16.013,
+"t1": 21.699
+},
+{
+"i": 5,
+"text": "It crossed three states, and it still holds the record.",
+"tag": "",
+"sec": "hook",
+"t0": 22.449,
+"t1": 25.682
+},
+{
+"i": 6,
+"text": "In the next few minutes, you'll see the ingredients America's land puts together every spring, how we measure a storm that wrecks every instrument in its way, and where the deadliest tornado on record really struck.",
+"tag": "",
+"sec": "hook",
+"t0": 26.032,
+"t1": 38.409
+},
+{
+"i": 7,
+"text": "It wasn't in America.",
+"tag": "",
+"sec": "hook",
+"t0": 38.759,
+"t1": 40.225
+},
+{
+"i": 8,
+"text": "And here's the strangest part. Count tornadoes per patch of land, and the United States isn't even number one.",
+"tag": "S",
+"sec": "hook",
+"t0": 40.575,
+"t1": 47.157
+},
+{
+"i": 9,
+"text": "A tornado is a spinning column of air that reaches from a thunderstorm down to the ground.",
+"tag": "",
+"sec": "setup",
+"t0": 48.057,
+"t1": 53.315
+},
+{
+"i": 10,
+"text": "The average one lasts about five minutes.",
+"tag": "p",
+"sec": "setup",
+"t0": 53.665,
+"t1": 56.289
+},
+{
+"i": 11,
+"text": "But the fastest winds ever measured in a tornado reached 302 miles per hour.",
+"tag": "p",
+"sec": "setup",
+"t0": 57.039,
+"t1": 62.294
+},
+{
+"i": 12,
+"text": "That's about five times as fast as a car on the highway.",
+"tag": "",
+"sec": "setup",
+"t0": 63.044,
+"t1": 66.532
+},
+{
+"i": 13,
+"text": "To build a big one, the air needs a few things.",
+"tag": "",
+"sec": "setup",
+"t0": 66.882,
+"t1": 69.805
+},
+{
+"i": 14,
+"text": "Warm, wet air near the ground. Dry air above it. Something to push the air upward.",
+"tag": "",
+"sec": "setup",
+"t0": 70.155,
+"t1": 75.453
+},
+{
+"i": 15,
+"text": "And winds that change speed and direction as you go higher.",
+"tag": "",
+"sec": "setup",
+"t0": 75.803,
+"t1": 79.157
+},
+{
+"i": 16,
+"text": "Plenty of places get one or two of these. Very few get all of them, again and again, in the same spot.",
+"tag": "",
+"sec": "setup",
+"t0": 79.507,
+"t1": 86.427
+},
+{
+"i": 17,
+"text": "America does, because of the shape of its land.",
+"tag": "S",
+"sec": "setup",
+"t0": 86.777,
+"t1": 89.795
+},
+{
+"i": 18,
+"text": "Start in the south. The Gulf of Mexico is a huge, warm sea.",
+"tag": "",
+"sec": "recipe",
+"t0": 90.695,
+"t1": 95.681
+},
+{
+"i": 19,
+"text": "Winds carry its damp air north, deep into the middle of the country.",
+"tag": "",
+"sec": "recipe",
+"t0": 96.031,
+"t1": 99.917
+},
+{
+"i": 20,
+"text": "Now look west. The Rocky Mountains run north to south for about 3,000 miles,",
+"tag": "p",
+"sec": "recipe",
+"t0": 100.267,
+"t1": 105.675
+},
+{
+"i": 21,
+"text": "a wall of rock from Canada down to New Mexico.",
+"tag": "",
+"sec": "recipe",
+"t0": 106.425,
+"t1": 109.384
+},
+{
+"i": 22,
+"text": "Air from the Pacific climbs over them, and comes down the other side warm and dry.",
+"tag": "",
+"sec": "recipe",
+"t0": 109.734,
+"t1": 114.39
+},
+{
+"i": 23,
+"text": "That dry air slides east, high above the damp air from the Gulf, like a lid on a pot.",
+"tag": "",
+"sec": "recipe",
+"t0": 114.74,
+"t1": 120.178
+},
+{
+"i": 24,
+"text": "Heat builds underneath, until the lid breaks and storms shoot upward.",
+"tag": "",
+"sec": "recipe",
+"t0": 120.528,
+"t1": 124.752
+},
+{
+"i": 25,
+"text": "High above, the jet stream races in from the west. Near the ground, winds blow from the south.",
+"tag": "",
+"sec": "recipe",
+"t0": 125.102,
+"t1": 131.139
+},
+{
+"i": 26,
+"text": "That change in wind makes the air roll, like a rolling pin. A strong updraft can tip that roll upright, and the storm itself starts to spin.",
+"tag": "",
+"sec": "recipe",
+"t0": 131.489,
+"t1": 140.263
+},
+{
+"i": 27,
+"text": "And in the middle lie the Great Plains, wide and flat, with no mountains running east to west to keep these airs apart.",
+"tag": "",
+"sec": "recipe",
+"t0": 140.613,
+"t1": 147.376
+},
+{
+"i": 28,
+"text": "So they meet head on. But a recipe also needs the right season.",
+"tag": "S",
+"sec": "recipe",
+"t0": 147.726,
+"t1": 151.915
+},
+{
+"i": 29,
+"text": "In winter, cold, dry air covers most of the country. Only the Gulf Coast stays warm and wet.",
+"tag": "",
+"sec": "spring",
+"t0": 152.815,
+"t1": 159.378
+},
+{
+"i": 30,
+"text": "In spring, the warm Gulf air pushes inland. And the jet stream, the line between cold air and warm air, starts moving north.",
+"tag": "",
+"sec": "spring",
+"t0": 159.728,
+"t1": 168.436
+},
+{
+"i": 31,
+"text": "So tornado season moves north too.",
+"tag": "",
+"sec": "spring",
+"t0": 168.786,
+"t1": 171.186
+},
+{
+"i": 32,
+"text": "On the Gulf Coast, it peaks early in spring. In the southern Plains, in May and early June. In the northern Plains, in June or July.",
+"tag": "",
+"sec": "spring",
+"t0": 171.536,
+"t1": 180.714
+},
+{
+"i": 33,
+"text": "And one spring day, about one hundred years ago, everything lined up.",
+"tag": "S",
+"sec": "spring",
+"t0": 181.064,
+"t1": 185.337
+},
+{
+"i": 34,
+"text": "On March 18, 1925, a tornado touched down in Missouri, just after one in the afternoon.",
+"tag": "p",
+"sec": "tristate",
+"t0": 186.237,
+"t1": 193.131
+},
+{
+"i": 35,
+"text": "For three and a half hours, it raced northeast, across southern Illinois and into Indiana, at around a mile a minute.",
+"tag": "",
+"sec": "tristate",
+"t0": 193.881,
+"t1": 201.636
+},
+{
+"i": 36,
+"text": "Its path ran 219 miles.",
+"tag": "p",
+"sec": "tristate",
+"t0": 201.986,
+"t1": 204.612
+},
+{
+"i": 37,
+"text": "That's roughly the drive from New York City to Washington, D.C., covered by one tornado, at highway speed, without stopping.",
+"tag": "",
+"sec": "tristate",
+"t0": 205.362,
+"t1": 213.393
+},
+{
+"i": 38,
+"text": "That is still the record for a single tornado.",
+"tag": "",
+"sec": "tristate",
+"t0": 213.743,
+"t1": 216.497
+},
+{
+"i": 39,
+"text": "695 people lost their lives.",
+"tag": "p",
+"sec": "tristate",
+"t0": 216.847,
+"t1": 219.878
+},
+{
+"i": 40,
+"text": "It remains the deadliest tornado in American history.",
+"tag": "",
+"sec": "tristate",
+"t0": 220.628,
+"t1": 224.084
+},
+{
+"i": 41,
+"text": "And there was no warning. Back in 1887, the general in charge of America's weather service had ended tornado forecasting.",
+"tag": "p",
+"sec": "tristate",
+"t0": 224.434,
+"t1": 232.439
+},
+{
+"i": 42,
+"text": "He feared a forecast might do more harm than the tornado itself.",
+"tag": "",
+"sec": "tristate",
+"t0": 233.189,
+"t1": 237.005
+},
+{
+"i": 43,
+"text": "First, how do you measure something like that?",
+"tag": "S",
+"sec": "tristate",
+"t0": 237.355,
+"t1": 239.833
+},
+{
+"i": 44,
+"text": "Tornadoes destroy the instruments that try to measure them. So experts measure what they leave behind.",
+"tag": "",
+"sec": "efscale",
+"t0": 240.733,
+"t1": 246.649
+},
+{
+"i": 45,
+"text": "The Enhanced Fujita scale reads the damage, to homes, schools, trees and towers, 28 kinds of things in all, and works back to the wind.",
+"tag": "",
+"sec": "efscale",
+"t0": 246.999,
+"t1": 256.427
+},
+{
+"i": 46,
+"text": "EF0 starts at 65 miles per hour,",
+"tag": "p",
+"sec": "efscale",
+"t0": 256.777,
+"t1": 260.08
+},
+{
+"i": 47,
+"text": "about highway speed.",
+"tag": "",
+"sec": "efscale",
+"t0": 260.83,
+"t1": 262.203
+},
+{
+"i": 48,
+"text": "EF3 starts at 136,",
+"tag": "p",
+"sec": "efscale",
+"t0": 262.553,
+"t1": 265.382
+},
+{
+"i": 49,
+"text": "about twice that.",
+"tag": "",
+"sec": "efscale",
+"t0": 266.132,
+"t1": 267.398
+},
+{
+"i": 50,
+"text": "And EF5 means winds over 200,",
+"tag": "p",
+"sec": "efscale",
+"t0": 267.748,
+"t1": 270.287
+},
+{
+"i": 51,
+"text": "more than three times highway speed, with nearly complete destruction.",
+"tag": "",
+"sec": "efscale",
+"t0": 271.037,
+"t1": 275.244
+},
+{
+"i": 52,
+"text": "A real example. On May 20, 2013, a tornado crossed Moore, Oklahoma, for about 40 minutes.",
+"tag": "p",
+"sec": "efscale",
+"t0": 275.594,
+"t1": 284.144
+},
+{
+"i": 53,
+"text": "The damage was so complete that surveyors rated it EF5.",
+"tag": "",
+"sec": "efscale",
+"t0": 284.894,
+"t1": 288.792
+},
+{
+"i": 54,
+"text": "Storms like that are rare. Only about 1 in every 1,000 American tornadoes reaches EF5.",
+"tag": "p",
+"sec": "efscale",
+"t0": 289.142,
+"t1": 295.349
+},
+{
+"i": 55,
+"text": "About 19 out of 20 are weaker than EF3.",
+"tag": "",
+"sec": "efscale",
+"t0": 296.099,
+"t1": 299.335
+},
+{
+"i": 56,
+"text": "So the giants are American. But does America really get the most?",
+"tag": "S",
+"sec": "efscale",
+"t0": 299.685,
+"t1": 303.807
+},
+{
+"i": 57,
+"text": "Here's the twist. Count tornadoes for each patch of land, and England beats America.",
+"tag": "",
+"sec": "england",
+"t0": 304.707,
+"t1": 310.148
+},
+{
+"i": 58,
+"text": "Picture a square of land, 100 kilometres on each side.",
+"tag": "",
+"sec": "england",
+"t0": 310.498,
+"t1": 314.58
+},
+{
+"i": 59,
+"text": "Between 1980 and 2012, a square like that in England got about 2.2 tornadoes a year.",
+"tag": "p",
+"sec": "england",
+"t0": 314.93,
+"t1": 321.916
+},
+{
+"i": 60,
+"text": "In the United States, about 1.3.",
+"tag": "p",
+"sec": "england",
+"t0": 322.666,
+"t1": 325.363
+},
+{
+"i": 61,
+"text": "So why do we never hear about them?",
+"tag": "",
+"sec": "england",
+"t0": 326.113,
+"t1": 327.8
+},
+{
+"i": 62,
+"text": "Most English tornadoes are only 20 to 100 metres wide, no wider than a football pitch is long, and they last just a few minutes.",
+"tag": "",
+"sec": "england",
+"t0": 328.15,
+"t1": 336.8
+},
+{
+"i": 63,
+"text": "Small, weak, and gone fast. Even England's costliest, in Birmingham in 2005, ran only about 7 miles, though it still caused around 40 million pounds of damage. America makes the giants.",
+"tag": "",
+"sec": "england",
+"t0": 337.15,
+"t1": 351.533
+},
+{
+"i": 64,
+"text": "And the rest of Europe? Its biggest mountains, the Alps, run east to west.",
+"tag": "",
+"sec": "england",
+"t0": 351.883,
+"t1": 356.655
+},
+{
+"i": 65,
+"text": "They stand between warm, wet air from the Mediterranean and cold air from the north, so the two rarely meet head on.",
+"tag": "",
+"sec": "england",
+"t0": 357.005,
+"t1": 364.099
+},
+{
+"i": 66,
+"text": "Which country comes second for the total number? Canada.",
+"tag": "p",
+"sec": "england",
+"t0": 364.449,
+"t1": 368.071
+},
+{
+"i": 67,
+"text": "Most Canadian tornadoes hit the Prairies, Ontario and Quebec, mostly in summer.",
+"tag": "",
+"sec": "england",
+"t0": 368.821,
+"t1": 374.496
+},
+{
+"i": 68,
+"text": "But the deadliest tornado on record didn't strike North America at all.",
+"tag": "S",
+"sec": "england",
+"t0": 374.846,
+"t1": 379.018
+},
+{
+"i": 69,
+"text": "On April 26, 1989, a tornado struck the Manikganj district of Bangladesh, near the towns of Daulatpur and Saturia.",
+"tag": "p",
+"sec": "bangladesh",
+"t0": 379.918,
+"t1": 389.663
+},
+{
+"i": 70,
+"text": "The World Meteorological Organization puts the death toll at about 1,300.",
+"tag": "p",
+"sec": "bangladesh",
+"t0": 390.413,
+"t1": 395.769
+},
+{
+"i": 71,
+"text": "About 80,000 people were left without homes.",
+"tag": "p",
+"sec": "bangladesh",
+"t0": 396.519,
+"t1": 399.483
+},
+{
+"i": 72,
+"text": "And the recipe was the same.",
+"tag": "",
+"sec": "bangladesh",
+"t0": 400.233,
+"t1": 401.864
+},
+{
+"i": 73,
+"text": "Warm, wet air from the Bay of Bengal, hot, dry air from inland India, and strong winds higher up.",
+"tag": "",
+"sec": "bangladesh",
+"t0": 402.214,
+"t1": 409.237
+},
+{
+"i": 74,
+"text": "Bangladesh's tornado season peaks in April, just before the monsoon.",
+"tag": "",
+"sec": "bangladesh",
+"t0": 409.587,
+"t1": 414.063
+},
+{
+"i": 75,
+"text": "Meanwhile, back in America, the recipe itself has been moving.",
+"tag": "S",
+"sec": "bangladesh",
+"t0": 414.413,
+"t1": 418.544
+},
+{
+"i": 76,
+"text": "In 2018, two scientists looked at almost 40 years of American tornado records, from 1979 to 2017.",
+"tag": "p",
+"sec": "dixie",
+"t0": 419.444,
+"t1": 428.595
+},
+{
+"i": 77,
+"text": "Tornadoes fell in parts of Texas, Oklahoma and Colorado.",
+"tag": "",
+"sec": "dixie",
+"t0": 429.345,
+"t1": 433.459
+},
+{
+"i": 78,
+"text": "And they rose in Mississippi, Alabama, Arkansas, Tennessee and the states around them.",
+"tag": "",
+"sec": "dixie",
+"t0": 433.809,
+"t1": 439.768
+},
+{
+"i": 79,
+"text": "This southern hot spot even has a name. Dixie Alley.",
+"tag": "",
+"sec": "dixie",
+"t0": 440.118,
+"t1": 443.771
+},
+{
+"i": 80,
+"text": "The Great Plains are still number one. But the Southeast is closing the gap.",
+"tag": "",
+"sec": "dixie",
+"t0": 444.121,
+"t1": 448.705
+},
+{
+"i": 81,
+"text": "And tornadoes there are harder to see.",
+"tag": "",
+"sec": "dixie",
+"t0": 449.055,
+"t1": 451.281
+},
+{
+"i": 82,
+"text": "They often come at night, in fast moving storms, hidden by rain, hills and trees.",
+"tag": "",
+"sec": "dixie",
+"t0": 451.631,
+"t1": 457.436
+},
+{
+"i": 83,
+"text": "On April 27, 2011, the southeastern United States had 209 tornadoes.",
+"tag": "p",
+"sec": "dixie",
+"t0": 457.786,
+"t1": 464.666
+},
+{
+"i": 84,
+"text": "That's almost nine every hour, for a whole day.",
+"tag": "",
+"sec": "dixie",
+"t0": 465.416,
+"t1": 468.198
+},
+{
+"i": 85,
+"text": "It's the biggest tornado outbreak on record.",
+"tag": "",
+"sec": "dixie",
+"t0": 468.548,
+"t1": 471.341
+},
+{
+"i": 86,
+"text": "So how do you warn people about something you can't even see?",
+"tag": "S",
+"sec": "dixie",
+"t0": 471.691,
+"t1": 475.044
+},
+{
+"i": 87,
+"text": "Remember the stop on tornado forecasts? It lasted for decades, until an air base in Oklahoma got hit.",
+"tag": "",
+"sec": "warnings",
+"t0": 475.944,
+"t1": 482.66
+},
+{
+"i": 88,
+"text": "On March 20, 1948, a tornado tore across Tinker Air Force Base, in Oklahoma, and wrecked dozens of planes.",
+"tag": "p",
+"sec": "warnings",
+"t0": 483.01,
+"t1": 491.737
+},
+{
+"i": 89,
+"text": "The commanding general told his weathermen it must never happen again without a forecast.",
+"tag": "",
+"sec": "warnings",
+"t0": 492.487,
+"t1": 497.421
+},
+{
+"i": 90,
+"text": "Two officers, Ernest Fawbush and Robert Miller, studied the weather that came before it.",
+"tag": "",
+"sec": "warnings",
+"t0": 497.771,
+"t1": 503.36
+},
+{
+"i": 91,
+"text": "Five days later, they saw the same pattern again, and told the general a tornado could strike.",
+"tag": "p",
+"sec": "warnings",
+"t0": 503.71,
+"t1": 509.536
+},
+{
+"i": 92,
+"text": "That evening, a tornado hit the same base, about 100 yards from the first one's path. That's the length of a football field.",
+"tag": "",
+"sec": "warnings",
+"t0": 510.286,
+"t1": 518.142
+},
+{
+"i": 93,
+"text": "No one was killed.",
+"tag": "",
+"sec": "warnings",
+"t0": 518.492,
+"t1": 519.688
+},
+{
+"i": 94,
+"text": "It was the first official tornado forecast.",
+"tag": "p",
+"sec": "warnings",
+"t0": 520.038,
+"t1": 522.918
+},
+{
+"i": 95,
+"text": "Today, forecasters can flag a risk of severe storms up to seven days ahead.",
+"tag": "",
+"sec": "warnings",
+"t0": 523.668,
+"t1": 528.609
+},
+{
+"i": 96,
+"text": "Doppler radar can spot the spin inside a storm, and even the debris a tornado throws up, at night or hidden in rain.",
+"tag": "",
+"sec": "warnings",
+"t0": 528.959,
+"t1": 536.563
+},
+{
+"i": 97,
+"text": "The average tornado warning now comes 13 minutes ahead.",
+"tag": "p",
+"sec": "warnings",
+"t0": 536.913,
+"t1": 540.567
+},
+{
+"i": 98,
+"text": "Back in 1994, it was 6.",
+"tag": "p",
+"sec": "warnings",
+"t0": 541.317,
+"t1": 544.235
+},
+{
+"i": 99,
+"text": "For the strongest tornadoes, it's close to 20 minutes.",
+"tag": "p",
+"sec": "warnings",
+"t0": 544.985,
+"t1": 548.432
+},
+{
+"i": 100,
+"text": "That's enough time to get to the lowest floor, away from the windows.",
+"tag": "S",
+"sec": "warnings",
+"t0": 549.182,
+"t1": 553.215
+},
+{
+"i": 101,
+"text": "Now I'd like to hear from you. Have you ever seen a tornado where you live? Tell me your country in the comments.",
+"tag": "S",
+"sec": "ending",
+"t0": 554.115,
+"t1": 560.023
+},
+{
+"i": 102,
+"text": "Here's one last surprise.",
+"tag": "",
+"sec": "ending",
+"t0": 560.923,
+"t1": 562.618
+},
+{
+"i": 103,
+"text": "In 2017, scientists in Canada started hunting for tornadoes where almost nobody lives, using satellite pictures of the forests.",
+"tag": "",
+"sec": "ending",
+"t0": 562.968,
+"t1": 572.253
+},
+{
+"i": 104,
+"text": "They found tornado tracks nobody had ever reported.",
+"tag": "",
+"sec": "ending",
+"t0": 572.603,
+"t1": 575.797
+},
+{
+"i": 105,
+"text": "Canada's average had been about 65 a year.",
+"tag": "p",
+"sec": "ending",
+"t0": 576.147,
+"t1": 579.112
+},
+{
+"i": 106,
+"text": "From 2017 to 2024, it was about 107.",
+"tag": "p",
+"sec": "ending",
+"t0": 579.862,
+"t1": 584.413
+},
+{
+"i": 107,
+"text": "That's about 40 extra tornadoes every year.",
+"tag": "",
+"sec": "ending",
+"t0": 585.163,
+"t1": 587.997
+},
+{
+"i": 108,
+"text": "The tornadoes were always out there. We just weren't looking.",
+"tag": "",
+"sec": "ending",
+"t0": 588.347,
+"t1": 592.033
+}
+]
