@@ -158,7 +158,7 @@
  {
   "item": "motion by 0.35 s (route already moving)",
   "ok": true,
-  "detail": "diff 2.33",
+  "detail": "diff 2.32",
   "level": "FAIL"
  },
  {
@@ -230,13 +230,13 @@
  {
   "item": "thumbnails at 0 s and 3.0 s differ from the last two Reels (mean abs diff >= 18)",
   "ok": true,
-  "detail": "cantonese_ask_the_way 29.4, sunset_peak_route 34.5",
+  "detail": "cantonese_ask_the_way 29.4, sunset_peak_route 35.0",
   "level": "FAIL"
  },
  {
   "item": "caption.txt one block <= 2200 chars",
   "ok": true,
-  "detail": "842 chars",
+  "detail": "839 chars",
   "level": "FAIL"
  },
  {
@@ -260,7 +260,7 @@
  {
   "item": "sources.md with URLs",
   "ok": true,
-  "detail": "5 URLs",
+  "detail": "6 URLs",
   "level": "FAIL"
  },
  {

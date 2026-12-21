@@ -513,3 +513,5 @@ blender/plates/0511.png
 blender/plates/0512.png
 blender/plates/0513.png
 blender/plates/0514.png
+
+# plate frames 348-424 replaced 21 Dec 19:45 HKT: old Kai Tak scene (airport_scene_mid.py = the new scene block, added to the Reel A scene setup); used frames 355-424 for L2
