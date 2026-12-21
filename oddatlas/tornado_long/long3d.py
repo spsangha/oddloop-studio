@@ -854,7 +854,7 @@ if MAP_W:
         bpy.ops.mesh.primitive_cylinder_add(radius=0.02, depth=0.5); nd_ = mobj(bpy.context.object); nd_.data.materials.append(steel)
         key_fn(pn, 'location', lambda t, xy=xy, tp=tp: MP + Vector((xy[0], xy[1], 0.5 + 4 * (1 - ss((t - tp) / 0.5)))), tp - 0.3, tp + 0.7)
         key_fn(nd_, 'location', lambda t, xy=xy, tp=tp: MP + Vector((xy[0], xy[1], 0.25 + 4 * (1 - ss((t - tp) / 0.5)))), tp - 0.3, tp + 0.7)
-        if nm == 'p2':   # keep the second pin hidden until it starts to fall (the wide sheet shots would show it hovering)
+        if True:   # keep each pin hidden until it starts to fall (wide desk shots would show it hovering above the map)
             for o_ in (pn, nd_): key_fn(o_, 'scale', lambda t, tp=tp: (1, 1, 1) if t >= tp - 0.3 else (0, 0, 0), tp - 0.45, tp - 0.25)
 
 # ---------------------------------------------------------------- forest (FP): night storm in Dixie Alley + satellite view of a hidden track (Canada)

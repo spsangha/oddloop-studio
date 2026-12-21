@@ -465,7 +465,7 @@ def build_long():
     KEEP.append((w('Two officers', 'studied') + 1.2, t0('Today, forecasters'), ['m_sq0', 'm_sq1', 'm_sq2', 'm_sq3']))   # the forecast sheet
     add(t0('Five days later'), nxt('Five days later'), title('5 DAYS LATER', 'the same pattern again', BLUE), TL)
     add(t0('That evening, a tornado hit'), nxt('No one was killed'), title('IT HAPPENED AGAIN', 'the same base, that evening', RED), TL)
-    add(w('That evening, a tornado hit', '100'), nxt('That evening, a tornado hit'), tag('ABOUT 100 YARDS \u2248 A FOOTBALL FIELD', NAVY, size=30), 'm_base2', dy=-70)
+    add(w('That evening, a tornado hit', '100'), nxt('That evening, a tornado hit'), tag('ABOUT 100 YARDS \u2248 A FOOTBALL FIELD', NAVY, size=30), 'm_base2', dy=120)
     add(t0('No one was killed'), nxt('No one was killed'), tag('NO ONE WAS KILLED', GREEN, size=44), ('c', W / 2, 800))
     add(t0('It was the first official'), nxt('It was the first official'), title('FIRST TORNADO FORECAST', 'official, March 25, 1948', GREEN), TL)
     add(w('Today, forecasters', 'seven'), nxt('Today, forecasters'), title('UP TO 7 DAYS AHEAD', 'risk of severe storms', ORANGE), TL)

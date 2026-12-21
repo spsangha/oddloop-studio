@@ -731,6 +731,7 @@ bpy.ops.mesh.primitive_uv_sphere_add(radius=0.16); pn = mobj(bpy.context.object)
 bpy.ops.mesh.primitive_cylinder_add(radius=0.02, depth=0.5); nd = mobj(bpy.context.object); nd.data.materials.append(mat('steel', (0.8, 0.8, 0.82), 0.3, 0, metal=1))
 key_fn(pn, 'location', lambda t: MP + Vector((1.11, -0.09, 0.5 + 4 * (1 - ss((t - 96.7) / 0.5)))), 96.4, 97.4)
 key_fn(nd, 'location', lambda t: MP + Vector((1.11, -0.09, 0.25 + 4 * (1 - ss((t - 96.7) / 0.5)))), 96.4, 97.4)
+for o_ in (pn, nd): key_fn(o_, 'scale', lambda t: (1, 1, 1) if t >= 96.4 else (0, 0, 0), 96.25, 96.45)   # hidden until it starts to fall (no hovering pin over the map)
 
 # ---------------------------------------------------------------- world, render
 wd_ = bpy.data.worlds.new('w'); sc.world = wd_; wd_.use_nodes = True
