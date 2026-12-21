@@ -81,19 +81,20 @@ def panel(rows, w=None, accent=None, bg=WHITE, pad=34, gap=10, alpha=244):
         d.text((pad + ab, y), text, font=f, fill=col); y += lh + gap
     return shadowed(im)
 
+CHIPS = set()   # ids of headline chips: only one may be on screen at a time
 def title(text, sub=None, accent=RED):
     rows = [(text, XB, 54, INK)] + ([(sub, SB, 32, GREY)] if sub else [])
-    return panel(rows, accent=accent)
+    im = panel(rows, accent=accent); CHIPS.add(id(im)); return im
 
 def bignum(num, label, col=RED, sub=None, size=110):
     rows = [(num, XB, size, col), (label, XB, 38, INK)] + ([(sub, SB, 30, GREY)] if sub else [])
     return panel(rows, accent=col)
 
 # animated sprites (callables of t)
-def counter(a, target, label, col=RED, sub=None, d=1.3, fmt='{:,}', step=1):
+def counter(a, target, label, col=RED, sub=None, d=1.3, fmt='{:,}', step=1, start=0):
     cache = {}
     def f(t):
-        v = int(round(target * ss((t - a) / d) / step)) * step
+        v = int(round((start + (target - start) * ss((t - a) / d)) / step)) * step
         if v not in cache: cache[v] = bignum(fmt.format(v), label, col, sub)
         return cache[v]
     return f
@@ -285,6 +286,7 @@ E = []
 def add(a, b, spr, where, dx=0, dy=0, fade_in=0.35):
     """where: anchor name (centre on the anchor), (x, y) centre, or ('tl', x, y) top-left / ('tr', x, y) top-right"""
     E.append(dict(t0=a, t1=b, spr=spr, where=where, dx=dx, dy=dy, fi=fade_in))
+KEEP = []   # (t0, t1, corner anchors): areas no label may touch (e.g. a document's text)
 LINES = []
 def line(a, b, names, col, wd=8, dash=False, closed=False, grow=0.8, fill=None):
     LINES.append(dict(t0=a, t1=b, names=names, col=col, w=wd, dash=dash, closed=closed, grow=grow, fill=fill))
@@ -458,13 +460,14 @@ def build_long():
     add(t0('On March 20, 1948'), nxt('On March 20, 1948'), title('MARCH 20, 1948', 'Tinker Air Force Base, Oklahoma', RED), TL)
     add(w('On March 20, 1948', 'dozens'), nxt('On March 20, 1948'), tag('DOZENS OF PLANES WRECKED', RED, size=32), 'm_base', dy=-70)
     add(t0('The commanding general'), nxt('The commanding general'), title('NEVER AGAIN WITHOUT A FORECAST', 'the base commander\u2019s order', NAVY), TL)
-    add(w('Two officers', 'ernest'), nxt('Two officers'), title('ERNEST FAWBUSH & ROBERT MILLER', 'Air Force weather officers', BLUE), TL)
-    add(w('Two officers', 'studied'), nxt('Two officers'), tag('STUDIED THE WEATHER BEFORE IT', NAVY, size=30), 'm_map', dy=-70)
-    add(t0('Five days later'), nxt('Five days later'), title('5 DAYS LATER: SAME PATTERN', 'they warned the general', BLUE), TL)
+    add(w('Two officers', 'ernest'), nxt('Two officers'), title('FAWBUSH & MILLER', 'Air Force weather officers', BLUE), TL)
+    add(w('Two officers', 'studied'), nxt('Two officers'), tag('STUDIED THE WEATHER BEFORE IT', NAVY, size=30), 'm_base', dy=90)
+    KEEP.append((w('Two officers', 'studied') + 1.2, t0('Today, forecasters'), ['m_sq0', 'm_sq1', 'm_sq2', 'm_sq3']))   # the forecast sheet
+    add(t0('Five days later'), nxt('Five days later'), title('5 DAYS LATER', 'the same pattern again', BLUE), TL)
     add(t0('That evening, a tornado hit'), nxt('No one was killed'), title('IT HAPPENED AGAIN', 'the same base, that evening', RED), TL)
     add(w('That evening, a tornado hit', '100'), nxt('That evening, a tornado hit'), tag('ABOUT 100 YARDS \u2248 A FOOTBALL FIELD', NAVY, size=30), 'm_base2', dy=-70)
     add(t0('No one was killed'), nxt('No one was killed'), tag('NO ONE WAS KILLED', GREEN, size=44), ('c', W / 2, 800))
-    add(t0('It was the first official'), nxt('It was the first official'), title('THE FIRST OFFICIAL TORNADO FORECAST', 'March 25, 1948', GREEN), TL)
+    add(t0('It was the first official'), nxt('It was the first official'), title('FIRST TORNADO FORECAST', 'official, March 25, 1948', GREEN), TL)
     add(w('Today, forecasters', 'seven'), nxt('Today, forecasters'), title('UP TO 7 DAYS AHEAD', 'risk of severe storms', ORANGE), TL)
     add(w('Doppler radar', 'spin'), nxt('Doppler radar'), tag('THE SPIN', RED, size=32), 'radar', dy=-70)
     add(w('Doppler radar', 'debris'), nxt('Doppler radar'), tag('DEBRIS IN THE AIR', NAVY, size=30), 'radar', dy=70)
@@ -563,6 +566,33 @@ def overlap_gate():
                     bad.append((round(fi / FPS, 2), A_[0]['t0'], B_[0]['t0']))
     return bad
 
+def keep_box(k, fi):
+    xs, ys = zip(*[anchor_xy(n, fi)[:2] for n in k[2]])
+    x0, y0, x1, y1 = max(min(xs), 0), max(min(ys), 0), min(max(xs), W), min(max(ys), H)
+    return (x0, y0, x1, y1) if x1 - x0 > 20 and y1 - y0 > 20 else None
+def keepout_gate(pad=10):
+    """no label may touch a keep-out area (the forecast sheet) while it is on screen (every 3rd frame)"""
+    bad = []
+    for k in KEEP:
+        for fi in range(int(k[0] * FPS), min(int(k[1] * FPS), NF), 3):
+            kb = keep_box(k, fi)
+            if not kb: continue
+            for e, sp, px, py, al, b in placed(fi):
+                if al <= 0.05: continue
+                if px + b[0] < kb[2] + pad and kb[0] - pad < px + b[2] and py + b[1] < kb[3] + pad and kb[1] - pad < py + b[3]:
+                    bad.append((round(fi / FPS, 2), e['t0'], [int(v) for v in kb]))
+    return bad
+def chip_stack_gate():
+    """headline chips: never two at once (any alpha)"""
+    ch = sorted([e for e in E if e.get('chip') or id(e['spr']) in CHIPS], key=lambda e: e['t0'])
+    return [(round(a['t0'], 2), round(b['t0'], 2)) for i, a in enumerate(ch) for b in ch[i + 1:] if b['t0'] < a['t1'] - 1e-3]
+def one_chip_at_a_time(move=False):
+    ch = sorted([e for e in E if e.get('chip') or id(e['spr']) in CHIPS], key=lambda e: e['t0'])
+    for a, b in zip(ch, ch[1:]):
+        if a['t1'] > b['t0']:
+            a['t1'] = b['t0']
+            if move and isinstance(b['where'], tuple) and isinstance(a['where'], tuple): b['where'] = a['where']   # take its slot
+
 def srt():
     out = []; cur = []
     def ts(x): h = int(x // 3600); m = int(x % 3600 // 60); s = x % 60; return f'{h:02d}:{m:02d}:{int(s):02d},{int(round((s % 1) * 1000)) % 1000:03d}'
@@ -639,8 +669,9 @@ if __name__ == '__main__':
         sys.exit(0)
     if RANGE:
         encode(RANGE[0], min(RANGE[1], NF), OUT); sys.exit(0)
-    bad = overlap_gate(); cl = [e['t0'] for e in E if e.get('_clamped')]
-    open('gate.txt', 'w').write(f'labels {len(E)}  overlaps {len(bad)}  clamped-above-band {len(cl)}\n' + '\n'.join(map(str, bad[:200])) + '\nclamped: ' + str(cl) + '\n')
+    bad = overlap_gate(); cl = [e['t0'] for e in E if e.get('_clamped')]; ko = keepout_gate(); st = chip_stack_gate()
+    open('gate.txt', 'w').write(f'labels {len(E)}  overlaps {len(bad)}  on-paper {len(ko)}  stacked-chips {len(st)}  clamped-above-band {len(cl)}\n' + '\n'.join(map(str, bad[:200]))
+                                + '\non-paper: ' + str(ko[:100]) + '\nstacked: ' + str(st) + '\nclamped: ' + str(cl) + '\n')
     print(open('gate.txt').read()[:2000], flush=True)
     open(os.path.splitext(OUT)[0] + '.srt', 'w').write(srt())
     if os.environ.get('GATE_ONLY'): sys.exit(0)

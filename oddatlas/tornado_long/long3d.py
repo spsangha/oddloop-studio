@@ -125,9 +125,9 @@ if PROJ == 'long':
     # warnings
     free((cut('Remember the stop'), V(MP, 0, -2.5, 12.5), V(MP, 0, 0.4, 0)), (t1('Remember the stop'), V(MP, 0.2, -2.2, 11.5), V(MP, 0.3, 0.4, 0)))
     free((cut('On March 20, 1948'), V(MP, 1.1, -1.6, 6.5), V(MP, 1.1, 0.0, 0)), (t1('The commanding general'), V(MP, 1.4, -1.6, 7.2), V(MP, 1.4, 0.0, 0)))
-    free((cut('Two officers'), V(MP, 3.2, -1.9, 7.6), V(MP, 3.3, -0.4, 0)), (t1('Five days later'), V(MP, 3.3, -1.7, 6.8), V(MP, 3.3, -0.4, 0)))
-    free((cut('That evening, a tornado hit'), V(MP, 1.1, -1.2, 4.6), V(MP, 1.15, 0.0, 0)), (t1('No one was killed'), V(MP, 1.1, -1.1, 4.0), V(MP, 1.15, 0.0, 0)))
-    free((cut('It was the first official'), V(MP, 1.8, -2.8, 11.5), V(MP, 1.9, -0.2, 0)), (t1('It was the first official'), V(MP, 2.0, -2.6, 11.0), V(MP, 2.0, -0.2, 0)))
+    free((cut('Two officers'), V(MP, 3.6, -1.6, 11.6), V(MP, 3.6, -0.3, 0)), (t1('Five days later'), V(MP, 3.6, -1.5, 11.2), V(MP, 3.6, -0.3, 0)))
+    free((cut('That evening, a tornado hit'), V(MP, 0.9, -1.2, 4.4), V(MP, 0.95, 0.0, 0)), (t1('No one was killed'), V(MP, 0.9, -1.1, 4.0), V(MP, 0.95, 0.0, 0)))
+    free((cut('It was the first official'), V(MP, 3.6, -1.8, 12.2), V(MP, 3.6, -0.3, 0)), (t1('It was the first official'), V(MP, 3.6, -1.6, 11.6), V(MP, 3.6, -0.3, 0)))
     orb((cut('Today, forecasters'), -96, 37, 0, 15, 0, 20), (t1('Today, forecasters'), -96, 37, 0, 13.5, 0, 24))
     orb((cut('Doppler radar'), -87.2, 33.2, 0, 3.6, 0, 40), (t1('Doppler radar'), -87.0, 33.4, 0, 3.0, 0, 44))
     orb((cut('The average tornado warning'), -95, 37, 0, 16, 0, 16), (t1('For the strongest'), -95, 37, 0, 15, 0, 16))
@@ -240,10 +240,16 @@ for nm, lo, la, al in [('us', -99, 39.5, 0.2), ('gulf', -90.5, 25.5, 0.02), ('ro
                        ('ar', -92.4, 34.9, 0.03), ('tn', -86.3, 35.8, 0.03), ('dixie', -88.5, 33.8, 0.03), ('gplains', -99.5, 38.5, 0.03),
                        ('se2011', -87.0, 34.3, 0.03), ('radar', -87.0, 33.4, 0.05), ('okc', -97.4, 35.4, 0.03)]:
     anchor_g(nm, lo, la, al)
+# 1948 forecast sheet: right of the pins, fully clear of them (its four corners are anchors so the post gate can keep labels off it)
+SH_X, SH_Y, SH_ROT = 6.5, -0.3, -4.0
+def _shc(i):
+    cx, cy = (-2.1, 2.1, 2.1, -2.1)[i], (2.7, 2.7, -2.7, -2.7)[i]; a = math.radians(SH_ROT)
+    return V(MP, SH_X + cx * math.cos(a) - cy * math.sin(a), SH_Y + cx * math.sin(a) + cy * math.cos(a), 0.03)
+for i in range(4): anchor(f'm_sq{i}', _shc(i))
 for nm, p in [('d_low', V(D0, -2.5, -2.5, 0.6)), ('d_high', V(D0, -2.5, 0, 4.4)), ('d_tube', V(D0, 0, 0, 2.0)), ('d_lift', V(D0, 2.4, -1.0, 2.4)),
               ('d_rope', V(D0, -2.8, 1, 4.8)), ('d_wedge', V(D0, 2.6, 1.5, 5.6)), ('d_rope_b', V(D0, -2.8, 1, 0.3)), ('d_pitch', V(D0, -2.8, -1.4, 0.05)),
               ('d_cloud', V(D0, 0.3, 0.8, 4.6)), ('d_col', V(D0, 0.3, 0, 2.0)), ('d_ground', V(D0, 0.3, -0.6, 0.05)), ('d_lid', V(D0, -4.2, 0, 2.9)),
-              ('m_base', V(MP, 1.11, -0.09, 0.1)), ('m_sheet', V(MP, 3.3, -0.4, 0.05)), ('m_map', V(MP, 0, 0.4, 0)), ('m_1887', V(MP, -2.5, 0.2, 0.05)),
+              ('m_base', V(MP, 1.11, -0.09, 0.1)), ('m_sheet', V(MP, SH_X, SH_Y, 0.05)), ('m_map', V(MP, 0, 0.4, 0)), ('m_1887', V(MP, -2.5, 0.2, 0.05)),
               ('m_base2', V(MP, 1.19, -0.05, 0.1)),
               ('e_mast', V(EP, -9.5, 0, 2.2))] + [(f'e_h{k}', V(EP, -6 + 3 * k, 0, 1.7)) for k in range(6)] + [('e_safe', V(EP, -12, 0, 1.0)),
               ('f_strip', V(FP, 0, 0, 0)), ('f_rain', V(FP, -2, 0, 3.0)), ('f_hill', V(FP, 6, 8, 2.0)), ('f_tree', V(FP, -4, -8, 1.0)), ('f_funnel', V(FP, 1.5, 6, 3.0))]:
@@ -838,16 +844,18 @@ if MAP_W:
     # 1887 order sheet (left), only in the 1887 shot
     bpy.ops.mesh.primitive_plane_add(size=1); s87 = bpy.context.object; s87.scale = (4.0, 5.2, 1); s87.rotation_euler.z = math.radians(5); s87.location = V(MP, -2.5, 0.2, 0.03)
     s87.data.materials.append(img_mat('order1887', 'order1887.jpg', None, 0.12)); vis(s87, within(MAP_W, cut('And there was no warning'), t1('He feared') + 0.2))
-    bpy.ops.mesh.primitive_plane_add(size=1); sh = mobj(bpy.context.object); sh.scale = (4.2, 5.4, 1); sh.rotation_euler.z = math.radians(-6)
+    bpy.ops.mesh.primitive_plane_add(size=1); sh = mobj(bpy.context.object); sh.scale = (4.2, 5.4, 1); sh.rotation_euler.z = math.radians(SH_ROT)
     sh.data.materials.append(img_mat('forecast', 'forecast.jpg', None, 0.12))
     TSh = w('Two officers', 'studied')
-    key_fn(sh, 'location', lambda t: MP + Vector((3.3 + 10 * (1 - ss((t - TSh) / 0.9)), -0.4, 0.02)), TSh - 0.3, TSh + 1.2)
+    key_fn(sh, 'location', lambda t: MP + Vector((SH_X + 10 * (1 - ss((t - TSh) / 0.9)), SH_Y, 0.02)), TSh - 0.3, TSh + 1.2)
     pin_m2 = mat('pin2', (0.9, 0.12, 0.1), 0.35, 0.3); pin_b = mat('pinb', (0.15, 0.35, 0.9), 0.35, 0.3); steel = mat('steel2', (0.8, 0.8, 0.82), 0.3, 0, metal=1)
     for nm, pm_, xy, tp in (('p1', pin_m2, (1.11, -0.09), w('On March 20, 1948', 'tore')), ('p2', pin_b, (1.19, -0.05), w('That evening, a tornado hit', 'hit'))):
         bpy.ops.mesh.primitive_uv_sphere_add(radius=0.16); pn = mobj(bpy.context.object); pn.data.materials.append(pm_)
         bpy.ops.mesh.primitive_cylinder_add(radius=0.02, depth=0.5); nd_ = mobj(bpy.context.object); nd_.data.materials.append(steel)
         key_fn(pn, 'location', lambda t, xy=xy, tp=tp: MP + Vector((xy[0], xy[1], 0.5 + 4 * (1 - ss((t - tp) / 0.5)))), tp - 0.3, tp + 0.7)
         key_fn(nd_, 'location', lambda t, xy=xy, tp=tp: MP + Vector((xy[0], xy[1], 0.25 + 4 * (1 - ss((t - tp) / 0.5)))), tp - 0.3, tp + 0.7)
+        if nm == 'p2':   # keep the second pin hidden until it starts to fall (the wide sheet shots would show it hovering)
+            for o_ in (pn, nd_): key_fn(o_, 'scale', lambda t, tp=tp: (1, 1, 1) if t >= tp - 0.3 else (0, 0, 0), tp - 0.45, tp - 0.25)
 
 # ---------------------------------------------------------------- forest (FP): night storm in Dixie Alley + satellite view of a hidden track (Canada)
 if FOR_W:

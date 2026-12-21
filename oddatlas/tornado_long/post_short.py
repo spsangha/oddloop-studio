@@ -25,6 +25,8 @@ def fit(make, maxw=W - 90):
         if sp.width - 72 <= maxw: return sp
     return sp
 def ptitle(text, sub=None, accent=RED, s=1.0):
+    sp = fit(lambda k: panel([(text, XB, int(58 * s * k), INK)] + ([(sub, SB, int(34 * s * k), GREY)] if sub else []), accent=accent)); P.CHIPS.add(id(sp)); return sp
+def _ptitle_old(text, sub=None, accent=RED, s=1.0):
     return fit(lambda k: panel([(text, XB, int(58 * s * k), INK)] + ([(sub, SB, int(34 * s * k), GREY)] if sub else []), accent=accent))
 def ptag(text, col=NAVY, fg=WHITE, size=44):
     return fit(lambda k: tag(text, col, fg, int(size * k)))
@@ -50,7 +52,7 @@ def build_a():
     def A(a, b, spr, where, **k): add(nt(a), nt(b) if b < 115.9 else END_T, spr, where, **k)
     def L(a, b, names, col, **k): line(nt(a), nt(b), names, col, **k)
     a = w('Every year', '1,200')
-    add(a - 0.2, nt(6.9), counter(a, 1200, 'TORNADOES A YEAR', RED, 'in the United States'), TOP(300))
+    add(a - 0.2, nt(6.9), counter(a, 1200, 'TORNADOES A YEAR', RED, 'in the United States', start=1200), TOP(300))
     A(0.0, 6.9, ptag('UNITED STATES', RED), 'us', dy=-70)
     a = w("That's about 3", '3'); add(a - 0.1, nt(6.9), pie(a, '3 OF 4', ("OF EARTH'S REPORTED", 'tornadoes happen in the U.S.')), TOP(1120))
     A(6.96, 9.1, ptitle('WHY THE U.S.?', 'one country gets almost all of them'), TOP())
@@ -110,6 +112,7 @@ def build_a():
     A(99.28, 104.0, ptitle('5 DAYS LATER', 'the same pattern in the sky', BLUE), TOP())
     A(104.06, 107.34, ptitle('IT HIT AGAIN', None, RED), TOP())
     A(104.84, 107.34, ptitle('FIRST OFFICIAL TORNADO FORECAST', None, GREEN), TOP(430))
+    P.KEEP.append((nt(101.5), nt(107.35), ['m_sq0', 'm_sq1', 'm_sq2', 'm_sq3']))   # the forecast sheet: no label or caption on it
     A(107.35, 116, ptag('WARM SEA', ORANGE, size=38), 'r_gulf', dy=40)
     A(108.55, 116, ptag('DRY MOUNTAINS', TAN, size=38), 'r_rock', dy=40)
     A(109.45, 116, ptag('FAST WINDS', BLUE, size=38), 'r_jet', dy=-150)
@@ -146,6 +149,8 @@ def build_b():
     add(t0("It's the biggest tornado"), nx("It's the biggest tornado"), ptitle('BIGGEST OUTBREAK ON RECORD', '209 tornadoes in one day', RED), TOP(680))
 
 (build_a if MODE == 'a' else build_b)()
+for e in P.E: e['chip'] = id(e['spr']) in P.CHIPS
+P.one_chip_at_a_time(move=True)   # one headline chip at a time: a follow-up chip replaces the one before, in its slot
 add(END_T, DUR + 1, end_card(), ('c', W / 2, 1000))
 
 # panels were drawn for a 1920-wide frame: on a phone screen make the fixed-position ones 1.3x bigger (never wider than the frame)
@@ -196,6 +201,9 @@ def caption_gate():
     for fi in range(0, NF, 3):
         t = fi / FPS; im = Image.new('RGBA', (W, H), (0, 0, 0, 0)); draw_caption(im, t); cb = im.getbbox()
         if not cb: continue
+        for k in P.KEEP:
+            kb = P.keep_box(k, fi) if k[0] <= t < k[1] else None
+            if kb and cb[0] < kb[2] + 12 and kb[0] - 12 < cb[2] and cb[1] < kb[3] + 12 and kb[1] - 12 < cb[3]: bad.append((round(t, 2), 'paper'))
         for e, sp, px, py, al, b in P.placed(fi):
             if px + b[0] < cb[2] + 12 and px + b[2] > cb[0] - 12 and py + b[1] < cb[3] + 12 and py + b[3] > cb[1] - 12: bad.append((round(t, 2), e['t0']))
     return bad
@@ -207,9 +215,9 @@ if __name__ == '__main__':
             fi = int(fn[2:7]); im = Image.open(os.path.join(pd, fn)).convert('RGBA').resize((W, H), Image.BICUBIC)
             draw_frame(im, fi); im.convert('RGB').resize((540, 960)).save(f'prev/{fn[:-4]}.jpg', quality=85)
         sys.exit(0)
-    bad = P.overlap_gate(); cb = caption_gate(); cl = [e['t0'] for e in P.E if e.get('_clamped')]
-    open('gate.txt', 'w').write(f'labels {len(P.E)}  overlaps {len(bad)}  caption clashes {len(cb)}  clamped-above-band {len(cl)}\n'
-                                + '\n'.join(map(str, bad[:200])) + '\ncaption: ' + str(cb[:100]) + '\nclamped: ' + str(cl) + '\n')
+    bad = P.overlap_gate(); cb = caption_gate(); cl = [e['t0'] for e in P.E if e.get('_clamped')]; ko = P.keepout_gate(); st = P.chip_stack_gate()
+    open('gate.txt', 'w').write(f'labels {len(P.E)}  overlaps {len(bad)}  caption clashes {len(cb)}  on-paper {len(ko)}  stacked-chips {len(st)}  clamped-above-band {len(cl)}\n'
+                                + '\n'.join(map(str, bad[:200])) + '\ncaption: ' + str(cb[:100]) + '\non-paper: ' + str(ko[:100]) + '\nstacked: ' + str(st) + '\nclamped: ' + str(cl) + '\n')
     print(open('gate.txt').read()[:2000], flush=True)
     if os.environ.get('GATE_ONLY'): sys.exit(0)
     P.encode(0, NF, 'ov.mp4'); P.audio_and_mux('ov.mp4', OUT)

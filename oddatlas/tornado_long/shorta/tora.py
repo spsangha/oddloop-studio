@@ -62,9 +62,9 @@ SHOTS = [
               (84.11, D0 + Vector((2.4, -8.6, 2.6)), D0 + Vector((2.6, 1.5, 2.9)))]),
     ('orb', [(84.12, 4, 50, 0, 14, 0, 28), (86.7, 9.5, 44.0, 0, 8.6, 0, 50), (93.77, 9.5, 44.6, 0, 8.0, 0, 53)]),
     ('free', [(93.78, MP + Vector((0, -2.5, 12.5)), MP + Vector((0, 0.4, 0))), (96.6, MP + Vector((0.2, -2.2, 11.5)), MP + Vector((0.3, 0.4, 0))),
-              (99.2, MP + Vector((1.1, -1.6, 6.5)), MP + Vector((1.1, 0.0, 0))), (100.3, MP + Vector((1.6, -1.6, 7.6)), MP + Vector((1.9, 0.0, 0))),
-              (101.6, MP + Vector((3.2, -1.9, 7.2)), MP + Vector((3.3, -0.4, 0))), (104.7, MP + Vector((3.3, -1.7, 6.8)), MP + Vector((3.3, -0.4, 0))),
-              (107.34, MP + Vector((1.8, -2.8, 11.5)), MP + Vector((1.9, -0.2, 0)))]),
+              (99.2, MP + Vector((1.1, -1.6, 6.5)), MP + Vector((1.1, 0.0, 0))), (100.3, MP + Vector((1.3, -4.4, 12.9)), MP + Vector((1.3, -3.82, 0))),
+              (101.6, MP + Vector((1.3, -4.4, 12.9)), MP + Vector((1.3, -3.82, 0))), (104.7, MP + Vector((1.3, -4.35, 12.6)), MP + Vector((1.3, -3.8, 0))),
+              (107.34, MP + Vector((1.3, -4.45, 13.1)), MP + Vector((1.3, -3.83, 0)))]),
     ('orb', [(107.35, -100, 38, 0, 13, 0, 34), (111.1, -99, 37, 0, 11, 0, 42), (DUR, -98, 36.2, 0, 8.4, 0, 56)]),
 ]
 SHOT_T = [fr(s[1][0][0]) / FPS for s in SHOTS] + [DUR]  # snapped to whole frames so camera and visibility switch together
@@ -162,9 +162,15 @@ for nm, lo, la, al in [('us', -99, 39.5, 0.2), ('gulf', -90.5, 25.5, 0.02), ('ro
                        ('r_gulf', -90, 26, 0.02), ('r_rock', -110, 44, 0.3), ('r_jet', -103, 42, 0.8), ('r_plain', -99, 37, 0.05), ('alley', -98, 36.0, 0.6),
                        ('steam', -91, 27, 0.2), ('rain', -120, 43, 0.3), ('low', -97, 33, 0.08)]:
     anchor_g(nm, lo, la, al)
+# 1948 forecast sheet: below the pin (portrait), fully clear of it and above the caption band; corners are anchors for the post gate
+SH_X, SH_Y, SH_W, SH_H, SH_ROT = 1.3, -3.6, 3.9, 5.0, -4.0
+def _shc(i):
+    cx, cy = (-SH_W / 2, SH_W / 2, SH_W / 2, -SH_W / 2)[i], (SH_H / 2, SH_H / 2, -SH_H / 2, -SH_H / 2)[i]; a = math.radians(SH_ROT)
+    return MP + Vector((SH_X + cx * math.cos(a) - cy * math.sin(a), SH_Y + cx * math.sin(a) + cy * math.cos(a), 0.03))
+for i in range(4): anchor(f'm_sq{i}', _shc(i))
 for nm, p in [('d_low', D0 + Vector((-2.5, -2.5, 0.6))), ('d_high', D0 + Vector((-2.5, 0, 4.4))), ('d_tube', D0 + Vector((0, 0, 2.0))),
               ('d_rope', D0 + Vector((-2.8, 1, 4.8))), ('d_wedge', D0 + Vector((2.6, 1.5, 5.6))), ('d_rope_b', D0 + Vector((-2.8, 1, 0.3))),
-              ('m_base', MP + Vector((1.11, -0.09, 0.1))), ('m_sheet', MP + Vector((3.3, -0.4, 0.05))), ('m_map', MP + Vector((0, 0.4, 0)))]:
+              ('m_base', MP + Vector((1.11, -0.09, 0.1))), ('m_sheet', MP + Vector((SH_X, SH_Y, 0.05))), ('m_map', MP + Vector((0, 0.4, 0)))]:
     anchor(nm, p)
 
 # Short A re-voice: WARP=json with 'warp' = old-timeline time for every new output frame (new slower voice)
@@ -717,9 +723,9 @@ Lk(wv.outputs[1], cr.inputs[0]); Lk(cr.outputs[0], p.inputs['Base Color']); p.in
 desk.data.materials.append(wood)
 bpy.ops.mesh.primitive_plane_add(size=1, location=MP); mp_ = mobj(bpy.context.object); mp_.scale = (12, 8, 1)
 mp_.data.materials.append(img_mat('map1948', 'map1948.jpg', None, 0.12))
-bpy.ops.mesh.primitive_plane_add(size=1); sh = mobj(bpy.context.object); sh.scale = (4.2, 5.4, 1); sh.rotation_euler.z = math.radians(-6)
+bpy.ops.mesh.primitive_plane_add(size=1); sh = mobj(bpy.context.object); sh.scale = (SH_W, SH_H, 1); sh.rotation_euler.z = math.radians(SH_ROT)
 sh.data.materials.append(img_mat('forecast', 'forecast.jpg', None, 0.12))
-key_fn(sh, 'location', lambda t: MP + Vector((3.3 + 10 * (1 - ss((t - 100.3) / 0.9)), -0.4, 0.02)), 100, 101.5)
+key_fn(sh, 'location', lambda t: MP + Vector((SH_X + 10 * (1 - ss((t - 100.3) / 0.9)), SH_Y, 0.02)), 100, 101.5)
 pin_m = mat('pin', (0.9, 0.12, 0.1), 0.35, 0.3)
 bpy.ops.mesh.primitive_uv_sphere_add(radius=0.16); pn = mobj(bpy.context.object); pn.data.materials.append(pin_m)
 bpy.ops.mesh.primitive_cylinder_add(radius=0.02, depth=0.5); nd = mobj(bpy.context.object); nd.data.materials.append(mat('steel', (0.8, 0.8, 0.82), 0.3, 0, metal=1))

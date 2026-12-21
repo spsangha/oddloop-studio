@@ -12,6 +12,8 @@ on:
       stills: {description: 'Comma frame list: render only these stills', required: false, default: ''}
       budget: {description: 'Minutes of rendering per shard before it stops and uploads what it has', required: false, default: '320'}
       finish_run: {description: 'Run id(s) whose segment artifacts are also used by finish (comma list)', required: false, default: ''}
+      pod_url: {description: 'Optional RunPod drop URL prefix (ends with n=) holding GPU-rendered segments', required: false, default: ''}
+      pod_files: {description: 'Comma list of segment files at pod_url, saved as seg_<a>_<b>.mp4 (they override older frames)', required: false, default: ''}
 env:
   BLENDER: blender-4.2.3-linux-x64
   TD: oddatlas/tornado_long
@@ -45,6 +47,16 @@ jobs:
           python3 -c "n=max(1,min(40,int('${{ github.event.inputs.shards }}')));import json;print('matrix='+json.dumps({'shard':list(range(n))}))" >> $GITHUB_OUTPUT
       - uses: actions/upload-artifact@v4
         with: {name: tor-assets, path: tor_assets/, retention-days: 3}
+      - name: Pod segments
+        if: github.event.inputs.pod_url != ''
+        env: {PU: '${{ github.event.inputs.pod_url }}', PF: '${{ github.event.inputs.pod_files }}'}
+        run: |
+          echo "::add-mask::$PU"; mkdir -p rp
+          for f in ${PF//,/ }; do curl -fsS --retry 3 -m 900 -o rp/seg_${f#*_seg_} "$PU$f"; done
+          ls -la rp
+      - uses: actions/upload-artifact@v4
+        if: github.event.inputs.pod_url != ''
+        with: {name: part-rp, path: rp/, retention-days: 3}
   render:
     needs: prep
     runs-on: ubuntu-24.04
@@ -128,6 +140,7 @@ jobs:
         if: github.event.inputs.finish_run != ''
         env: {GH_TOKEN: '${{ github.token }}'}
         run: |
+          ls seg > cur_segs.txt || true   # this run's segments win over older runs' frames
           for R in $(echo "${{ github.event.inputs.finish_run }}" | tr ',' ' '); do gh run download $R -p 'part-*' -D old_$R || true; find old_$R -name 'seg_*.mp4' -exec cp -n {} seg/ \; ; done
       - uses: actions/download-artifact@v4
         with: {name: tor-assets, path: tor_assets}
@@ -163,14 +176,31 @@ jobs:
                   miss.append(f'{k}-{j}'); k=j
               else: k+=1
           open('missing.txt','w').write(','.join(miss)); print('segments',len(s),'missing',','.join(miss) or 'none')
-          # concat list in frame order, trimming overlaps
-          out=[]; pos=0
-          for f in sorted(s, key=lambda f:int(f[4:9])):
+          # concat list by frame ownership: this run's segments first, then older ones in frame order
+          cur=set(open('cur_segs.txt').read().split()) if os.path.exists('cur_segs.txt') else set()
+          own=[None]*$N
+          for f in sorted(s, key=lambda f:(f not in cur, int(f[4:9]))):
               a,b=map(int,f[4:-4].split('_'))
-              if b<=pos: continue
-              out.append((f,max(0,pos-a),b-a)); pos=b
+              for k in range(a,min(b,$N)):
+                  if own[k] is None: own[k]=f
+          out=[]; k=0
+          while k<$N:
+              f=own[k]; j=k
+              while j<$N and own[j]==f: j+=1
+              if f: a=int(f[4:9]); out.append((f,k-a,j-a))
+              k=j
+          print('concat pieces',len(out),[(f,i0,i1) for f,i0,i1 in out if f in cur])
+          # cut partial pieces frame-exactly (re-encode just those), so the concat needs no inpoint/outpoint
+          import subprocess
+          os.makedirs('pc',exist_ok=True); files=[]
+          for n,(f,i0,i1) in enumerate(out):
+              a,b=map(int,f[4:-4].split('_'))
+              if i0==0 and i1==b-a: files.append(f'{os.getcwd()}/seg/{f}'); continue
+              q=f'{os.getcwd()}/pc/p{n:03d}.mp4'
+              subprocess.run(['ffmpeg','-v','error','-y','-i',f'seg/{f}','-vf',f'trim=start_frame={i0}:end_frame={i1},setpts=PTS-STARTPTS','-an','-c:v','libx264','-preset','medium','-crf','13','-pix_fmt','yuv420p',q],check=True)
+              files.append(q)
           with open('list.txt','w') as fh:
-              for f,i0,i1 in out: fh.write(f"file '{os.getcwd()}/seg/{f}'\ninpoint {i0/30:.4f}\noutpoint {i1/30:.4f}\n")
+              for q in files: fh.write(f"file '{q}'\n")
           sys.exit(1 if miss else 0)
           EOF
           ffmpeg -v error -y -f concat -safe 0 -i list.txt -c:v libx264 -preset medium -crf 13 -pix_fmt yuv420p render.mp4
