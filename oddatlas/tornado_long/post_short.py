@@ -144,7 +144,7 @@ def build_b():
     for k, (wd, tx) in enumerate((('night', 'AT NIGHT'), ('fast', 'FAST-MOVING STORMS'), ('rain', 'HIDDEN BY RAIN, HILLS, TREES'))):
         add(w('They often come at night', wd), nx('They often come at night'), ptag(tx, NAVY, size=40), TOP(450 + k * 115))
     a, b = w('On April 27, 2011', 'had') - 0.5, t1("That's almost nine every hour")
-    add(a - 0.1, nx("It's the biggest tornado"), outbreak(a, b), TOP(320))   # appears as the count starts (no long-held 0)
+    add(t0('On April 27, 2011'), nx("It's the biggest tornado"), outbreak(a, b, hide0=True), TOP(320))   # the date shows with the voice; the count only appears once it starts (never a held 0)
     add(w("That's almost nine every hour", 'nine'), nx("That's almost nine every hour"), ptag('ALMOST 9 EVERY HOUR, ALL DAY', RED, size=40), TOP(660))
     add(t0("It's the biggest tornado"), nx("It's the biggest tornado"), ptitle('BIGGEST OUTBREAK ON RECORD', '209 tornadoes in one day', RED), TOP(680))
 

@@ -261,13 +261,14 @@ def dixie_legend():
 
 AP = json.load(open(os.path.join(ASSETS, 'apr2011.json')))
 AP_H = sorted((int(r[4][:2]) + int(r[4][3:5]) / 60) if ':' in r[4] else 12 for r in AP)
-def outbreak(a, b):
+def outbreak(a, b, hide0=False):
     def f(t):
         hh = 24 * ss((t - a) / (b - a)); n = sum(1 for x in AP_H if x <= hh); n = int(round(n * 209 / len(AP_H)))
         im = Image.new('RGBA', (600, 300), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
         d.rounded_rectangle([0, 0, 599, 299], radius=22, fill=WHITE + (244,))
         d.text((32, 22), 'APRIL 27, 2011', font=F(XB, 38), fill=INK)
-        d.text((32, 80), f'{n}', font=F(XB, 110), fill=RED); d.text((36 + F(XB, 110).getlength(f'{n}') + 10, 128), 'TORNADOES', font=F(XB, 36), fill=INK)
+        if n > 0 or not hide0:   # hide0 (Short B): date and clock only until the first tornado, never '0 TORNADOES'
+            d.text((32, 80), f'{n}', font=F(XB, 110), fill=RED); d.text((36 + F(XB, 110).getlength(f'{n}') + 10, 128), 'TORNADOES', font=F(XB, 36), fill=INK)
         hr = min(23, int(hh)); mn = int((hh % 1) * 60) if hh < 24 else 59
         d.text((32, 226), f'time of day  {hr:02d}:{mn:02d}', font=F(SB, 30), fill=GREY)
         d.rounded_rectangle([300, 236, 568, 256], radius=10, fill=LIGHT); d.rounded_rectangle([300, 236, 300 + int(268 * hh / 24), 256], radius=10, fill=RED)
