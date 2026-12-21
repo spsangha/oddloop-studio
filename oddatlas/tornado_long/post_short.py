@@ -108,9 +108,9 @@ def build_a():
     A(90.63, 93.77, ptag('COLD NORTHERN AIR', BLUE, size=36), 'north', dy=-150)
     A(92.06, 93.77, ptitle('THEY RARELY MEET', None, RED), TOP(430))
     A(93.78, 99.2, ptitle('1948', 'the first time anyone read the recipe', NAVY), TOP())
-    A(96.68, 99.2, ptag('AIR FORCE BASE, OKLAHOMA', NAVY, size=36), 'm_base', dy=-150)
-    A(99.28, 104.0, ptitle('5 DAYS LATER', 'the same pattern in the sky', BLUE), TOP())
-    A(104.06, 107.34, ptitle('IT HIT AGAIN', None, RED), TOP())
+    A(96.68, 99.2, ptag('AIR FORCE BASE, OKLAHOMA', NAVY, size=36), 'm_base', dy=120)
+    A(99.28, 104.0, ptitle('5 DAYS LATER', 'the same pattern in the sky', BLUE), TOP(195))   # desk chips sit higher: clear of the map's OKLAHOMA label
+    A(104.06, 107.34, ptitle('IT HIT AGAIN', None, RED), TOP(195))
     A(104.84, 107.34, ptitle('FIRST OFFICIAL TORNADO FORECAST', None, GREEN), TOP(430))
     P.KEEP.append((nt(101.5), nt(107.35), ['m_sq0', 'm_sq1', 'm_sq2', 'm_sq3']))   # the forecast sheet: no label or caption on it
     A(107.35, 116, ptag('WARM SEA', ORANGE, size=38), 'r_gulf', dy=40)

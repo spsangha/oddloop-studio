@@ -141,7 +141,8 @@ jobs:
         env: {GH_TOKEN: '${{ github.token }}'}
         run: |
           ls seg > cur_segs.txt || true   # this run's segments win over older runs' frames
-          for R in $(echo "${{ github.event.inputs.finish_run }}" | tr ',' ' '); do gh run download $R -p 'part-*' -D old_$R || true; find old_$R -name 'seg_*.mp4' -exec cp -n {} seg/ \; ; done
+          k=1; for R in $(echo "${{ github.event.inputs.finish_run }}" | tr ',' ' '); do gh run download $R -p 'part-*' -D old_$R || true
+            for f in $(find old_$R -name 'seg_*.mp4'); do b=$(basename $f); [ -e seg/$b ] || { cp $f seg/; echo "$k $b" >> prio.txt; }; done; k=$((k+1)); done
       - uses: actions/download-artifact@v4
         with: {name: tor-assets, path: tor_assets}
       - uses: actions/cache/restore@v4
@@ -179,7 +180,8 @@ jobs:
           # concat list by frame ownership: this run's segments first, then older ones in frame order
           cur=set(open('cur_segs.txt').read().split()) if os.path.exists('cur_segs.txt') else set()
           own=[None]*$N
-          for f in sorted(s, key=lambda f:(f not in cur, int(f[4:9]))):
+          rank={l.split()[1]:int(l.split()[0]) for l in open('prio.txt')} if os.path.exists('prio.txt') else {}   # earlier-listed finish_run wins
+          for f in sorted(s, key=lambda f:(0 if f in cur else rank.get(f,99), int(f[4:9]))):
               a,b=map(int,f[4:-4].split('_'))
               for k in range(a,min(b,$N)):
                   if own[k] is None: own[k]=f
