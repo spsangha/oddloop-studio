@@ -52,7 +52,7 @@ def build_a():
     a = w('Every year', '1,200')
     add(a - 0.2, nt(6.9), counter(a, 1200, 'TORNADOES A YEAR', RED, 'in the United States'), TOP(300))
     A(0.0, 6.9, ptag('UNITED STATES', RED), 'us', dy=-70)
-    a = w("That's about 3", '3'); add(a - 0.1, nt(6.9), pie(a, '3 OF 4', ("OF EARTH'S REPORTED", 'tornadoes happen in the U.S.')), TOP(640))
+    a = w("That's about 3", '3'); add(a - 0.1, nt(6.9), pie(a, '3 OF 4', ("OF EARTH'S REPORTED", 'tornadoes happen in the U.S.')), TOP(1120))
     A(6.96, 9.1, ptitle('WHY THE U.S.?', 'one country gets almost all of them'), TOP())
     a = w("That's more than 3", '3'); add(a - 0.1, nt(11.0), per_day(a), TOP(300))
     A(11.0, 13.47, ptitle("IT ISN'T LUCK", None, NAVY), TOP())
@@ -122,30 +122,40 @@ def build_b():
     nx = P.nxt
     add(t0('Tornado Alley is moving'), nx('Tornado Alley is moving'), ptitle('TORNADO ALLEY IS MOVING', None, PURPLE), TOP())
     add(w("For years", 'great'), nx('For years'), ptag('GREAT PLAINS', GREEN), 'gplains')
-    for nm, tx in (('tx', 'TEXAS'), ('ok', 'OKLAHOMA')):
-        add(w('For years', tx.lower()), nx('For years'), ptag(tx, NAVY, size=34), nm, dy=-40)
+    for k, (nm, tx) in enumerate((('tx', 'TEXAS'), ('ok', 'OKLAHOMA'))):
+        a = w('For years', tx.lower()); add(a, nx('For years'), state_dot(NAVY), nm)
+        add(a, nx('For years'), ptag(tx, NAVY, size=40), TOP(520 + k * 110))
     add(w('But in 2018', '2018'), nx('But in 2018'), ptitle('2018 STUDY', 'almost 40 years of U.S. tornado records', NAVY), TOP())
     add(t0('Tornadoes fell in parts'), nx('And they rose'), fit(lambda k: dixie_legend()), TOP(300))
     for k, (nm, tx) in enumerate((('tx', 'TEXAS'), ('ok', 'OKLAHOMA'), ('co', 'COLORADO'))):
         a = w('Tornadoes fell in parts', tx.lower()); add(a, t0('And they rose'), state_dot((60, 110, 230)), nm)
-        add(a, t0('And they rose'), ptag('\u2193 ' + tx, (60, 110, 230), size=40), TOP(500 + k * 84))
+        add(a, t0('And they rose'), ptag('\u2193 ' + tx, (60, 110, 230), size=40), TOP(520 + k * 110))
     for k, (nm, tx) in enumerate((('ms', 'MISSISSIPPI'), ('al', 'ALABAMA'), ('ar', 'ARKANSAS'), ('tn', 'TENNESSEE'))):
         a = w('And they rose', tx.lower()); add(a, nx('And they rose'), state_dot((225, 50, 40)), nm)
-        add(a, nx('And they rose'), ptag('\u2191 ' + tx, (225, 50, 40), size=40), TOP(500 + k * 84))
+        add(a, nx('And they rose'), ptag('\u2191 ' + tx, (225, 50, 40), size=40), TOP(520 + k * 110))
     add(w('This southern hot spot', 'dixie'), nx('This southern hot spot'), ptitle('DIXIE ALLEY', 'the southern hot spot', RED, 1.2), TOP())
     add(w('This southern hot spot', 'dixie'), nx('This southern hot spot'), ptag('DIXIE ALLEY', RED, size=44), 'dixie')
     add(w('The Plains are still', 'plains'), nx('The Plains are still'), ptag('PLAINS: STILL NO. 1', GREEN, size=38), 'gplains')
     add(w('The Plains are still', 'southeast'), nx('The Plains are still'), ptag('SOUTHEAST: CLOSING THE GAP', RED, size=38), 'se2011', dy=60)
     add(t0('And tornadoes there are harder'), nx('They often come at night'), ptitle('HARDER TO SEE', None, NAVY), TOP())
     for k, (wd, tx) in enumerate((('night', 'AT NIGHT'), ('fast', 'FAST-MOVING STORMS'), ('rain', 'HIDDEN BY RAIN, HILLS, TREES'))):
-        add(w('They often come at night', wd), nx('They often come at night'), ptag(tx, NAVY, size=40), TOP(440 + k * 100))
+        add(w('They often come at night', wd), nx('They often come at night'), ptag(tx, NAVY, size=40), TOP(450 + k * 115))
     a, b = w('On April 27, 2011', 'had') - 0.5, t1("That's almost nine every hour")
     add(t0('On April 27, 2011'), nx("It's the biggest tornado"), outbreak(a, b), TOP(320))
-    add(w("That's almost nine every hour", 'nine'), nx("That's almost nine every hour"), ptag('ALMOST 9 EVERY HOUR, ALL DAY', RED, size=40), TOP(560))
-    add(t0("It's the biggest tornado"), nx("It's the biggest tornado"), ptitle('BIGGEST OUTBREAK ON RECORD', '209 tornadoes in one day', RED), TOP(560))
+    add(w("That's almost nine every hour", 'nine'), nx("That's almost nine every hour"), ptag('ALMOST 9 EVERY HOUR, ALL DAY', RED, size=40), TOP(660))
+    add(t0("It's the biggest tornado"), nx("It's the biggest tornado"), ptitle('BIGGEST OUTBREAK ON RECORD', '209 tornadoes in one day', RED), TOP(680))
 
 (build_a if MODE == 'a' else build_b)()
 add(END_T, DUR + 1, end_card(), ('c', W / 2, 1000))
+
+# panels were drawn for a 1920-wide frame: on a phone screen make the fixed-position ones 1.3x bigger (never wider than the frame)
+def _scaled(sp):
+    k = min(1.3, (W - 20) / sp.width)
+    return sp if k <= 1.01 else sp.resize((int(sp.width * k), int(sp.height * k)), Image.LANCZOS)
+for e in P.E:
+    if isinstance(e['where'], tuple) and e['t0'] < END_T - 0.01:
+        s0 = e['spr']
+        e['spr'] = (lambda f: (lambda t: _scaled(f(t))))(s0) if callable(s0) else _scaled(s0)
 
 # ---------------------------------------------------------------- captions (2-4 words, word-highlighted, from the voice timings)
 def groups():
