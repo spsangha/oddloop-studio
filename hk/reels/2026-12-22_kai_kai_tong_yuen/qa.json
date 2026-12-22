@@ -1,0 +1,284 @@
+[
+ {
+  "item": "video 1080x1920",
+  "ok": true,
+  "detail": "1080x1920",
+  "level": "FAIL"
+ },
+ {
+  "item": "30 fps",
+  "ok": true,
+  "detail": "30.00",
+  "level": "FAIL"
+ },
+ {
+  "item": "has one audio stream (AAC)",
+  "ok": true,
+  "detail": "aac",
+  "level": "FAIL"
+ },
+ {
+  "item": "length 30-45 s",
+  "ok": true,
+  "detail": "38.37 s",
+  "level": "FAIL"
+ },
+ {
+  "item": "word count 80-110",
+  "ok": true,
+  "detail": "100",
+  "level": "FAIL"
+ },
+ {
+  "item": "first sentence <= 8 words",
+  "ok": true,
+  "detail": "3: Winter Solstice tonight?",
+  "level": "FAIL"
+ },
+ {
+  "item": "caption chunks (lines[].caps) add up to each line's word count",
+  "ok": true,
+  "detail": "ok",
+  "level": "FAIL"
+ },
+ {
+  "item": "natural speech rate 2.3-3.2 words/s (no speed-up)",
+  "ok": true,
+  "detail": "2.80 w/s",
+  "level": "FAIL"
+ },
+ {
+  "item": "voice en-US-AvaNeural +4% to +8%",
+  "ok": true,
+  "detail": "{'voice': 'en-US-AvaNeural', 'rate': '+4%', 'fx': 'b2', 'gaps': {'default': 0.25, 'inner': 0.3}, 'max_silence': 0.28, 'silence_rms': 0.03}",
+  "level": "FAIL"
+ },
+ {
+  "item": "music: none or a licensed kit file",
+  "ok": true,
+  "detail": "None",
+  "level": "FAIL"
+ },
+ {
+  "item": "voice onset <= 0.20 s (measured from the mp4)",
+  "ok": true,
+  "detail": "0.03 s",
+  "level": "FAIL"
+ },
+ {
+  "item": "loudness -14 +/-1 LUFS",
+  "ok": true,
+  "detail": "-13.9 LUFS",
+  "level": "FAIL"
+ },
+ {
+  "item": "true peak <= -1.0 dBTP",
+  "ok": true,
+  "detail": "-3.4 dBTP",
+  "level": "FAIL"
+ },
+ {
+  "item": "headline visible at 0.00 s",
+  "ok": true,
+  "detail": "",
+  "level": "FAIL"
+ },
+ {
+  "item": "headline gone by 3.0 s (never pinned)",
+  "ok": true,
+  "detail": "last 1.53 s",
+  "level": "FAIL"
+ },
+ {
+  "item": "one bilingual headline pair (EN <= 7 words, ZH <= 14 glyphs)",
+  "ok": true,
+  "detail": "6 words / 11 glyphs",
+  "level": "FAIL"
+ },
+ {
+  "item": "second proof state by 1.6 s",
+  "ok": true,
+  "detail": "price_pin at 1.60 s",
+  "level": "FAIL"
+ },
+ {
+  "item": "caveat on screen by 3.0 s",
+  "ok": true,
+  "detail": "'Menu price, Nov 2026' at 2.63 s",
+  "level": "FAIL"
+ },
+ {
+  "item": "type inside x70-900 / y270-1230 (0-3 s) and x70-900 / y230-1400 after",
+  "ok": true,
+  "detail": "",
+  "level": "FAIL"
+ },
+ {
+  "item": "captions: one pair inside x70-900, above y 1400",
+  "ok": true,
+  "detail": "",
+  "level": "FAIL"
+ },
+ {
+  "item": "nothing below y 1420",
+  "ok": true,
+  "detail": "",
+  "level": "FAIL"
+ },
+ {
+  "item": "at most one floating pill at a time",
+  "ok": true,
+  "detail": "1",
+  "level": "FAIL"
+ },
+ {
+  "item": "OSM credit on every map frame",
+  "ok": true,
+  "detail": "",
+  "level": "FAIL"
+ },
+ {
+  "item": "ends on a saveable summary card >= 2.0 s",
+  "ok": true,
+  "detail": "summary",
+  "level": "FAIL"
+ },
+ {
+  "item": "end object: labels clear of values (no overlap, gap >= 16 px; theme MARKET)",
+  "ok": true,
+  "detail": "92 frames checked",
+  "level": "FAIL"
+ },
+ {
+  "item": "frame 0 not black",
+  "ok": true,
+  "detail": "mean 144",
+  "level": "FAIL"
+ },
+ {
+  "item": "motion by 0.35 s (route already moving)",
+  "ok": true,
+  "detail": "diff 9.97",
+  "level": "FAIL"
+ },
+ {
+  "item": "full frame: no flat paper band > 12 % of the height (1 fps, outside captions)",
+  "ok": true,
+  "detail": "38 s checked",
+  "level": "FAIL"
+ },
+ {
+  "item": "no frame held >= 2.0 s",
+  "ok": true,
+  "detail": "longest still 0.10 s",
+  "level": "FAIL"
+ },
+ {
+  "item": ">= 3 visual changes in 0-3 s",
+  "ok": true,
+  "detail": "[1.6, 2.2, 2.6]",
+  "level": "FAIL"
+ },
+ {
+  "item": "average shot length 1.0-2.2 s",
+  "ok": true,
+  "detail": "1.74 s over 22 states",
+  "level": "INFO"
+ },
+ {
+  "item": "bright frame (mean luma ~120-175 for drawn day maps)",
+  "ok": true,
+  "detail": "mean 161 (gray, full range)",
+  "level": "INFO"
+ },
+ {
+  "item": "no real video clip or footage (owner 24 Nov: real clips off)",
+  "ok": true,
+  "detail": "none",
+  "level": "FAIL"
+ },
+ {
+  "item": "plate: our own render, \"made_by\" set, every frame file on disk (or in the CI encode manifest)",
+  "ok": true,
+  "detail": "made_by 'HK Unlocked, Blender', 850/850 frames (CI manifest)",
+  "level": "FAIL"
+ },
+ {
+  "item": "look named in job.json and in the rotation ('map_day', 'sketch', '3d_mini')",
+  "ok": true,
+  "detail": "map_day",
+  "level": "FAIL"
+ },
+ {
+  "item": "theme named (one of HARBOUR/MARKET/TRAM/FESTIVE/TRAIL/LANTERN/TILE/SKETCHBOOK) and not used in the previous five Reels (SKETCHBOOK: previous six)",
+  "ok": true,
+  "detail": "MARKET; previous: cantonese_ask_the_way=LANTERN, sunset_peak_route=HARBOUR, kai_tak_balloon_day=FESTIVE, kai_tak_airport_fact=TRAM, solstice_holiday_skit=TILE",
+  "level": "FAIL"
+ },
+ {
+  "item": "look differs from the previous Reel (route guides exempt; map_day may repeat only with \"no_photo_reason\" saying why no sketch photo exists)",
+  "ok": true,
+  "detail": "this map_day, previous map_day, route_guide True, no_photo_reason 'owner rule: no real photos or video and '",
+  "level": "FAIL"
+ },
+ {
+  "item": "format_row (0-8, creative_formats_v6.md; 0 = our own route guide, may repeat) and opener_pattern set, both different from the previous Reel",
+  "ok": true,
+  "detail": "row 2 / 'Occasion question (Winter Solstice tonight?) over the opened tong yuen, then cut to the shopfront with the bowl price' vs previous row 5 / 'One surprising fact with a date, then where to see it today by MTR'",
+  "level": "FAIL"
+ },
+ {
+  "item": "thumbnails at 0 s and 3.0 s differ from the last two Reels (mean abs diff >= 18)",
+  "ok": true,
+  "detail": "kai_tak_balloon_day 67.8, kai_tak_airport_fact 64.0",
+  "level": "FAIL"
+ },
+ {
+  "item": "caption.txt one block <= 2200 chars",
+  "ok": true,
+  "detail": "1050 chars",
+  "level": "FAIL"
+ },
+ {
+  "item": "caption: hashtags last line, 3-5 tags",
+  "ok": true,
+  "detail": "#\u51ac\u81f3 #\u6e6f\u5713 #\u4f50\u6566\u7f8e\u98df #HongKongFood #HKUnlocked",
+  "level": "FAIL"
+ },
+ {
+  "item": "caption credits OpenStreetMap",
+  "ok": true,
+  "detail": "",
+  "level": "FAIL"
+ },
+ {
+  "item": "caption has Chinese summary",
+  "ok": true,
+  "detail": "",
+  "level": "FAIL"
+ },
+ {
+  "item": "sources.md with URLs",
+  "ok": true,
+  "detail": "8 URLs",
+  "level": "FAIL"
+ },
+ {
+  "item": "contact_sheet_1s.jpg present",
+  "ok": true,
+  "detail": "",
+  "level": "FAIL"
+ },
+ {
+  "item": "contact_sheet_0-3s.jpg present",
+  "ok": true,
+  "detail": "",
+  "level": "FAIL"
+ },
+ {
+  "item": "topic not a repeat (norepeat.py; job.json \"topic\")",
+  "ok": true,
+  "detail": "NOREPEAT OK (57 earlier Reels checked)",
+  "level": "FAIL"
+ }
+]

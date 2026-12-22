@@ -19,7 +19,7 @@ The run follows this table for its date. A bigger verified deal that day may sti
 | Sat 19 Dec | Guangdong | Shenzhen famous day trip from HK (MTR to Lok Ma Chau/Lo Wu, documents, Alipay/WeChat Pay HK) | USED 2026-12-19 shenzhen_3_mistakes (main 12:30, F7 Mistakes to avoid, week A) |
 | Sun 20 Dec | Hike | Sunset Peak silvergrass, last weeks of the season (list 58) | USED 2026-12-20 sunset_peak_route (main 12:30, F24 Route map, week A; kept, no swap: past peak but AFCD guides at Pak Kung Au weekends to 1 Jan) |
 | Mon 21 Dec | Attraction/event | Merry Balloon Hong Kong at Kai Tak Sports Park (18-27 Dec) | USED 2026-12-21 kai_tak_balloon_day (main 20:30, built late, F6 A day for HK$94.4, week A; free parade 27 Dec included) |
-| Tue 22 Dec | Eat | Winter Solstice (Dongzhi, 22 Dec): tong yuen and famous dessert shops, prices |
+| Tue 22 Dec | Eat | Winter Solstice (Dongzhi, 22 Dec): tong yuen and famous dessert shops, prices | USED 2026-12-22 kai_kai_tong_yuen (main, F2 Food hero, week A; Kai Kai Dessert, Jordan, HK$38) and solstice_holiday_skit (quick, F19 Skit) |
 | Wed 23 Dec | Hidden gem | Stanley Plaza Christmas Market by the sea (18-27 Dec) plus Stanley spots not yet posted. QUICK 20:30: F26 first getaway, fly cheap (cheapest verified fare from HK for a New Year weekend) |
 | Thu 24 Dec | Macau | Christmas Eve in Macau: free Christmas spots, from HK by bridge bus |
 | Fri 25 Dec | Event | Hong Kong Winter Food Festival, HKCEC (24-28 Dec): entry price, best stalls; plus Christmas Day free things |

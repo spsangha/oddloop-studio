@@ -10,6 +10,8 @@ Every daily run adds one row per Reel. The owner's Insights numbers (views, reac
 | 2026-12-20 | Facebook 20:00 | Weekly compilation 14-20 Dec: 9 Reels back to back, 3:20, continuous (no static cards; overlay banners, 0.3 s crossfades), re-cut 20 Dec 14:10 (Ocean Park HK$50 chapter removed, SOLD OUT; Disneyland "some dates have ended"; Tim Ho Wan left out, card-only deal) | F25 Weekly compilation | A | none | hk/compilations/2026-12-20_week | | | | | |
 | 2026-12-21 | Main 20:30 | Kai Tak balloon day for HK$94.4: Merry Balloon Park, East Village, Kai Tak Sports Park (MTR Central → Kai Tak $13.2 each way, ticket $60 + $8 fee, kids 3-11 $40, free parade Sun 27 Dec 2:30-4 pm) | F6 A day for HK$X | A | visitors only: free market ticket at HKTB Visitor Centres (in caption); residents none | hk/reels/2026-12-21_kai_tak_balloon_day | | | | | |
 | 2026-12-21 | Quick 22:00 | Fact drop: Kai Tak Airport closed 6 July 1998 after 73 years; Kai Tak Sports Park stands on its old northern tarmac (Tuen Ma Line to Kai Tak, Exit D) | F22 Fact drop | A | none | hk/reels/2026-12-21_kai_tak_airport_fact | | | | | |
+| 2026-12-22 | Main 12:30 | Kai Kai Dessert, Jordan: Winter Solstice tong yuen, sesame soup $30 + three tong yuen $8 = HK$38, ginger Ningbo $29; Exit A route, open to 1 am | F2 Food hero | A | none | hk/reels/2026-12-22_kai_kai_tong_yuen | | | | | |
+| 2026-12-22 | Quick 20:30 | Office skit: Winter Solstice or Christmas Day off, the employer picks (Labour Department) | F19 Skit | A | none | hk/reels/2026-12-22_solstice_holiday_skit | | | | | |
 
 ## Weekly reviews
 
