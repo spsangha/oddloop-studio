@@ -724,8 +724,8 @@ class Reel:
 
     def scene_summary(self, fr, t, sc):
         """the saveable end card: the whole route on the map above + a compact fact table below (all inside the safe zone)"""
-        cr = fr.cr; u = t - sc['t0']; k = ease(u / 0.4)
-        if self.map:
+        cr = fr.cr; u = t - sc['t0']; k = ease(u / 0.4); onmap = self.map and not sc.get('on_plate')   # on_plate wins, even when the Reel has a map beat
+        if onmap:
             c0 = tuple(sc['cam']); c1 = (c0[0], c0[1], c0[2] * 0.97)          # slow push-in so the end card never freezes
             S = self.paint_map(fr, t, cam=keyed([(sc['t0'], c0), (self.dur, c1)], t)); self.map_labels(fr, t, S)
         elif sc.get('on_plate') and self.job.get('plate'):                       # cheat sheet on a rendered object (booth board)
@@ -733,14 +733,14 @@ class Reel:
             s2 = cairo.ImageSurface.create_for_data(a, cairo.FORMAT_ARGB32, W, H); cr.set_source_surface(s2, 0, 0); cr.paint(); del s2
         else: self.paint_panel_bg(fr, t, sc)
         big = sc.get('big', False); x0, w = 70, 830; rows = sc['rows']; rh = 138 if big else 112; h = 92 + len(rows) * rh + (56 if sc.get('foot') else 16)
-        y = (1270 - h if self.map else sc.get('y', 380)) + (1 - k) * 60
+        y = (1270 - h if onmap else sc.get('y', 380)) + (1 - k) * 60
         pt = 0 if ENDING == 'card' else 40                                   # themed ending object: a top band for its trim
         if ENDING == 'card':
             cr.set_source_rgba(0.04, 0.12, 0.16, 0.14 * k); rrect(cr, x0, y + 12, w, h, 34); cr.fill()
             cr.set_source_rgba(*rgb(C['card'], k)); rrect(cr, x0, y, w, h, 34); cr.fill()
             cr.set_source_rgba(*rgb(C['gold'], k)); rrect(cr, x0, y, 14, h, 7); cr.fill()
         else:
-            h += pt + 20; y -= (pt + 20) if self.map else 0
+            h += pt + 20; y -= (pt + 20) if onmap else 0
             themes.ending(cr, ENDING, x0, y, w, h, k, C, rgb); y += pt
         EI, ES = C['end_ink'], C['end_sub']
         fr.put(fit_img(sc['title_en'], 'black', 46, EI, 470), x0 + 40, y + 20, k, tag='sum_title')

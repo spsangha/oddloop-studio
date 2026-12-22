@@ -1,0 +1,260 @@
+{
+ "slug": "solstice_holiday_skit",
+ "voice": {
+  "voice": "en-US-AvaNeural",
+  "rate": "+4%",
+  "fx": "b2",
+  "gaps": {
+   "default": 0.25,
+   "inner": 0.3
+  },
+  "max_silence": 0.28,
+  "silence_rms": 0.03
+ },
+ "lines": [
+  {
+   "text": "Boss, it's Winter Solstice. Can I have today off?",
+   "zh": "老細 今日冬至 可唔可以放假？",
+   "caps": [
+    [
+     4,
+     "老細 今日冬至"
+    ],
+    [
+     5,
+     "可唔可以放假？"
+    ]
+   ]
+  },
+  {
+   "text": "Nope. You get Christmas Day instead.",
+   "zh": "唔得 你放聖誕節",
+   "caps": [
+    [
+     1,
+     "唔得"
+    ],
+    [
+     5,
+     "你改放聖誕節"
+    ]
+   ],
+   "voice": "en-US-AndrewNeural"
+  },
+  {
+   "text": "Can he do that? Yes. The law gives one: December 22 or 25, and the boss picks.",
+   "zh": "得唔得㗎？得 法例只得一日 12月22或25日 由老細揀",
+   "caps": [
+    [
+     4,
+     "咁都得？"
+    ],
+    [
+     1,
+     "得"
+    ],
+    [
+     4,
+     "法例只畀一日"
+    ],
+    [
+     4,
+     "12月22日或25日"
+    ],
+    [
+     4,
+     "由老細揀"
+    ]
+   ],
+   "say": "Can he do that? Yes. The law gives one: December twenty-second or twenty-fifth, and the boss picks."
+  },
+  {
+   "text": "So after work, dessert.",
+   "zh": "咁收工食糖水",
+   "caps": [
+    [
+     4,
+     "咁收工食糖水啦"
+    ]
+   ]
+  },
+  {
+   "text": "Which day did you get? Comment below.",
+   "zh": "你放邊日？留言話我知",
+   "caps": [
+    [
+     5,
+     "你放邊一日？"
+    ],
+    [
+     2,
+     "留言話我知"
+    ]
+   ]
+  }
+ ],
+ "format": "map",
+ "look": "map_day",
+ "captions_from": 3.0,
+ "tail": 0.85,
+ "music": null,
+ "foley": true,
+ "zh_min": 44,
+ "proof_at": 0.5,
+ "no_photo_reason": "owner rule: no real photos or video and no AI images; the whole Reel is drawn in code in Blender (sketch-motion ink method) with an OSM map beat",
+ "date": "2026-12-22",
+ "theme": "MARKET",
+ "category": "tips",
+ "out": "HKUnlocked_solstice_holiday_skit.mp4",
+ "format_row": 5,
+ "route_guide": false,
+ "content_format": "F19 Skit (Quick Reel weekly cycle, Tuesday)",
+ "opener_pattern": "Two-person office skit: a worker asks the boss for the day off",
+ "credits": [
+  "Animation drawn in code by HK Unlocked (Blender)"
+ ],
+ "gate": {
+  "dur": [
+   10,
+   20
+  ],
+  "words": [
+   28,
+   50
+  ],
+  "wps": [
+   2.0,
+   3.4
+  ]
+ },
+ "palette": [
+  "35486b",
+  "d8503f",
+  "e9eef0",
+  "f2c14a",
+  "2b2624"
+ ],
+ "headline": {
+  "en": "Day off {today?}",
+  "zh": "今日{放假}？",
+  "until": 1.3,
+  "max_w": 760,
+  "size_en": 72,
+  "width": 830
+ },
+ "caveat": {
+  "at": 0.5,
+  "text": "Winter Solstice",
+  "zh": "冬至",
+  "tag": "caveat",
+  "until": "L2-0.1"
+ },
+ "plate": {
+  "file": "blender/plates/%04d.png",
+  "made_by": "HK Unlocked, Blender",
+  "frames": 850,
+  "vignette": 0.1,
+  "keys": [
+   [
+    0,
+    670
+   ],
+   [
+    "L2-0.001",
+    719
+   ],
+   [
+    "L2",
+    720
+   ],
+   [
+    "L3-0.001",
+    779
+   ],
+   [
+    "L3",
+    780
+   ],
+   [
+    "L3+2.0",
+    800
+   ],
+   [
+    "L3+4.7",
+    822
+   ],
+   [
+    "L4-0.001",
+    849
+   ],
+   [
+    "L4",
+    0
+   ],
+   [
+    "L5-0.001",
+    50
+   ],
+   [
+    "L5",
+    600
+   ],
+   [
+    "end",
+    669
+   ]
+  ],
+  "tags": [
+   {
+    "from": 1.6,
+    "until": "L2-0.1",
+    "kind": "chip",
+    "en": "Can I have today off?",
+    "zh": "可唔可以放假？"
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "from": 0,
+   "kind": "plate"
+  },
+  {
+   "from": "L5",
+   "kind": "summary",
+   "on_plate": true,
+   "big": true,
+   "y": 420,
+   "title_en": "Your day off",
+   "title_zh": "你放邊日",
+   "rows": [
+    {
+     "en": "December 22 or December 25",
+     "zh": "12月22日 或 12月25日"
+    },
+    {
+     "en": "One of the two, the boss picks",
+     "zh": "二揀一 由老細決定"
+    }
+   ],
+   "foot": "Statutory holidays 2026 · Labour Department"
+  }
+ ],
+ "topic": {
+  "place": "Hong Kong statutory holidays: Winter Solstice (22 Dec 2026) or Christmas Day",
+  "angle": "office skit: the law gives Winter Solstice or Christmas Day as a statutory holiday at the employer's option",
+  "category": "tips",
+  "tags": [
+   "winter solstice holiday",
+   "statutory holiday",
+   "office skit",
+   "labour department"
+  ]
+ },
+ "improve": {
+  "fixes": "one chip at a time; two voices so the skit is clear with the sound on; every number spoken",
+  "new": "first two-voice office skit in the ink look: worker, boss, December 2026 calendar with a pointing hand",
+  "from": "22 Dec /root job (B): Quick Reel weekly cycle Tuesday F19 skit"
+ },
+ "sameness": "new office sets, rendered in the same scene file as today's main Reel; skit opener (not a question about food), MARKET receipt end card, tips category"
+}
