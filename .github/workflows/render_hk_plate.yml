@@ -26,7 +26,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 80
     strategy:
-      fail-fast: true
+      fail-fast: false
       matrix: {shard: '${{ fromJSON(needs.plan.outputs.list) }}'}
     steps:
       - uses: actions/checkout@v4
@@ -54,7 +54,14 @@ jobs:
             for f in ${S//,/ }; do python3 ink.py pass $f $f plates; done
           else
             K=${{ matrix.shard }}; M=${{ github.event.inputs.shards }}; A=$(( K * N / M )); E=$(( (K + 1) * N / M - 1 ))
-            echo "shard $K frames $A-$E"; time $B -b -y scene.blend -s $A -e $E -a 2>&1 | grep -E "Saved|Error" | tail -5
+            echo "shard $K frames $A-$E"; 
+            S0=$A
+            for try in 1 2 3 4 5 6; do   # Blender can crash at random: resume from the first missing frame
+              time $B -b -y scene.blend -s $S0 -e $E -a 2>&1 | grep -E "Saved|Error" | tail -4 || true
+              while [ $S0 -le $E ] && [ -s "pass/img_$(printf %04d $S0).png" ]; do S0=$(( S0 + 1 )); done
+              [ $S0 -gt $E ] && break
+              S0=$(( S0 > A ? S0 - 1 : A )); echo "try $try stopped early, resuming at $S0"
+            done
             python3 ink.py pass $A $E plates
             n=$(ls plates | wc -l); echo "plates $n of $(( E - A + 1 ))"; [ "$n" -eq $(( E - A + 1 )) ] || { echo 'missing plates (Blender stopped early)'; exit 1; }
           fi
