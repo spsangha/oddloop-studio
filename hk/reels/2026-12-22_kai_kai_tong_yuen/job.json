@@ -194,10 +194,10 @@
  "music": null,
  "foley": true,
  "zh_min": 44,
- "proof_at": 1.65,
+ "proof_at": 1.5,
  "no_photo_reason": "owner rule: no real photos or video and no AI images; the whole Reel is drawn in code in Blender (sketch-motion ink method) with an OSM map beat",
  "date": "2026-12-22",
- "theme": "TILE",
+ "theme": "MARKET",
  "category": "eats",
  "out": "HKUnlocked_kai_kai_tong_yuen.mp4",
  "format_row": 2,
@@ -229,14 +229,21 @@
  "headline": {
   "en": "Winter Solstice tonight?\nTong yuen, {HK$38}",
   "zh": "今晚冬至 佐敦湯圓{$38}",
-  "until": 1.45,
+  "until": 1.4,
   "max_w": 760,
   "size_en": 56,
   "width": 830
  },
+ "caveat": {
+  "at": 2.5,
+  "text": "Menu price, Nov 2026",
+  "zh": "2026年11月餐牌價",
+  "tag": "caveat",
+  "until": "L2-0.15"
+ },
  "pill": {
-  "from": 1.6,
-  "until": "L2-0.15",
+  "from": 1.5,
+  "until": 2.35,
   "en": "HK$38",
   "zh": "佐敦 佳佳甜品"
  },
@@ -251,12 +258,28 @@
     0
    ],
    [
-    1.549,
-    50
+    1.449,
+    48
    ],
    [
-    1.55,
+    1.45,
     60
+   ],
+   [
+    2.449,
+    89
+   ],
+   [
+    2.45,
+    356
+   ],
+   [
+    "L2-0.001",
+    399
+   ],
+   [
+    "L2",
+    90
    ],
    [
     "L2+1.299",
@@ -320,7 +343,7 @@
    ],
    [
     "end",
-    669
+    624
    ]
   ],
   "tags": [
@@ -567,12 +590,12 @@
  "topic": {
   "place": "Kai Kai Dessert (佳佳甜品), 113-115 Parkes Street, Jordan",
   "angle": "Winter Solstice tong yuen: sesame soup HK$30 + 3 tong yuen HK$8 = HK$38, or ginger Ningbo HK$29; take a number first; Jordan Exit A route; open to 1 am",
-  "category": "food",
+  "category": "eats",
   "tags": [
    "kai kai dessert",
    "tong yuen",
    "winter solstice",
-   "jordan"
+   "parkes street"
   ]
  },
  "improve": {
@@ -580,5 +603,5 @@
   "new": "first dessert-shop set in the Blender ink method: opened sesame tong yuen, dusk Parkes Street shopfront, number machine, family table; question opener and menu-board end card",
   "from": "22 Dec /root job (A): FORMAT CYCLE week A Tuesday F2"
  },
- "sameness": "checked vs 2026-12-21 balloon day (FESTIVE, price-first) and airport fact (TRAM, fact), 2026-12-20 sunset_peak_route and cantonese_ask_the_way: dusk street + food close-ups, question opener, TILE menu end card"
+ "sameness": "checked vs 2026-12-21 balloon day (FESTIVE, price-first) and airport fact (TRAM, fact), 2026-12-20 sunset_peak_route and cantonese_ask_the_way: dusk street + food close-ups, question opener, MARKET receipt end card"
 }
