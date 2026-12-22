@@ -106,7 +106,7 @@
  "theme": "TILE",
  "category": "tips",
  "out": "HKUnlocked_solstice_holiday_skit.mp4",
- "format_row": 5,
+ "format_row": 7,
  "route_guide": false,
  "content_format": "F19 Skit (Quick Reel weekly cycle, Tuesday)",
  "opener_pattern": "Two-person office skit: a worker asks the boss for the day off",
@@ -138,27 +138,44 @@
  "headline": {
   "en": "Day off {today?}",
   "zh": "今日{放假}？",
-  "until": 1.4,
+  "until": 0.85,
   "max_w": 760,
   "size_en": 72,
   "width": 830
  },
  "caveat": {
-  "at": 1.5,
+  "at": 1.0,
   "text": "Winter Solstice",
   "zh": "冬至",
   "tag": "caveat",
-  "until": 2.2
+  "until": 1.95
  },
  "plate": {
   "file": "blender/plates/%04d.png",
   "made_by": "HK Unlocked, Blender",
   "frames": 850,
+  "blend": false,
   "vignette": 0.1,
   "keys": [
    [
     0,
     670
+   ],
+   [
+    0.879,
+    694
+   ],
+   [
+    0.88,
+    780
+   ],
+   [
+    2.039,
+    802
+   ],
+   [
+    2.04,
+    695
    ],
    [
     "L2-0.001",
@@ -177,11 +194,15 @@
     780
    ],
    [
-    "L3+2.0",
-    800
+    "L3+3.95",
+    806
    ],
    [
-    "L3+4.7",
+    "L3+4.0",
+    808
+   ],
+   [
+    "L3+4.47",
     822
    ],
    [
@@ -207,7 +228,7 @@
   ],
   "tags": [
    {
-    "from": 2.35,
+    "from": 2.2,
     "until": "L2-0.1",
     "kind": "chip",
     "en": "Can I have today off?",
@@ -244,7 +265,7 @@
  "topic": {
   "place": "Hong Kong statutory holidays: Winter Solstice (22 Dec 2026) or Christmas Day",
   "angle": "office skit: the law gives Winter Solstice or Christmas Day as a statutory holiday at the employer's option",
-  "category": "tips",
+  "category": "event",
   "tags": [
    "winter solstice holiday",
    "statutory holiday",

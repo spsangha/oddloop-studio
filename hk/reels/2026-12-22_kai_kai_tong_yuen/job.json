@@ -251,6 +251,7 @@
   "file": "blender/plates/%04d.png",
   "made_by": "HK Unlocked, Blender",
   "frames": 850,
+  "blend": false,
   "vignette": 0.1,
   "keys": [
    [
