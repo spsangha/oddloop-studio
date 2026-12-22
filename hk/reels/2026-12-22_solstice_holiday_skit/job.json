@@ -148,6 +148,10 @@
   "text": "Winter Solstice",
   "zh": "冬至",
   "tag": "caveat",
+  "pos": [
+   60,
+   262
+  ],
   "until": 1.95
  },
  "plate": {
@@ -265,7 +269,7 @@
  "topic": {
   "place": "Hong Kong statutory holidays: Winter Solstice (22 Dec 2026) or Christmas Day",
   "angle": "office skit: the law gives Winter Solstice or Christmas Day as a statutory holiday at the employer's option",
-  "category": "event",
+  "category": "brief",
   "tags": [
    "winter solstice holiday",
    "statutory holiday",

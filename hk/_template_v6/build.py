@@ -698,7 +698,9 @@ class Reel:
         if cv.get('text') and t >= self.T(cv['at']) - 0.3 and t < self.T(cv.get('until', 3.0)) + 0.3:
             al = min(ease((t - self.T(cv['at'])) / 0.25), ease((self.T(cv.get('until', 3.0)) - t) / 0.25))
             cvim = card_img([(cv['text'], 'xb', 40, C['ink'])] + ([(cv['zh'], 'zh', 36, C['teal'])] if cv.get('zh') else []), pad=(30, 16), radius=24, gap=2, accent=C['gold'])
-            if al > 0: fr.put(cvim, SAFE[0] - 24, SAFE[3] + 24, al, anchor='lb', tag=cv.get('tag', 'caveat'))
+            if al > 0:
+                cx, cy = cv.get('pos', (SAFE[0] - 24, SAFE[3] + 24))          # 'pos' (top-left) when the default corner would cover the subject
+                fr.put(cvim, cx, cy, al, anchor='lt' if cv.get('pos') else 'lb', tag=cv.get('tag', 'caveat'))
         if pi and self.T(pi['from']) - 0.01 <= t < self.T(pi['until']) + 0.3:
             u = (t - self.T(pi['from'])) / 0.35; al = min(1, max(0, u) * 2.5) * min(1, ease((self.T(pi['until']) - t) / 0.3))
             im = card_img([(pi['en'], 'black', 96, C['hi_ink']), (pi['zh'], 'zh', 46, C['hi_ink'])], pad=(40, 10), radius=30, gap=0, bg=C['gold'], align='center')

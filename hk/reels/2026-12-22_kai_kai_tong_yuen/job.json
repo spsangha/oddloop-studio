@@ -239,6 +239,10 @@
   "text": "Menu price, Nov 2026",
   "zh": "2026年11月餐牌價",
   "tag": "caveat",
+  "pos": [
+   60,
+   276
+  ],
   "until": "L2-0.15"
  },
  "pill": {
