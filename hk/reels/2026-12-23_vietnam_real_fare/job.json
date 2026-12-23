@@ -231,21 +231,33 @@
     "until": "L3-0.1",
     "en": "With tax, small bag only",
     "zh": "已連稅 只限細袋",
-    "kind": "chip"
+    "kind": "chip",
+    "pos": [
+     70,
+     240
+    ]
    },
    {
     "from": "L3+1.2",
     "until": "L4-0.1",
     "en": "E-visa: about HK$195",
     "zh": "電子簽證 約$195",
-    "kind": "chip"
+    "kind": "chip",
+    "pos": [
+     70,
+     240
+    ]
    },
    {
     "from": "L4+1.6",
     "until": "L5-0.1",
     "en": "Return: about HK$1,051",
     "zh": "來回約$1,051",
-    "kind": "chip"
+    "kind": "chip",
+    "pos": [
+     70,
+     240
+    ]
    }
   ]
  },
@@ -260,8 +272,8 @@
    "on_plate": true,
    "big": true,
    "y": 330,
-   "title_en": "Vietnam: the real price",
-   "title_zh": "飛越南 真實價錢",
+   "title_en": "Vietnam, real price",
+   "title_zh": "越南 真實價",
    "rows": [
     {
      "en": "Da Nang return, with tax",
@@ -303,6 +315,16 @@
   "from": "getaway series, 23 Dec QUICK (F1 fare alert)"
  },
  "sameness": "checked vs 22 Dec (MARKET, TILE) and today's MAIN (LANTERN, golden market): bright beach and sky, price question, TRAIL luggage tag end card",
+ "cap_y": [
+  [
+   0,
+   490
+  ],
+  [
+   "L6",
+   1266
+  ]
+ ],
  "caveat": {
   "at": 2.45,
   "text": "Return, with tax",

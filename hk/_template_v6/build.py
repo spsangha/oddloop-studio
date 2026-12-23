@@ -801,7 +801,10 @@ class Reel:
                         d.text((432, y + 4), txt, font=f, fill=(0, 0, 0, 120), anchor='mm', stroke_width=sw, stroke_fill=(0, 0, 0, 120))
                         d.text((430, y), txt, font=f, fill=col + (255,), anchor='mm', stroke_width=sw, stroke_fill=C['cap_stroke'] + (245,))
                     bb = im.getbbox(); im = cap_bar(im, bb); im.info['inner'] = (bb[0], bb[1], bb[2] - bb[0], bb[3] - bb[1]); _sc[key] = im
-                fr.put(_sc[key], 474, 1266, 1.0, anchor='mt', tag='caption'); return
+                cy = 1266                                                  # opt-in job.json "cap_y": [[from, y], ...] when the default spot would hide the drawn subject
+                for fr_, y_ in self.job.get('cap_y', []):
+                    if t >= self.T(fr_): cy = y_
+                fr.put(_sc[key], 474, cy, 1.0, anchor='mt', tag='caption'); return
 
     def build_phrases(self):
         """caption chunks of at most 8 English words (split long lines once, at a sentence end, a comma or near the middle, never after a
