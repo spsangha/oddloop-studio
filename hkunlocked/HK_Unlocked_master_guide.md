@@ -173,7 +173,7 @@ Based on Meta's [Partner Monetisation Policies](https://www.facebook.com/busines
 
 - Archive the three older Reels flagged in the check: "What should we post next" (22 Nov), "Free festival for your Sunday off" (22 Nov), and the LKF and Wan Chai happy-hour night (7 Dec).
 - Recheck monetisation status in Meta about a week after archiving.
-- Affiliate links stay on hold until the account has 1,000 followers and a programme has approved it.
+- Affiliate links: Klook approved HK Unlocked (confirmed 2026-12-24). Still NO link or code in any Reel or caption until the owner says yes to starting. When started: use only links from our own Klook account; Klook codes go in the caption or bio, never in comments, chat groups, forums or coupon sites; never say anything negative about Klook; add the line "Some posts contain affiliate links. We may earn a small commission at no extra cost to you." KKday (through Involve Asia) and Trip.com are not approved yet.
 
 ## 10. Caption template
 
