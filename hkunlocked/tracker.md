@@ -12,6 +12,8 @@ Every daily run adds one row per Reel. The owner's Insights numbers (views, reac
 | 2026-12-21 | Quick 22:00 | Fact drop: Kai Tak Airport closed 6 July 1998 after 73 years; Kai Tak Sports Park stands on its old northern tarmac (Tuen Ma Line to Kai Tak, Exit D) | F22 Fact drop | A | none | hk/reels/2026-12-21_kai_tak_airport_fact | | | | | |
 | 2026-12-22 | Main 12:30 | Kai Kai Dessert, Jordan: Winter Solstice tong yuen, sesame soup $30 + three tong yuen $8 = HK$38, ginger Ningbo $29; Exit A route, open to 1 am | F2 Food hero | A | none | hk/reels/2026-12-22_kai_kai_tong_yuen | | | | | |
 | 2026-12-22 | Quick 20:30 | Office skit: Winter Solstice or Christmas Day off, the employer picks (Labour Department) | F19 Skit | A | none | hk/reels/2026-12-22_solstice_holiday_skit | | | | | |
+| 2026-12-23 | Main 12:30 | Stanley Plaza Christmas market (24-27 Dec): free shuttle from Admiralty Exit A, tokens, 4 pm bus for sunset, free vinyl show, free return from Plaza 5/F | F1 Deal alert | A | none | hk/reels/2026-12-23_stanley_christmas_market | | | | | |
+| 2026-12-23 | Quick 20:30 (sale ends 23:45, earlier is better) | HK$68 to Vietnam: the real return with tax, Da Nang about HK$959, Phu Quoc about HK$1,051, e-visa for HKSAR passports | F1 Fare alert, getaway of the week (fly) | A | none | hk/reels/2026-12-23_vietnam_real_fare | | | | | |
 
 ## Weekly reviews
 

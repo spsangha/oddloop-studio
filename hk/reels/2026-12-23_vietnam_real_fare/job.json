@@ -227,6 +227,17 @@
   ],
   "tags": [
    {
+    "from": 2.35,
+    "until": "L2-0.15",
+    "en": "Return, with tax",
+    "zh": "來回連稅計",
+    "kind": "chip",
+    "pos": [
+     70,
+     270
+    ]
+   },
+   {
     "from": "L2+1.9",
     "until": "L3-0.1",
     "en": "With tax, small bag only",
@@ -326,14 +337,14 @@
   ]
  ],
  "caveat": {
-  "at": 2.45,
-  "text": "Return, with tax",
-  "zh": "來回連稅計",
+  "at": 1.36,
+  "text": "One way, before tax",
+  "zh": "單程 未連稅",
   "tag": "caveat",
   "pos": [
    60,
    262
   ],
-  "until": "L2-0.15"
+  "until": 2.15
  }
 }
