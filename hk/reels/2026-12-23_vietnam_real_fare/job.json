@@ -156,7 +156,7 @@
  "headline": {
   "en": "{HK$68} to Vietnam?",
   "zh": "{$68} 飛越南？",
-  "until": 1.3,
+  "until": 1.1,
   "max_w": 760,
   "size_en": 72,
   "width": 830
@@ -337,7 +337,7 @@
   ]
  ],
  "caveat": {
-  "at": 1.36,
+  "at": 1.38,
   "text": "One way, before tax",
   "zh": "單程 未連稅",
   "tag": "caveat",
