@@ -53,7 +53,7 @@ THE EIGHT PROVEN FORMATS (seven from 16 Nov 2026 plus format 8 added by the Mond
 4. THE OLDEST / LAST / ONLY / SINCE <year>: one hidden gem with a record or a story. "Hong Kong's oldest jazz bar, since 1972".
 5. HAPPENING NOW: a festival, light show, market, pop-up, ticket sale or free event tonight or this week, with date, hours, nearest exit and price. Roundups ("This week / This weekend in HK") are this format with 5 items.
 6. HACK IN UNDER 30 SECONDS: one trick shown step by step with the price (Octopus, MTR, airport, student and resident discounts, cheap ways to do an expensive thing).
-7. THE DEAL: a limited-time price with a code or deadline. Only after accounts.md says the affiliate programme is approved: "Comment <WORD> and we'll reply with the link" (Klook's own collab Reels get about 300 comments this way). Until then, never promise a link.
+7. THE DEAL: a limited-time price with a code or deadline. For Klook items follow the affiliate rule in HK_Unlocked_master_guide.md (bio link only, never "comment a word").
 8. BACK / LIMITED-TIME AT A CHAIN EVERYBODY KNOWS (added 16 Nov 2026; four of the ten best Reels of the week): a returning or limited item, collaboration or new branch at a chain with shops all over Hong Kong (Starbucks, McDonald's, Shake Shack, Pizza Hut, Bakehouse, Tai Hing). Headline: the chain, the item and the price in red, then "back until <date>" or "only at <branch>". Body in 5-7 quick shots: what it is, every new item with its price sticker, the dates, which branches, what is limited per day and anything only one branch sells. 15-30 seconds is enough (the Starbucks winner ran 9 s). Facts only from the chain's own announcement, menu or press release, checked the same day; visuals only from the chain's official press images or its own posts where reuse is allowed, credited; no taste verdict, no "we tried it". Models: HolidaySmart "Starbucks薄朱星冰樂回歸, 冬季限定" 7.5K likes, 9K sends; U Food "麥當勞 x Pokémon" 2.1K likes, 1.7K sends; Time Out "Bakehouse is in the airport" 2.2K likes, 2.1K sends.
 The calendar day picks the subject; the format picks the shape.
 
@@ -127,7 +127,7 @@ Residents get at least every second post. Rotate districts (HK Island / Kowloon 
 - Chips: at most 30 characters. Chinese lines: Hong Kong written style (好去處, 免費, 門票, 開售, 平, 抵), Traditional characters only.
 
 ## 6. Caption (Facebook + Instagram, same text)
-Hook line. 3-5 fact lines with prices, dates and hours. Where to book. One question that invites a comment. "Save this and send it to who you're going with." Student tip line when a student price exists. Then a 2-4 line 繁體中文 summary. Photo/video credits (from src/credits.txt). 4-6 hashtags, half English, half Chinese (#香港好去處 #香港周末 #香港美食 #香港旅遊 #香港活動 ...). When affiliate links are live: "Comment <KEYWORD> and I'll send the link" plus the disclosure; until then never promise a link.
+Hook line. 3-5 fact lines with prices, dates and hours. Where to book. One question that invites a comment. "Save this and send it to who you're going with." Student tip line when a student price exists. Then a 2-4 line 繁體中文 summary. Photo/video credits (from src/credits.txt). 4-6 hashtags, half English, half Chinese (#香港好去處 #香港周末 #香港美食 #香港旅遊 #香港活動 ...). Klook items: bio link line plus the disclosure, as in HK_Unlocked_master_guide.md; never "comment a word for the link".
 
 ## 7. Pre-publish quality gate (all 18 must pass; write PASS/FAIL per line in <build>/qa.md)
 1. Topic scored 4/5 or better with test 1 passed; not a repeat.
