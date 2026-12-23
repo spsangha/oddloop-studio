@@ -173,6 +173,7 @@ Based on Meta's [Partner Monetisation Policies](https://www.facebook.com/busines
 
 - Archive the three older Reels flagged in the check: "What should we post next" (22 Nov), "Free festival for your Sunday off" (22 Nov), and the LKF and Wan Chai happy-hour night (7 Dec).
 - Recheck monetisation status in Meta about a week after archiving.
+- KLOOK CAPTION LINES ON HOLD (owner, 2026-12-24): no Klook or affiliate lines in any new or old caption, including the AIA Carnival Reel, until Klook agrees in writing. Reels go out as before; the bio link stays. The rule below applies again when the hold ends.
 - Affiliate links: Klook is LIVE (owner said yes 2026-12-24). Bio link: https://affiliate.klook.com/sl/XqmGaYK (Klook Hong Kong page). Use it only on Reels whose main subject is sold on Klook that day. The link is in the Instagram bio (checked on the public profile 2026-12-24). Caption lines, together: "Book on Klook: link in bio | Klook 訂票：連結在主頁" then "Some posts contain affiliate links. We may earn a small commission at no extra cost to you. | 部分帖文含聯盟連結，我們或會賺取少量佣金，你毋須多付。" If the official seller is cheaper, say so. Never put links or codes in comments, chat groups, forums or coupon sites; no "comment a word for the link"; no Klook logo or photos; nothing negative about Klook. KKday (through Involve Asia) and Trip.com are not approved yet.
 
 ## 10. Caption template
