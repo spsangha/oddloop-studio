@@ -733,7 +733,7 @@ sign('toks', 'ONE TOKEN PER PERSON', '每人限取一張籌', (.75, -4.7, 2.8), 
 for o in [q_ for q_ in bpy.data.objects if q_.type in ('MESH', 'FONT') and q_.name.startswith(('staff', 'guest', 'tq', 'toks', 'tokp', 'pad'))]: vis([o], F['S5'], F['S6'])
 for o in [q_ for q_ in bpy.data.objects if q_.type in ('MESH', 'FONT') and q_.name.startswith(('sgs', 'sg', 'ex'))]: vis([o], F['S1b'], F['S5'])
 shot('S1b', F['S1b'], F['S2'] - 1, (-3.2, -12.8, 2.2), (-1.5, 6, 4.0), (-2.4, -11.8, 2.1), (-1.4, 6, 3.6), 24)
-shot('S4', F['S4'], F['S5'] - 1, (-4.4, -12.2, 1.9), (-3.4, 4, 3.2), (-2.6, -12.2, 1.9), (-2.0, 4, 3.2), 24)
+shot('S4', F['S4'], F['S5'] - 1, (-4.8, -11.4, 1.9), (-2.6, 4, 3.2), (2.2, -11.6, 1.9), (1.4, 4, 3.2), 24)
 shot('S5', F['S5'], F['S6'] - 1, (-1.0, -10.6, 1.62), (-.3, -5, 1.75), (-.5, -9.9, 1.6), (-.2, -5, 1.7), 26)
 setclose(P_, b0)
 # =============== SET V: Cantopop vinyl exhibition inside Murray House ===============
@@ -769,7 +769,7 @@ for k_, (x, y) in enumerate(((-3.5, .7), (-2.7, .55), (-1.8, .7), (-1.0, .6), (.
     if k_ % 2: carrier(f'tb{k_}', random.Random(k_))
 walkto('tw1', 6, -1.6, 1.2, -1.2, F['S8'], F['S9'], seed=241, top='jacket', bag=''); walkto('tw2', 6.8, -1.9, 2.0, -1.5, F['S8'], F['S9'], seed=242, bag='')
 for k_, x in enumerate((-9, 0, 9)): rod(f'lpT{k_}', (x, 7, 0), (x, 7, 5.2), .07, DARK, seg=8); prim('sph', f'lpTb{k_}', (x, 7, 5.4), (.3, .3, .3), BULBM, coll=NOINK, seg=12)
-shot('S8', F['S8'], F['S9'] - 1, (-5.2, -10.2, 4.9), (-1.8, 6, 3.4), (.2, -9.6, 4.8), (-.9, 6, 3.3), 24)
+shot('S8', F['S8'], F['S9'] - 1, (-4.0, -10.8, 4.9), (-2.4, 6, 3.4), (-3.2, -10.4, 4.8), (-2.3, 6, 3.3), 24)
 setclose(T_, b0)
 cut()
 # ---------------- 15 fps plate: person gait drivers were written for frame/30 ----------------
