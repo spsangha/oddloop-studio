@@ -221,11 +221,11 @@ Map data © OpenStreetMap contributors (ODbL)
 
 1. Save the attached video to the phone.
 2. Create a Reel on Instagram and paste the caption.
-3. Leave the "Add AI label" setting off.
+3. Keep the "Add AI label" setting on.
 4. Share to the HK Unlocked Facebook Page as well.
 5. Post the first comment.
 
-The AI label choice is the owner's. Meta asks for a label on realistic AI-made audio, so leaving it off carries some risk.
+The owner posts with the AI label on (confirmed 24 Dec 2026). Meta asks for a label on realistic AI-made audio.
 
 ## 12. Topics already used
 
