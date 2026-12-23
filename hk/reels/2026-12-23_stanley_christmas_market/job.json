@@ -13,7 +13,7 @@
  },
  "lines": [
   {
-   "text": "Free bus to Stanley's seaside Christmas market, starting tomorrow.",
+   "text": "Free bus to Stanley's seaside Christmas market. Starting tomorrow.",
    "zh": "聽日起 免費巴士去赤柱海邊聖誕市集",
    "caps": [
     [
@@ -234,7 +234,7 @@
  "headline": {
   "en": "{Free bus} to Stanley's\nChristmas market",
   "zh": "{免費巴士} 去赤柱市集",
-  "until": 1.4,
+  "until": 1.1,
   "max_w": 760,
   "size_en": 56,
   "width": 830
@@ -328,6 +328,13 @@
    ]
   ],
   "tags": [
+   {
+    "from": 2.6,
+    "until": "L2-0.15",
+    "en": "Starts tomorrow",
+    "zh": "聽日開始",
+    "kind": "chip"
+   },
    {
     "from": "L2+1.0",
     "until": "L3-0.1",
@@ -430,22 +437,16 @@
   "from": "content list F1 deals first, 23 Dec MAIN"
  },
  "sameness": "checked vs 22 Dec (MARKET food question, TILE office skit) and 21 Dec (FESTIVE, TRAM): opens on a statement over a golden market lane, LANTERN signboard end, new sets; differs from the 7 Dec bus 6 Reel (paid bus route)",
- "pill": {
-  "from": 1.5,
-  "until": 2.4,
-  "en": "Free shuttle",
-  "zh": "免費穿梭巴士"
- },
  "caveat": {
-  "at": 2.45,
-  "text": "Starts tomorrow",
-  "zh": "聽日開始",
+  "at": 1.4,
+  "text": "Free from Admiralty",
+  "zh": "金鐘免費開出",
   "tag": "caveat",
   "pos": [
    60,
    276
   ],
-  "until": "L2-0.15"
+  "until": 2.25
  },
  "map": {
   "area": "hkcore2",
