@@ -1,0 +1,317 @@
+{
+ "slug": "vietnam_real_fare",
+ "voice": {
+  "voice": "en-US-AvaNeural",
+  "rate": "+4%",
+  "fx": "b2",
+  "gaps": {
+   "default": 0.25,
+   "inner": 0.3
+  },
+  "max_silence": 0.28,
+  "silence_rms": 0.03
+ },
+ "lines": [
+  {
+   "text": "HK$68 to Vietnam? Really about HK$959 return.",
+   "zh": "$68飛越南？其實來回大約$959",
+   "caps": [
+    [
+     3,
+     "$68飛越南？"
+    ],
+    [
+     4,
+     "其實來回大約$959"
+    ]
+   ],
+   "say": "Sixty-eight dollars to Vietnam? Really about nine fifty-nine return."
+  },
+  {
+   "text": "HK Express to Da Nang, with tax, small bag only.",
+   "zh": "香港快運飛峴港 連稅 只限細袋",
+   "caps": [
+    [
+     2,
+     "香港快運"
+    ],
+    [
+     3,
+     "飛峴港"
+    ],
+    [
+     2,
+     "已連稅"
+    ],
+    [
+     3,
+     "只限一個細袋"
+    ]
+   ],
+   "say": "H K Express to Da Nang, with tax, small bag only."
+  },
+  {
+   "text": "Hong Kong passport? Add an e-visa, about HK$195.",
+   "zh": "特區護照要加電子簽證 約$195",
+   "caps": [
+    [
+     3,
+     "特區護照？"
+    ],
+    [
+     3,
+     "要加電子簽證"
+    ],
+    [
+     2,
+     "約$195"
+    ]
+   ],
+   "say": "Hong Kong passport? Add an e-visa, about one ninety-five."
+  },
+  {
+   "text": "Phu Quoc needs none: about HK$1,051.",
+   "zh": "富國島免簽證 來回約$1,051",
+   "caps": [
+    [
+     4,
+     "富國島免簽證"
+    ],
+    [
+     2,
+     "來回約$1,051"
+    ]
+   ],
+   "say": "Foo Kwok needs none: about ten fifty-one."
+  },
+  {
+   "text": "Sale ends 11:45 tonight.",
+   "zh": "今晚11點45分截止",
+   "caps": [
+    [
+     4,
+     "今晚11點45分截止"
+    ]
+   ],
+   "say": "Sale ends eleven forty-five tonight."
+  },
+  {
+   "text": "Bridge or beach? Comment below.",
+   "zh": "睇橋定去沙灘？留言話我知",
+   "caps": [
+    [
+     3,
+     "睇橋定去沙灘？"
+    ],
+    [
+     2,
+     "留言話我知"
+    ]
+   ]
+  }
+ ],
+ "format": "map",
+ "look": "map_day",
+ "captions_from": 3.0,
+ "tail": 0.85,
+ "music": null,
+ "foley": true,
+ "zh_min": 44,
+ "proof_at": 0.5,
+ "no_photo_reason": "owner rule: no real photos or video and no AI images; the whole Reel is drawn in code in Blender (sketch-motion ink method) with an OSM map beat",
+ "date": "2026-12-23",
+ "theme": "TRAIL",
+ "category": "transport",
+ "out": "HKUnlocked_vietnam_real_fare.mp4",
+ "format_row": 1,
+ "route_guide": false,
+ "content_format": "F1 fare alert, getaway of the week (QUICK, Wednesday, fly)",
+ "opener_pattern": "Price-first question, then the real all-in price on a booking phone",
+ "credits": [
+  "Animation drawn in code by HK Unlocked (Blender)",
+  "Map: Natural Earth (public domain)"
+ ],
+ "gate": {
+  "dur": [
+   10,
+   20
+  ],
+  "words": [
+   28,
+   50
+  ],
+  "proof_tag": "caveat",
+  "wps": [
+   2.0,
+   3.4
+  ]
+ },
+ "palette": [
+  "1f5f7a",
+  "f0b52e",
+  "4fc0c0",
+  "f3e2ba",
+  "c8443a"
+ ],
+ "headline": {
+  "en": "{HK$68} to Vietnam?",
+  "zh": "{$68} 飛越南？",
+  "until": 1.3,
+  "max_w": 760,
+  "size_en": 72,
+  "width": 830
+ },
+ "plate": {
+  "file": "blender/plates/%04d.png",
+  "made_by": "HK Unlocked, Blender",
+  "frames": 295,
+  "blend": false,
+  "vignette": 0.1,
+  "keys": [
+   [
+    0,
+    0
+   ],
+   [
+    1.329,
+    19
+   ],
+   [
+    1.33,
+    20
+   ],
+   [
+    "L2-0.001",
+    57
+   ],
+   [
+    "L2",
+    58
+   ],
+   [
+    "L3-0.001",
+    120
+   ],
+   [
+    "L3",
+    121
+   ],
+   [
+    "L4-0.001",
+    168
+   ],
+   [
+    "L4",
+    169
+   ],
+   [
+    "L5-0.001",
+    213
+   ],
+   [
+    "L5",
+    214
+   ],
+   [
+    "L6-0.001",
+    246
+   ],
+   [
+    "L6",
+    247
+   ],
+   [
+    "end",
+    293
+   ]
+  ],
+  "tags": [
+   {
+    "from": "L2+1.9",
+    "until": "L3-0.1",
+    "en": "With tax, small bag only",
+    "zh": "已連稅 只限細袋",
+    "kind": "chip"
+   },
+   {
+    "from": "L3+1.2",
+    "until": "L4-0.1",
+    "en": "E-visa: about HK$195",
+    "zh": "電子簽證 約$195",
+    "kind": "chip"
+   },
+   {
+    "from": "L4+1.6",
+    "until": "L5-0.1",
+    "en": "Return: about HK$1,051",
+    "zh": "來回約$1,051",
+    "kind": "chip"
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "from": 0,
+   "kind": "plate"
+  },
+  {
+   "from": "L6",
+   "kind": "summary",
+   "on_plate": true,
+   "big": true,
+   "y": 330,
+   "title_en": "Vietnam: the real price",
+   "title_zh": "飛越南 真實價錢",
+   "rows": [
+    {
+     "en": "Da Nang return, with tax",
+     "zh": "峴港 來回連稅",
+     "value": "~$959"
+    },
+    {
+     "en": "+ e-visa, HKSAR passport",
+     "zh": "加電子簽證 特區護照",
+     "value": "~$195"
+    },
+    {
+     "en": "Phu Quoc return, with tax",
+     "zh": "富國島 來回連稅",
+     "value": "~$1,051"
+    },
+    {
+     "en": "Travel 7 Jan-30 Jun · book by 11:45 pm",
+     "zh": "1月7日至6月30日出發 今晚11:45截止"
+    }
+   ],
+   "foot": "HK Express sale page 23 Dec · all-in fares checked 21 Dec"
+  }
+ ],
+ "topic": {
+  "place": "HK Express Vietnam flash sale: Da Nang and Phu Quoc from Hong Kong",
+  "angle": "HK$68 headline fare vs the real all-in return (about HK$959 Da Nang, about HK$1,051 Phu Quoc), e-visa for HKSAR passports, sale ends 23 Dec 11:45 pm",
+  "category": "transport",
+  "tags": [
+   "hk express vietnam sale",
+   "da nang flight",
+   "phu quoc flight",
+   "vietnam e-visa"
+  ]
+ },
+ "improve": {
+  "fixes": "the headline price is never left alone: the real all-in return follows within two seconds",
+  "new": "first 3D table map with a flight arc, Dragon Bridge, Phu Quoc cable car and booking phone in the ink look",
+  "from": "getaway series, 23 Dec QUICK (F1 fare alert)"
+ },
+ "sameness": "checked vs 22 Dec (MARKET, TILE) and today's MAIN (LANTERN, golden market): bright beach and sky, price question, TRAIL luggage tag end card",
+ "caveat": {
+  "at": 2.45,
+  "text": "Return, with tax",
+  "zh": "來回連稅計",
+  "tag": "caveat",
+  "pos": [
+   60,
+   262
+  ],
+  "until": "L2-0.15"
+ }
+}

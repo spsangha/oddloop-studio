@@ -1,0 +1,538 @@
+{
+ "slug": "stanley_christmas_market",
+ "voice": {
+  "voice": "en-US-AvaNeural",
+  "rate": "+4%",
+  "fx": "b2",
+  "gaps": {
+   "default": 0.25,
+   "inner": 0.3
+  },
+  "max_silence": 0.28,
+  "silence_rms": 0.03
+ },
+ "lines": [
+  {
+   "text": "Free bus to Stanley's seaside Christmas market, starting tomorrow.",
+   "zh": "聽日起 免費巴士去赤柱海邊聖誕市集",
+   "caps": [
+    [
+     3,
+     "免費巴士"
+    ],
+    [
+     4,
+     "去赤柱海邊聖誕市集"
+    ],
+    [
+     2,
+     "聽日開始"
+    ]
+   ]
+  },
+  {
+   "text": "Upbeat by the Sea runs December 24 to 27, noon to 9 pm.",
+   "zh": "海濱節拍聖誕市集 12月24至27日 中午12點至晚上9點",
+   "caps": [
+    [
+     4,
+     "海濱節拍聖誕市集"
+    ],
+    [
+     5,
+     "12月24至27日"
+    ],
+    [
+     4,
+     "中午12點至晚上9點"
+    ]
+   ],
+   "say": "Upbeat by the Sea runs December twenty-fourth to twenty-seventh, noon to nine p.m."
+  },
+  {
+   "text": "Over 100 stalls beside Murray House. Entry is free.",
+   "zh": "美利樓旁過百攤檔 免費入場",
+   "caps": [
+    [
+     3,
+     "過百個攤檔"
+    ],
+    [
+     3,
+     "就喺美利樓旁"
+    ],
+    [
+     3,
+     "免費入場"
+    ]
+   ],
+   "say": "Over a hundred stalls beside Murray House. Entry is free."
+  },
+  {
+   "text": "The free bus leaves Admiralty every 30 minutes, 1 to 5 pm.",
+   "zh": "免費巴士金鐘開出 下午1點至5點 每30分鐘一班",
+   "caps": [
+    [
+     5,
+     "免費巴士金鐘開出"
+    ],
+    [
+     3,
+     "每30分鐘一班"
+    ],
+    [
+     4,
+     "下午1點至5點"
+    ]
+   ],
+   "say": "The free bus leaves Admiralty every thirty minutes, one to five p.m."
+  },
+  {
+   "text": "Take Exit A. It stops outside Admiralty Centre.",
+   "zh": "金鐘站A出口 海富中心外上車",
+   "caps": [
+    [
+     3,
+     "金鐘站A出口"
+    ],
+    [
+     5,
+     "海富中心外上車"
+    ]
+   ],
+   "say": "Take Exit A. It stops outside Admiralty Centre."
+  },
+  {
+   "text": "Tokens go out 30 minutes before each bus. One per person, first come, first served.",
+   "zh": "開車前30分鐘派籌 每人一個 先到先得",
+   "caps": [
+    [
+     3,
+     "現場派籌"
+    ],
+    [
+     5,
+     "每班車開車前30分鐘"
+    ],
+    [
+     3,
+     "每人一個"
+    ],
+    [
+     4,
+     "先到先得"
+    ]
+   ],
+   "say": "Tokens go out thirty minutes before each bus. One per person, first come, first served."
+  },
+  {
+   "text": "Best timing: the 4 pm bus, then sunset around 5:45.",
+   "zh": "最佳時間：4點車 趕5點45分日落",
+   "caps": [
+    [
+     2,
+     "最佳時間"
+    ],
+    [
+     4,
+     "搭下午4點嗰班"
+    ],
+    [
+     4,
+     "趕5點45分左右日落"
+    ]
+   ],
+   "say": "Best timing: the four p.m. bus, then sunset around five forty-five."
+  },
+  {
+   "text": "Inside Murray House, see a free Cantopop vinyl show.",
+   "zh": "美利樓內 免費睇廣東歌黑膠展",
+   "caps": [
+    [
+     3,
+     "入去美利樓"
+    ],
+    [
+     6,
+     "免費睇廣東歌黑膠展"
+    ]
+   ]
+  },
+  {
+   "text": "Free buses back run 5:30 to 9:30 pm, from Stanley Plaza, fifth floor.",
+   "zh": "免費回程車 5點半至9點半 赤柱廣場5樓",
+   "caps": [
+    [
+     4,
+     "免費回程車"
+    ],
+    [
+     4,
+     "5點半至9點半"
+    ],
+    [
+     5,
+     "赤柱廣場5樓平台"
+    ]
+   ],
+   "say": "Free buses back run five thirty to nine thirty p.m., from Stanley Plaza, fifth floor."
+  },
+  {
+   "text": "Who are you taking? Comment below.",
+   "zh": "你想同邊個去？留言話我知",
+   "caps": [
+    [
+     4,
+     "你想同邊個去？"
+    ],
+    [
+     2,
+     "留言話我知"
+    ]
+   ]
+  }
+ ],
+ "format": "map",
+ "look": "map_day",
+ "captions_from": 3.0,
+ "tail": 0.85,
+ "music": null,
+ "foley": true,
+ "zh_min": 44,
+ "proof_at": 1.5,
+ "no_photo_reason": "owner rule: no real photos or video and no AI images; the whole Reel is drawn in code in Blender (sketch-motion ink method) with an OSM map beat",
+ "date": "2026-12-23",
+ "theme": "LANTERN",
+ "category": "free",
+ "out": "HKUnlocked_stanley_christmas_market.mp4",
+ "format_row": 0,
+ "route_guide": true,
+ "content_format": "F1 Deal of the day with F10 route steps (MAIN, Wednesday)",
+ "opener_pattern": "Scene-first statement: free bus, over the market lane and Murray House, then the coach at Admiralty",
+ "credits": [
+  "Animation drawn in code by HK Unlocked (Blender)",
+  "Map data © OpenStreetMap contributors (ODbL)"
+ ],
+ "gate": {
+  "dur": [
+   30,
+   45
+  ],
+  "words": [
+   80,
+   110
+  ],
+  "proof_tag": "caveat"
+ },
+ "palette": [
+  "2b2624",
+  "e9dcc0",
+  "7fa08a",
+  "c4483c",
+  "5d5a80"
+ ],
+ "headline": {
+  "en": "{Free bus} to Stanley's\nChristmas market",
+  "zh": "{免費巴士} 去赤柱市集",
+  "until": 1.4,
+  "max_w": 760,
+  "size_en": 56,
+  "width": 830
+ },
+ "plate": {
+  "file": "blender/plates/%04d.png",
+  "made_by": "HK Unlocked, Blender",
+  "frames": 582,
+  "blend": false,
+  "vignette": 0.1,
+  "keys": [
+   [
+    0,
+    0
+   ],
+   [
+    1.449,
+    21
+   ],
+   [
+    1.45,
+    22
+   ],
+   [
+    "L2-0.001",
+    60
+   ],
+   [
+    "L2",
+    61
+   ],
+   [
+    "L3-0.001",
+    129
+   ],
+   [
+    "L3",
+    130
+   ],
+   [
+    "L4-0.001",
+    183
+   ],
+   [
+    "L4",
+    184
+   ],
+   [
+    "L5-0.001",
+    248
+   ],
+   [
+    "L6",
+    249
+   ],
+   [
+    "L7-0.001",
+    333
+   ],
+   [
+    "L7",
+    334
+   ],
+   [
+    "L8-0.001",
+    404
+   ],
+   [
+    "L8",
+    405
+   ],
+   [
+    "L9-0.001",
+    454
+   ],
+   [
+    "L9",
+    455
+   ],
+   [
+    "L10-0.001",
+    536
+   ],
+   [
+    "L10",
+    537
+   ],
+   [
+    "end",
+    581
+   ]
+  ],
+  "tags": [
+   {
+    "from": "L2+1.0",
+    "until": "L3-0.1",
+    "en": "24-27 Dec, 12 noon-9 pm",
+    "zh": "12月24至27日 中午12至晚9",
+    "kind": "chip"
+   },
+   {
+    "from": "L3+0.2",
+    "until": "L4-0.1",
+    "en": "100+ stalls, free entry",
+    "zh": "過百攤檔 免費入場",
+    "kind": "chip"
+   },
+   {
+    "from": "L4+0.9",
+    "until": "L5-0.1",
+    "en": "1-5 pm, every 30 min",
+    "zh": "下午1至5點 每30分鐘",
+    "kind": "chip"
+   },
+   {
+    "from": "L6+0.3",
+    "until": "L7-0.1",
+    "en": "1 token each, first come",
+    "zh": "每人一籌 先到先得",
+    "kind": "chip"
+   },
+   {
+    "from": "L7+0.5",
+    "until": "L8-0.1",
+    "en": "4 pm bus, 5:45 sunset",
+    "zh": "4點車 5點45分日落",
+    "kind": "chip"
+   },
+   {
+    "from": "L9+0.7",
+    "until": "L10-0.1",
+    "en": "Back: 5:30-9:30 pm",
+    "zh": "回程 5點半至9點半",
+    "kind": "chip"
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "from": 0,
+   "kind": "plate"
+  },
+  {
+   "from": "L5",
+   "kind": "map"
+  },
+  {
+   "from": "L6",
+   "kind": "plate"
+  },
+  {
+   "from": "L10",
+   "kind": "summary",
+   "on_plate": true,
+   "big": true,
+   "y": 330,
+   "title_en": "Stanley Christmas market",
+   "title_zh": "赤柱聖誕市集",
+   "rows": [
+    {
+     "en": "24-27 Dec, noon-9 pm",
+     "zh": "12月24至27日 中午12至晚9",
+     "value": "Free"
+    },
+    {
+     "en": "Bus: Admiralty Exit A, 1-5 pm",
+     "zh": "去程 金鐘A出口 下午1至5點",
+     "value": "Free"
+    },
+    {
+     "en": "Back: Stanley Plaza 5/F, 5:30-9:30 pm",
+     "zh": "回程 赤柱廣場5樓 5點半至9點半",
+     "value": "Free"
+    }
+   ],
+   "foot": "Token needed, 1 per person · Stanley Plaza info, Dec 2026 · OSM"
+  }
+ ],
+ "topic": {
+  "place": "Upbeat by the Sea Christmas market, Stanley Plaza and Murray House (赤柱廣場 海濱節拍聖誕市集)",
+  "angle": "free shuttle from Admiralty Exit A on 24-27 Dec, tokens 30 min before, take the 4 pm bus for sunset, free vinyl show, free return from Stanley Plaza 5/F",
+  "category": "free",
+  "tags": [
+   "stanley plaza christmas market",
+   "free shuttle bus",
+   "upbeat by the sea",
+   "murray house vinyl show"
+  ]
+ },
+ "improve": {
+  "fixes": "every chip shows only during its own spoken line; the exact shuttle bay is not published, so the map pins Exit A and draws no invented route",
+  "new": "first Murray House set in the ink look: arcaded front, headphone arch, stall lane, Blake Pier sunset, Tamar kerb, token hand-out and spinning record",
+  "from": "content list F1 deals first, 23 Dec MAIN"
+ },
+ "sameness": "checked vs 22 Dec (MARKET food question, TILE office skit) and 21 Dec (FESTIVE, TRAM): opens on a statement over a golden market lane, LANTERN signboard end, new sets; differs from the 7 Dec bus 6 Reel (paid bus route)",
+ "pill": {
+  "from": 1.5,
+  "until": 2.4,
+  "en": "Free shuttle",
+  "zh": "免費穿梭巴士"
+ },
+ "caveat": {
+  "at": 2.45,
+  "text": "Starts tomorrow",
+  "zh": "聽日開始",
+  "tag": "caveat",
+  "pos": [
+   60,
+   276
+  ],
+  "until": "L2-0.15"
+ },
+ "map": {
+  "area": "hkcore2",
+  "view": [
+   114.16,
+   22.276,
+   114.17,
+   22.283
+  ],
+  "mpp": 0.3,
+  "route": [],
+  "extra_routes": [],
+  "camera": [
+   [
+    0,
+    114.1651,
+    22.27935,
+    0.26
+   ],
+   [
+    "L5",
+    114.1651,
+    22.27935,
+    0.26
+   ],
+   [
+    "end",
+    114.1651,
+    22.27935,
+    0.245
+   ]
+  ],
+  "progress": [
+   [
+    0,
+    0.0
+   ],
+   [
+    "end",
+    0.0
+   ]
+  ],
+  "pins": [
+   {
+    "at": [
+     114.1650694,
+     22.2793029
+    ],
+    "col": "teal",
+    "from": "L5"
+   }
+  ],
+  "labels": [
+   {
+    "en": "Admiralty Station Exit A",
+    "zh": "金鐘站 A出口",
+    "at": [
+     114.1650694,
+     22.2793029
+    ],
+    "off": [
+     0,
+     66
+    ],
+    "anchor": "mt",
+    "size": 46,
+    "from": "L5",
+    "until": "L6"
+   },
+   {
+    "en": "Outside Admiralty Centre",
+    "zh": "海富中心外上車",
+    "at": [
+     114.1650694,
+     22.2793029
+    ],
+    "off": [
+     0,
+     -90
+    ],
+    "anchor": "mb",
+    "size": 48,
+    "from": "L5+1.1",
+    "until": "L6"
+   }
+  ],
+  "waves": 0.0,
+  "north_land": true
+ }
+}
