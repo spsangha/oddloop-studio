@@ -14,6 +14,8 @@ Every daily run adds one row per Reel. The owner's Insights numbers (views, reac
 | 2026-12-22 | Quick 20:30 | Office skit: Winter Solstice or Christmas Day off, the employer picks (Labour Department) | F19 Skit | A | none | hk/reels/2026-12-22_solstice_holiday_skit | | | | | |
 | 2026-12-23 | Main 12:30 | Stanley Plaza Christmas market (24-27 Dec): free shuttle from Admiralty Exit A, tokens, 4 pm bus for sunset, free vinyl show, free return from Plaza 5/F | F1 Deal alert | A | none | hk/reels/2026-12-23_stanley_christmas_market | | | | | |
 | 2026-12-23 | Quick 20:30 (sale ends 23:45, earlier is better) | HK$68 to Vietnam: the real return with tax, Da Nang about HK$959, Phu Quoc about HK$1,051, e-visa for HKSAR passports | F1 Fare alert, getaway of the week (fly) | A | none | hk/reels/2026-12-23_vietnam_real_fare | | | | | |
+| 2026-12-24 | Main 12:30 | Macau Tap Seac Square Christmas market to 2 Jan: free merry-go-round, train and maze 3-10 pm, bridge bus HK$65/70, bus 101 MOP6, 15 min walk from Senado Square | F1 Deal alert, Macau | A | none (Klook on hold) | hk/reels/2026-12-24_macau_christmas_market | | | | | |
+| 2026-12-24 | Quick 20:30 | MTR all night on Christmas Eve, three exceptions: Airport Express, Disneyland Resort Line, East Rail to Lo Wu and Lok Ma Chau | F1 News alert | A | none | hk/reels/2026-12-24_mtr_all_night | | | | | |
 
 ## Weekly reviews
 

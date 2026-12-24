@@ -150,6 +150,19 @@ for f in F:
     tags = set(b['tag'].split(':')[0] for b in f['boxes'] if b['tag'] not in ('caption', 'osm_credit'))
     if f['t'] > 0 and tags != tags_prev and (not changes or f['t'] - changes[-1] > 0.3): changes.append(f['t'])
     tags_prev = tags
+# hard cuts inside the plate (blend False): two keys less than 0.01 s apart are a real shot change on screen
+def _pk(k):
+    if isinstance(k, (int, float)): return float(k)
+    m_ = re.match(r'L(\d+)([+-][\d.]+)?$', str(k)); st_ = _lstart.get(int(m_[1])) if m_ else None
+    return None if st_ is None else st_ + float(m_[2] or 0)
+_lstart = {}; _ws = json.load(open(f'{D}/words.json')); _ws = _ws if isinstance(_ws, list) else _ws.get('words', []); _n = 0
+for _i, _l in enumerate(job['lines']):
+    if _n < len(_ws): _lstart[_i + 1] = float(_ws[_n][1])
+    _n += len(_l.get('en', _l.get('text', '')).split())
+if (job.get('plate') or {}).get('blend') is False:
+    _k = [_pk(k[0]) for k in job['plate']['keys']]
+    for _a, _b in zip(_k, _k[1:]):
+        if _a is not None and _b is not None and 0 <= _b - _a < 0.01 and 0 < _b and all(abs(_b - c) > 0.3 for c in changes): changes.append(_b)
 cam = [k[0] for k in (job.get('map') or {}).get('camera', []) if isinstance(k[0], (int, float)) and 0 < k[0] <= 3.0]
 c3 = sorted(set([round(t, 1) for t in changes if t <= 3.0] + [round(float(t), 1) for t in cam]))
 chk('>= 3 visual changes in 0-3 s', len([t for t in c3 if t <= 3.0]) >= 3, str(c3))

@@ -85,7 +85,7 @@
  "format": "map",
  "look": "map_day",
  "captions_from": 3.0,
- "tail": 0.85,
+ "tail": 1.25,
  "music": null,
  "foley": true,
  "zh_min": 44,
@@ -260,11 +260,10 @@
  "topic": {
   "place": "MTR overnight service, Christmas Eve 2026 (港鐵平安夜通宵)",
   "angle": "which three services do not run all night, East Rail ends at Sheung Shui, about every 20 minutes after 2:30 am",
-  "category": "news",
+  "category": "transport",
   "tags": [
    "mtr overnight",
    "christmas eve",
-   "sheung shui",
    "last train"
   ]
  },
@@ -286,12 +285,12 @@
   "until": "L2-0.02"
  },
  "map": {
-  "area": "hkmacau",
+  "area": "hkrail",
   "view": [
-   114.0,
-   22.25,
-   114.3,
-   22.56
+   113.93,
+   22.12,
+   114.36,
+   22.69
   ],
   "mpp": 27,
   "route": [],
@@ -358,20 +357,20 @@
   "camera": [
    [
     0,
-    114.15,
-    22.405,
+    114.145,
+    22.41,
     28
    ],
    [
     "L3",
-    114.15,
-    22.405,
+    114.145,
+    22.41,
     28
    ],
    [
     "end",
-    114.15,
-    22.405,
+    114.145,
+    22.41,
     26.5
    ]
   ],

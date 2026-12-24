@@ -292,6 +292,10 @@ Do not repeat these. Any price here was correct for its own Reel only; check aga
 | 2026-12-21 | Fact drop: Kai Tak was the airport |
 | 2026-12-22 | Kai Kai Dessert, Jordan: Winter Solstice tong yuen |
 | 2026-12-22 | Winter Solstice or Christmas Day off: office skit |
+| 2026-12-23 | Free shuttle to the Stanley Plaza Christmas market |
+| 2026-12-23 | HK$68 to Vietnam: the real return price |
+| 2026-12-24 | Macau Tap Seac Square Christmas market: free rides |
+| 2026-12-24 | MTR all night on Christmas Eve: three exceptions |
 
 ## 13. Sunday review
 
