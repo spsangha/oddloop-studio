@@ -186,7 +186,7 @@
  "music": null,
  "foley": true,
  "zh_min": 44,
- "proof_at": 1.5,
+ "proof_at": 1.55,
  "no_photo_reason": "owner rule: no real photos or video and no AI images; the whole Reel is drawn in code in Blender (sketch-motion ink method) with an OSM map beat",
  "date": "2026-12-24",
  "out": "HKUnlocked_macau_christmas_market.mp4",
@@ -221,7 +221,7 @@
  "headline": {
   "en": "{Free} merry-go-round\nin Macau",
   "zh": "{免費玩} 澳門旋轉木馬",
-  "until": 1.1,
+  "until": 0.95,
   "max_w": 760,
   "size_en": 60,
   "width": 830
@@ -442,7 +442,7 @@
  "topic": {
   "place": "Tap Seac Square Christmas market, Macau (塔石廣場聖誕市集)",
   "angle": "free merry-go-round, little train and maze 3-10 pm, midnight closing on 24, 25, 31 Dec, bridge bus HK$65 plus bus 101, 15-minute walk from the Senado Square light tree",
-  "category": "free",
+  "category": "crossborder",
   "tags": [
    "tap seac square",
    "macau christmas market",
@@ -457,7 +457,7 @@
  },
  "sameness": "checked vs 23 Dec (LANTERN market lane; TRAIL handphone fare) and 22 Dec: opens on a turning carousel, FESTIVE gift end card, all new sets; differs from the 5 Dec light festival and 17 Dec bridge-vs-ferry Reels",
  "caveat": {
-  "at": 1.4,
+  "at": 1.55,
   "text": "Free, 3-10 pm daily",
   "zh": "每日下午3至晚10 免費",
   "tag": "caveat",

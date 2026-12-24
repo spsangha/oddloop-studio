@@ -733,6 +733,8 @@ for o_ in list(t4.children):
     if '_w' in o_.name and '_wh' not in o_.name: o_.data = o_.data.copy(); o_.data.materials.clear(); o_.data.materials.append(WLIT)
 for i in range(8): tree_round(f'dt{i}', -21 + i * 6, -1.5 + (i % 2), 1.0); rod(f'dl{i}', (-19 + i * 6, -3, 0), (-19 + i * 6, -3, 4.2), .06, DARK); prim('sph', f'dlb{i}', (-19 + i * 6, -3, 4.3), (.28,) * 3, BULBM, coll=NOINK)
 for i in range(8): x_walker(70 + i, -4.5 - (i % 2), -14 + i * 3.6, (1, -1)[i % 2], 1.0, -16, 16); deco(i, f'xw{70 + i}')
+STARM = glow('starm', hx('ffeebc'), 1.2); rs_ = random.Random(31)
+for i in range(90): prim('sph', f'stB{i}', (rs_.uniform(-40, 40), 60, rs_.uniform(34, 85)), (rs_.uniform(.2, .42),) * 3, STARM, coll=NOINK, seg=8)
 shot('S5', 191, 222, (3, -23, 6.2), (0, 6, 8.6), (1.5, -21.5, 6.0), (0, 6, 8.4), 24)
 setclose(D_, b0)
 

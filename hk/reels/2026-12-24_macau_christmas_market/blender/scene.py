@@ -958,6 +958,8 @@ for j in range(7):   # light tunnel beyond the tree
 sign('ns', 'Senado Square', '議事亭前地', (-3.4, 5.6, 3.2), 3.6, 1.3, col=NAVY); boxes_obj('nsp', [(-4.6, 5.7, 1.3, .12, .12, 2.6, 0), (-2.2, 5.7, 1.3, .12, .12, 2.6, 0)], [DARK])
 for i in range(16): line_walker(200 + i, (-5.6, -3.0, 7.6, 5.2, 6.4)[i % 5] * (1 if i % 5 != 1 else 1.7), -4 + i * 1.3, (1, -1)[i % 2], .8, -5, 26 if i % 5 not in (1, 2) else 8, kid=(i % 5 == 3))
 for i, (x, y, rz) in enumerate(((-1.6, 6.8, 0), (-.9, 6.7, .2), (2.2, 7.2, .3), (3.0, 7.0, .2))): still(f'nw{i}', x, y, rz, seed=220 + i, kid=(i == 1), top='jacket'); (phone(f'nw{i}') if i == 2 else None)
+STARM = glow('starm', hx('ffeebc'), 1.2); rs_ = random.Random(31)
+for i in range(90): prim('sph', f'stA{i}', (rs_.uniform(-40, 40), 75, rs_.uniform(26, 95)), (rs_.uniform(.2, .42),) * 3, STARM, coll=NOINK, seg=8)
 shot('S8b', 476, 508, (3.6, -7.5, 2.2), (-.6, 14, 5.8), (2.6, -6.4, 2.2), (-.5, 14, 5.8), 22)
 shot('S9', 509, 530, (3.4, .6, 1.9), (.1, 14, 5.6), (2.8, 1.6, 1.9), (.1, 14, 5.8), 22)
 setclose(N_, b0)
