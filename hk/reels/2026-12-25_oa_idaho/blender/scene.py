@@ -695,7 +695,7 @@ G63 = B['g']; onoff(pines + [ida], [(0, G63), (B['n'], B['v']), (B['f'], END + 1
 # 1863 giant + Texas
 gi = slab('giant', G['G63'], 0, 2.6, AMB, AMBD); onoff([gi], [(B['g'], B['h'])]); ease(gi, 'scale', 2, [(B['g'], .4), (B['g'] + 9, 1.12), (B['g'] + 13, 1)])
 tx = slab('texas', G['TX'], 0, 2.6, TXR, toon('txd', hx('8f3428')), org=(71, -80), rotz=math.radians(9)); tx.location = (71, -80, 0)
-fT = fr(wt('bigger', L[2])); ease(tx, 'location', 0, [(fT - 6, 71), (fT + 10, 17)]); ease(tx, 'location', 1, [(fT - 6, -80), (fT + 10, -62)]); ease(tx, 'location', 2, [(fT - 6, 0), (fT + 2, 6), (fT + 10, .3)])
+fT = fr(wt('was', L[2])); ease(tx, 'location', 0, [(fT - 6, 100), (fT + 10, 17)]); ease(tx, 'location', 1, [(fT - 6, -80), (fT + 10, -60)]); ease(tx, 'location', 2, [(fT - 6, 0), (fT + 2, 6), (fT + 10, .3)])
 onoff([tx], [(B['g'], B['m'])])
 mr_ = slab('mtrise', G['MT'], 0, 1, MTB, toon('mtd', hx('3f6f80'))); wr_ = slab('wyrise', G['WY63'], 0, 1, WYR, toon('wyd', hx('9a5544')))
 fM, fW = fr(wt('montana', L[3])) - 4, fr(wt('almost', L[3])) - 2
@@ -723,7 +723,8 @@ for i, (x, y) in enumerate(BM):
 onoff(bto, [(B['n'], B['v'])])
 # the valleys leave
 val = slab('valleys', G['WMT'], 0, 1.3, AMB, AMBD); fV = fr(wt('took', L[12])); ease(val, 'location', 2, [(fV, 0), (fV + 5, 2.6), (fV + 18, 2.2)]); ease(val, 'location', 0, [(fV + 3, 0), (fV + 20, 24)])
-onoff([val], [(B['f'], fr(wt('left')))])
+ease(val, 'location', 0, [(-3, .3), (3, 3.2), (9, 12), (16, 34), (B['f'], 0)]); ease(val, 'location', 2, [(-3, .6), (4, 3.2), (16, 5), (B['f'], 0)]); ease(val, 'rotation_euler', 2, [(-3, 0), (4, -.05), (16, -.5), (B['f'], 0)])   # hook: the lost land tears off at frame 0
+onoff([val], [(0, 17), (B['f'], fr(wt('left')))])
 CUR = [0, 0, 0]
 def path(nm, f0, keys, lens=24):
     c = cam(nm, keys, lens); SHOTS.append((f0, c))
@@ -731,14 +732,15 @@ def path(nm, f0, keys, lens=24):
         for fc in ob.animation_data.action.fcurves:
             for kp in fc.keyframe_points: kp.interpolation = 'BEZIER'; kp.handle_left_type = kp.handle_right_type = 'AUTO_CLAMPED'
 HOOK = ((-4.6, -23.0, 44), (-3.0, 4.6, 0))
-path('A', 0, [(0, *HOOK), (9, *HOOK), (30, (-9.4, 11.2, 6.6), (-10.1, 19.6, 2.0)), (B['s'], (-9.9, 11.6, 6.1), (-10.1, 19.6, 2.1))])
+CLOSE = ((-9.4, 11.2, 6.6), (-10.1, 19.6, 2.0)); DIVE = tuple(tuple(a + (b - a) * .1 for a, b in zip(p, q)) for p, q in zip(HOOK, CLOSE))
+path('A', 0, [(-7, *HOOK), (0, *DIVE), (22, *CLOSE), (B['s'], (-9.9, 11.6, 6.1), (-10.1, 19.6, 2.1))])
 shot('As', B['s'], B['g'] - 1, (-.2, -39, 33), (-.2, -8.5, 0), (-.2, -41, 36), (-.2, -7.5, 0))
-shot('G', B['g'], B['m'] - 1, (16, -84, 104), (16, -37, 0), (16, -81, 100), (16, -37, 0))
+path('G', B['g'], [(B['g'], (16, -34, 84), (16, -14, 0)), (fT - 8, (16, -32, 80), (16, -13, 0)), (fT + 9, (16, -45, 112), (16, -32, 0)), (B['m'], (16, -44, 109), (16, -32, 0))])
 shot('M', B['m'], B['h'] - 1, (15, -50, 66), (15.5, -3, 0), (15, -47, 62), (15.5, -3, 0))
 shot('K', B['k'], B['mi'] - 1, (4, -21, 36), (-.5, 5.5, 0), (3, -17, 31), (-1, 6.5, 0))
 path('Mi', B['mi'], [(B['mi'], (3, -17, 31), (-1, 6.5, 0)), (B['mi'] + 13, (1.5, -7, 15), (-.6, 8.6, 1.4)), (B['e'], (1.2, -6.4, 14.4), (-.6, 8.6, 1.4))])
 path('N', B['n'], [(B['n'], (12, -38, 60), (13, 1, 0)), (fB - 10, (10, -36, 56), (12, 1, 0)), (fB + 16, (1, -20, 31), (-1.5, 6, 0)), (B['v'], (-.5, -16, 26), (-2.5, 6.6, 0))])
-path('F', B['f'], [(B['f'], (-3, -24, 47), (-1, 4.6, 0)), (fV + 14, (-4, -24, 46), (-3, 4.8, 0)), (END - 12, *HOOK), (END, *HOOK)])
+path('F', B['f'], [(B['f'], (-3, -24, 47), (-1, 4.6, 0)), (fV + 14, (-4, -24, 46), (-3, 4.8, 0)), (END - 9, *HOOK), (END, *DIVE)])
 # =============== hall: Idaho lawmakers, Lewiston ===============
 def flag(nm, x, y, z, w=2.4, p=None):
     h = w * .6; r = empty(nm, (x, y, z)); 
@@ -930,7 +932,7 @@ print('SAVED', out, len(bpy.data.objects), 'objects')
 # =============== label anchors -> screen positions (local only) ===============
 if len(sys.argv) > sys.argv.index('--') + 2:
     from bpy_extras.object_utils import world_to_camera_view as wcv
-    AN = dict(tape=((TP0 := (G['TAPE'][0][0] + G['TAPE'][1][0]) / 2), TY, 3.4), tape2=(0, -19.4, 3), idg=(6, 0, 3), txg=(17, -62, 3), mt=(24, 8, 4), wy=(33, -14, 4), ask=(-3, -5, 2), rock=(1.5, 13, 2), mis=(mx, my, 5.4), mon=(23, 7, 1.5), ida=(-2, -9, 1.5), bit=(-4.2, 7.5, 3), val=(0, 0, 0), ed=(1200 + .1, .8, 2.4), flag=(2100, 5, 5.4))
+    AN = dict(tape=((TP0 := (G['TAPE'][0][0] + G['TAPE'][1][0]) / 2), TY, 3.4), tape2=(0, -19.4, 3), idg=(15, 0, 3), txg=(20, -52, 3), mt=(24, 8, 4), wy=(33, -14, 4), ask=(-3, -5, 2), rock=(1.5, 13, 2), mis=(mx, my, 5.4), mon=(23, 7, 1.5), ida=(-2, -9, 1.5), bit=(-4.2, 7.5, 3), val=(0, 0, 0), ed=(1200 + .1, .8, 2.4), flag=(2100, 5, 5.4))
     sc.render.resolution_percentage = 100; res = {}
     MK = sorted(sc.timeline_markers, key=lambda m: m.frame)
     for f in range(END):

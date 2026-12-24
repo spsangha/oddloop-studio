@@ -25,7 +25,7 @@ def card(txt, size, pad=(34, 22), edge=5):
 LB = [(0, 1.62, 'Why is Idaho\nso {skinny?}', 88, (540, 270)),
       (wt('forty-five'), L[1], '{45} miles', 78, ('tape', 0, -150)),
       (L[1] + .5, L[2], '{305} miles', 78, ('tape2', 0, 150)), (wt('six'), L[2], '{6x} wider', 78, (540, 270)),
-      (L[2], L[3], 'Idaho in {1863}', 78, (540, 230)), (wt('texas') - .15, L[3], '{Texas}', 66, ('txg', 0, 0)), (wt('idaho', L[2]), L[3], '{Idaho}', 66, ('idg', 0, 0)),
+      (L[2], wt('bigger') - .05, 'Idaho in {1863}', 78, (540, 230)), (wt('bigger') - .05, L[3], 'About {20%}\nbigger', 74, (540, 250)), (wt('giant') - .1, L[3], '{Texas}', 66, ('txg', 0, 0)), (wt('idaho', L[2]), L[3], '{Idaho}', 66, ('idg', 0, 0)),
       (wt('montana', L[3]), L[4], '{All} of Montana', 60, ('mt', -20, 0)), (wt('almost', L[3]), L[4], '{Almost all}\nof Wyoming', 54, ('wy', -60, 60)),
       (L[4] + .5, wt('smaller') - .45, 'Idaho asks\n{Congress}', 70, (540, 270)), (wt('smaller'), L[5], "{Idaho's} plan", 66, ('ask', 0, 0)), (wt('rocky'), L[5] + .3, 'Rocky\n{Mountains}', 56, ('rock', 170, -170)),
       (wt('missoula'), L[6], '{Missoula}', 70, ('mis', 0, -120)),
@@ -53,7 +53,7 @@ def cap(ws, on):
 def comp(n):
     t = n / 30; pf = min(NF - 1, n // 2); im = Image.open(f'blender/plates/{pf:04d}.png').convert('RGB')
     for a, b, tx, s, wh in LB:
-        if not a - .01 <= t < b: continue
+        if not a - .01 <= t < b - .034: continue   # one frame early: never spill onto the next shot
         c = card(tx, s); k = min(1, (t - a) / .18) if a > 0 else 1; sc = 1 if k >= 1 else .7 + .36 * k if k < .8 else 1.04
         if sc != 1: c = c.resize((int(c.width * sc), int(c.height * sc)), Image.BILINEAR)
         if isinstance(wh[0], str):
@@ -62,7 +62,7 @@ def comp(n):
             x, y = p[0] + wh[1], p[1] + wh[2]
         else: x, y = wh
         x = min(1080 - 30 - c.width / 2, max(30 + c.width / 2, x)); y = min(1230 - c.height / 2, max(170 + c.height / 2, y)); im.paste(c, (int(x - c.width / 2), int(y - c.height / 2)), c)
-    for a, b, ws in CAPS:
+    for a, b, ws in CAPS[1:]:   # hook card alone first (vidIQ: one readable line at the start)
         if a - .02 <= t < b - .02:
             on = max([i for i, w in enumerate(ws) if w[1] <= t + .03] or [0]); c = cap(ws, on); im.paste(c, (540 - c.width // 2, 1370 - c.height // 2), c)
     return im
