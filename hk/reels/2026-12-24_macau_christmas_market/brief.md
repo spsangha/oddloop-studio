@@ -5,3 +5,4 @@ Run 82327c08, Reel (A). Border Reel, tag 【澳門 MACAU】, FESTIVE.
 - monetisation: opening style = moving carousel, scene-first price; end-card style = FESTIVE gift tag; max chips on screen = 1.
 - Klook line: no, on hold.
 - Known limits: sets are drawn interpretations; bus fare and stop from a guide page, route from DSAT.
+- Final QA: GATE PASS, no-repeat check OK, contact sheet viewed (24 Dec 2026).

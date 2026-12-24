@@ -5,3 +5,4 @@ Run 82327c08, Reel (B). News, HARBOUR.
 - monetisation: opening style = platform scene with news flag; end-card style = HARBOUR ticket; max chips on screen = 1.
 - Klook line: no, on hold.
 - Known limits: sets are drawn interpretations.
+- Final QA: GATE PASS, no-repeat check OK, contact sheet viewed (24 Dec 2026).

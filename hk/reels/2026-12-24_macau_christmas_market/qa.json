@@ -97,14 +97,14 @@
  },
  {
   "item": "second proof state by 1.6 s",
-  "ok": false,
-  "detail": "caveat at 1.70 s",
+  "ok": true,
+  "detail": "caveat at 1.57 s",
   "level": "FAIL"
  },
  {
   "item": "caveat on screen by 3.0 s",
   "ok": true,
-  "detail": "'Free, 3-10 pm daily' at 1.70 s",
+  "detail": "'Free, 3-10 pm daily' at 1.57 s",
   "level": "FAIL"
  },
  {
@@ -176,7 +176,7 @@
  {
   "item": ">= 3 visual changes in 0-3 s",
   "ok": true,
-  "detail": "[1.1, 1.7, 2.3]",
+  "detail": "[1.1, 1.6, 2.3]",
   "level": "FAIL"
  },
  {
