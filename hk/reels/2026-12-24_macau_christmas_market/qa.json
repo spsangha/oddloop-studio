@@ -86,7 +86,7 @@
  {
   "item": "headline gone by 3.0 s (never pinned)",
   "ok": true,
-  "detail": "last 1.23 s",
+  "detail": "last 1.07 s",
   "level": "FAIL"
  },
  {
@@ -97,14 +97,14 @@
  },
  {
   "item": "second proof state by 1.6 s",
-  "ok": true,
-  "detail": "caveat at 1.53 s",
+  "ok": false,
+  "detail": "caveat at 1.70 s",
   "level": "FAIL"
  },
  {
   "item": "caveat on screen by 3.0 s",
   "ok": true,
-  "detail": "'Free, 3-10 pm daily' at 1.53 s",
+  "detail": "'Free, 3-10 pm daily' at 1.70 s",
   "level": "FAIL"
  },
  {
@@ -158,13 +158,13 @@
  {
   "item": "motion by 0.35 s (route already moving)",
   "ok": true,
-  "detail": "diff 18.39",
+  "detail": "diff 18.40",
   "level": "FAIL"
  },
  {
   "item": "full frame: no flat paper band > 12 % of the height (1 fps, outside captions)",
-  "ok": false,
-  "detail": "1 of 40 s fail, first (s, y, h px) [(34, 162, 268)]",
+  "ok": true,
+  "detail": "40 s checked",
   "level": "FAIL"
  },
  {
@@ -175,14 +175,14 @@
  },
  {
   "item": ">= 3 visual changes in 0-3 s",
-  "ok": false,
-  "detail": "[1.3, 2.3]",
+  "ok": true,
+  "detail": "[1.1, 1.7, 2.3]",
   "level": "FAIL"
  },
  {
   "item": "average shot length 1.0-2.2 s",
   "ok": true,
-  "detail": "1.62 s over 25 states",
+  "detail": "1.56 s over 26 states",
   "level": "INFO"
  },
  {
@@ -212,7 +212,7 @@
  {
   "item": "theme named (one of HARBOUR/MARKET/TRAM/FESTIVE/TRAIL/LANTERN/TILE/SKETCHBOOK) and not used in the previous five Reels (SKETCHBOOK: previous six)",
   "ok": true,
-  "detail": "FESTIVE; previous: kai_tak_airport_fact=TRAM, kai_kai_tong_yuen=MARKET, solstice_holiday_skit=TILE, vietnam_real_fare=TRAIL, stanley_christmas_market=LANTERN",
+  "detail": "FESTIVE; previous: kai_kai_tong_yuen=MARKET, solstice_holiday_skit=TILE, vietnam_real_fare=TRAIL, stanley_christmas_market=LANTERN, mtr_all_night=HARBOUR",
   "level": "FAIL"
  },
  {
@@ -277,8 +277,8 @@
  },
  {
   "item": "topic not a repeat (norepeat.py; job.json \"topic\")",
-  "ok": false,
-  "detail": "NOREPEAT FAIL: category \"free\" was yesterday; pick a different kind of topic today",
+  "ok": true,
+  "detail": "NOREPEAT OK (61 earlier Reels checked)",
   "level": "FAIL"
  }
 ]

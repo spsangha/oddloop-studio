@@ -163,8 +163,8 @@
  },
  {
   "item": "full frame: no flat paper band > 12 % of the height (1 fps, outside captions)",
-  "ok": false,
-  "detail": "2 of 18 s fail, first (s, y, h px) [(16, 12, 290), (17, 12, 290)]",
+  "ok": true,
+  "detail": "18 s checked",
   "level": "FAIL"
  },
  {
@@ -277,8 +277,8 @@
  },
  {
   "item": "topic not a repeat (norepeat.py; job.json \"topic\")",
-  "ok": false,
-  "detail": "NOREPEAT FAIL: category \"transport\" was yesterday; pick a different kind of topic today",
+  "ok": true,
+  "detail": "NOREPEAT OK (60 earlier Reels checked)",
   "level": "FAIL"
  }
 ]
