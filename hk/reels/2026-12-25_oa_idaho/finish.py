@@ -30,9 +30,9 @@ LB = [(0, 1.62, 'Why is Idaho\nso {skinny?}', 88, (540, 270)),
       (L[4] + .5, wt('smaller') - .45, 'Idaho asks\n{Congress}', 70, (540, 270)), (wt('smaller'), L[5], "{Idaho's} plan", 66, ('ask', 0, 0)), (wt('rocky'), L[5] + .3, 'Rocky\n{Mountains}', 56, ('rock', 170, -170)),
       (wt('missoula'), L[6], '{Missoula}', 70, ('mis', 0, -120)),
       (wt('sidney') - .1, wt('went') - .1, 'Judge {Sidney\nEdgerton}', 70, (540, 270)), (wt('congress', L[6]), L[7], '{Congress}', 72, (540, 270)),
-      (wt('montana', L[7]), L[8], '{Montana}', 72, (640, 330)), (wt('bitterroot'), L[8], 'Bitterroot\n{Mountains}', 58, (640, 560)),
+      (wt('montana', L[7]), wt('bitterroot') - .05, '{Montana}', 72, ('bit', 330, 20)), (wt('bitterroot'), L[8], 'Bitterroot\n{Mountains}', 58, ('bit', 330, 20)),
       (L[8] + .35, L[9], '{26 May} 1864', 74, (540, 250)), (wt('first'), wt('and', L[9]) - .05, 'First {governor}', 72, (540, 300)), (wt('too', L[9]), L[10], '{Too late}', 84, (540, 250)),
-      (L[10] + .3, L[11], '{Myth}', 100, (540, 290)), (L[11] + .5, L[12], 'Surveyed\n{1904 to 1906}', 70, (540, 290)), (wt('valleys'), wt('left'), 'Lost {valleys}', 66, (640, 330))]
+      (L[10] + .3, L[11], '{Myth}', 100, (540, 290)), (L[11] + .5, L[12], 'Surveyed\n{1904 to 1906}', 70, (540, 290)), (wt('valleys'), wt('left'), 'Lost {valleys}', 66, (640, 540))]
 NUM = {'forty-five': '45', 'eighteen': '', 'sixty-three,': '1863,', 'sixty-four,': '1864,', 'forty': '40'}
 CH = []; cur = []
 for i, (w, a, b) in enumerate(W):
