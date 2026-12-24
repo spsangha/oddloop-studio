@@ -1,0 +1,837 @@
+{
+ "slug": "macau_christmas_market",
+ "voice": {
+  "voice": "en-US-AvaNeural",
+  "rate": "+4%",
+  "fx": "b2",
+  "gaps": {
+   "default": 0.25,
+   "inner": 0.3
+  },
+  "max_silence": 0.28,
+  "silence_rms": 0.03
+ },
+ "lines": [
+  {
+   "text": "This Macau merry-go-round costs nothing.",
+   "zh": "澳門呢個旋轉木馬 免費玩",
+   "caps": [
+    [
+     3,
+     "澳門呢個旋轉木馬"
+    ],
+    [
+     2,
+     "完全免費"
+    ]
+   ]
+  },
+  {
+   "text": "It's at the Christmas market in Tap Seac Square, until January 2.",
+   "zh": "塔石廣場聖誕市集 至1月2日",
+   "caps": [
+    [
+     5,
+     "聖誕市集"
+    ],
+    [
+     4,
+     "就喺塔石廣場"
+    ],
+    [
+     3,
+     "至1月2日"
+    ]
+   ],
+   "say": "It's at the Christmas market in Tap See-ack Square, until January second."
+  },
+  {
+   "text": "The little train and maze are free too, 3 to 10 pm daily.",
+   "zh": "小火車同迷宮都免費 每日下午3至晚上10點",
+   "caps": [
+    [
+     5,
+     "小火車同迷宮"
+    ],
+    [
+     3,
+     "一樣免費"
+    ],
+    [
+     5,
+     "每日下午3至晚上10點"
+    ]
+   ],
+   "say": "The little train and maze are free too, three to ten p.m. daily."
+  },
+  {
+   "text": "To cut the queue, book a number online first.",
+   "zh": "想快啲 先上網預約取籌",
+   "caps": [
+    [
+     4,
+     "想減少排隊"
+    ],
+    [
+     5,
+     "先上網預約取籌"
+    ]
+   ]
+  },
+  {
+   "text": "24 stalls sell gifts and snacks. Open till midnight on December 24, 25 and 31.",
+   "zh": "24個攤檔 12月24、25、31日開到午夜12點",
+   "caps": [
+    [
+     6,
+     "24個禮品小食攤檔"
+    ],
+    [
+     3,
+     "開到午夜12點"
+    ],
+    [
+     6,
+     "12月24、25同31日"
+    ]
+   ],
+   "say": "Twenty-four stalls sell gifts and snacks. Open till midnight on December twenty-fourth, twenty-fifth and thirty-first."
+  },
+  {
+   "text": "From Hong Kong, the bridge bus is HK$65, or HK$70 after midnight.",
+   "zh": "香港出發 金巴$65 午夜後$70",
+   "caps": [
+    [
+     3,
+     "由香港出發"
+    ],
+    [
+     5,
+     "金巴日間$65"
+    ],
+    [
+     4,
+     "午夜後$70"
+    ]
+   ],
+   "say": "From Hong Kong, the bridge bus is sixty-five dollars, or seventy dollars after midnight."
+  },
+  {
+   "text": "Bring your Hong Kong ID card, or passport if visiting.",
+   "zh": "記得帶身份證 旅客帶護照",
+   "caps": [
+    [
+     6,
+     "記得帶香港身份證"
+    ],
+    [
+     4,
+     "旅客就帶護照"
+    ]
+   ]
+  },
+  {
+   "text": "From Macau Port, take bus 101 to Senado Square for 6 patacas.",
+   "zh": "澳門口岸搭101巴士 6蚊澳門幣到議事亭前地",
+   "caps": [
+    [
+     3,
+     "由澳門口岸"
+    ],
+    [
+     3,
+     "搭101號巴士"
+    ],
+    [
+     6,
+     "6澳門元到議事亭前地"
+    ]
+   ],
+   "say": "From Macau Port, take bus one oh one to Senado Square for six patacas."
+  },
+  {
+   "text": "See the giant light tree, then walk about 15 minutes.",
+   "zh": "睇埋巨型燈樹 再行約15分鐘",
+   "caps": [
+    [
+     5,
+     "睇埋巨型聖誕燈樹"
+    ],
+    [
+     5,
+     "再行約15分鐘"
+    ]
+   ],
+   "say": "See the giant light tree, then walk about fifteen minutes."
+  },
+  {
+   "text": "What would you ride first? Comment below.",
+   "zh": "你會先玩邊樣？留言話我知",
+   "caps": [
+    [
+     5,
+     "你會先玩邊樣？"
+    ],
+    [
+     2,
+     "留言話我知"
+    ]
+   ]
+  }
+ ],
+ "format": "map",
+ "look": "map_day",
+ "captions_from": 3.0,
+ "tail": 0.85,
+ "music": null,
+ "foley": true,
+ "zh_min": 44,
+ "proof_at": 1.5,
+ "no_photo_reason": "owner rule: no real photos or video and no AI images; the whole Reel is drawn in code in Blender (sketch-motion ink method) with an OSM map beat",
+ "date": "2026-12-24",
+ "out": "HKUnlocked_macau_christmas_market.mp4",
+ "format_row": 0,
+ "credits": [
+  "Animation drawn in code by HK Unlocked (Blender)",
+  "Map data © OpenStreetMap contributors (ODbL)"
+ ],
+ "theme": "FESTIVE",
+ "category": "free",
+ "route_guide": true,
+ "content_format": "F1 Deal of the day with F27 border route (MAIN, Thursday)",
+ "opener_pattern": "Scene-first: a turning carousel at dusk, then a rider close-up with the free line",
+ "gate": {
+  "dur": [
+   30,
+   45
+  ],
+  "words": [
+   80,
+   110
+  ],
+  "proof_tag": "caveat"
+ },
+ "palette": [
+  "2b2624",
+  "efe6d4",
+  "b4483f",
+  "eebc55",
+  "3f9f98"
+ ],
+ "headline": {
+  "en": "{Free} merry-go-round\nin Macau",
+  "zh": "{免費玩} 澳門旋轉木馬",
+  "until": 1.1,
+  "max_w": 760,
+  "size_en": 60,
+  "width": 830
+ },
+ "plate": {
+  "file": "blender/plates/%04d.png",
+  "made_by": "HK Unlocked, Blender",
+  "frames": 581,
+  "blend": false,
+  "vignette": 0.1,
+  "keys": [
+   [
+    0,
+    0
+   ],
+   [
+    1.449,
+    21
+   ],
+   [
+    1.45,
+    22
+   ],
+   [
+    "L2-0.001",
+    37
+   ],
+   [
+    "L2",
+    38
+   ],
+   [
+    "L3-0.001",
+    101
+   ],
+   [
+    "L3",
+    102
+   ],
+   [
+    "L3+1.949",
+    130
+   ],
+   [
+    "L3+1.95",
+    131
+   ],
+   [
+    "L4-0.001",
+    160
+   ],
+   [
+    "L4",
+    161
+   ],
+   [
+    "L5-0.001",
+    201
+   ],
+   [
+    "L5",
+    202
+   ],
+   [
+    "L5+3.449",
+    252
+   ],
+   [
+    "L5+3.45",
+    253
+   ],
+   [
+    "L6-0.001",
+    303
+   ],
+   [
+    "L6",
+    304
+   ],
+   [
+    "L7-0.001",
+    387
+   ],
+   [
+    "L7",
+    388
+   ],
+   [
+    "L8-0.001",
+    438
+   ],
+   [
+    "L8",
+    439
+   ],
+   [
+    "L8+2.399",
+    475
+   ],
+   [
+    "L8+2.4",
+    476
+   ],
+   [
+    "L9-0.001",
+    508
+   ],
+   [
+    "L9",
+    509
+   ],
+   [
+    "L9+1.35",
+    530
+   ],
+   [
+    "L10-0.001",
+    530
+   ],
+   [
+    "L10",
+    531
+   ],
+   [
+    "end",
+    580
+   ]
+  ],
+  "tags": [
+   {
+    "from": "L2+2.4",
+    "until": "L3-0.1",
+    "en": "Free entry, till 2 Jan",
+    "zh": "免費入場 至1月2日",
+    "kind": "chip"
+   },
+   {
+    "from": "L3+2.6",
+    "until": "L4-0.1",
+    "en": "Rides: 3-10 pm daily",
+    "zh": "機動遊戲 下午3至晚10",
+    "kind": "chip"
+   },
+   {
+    "from": "L4+0.5",
+    "until": "L5-0.1",
+    "en": "Number tags: iam.gov.mo",
+    "zh": "網上取籌 iam.gov.mo",
+    "kind": "chip"
+   },
+   {
+    "from": "L5+3.0",
+    "until": "L6-0.1",
+    "en": "24, 25, 31 Dec: till 12 mn",
+    "zh": "12月24 25 31日 至午夜12點",
+    "kind": "chip"
+   },
+   {
+    "from": "L6+1.3",
+    "until": "L7-0.1",
+    "en": "HK$65 day, HK$70 night",
+    "zh": "金巴 日間$65 午夜後$70",
+    "kind": "chip"
+   },
+   {
+    "from": "L7+0.6",
+    "until": "L8-0.1",
+    "en": "HKID card or passport",
+    "zh": "香港身份證 或護照",
+    "kind": "chip"
+   },
+   {
+    "from": "L8+0.8",
+    "until": "L9-0.1",
+    "en": "Bus 101: MOP6",
+    "zh": "101巴士 澳門幣6元",
+    "kind": "chip"
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "from": 0,
+   "kind": "plate"
+  },
+  {
+   "from": "L9+1.35",
+   "kind": "map"
+  },
+  {
+   "from": "L10",
+   "kind": "summary",
+   "on_plate": true,
+   "big": true,
+   "y": 330,
+   "title_en": "Macau Christmas market",
+   "title_zh": "塔石廣場市集",
+   "rows": [
+    {
+     "en": "Rides 3-10 pm, till 2 Jan",
+     "zh": "木馬 小火車 迷宮 至1月2日",
+     "value": "Free"
+    },
+    {
+     "en": "Bridge bus from Hong Kong",
+     "zh": "金巴 午夜後 HK$70",
+     "value": "HK$65"
+    },
+    {
+     "en": "Bus 101, then 15 min walk",
+     "zh": "101巴士到議事亭前地 再行15分鐘",
+     "value": "MOP6"
+    }
+   ],
+   "foot": "Macao govt and HZMB sites, checked 24 Dec 2026 · OSM"
+  }
+ ],
+ "topic": {
+  "place": "Tap Seac Square Christmas market, Macau (塔石廣場聖誕市集)",
+  "angle": "free merry-go-round, little train and maze 3-10 pm, midnight closing on 24, 25, 31 Dec, bridge bus HK$65 plus bus 101, 15-minute walk from the Senado Square light tree",
+  "category": "free",
+  "tags": [
+   "tap seac square",
+   "macau christmas market",
+   "free merry-go-round",
+   "senado square light tree"
+  ]
+ },
+ "improve": {
+  "fixes": "chips sit only inside their own spoken line; Hong Kong start, price, time, papers and payment all said",
+  "new": "first Tap Seac Square and Senado Square sets: carousel with bobbing horses, little train, hedge maze, timber huts, cube light tree and tunnel, bus 101 at the port",
+  "from": "content list border slot, not run since 19 Dec"
+ },
+ "sameness": "checked vs 23 Dec (LANTERN market lane; TRAIL handphone fare) and 22 Dec: opens on a turning carousel, FESTIVE gift end card, all new sets; differs from the 5 Dec light festival and 17 Dec bridge-vs-ferry Reels",
+ "caveat": {
+  "at": 1.4,
+  "text": "Free, 3-10 pm daily",
+  "zh": "每日下午3至晚10 免費",
+  "tag": "caveat",
+  "pos": [
+   60,
+   276
+  ],
+  "until": 2.4
+ },
+ "map": {
+  "area": "macautown",
+  "view": [
+   113.536,
+   22.19,
+   113.551,
+   22.201
+  ],
+  "mpp": 1.0,
+  "route": [],
+  "extra_routes": [
+   {
+    "from": "L9+1.45",
+    "dur": 1.3,
+    "pts": [
+     [
+      113.539651,
+      22.193451
+     ],
+     [
+      113.539635,
+      22.193467
+     ],
+     [
+      113.539699,
+      22.193525
+     ],
+     [
+      113.539591,
+      22.193627
+     ],
+     [
+      113.539815,
+      22.193764
+     ],
+     [
+      113.540148,
+      22.194042
+     ],
+     [
+      113.540359,
+      22.194291
+     ],
+     [
+      113.540404,
+      22.194245
+     ],
+     [
+      113.540554,
+      22.194417
+     ],
+     [
+      113.540512,
+      22.194568
+     ],
+     [
+      113.540945,
+      22.194668
+     ],
+     [
+      113.541017,
+      22.194625
+     ],
+     [
+      113.541336,
+      22.194501
+     ],
+     [
+      113.54148,
+      22.194445
+     ],
+     [
+      113.542006,
+      22.194478
+     ],
+     [
+      113.542064,
+      22.194482
+     ],
+     [
+      113.542078,
+      22.194483
+     ],
+     [
+      113.542249,
+      22.194502
+     ],
+     [
+      113.542618,
+      22.194543
+     ],
+     [
+      113.542768,
+      22.194578
+     ],
+     [
+      113.542817,
+      22.19459
+     ],
+     [
+      113.542886,
+      22.194606
+     ],
+     [
+      113.54305,
+      22.194659
+     ],
+     [
+      113.54329,
+      22.194736
+     ],
+     [
+      113.543344,
+      22.194754
+     ],
+     [
+      113.543403,
+      22.194773
+     ],
+     [
+      113.543678,
+      22.194838
+     ],
+     [
+      113.543958,
+      22.194904
+     ],
+     [
+      113.543996,
+      22.194914
+     ],
+     [
+      113.544102,
+      22.194945
+     ],
+     [
+      113.544208,
+      22.19498
+     ],
+     [
+      113.544276,
+      22.195004
+     ],
+     [
+      113.544335,
+      22.195033
+     ],
+     [
+      113.544403,
+      22.195072
+     ],
+     [
+      113.544423,
+      22.195099
+     ],
+     [
+      113.544537,
+      22.19503
+     ],
+     [
+      113.544709,
+      22.194927
+     ],
+     [
+      113.544784,
+      22.195037
+     ],
+     [
+      113.544963,
+      22.1953
+     ],
+     [
+      113.545041,
+      22.195414
+     ],
+     [
+      113.545151,
+      22.195575
+     ],
+     [
+      113.545243,
+      22.19571
+     ],
+     [
+      113.545317,
+      22.195819
+     ],
+     [
+      113.545303,
+      22.195816
+     ],
+     [
+      113.545355,
+      22.195883
+     ],
+     [
+      113.54544,
+      22.195992
+     ],
+     [
+      113.54545,
+      22.195985
+     ],
+     [
+      113.545464,
+      22.196004
+     ],
+     [
+      113.545471,
+      22.196012
+     ],
+     [
+      113.545818,
+      22.196457
+     ],
+     [
+      113.54616,
+      22.196896
+     ],
+     [
+      113.54664,
+      22.197511
+     ],
+     [
+      113.546793,
+      22.197403
+     ],
+     [
+      113.546823,
+      22.197443
+     ],
+     [
+      113.546844,
+      22.197471
+     ],
+     [
+      113.546905,
+      22.197553
+     ],
+     [
+      113.546814,
+      22.197639
+     ],
+     [
+      113.546845,
+      22.197673
+     ],
+     [
+      113.546883,
+      22.197715
+     ],
+     [
+      113.546908,
+      22.197744
+     ],
+     [
+      113.546942,
+      22.197779
+     ],
+     [
+      113.546989,
+      22.197845
+     ]
+    ]
+   }
+  ],
+  "camera": [
+   [
+    0,
+    113.54332,
+    22.19525,
+    1.12
+   ],
+   [
+    "L9+1.35",
+    113.54332,
+    22.19525,
+    1.12
+   ],
+   [
+    "end",
+    113.54332,
+    22.19525,
+    1.05
+   ]
+  ],
+  "progress": [
+   [
+    0,
+    0.0
+   ],
+   [
+    "end",
+    0.0
+   ]
+  ],
+  "pins": [
+   {
+    "at": [
+     113.53965,
+     22.19345
+    ],
+    "col": "gold",
+    "from": "L9+1.35"
+   },
+   {
+    "at": [
+     113.54699,
+     22.19785
+    ],
+    "col": "teal",
+    "from": "L9+1.35"
+   }
+  ],
+  "labels": [
+   {
+    "en": "Senado Square stop",
+    "zh": "議事亭前地 101巴士",
+    "at": [
+     113.53965,
+     22.19345
+    ],
+    "off": [
+     130,
+     70
+    ],
+    "anchor": "mt",
+    "size": 44,
+    "from": "L9+1.35",
+    "until": "L10"
+   },
+   {
+    "en": "Tap Seac Square",
+    "zh": "塔石廣場 市集",
+    "at": [
+     113.54699,
+     22.19785
+    ],
+    "off": [
+     -60,
+     -80
+    ],
+    "anchor": "mb",
+    "size": 46,
+    "from": "L9+1.35",
+    "until": "L10"
+   },
+   {
+    "en": "About 15 min walk",
+    "zh": "步行約15分鐘",
+    "at": [
+     113.54332,
+     22.19565
+    ],
+    "off": [
+     -40,
+     -10
+    ],
+    "anchor": "rb",
+    "size": 46,
+    "from": "L9+2.0",
+    "until": "L10"
+   }
+  ],
+  "waves": 0.0,
+  "north_land": true
+ }
+}
