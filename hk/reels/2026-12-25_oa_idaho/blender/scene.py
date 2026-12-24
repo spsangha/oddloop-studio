@@ -704,7 +704,7 @@ ease(mr_, 'scale', 2, [(fM, 2.5), (fM + 8, 4.0)]); ease(wr_, 'scale', 2, [(fW, 2
 ask = slab('ask', G['ASK'], 0, 1.8, AMB, AMBD); onoff([ask], [(B['k'], B['e'])]); mt3 = slab('mt3', G['EMT'], 0, .7, MTB, toon('mtd', hx('3f6f80'))); onoff([mt3], [(B['k'], B['e'])])
 DV = along(G['DIV'], 1.45); fR = fr(wt('rocky', L[4])) - 6; dvo = []
 for i, (x, y) in enumerate(DV):
-    r_ = random.Random(i).uniform(.8, 1.15); q = peak(f'dv{i}', x, y, 0, .95 * r_, 2.7 * r_ + 1.4, a=i); dvo += [q, bpy.data.objects[f'dv{i}s']]
+    r_ = random.Random(i).uniform(.8, 1.15); q = peak(f'dv{i}', x, y, 0, 1.15 * r_, 1.9 * r_ + 1.8, a=i); dvo += [q, bpy.data.objects[f'dv{i}s']]
     f0 = B['k'] - 1 + int(max(0, fR - B['k']) * .3 + i * .5)
     for o in dvo[-2:]:
         z1 = o.location.z; ease(o, 'location', 2, [(f0, z1 - 5), (f0 + 7, z1)])
@@ -717,7 +717,7 @@ BP = [p[:2] for p in G['BIT'] if 45.4 < p[2] < 48.1]; fB = fr(wt('border', L[7])
 line = ribbon('bline', [p[:2] for p in G['BIT']][::3], 1.45, .2, REDT, (fB - 2, fB + 24)); onoff([line], [(fB - 2, B['v'])])
 fBt = fr(wt('bitterroot')) - 22
 for i, (x, y) in enumerate(BM):
-    r_ = random.Random(50 + i).uniform(.8, 1.1); peak(f'bt{i}', x - .5, y - .3, 0, .8 * r_, 2.4 * r_ + 1.2, a=i)
+    r_ = random.Random(50 + i).uniform(.8, 1.1); peak(f'bt{i}', x - .5, y - .3, 0, 1.0 * r_, 1.6 * r_ + 1.4, a=i)
     for o in (bpy.data.objects[f'bt{i}'], bpy.data.objects[f'bt{i}s']):
         bto.append(o); z1 = o.location.z; f0 = fBt + i // 2; ease(o, 'location', 2, [(f0, z1 - 5), (f0 + 7, z1)])
 onoff(bto, [(B['n'], B['v'])])
@@ -730,7 +730,7 @@ def path(nm, f0, keys, lens=24):
     for ob in (c, bpy.data.objects[nm + '_tgt']):
         for fc in ob.animation_data.action.fcurves:
             for kp in fc.keyframe_points: kp.interpolation = 'BEZIER'; kp.handle_left_type = kp.handle_right_type = 'AUTO_CLAMPED'
-HOOK = ((-7.0, -21.0, 41), (-5.2, 5.2, 0))
+HOOK = ((-4.6, -23.0, 44), (-3.0, 4.6, 0))
 path('A', 0, [(0, *HOOK), (9, *HOOK), (30, (-9.4, 11.2, 6.6), (-10.1, 19.6, 2.0)), (B['s'], (-9.9, 11.6, 6.1), (-10.1, 19.6, 2.1))])
 shot('As', B['s'], B['g'] - 1, (-.2, -39, 33), (-.2, -8.5, 0), (-.2, -41, 36), (-.2, -7.5, 0))
 shot('G', B['g'], B['m'] - 1, (16, -84, 104), (16, -37, 0), (16, -81, 100), (16, -37, 0))
@@ -752,7 +752,7 @@ def wallmap(nm, x, y, z, s, key, p=None):
     return r
 H_, b0 = begin('HALL', (1000, 0, 0))
 prim('plane', 'hfl', (0, 0, 0), (9, 12, 1), PLANK, coll=GROUND)
-boxes_obj('hw', [(0, 6, 3, 16, .3, 6, 0), (-6, 0, 3, .3, 14, 6, 0), (6, 0, 3, .3, 14, 6, 0)] + [(0, 5.8, .3 + i * .5, 12, .06, .05, 1) for i in range(12)] + [(-5.8, 0, .3 + i * .5, .06, 14, .05, 1) for i in range(12)] + [(5.8, 0, .3 + i * .5, .06, 14, .05, 1) for i in range(12)] + [(0, -4 + i * 3.2, 5.9, 12, .35, .35, 1) for i in range(4)], [WOOD, WOODD])
+boxes_obj('hw', [(0, 6, 3, 16, .3, 6, 0), (-6, 0, 3, .3, 14, 6, 0), (6, 0, 3, .3, 14, 6, 0)] + [(0, 5.8, .3 + i * .5, 12, .06, .05, 1) for i in range(12)] + [(-5.8, 0, .3 + i * .5, .06, 14, .05, 1) for i in range(12)] + [(5.8, 0, .3 + i * .5, .06, 14, .05, 1) for i in range(12)] + [(0, -4 + i * 3.2, 5.9, 12, .35, .35, 1) for i in range(4)] + [(0, 0, 6.15, 12, 14, .1, 0)], [WOOD, WOODD])
 wallmap('hm', 0, 5.6, 3.55, .062, (('G63', AMB),))
 for s_ in (-1, 1): boxes_obj(f'hwin{s_}', [(s_ * 4.2, 5.75, 3.4, 1.5, .12, 2.1, 0), (s_ * 4.2, 5.7, 3.4, 1.3, .12, 1.9, 1), (s_ * 4.2, 5.62, 3.4, .08, .1, 1.9, 0), (s_ * 4.2, 5.62, 3.4, 1.3, .1, .08, 0)], [CREAM, glow('winl', hx('ffe2a0'))])
 boxes_obj('htb', [(0, 1.0, .86, 5.4, 1.7, .1, 0), (0, 1.0, .45, 4.8, 1.2, .75, 1)] + [(-1.5 + i * 1.1, .8 + .3 * (i % 2), .93, .55, .4, .02, 2) for i in range(4)], [WOOD, WOODD, CREAM])
@@ -779,7 +779,7 @@ edgerton('ed', 0, 0, 0, walk=(-1.5, 2.8, .7, -1.0, B['e'], B['c'] + 3)); rolled(
 for i in range(9): prim('sph', f'ft{i}', (-1.6 - i * .13 + (.13 if i % 2 else -.13), 3.2 + i * .75, .02), (.09, .16, .012), toon('foot', hx('c5ccd2')), coll=GROUND, seg=8)
 for i in range(70):
     r_ = random.Random(i); x, y, z = r_.uniform(-6, 6), r_.uniform(-4, 12), r_.uniform(0, 8); o = prim('sph', f'fl{i}', (x, y, z), (.045,) * 3, glow('flk', (1, 1, 1)), coll=NOINK, seg=6); drv(o, 'location', 2, f'({z:.2f}-0.11*frame)%8'); drv(o, 'location', 0, f'{x:.2f}+0.3*sin(frame*0.1+{i})')
-shot('E', B['e'], B['c'] - 1, (1.0, -6.0, 1.7), (-.3, 3, 2.0), (.8, -5.0, 1.65), (.0, 3, 1.95), 26)
+shot('E', B['e'], B['c'] - 1, (1.1, -4.2, 1.6), (-.4, 3, 1.95), (1.0, -3.9, 1.6), (.1, 3, 1.85), 25)
 setclose(S_, b0)
 # =============== the Capitol, Washington ===============
 C_, b0 = begin('CAP', (1500, 0, 0)); MARB = toon('marb', hx('f1ece0')); MARD = toon('mard', hx('cfc8b8'))
@@ -798,7 +798,7 @@ setclose(C_, b0)
 # =============== Congress votes ===============
 V_, b0 = begin('CONG', (1800, 0, 0)); CARP = toon('carp', hx('a8483f')); WALL = toon('vwall', hx('e6d9bb'))
 prim('plane', 'vfl', (0, 4, 0), (12, 16, 1), CARP, coll=GROUND)
-boxes_obj('vw', [(0, 9, 5, 18, .3, 10, 0), (-7.5, 2, 5, .3, 16, 10, 0), (7.5, 2, 5, .3, 16, 10, 0), (0, 8.8, 5.6, 15, .4, .35, 1), (0, 8.8, .5, 15, .3, 1, 1)], [WALL, WOOD])
+boxes_obj('vw', [(0, 9, 5, 18, .3, 10, 0), (-7.5, 2, 5, .3, 16, 10, 0), (7.5, 2, 5, .3, 16, 10, 0), (0, 8.8, 5.6, 15, .4, .35, 1), (0, 8.8, .5, 15, .3, 1, 1), (0, 2, 7.6, 15, 16, .2, 0), (0, 8.7, 7.3, 15, .5, .4, 1)], [WALL, WOOD])
 for s_ in (-1, 1):
     for x in (2.7, 6.2): prim('cyl', f'vc{s_}{x}', (s_ * x, 8.5, 2.9), (.32, .32, 2.8), WHITE, seg=14)
 wallmap('vm', 0, 8.55, 3.45, .062, (('ID', AMB), ('MT', MTB)))
@@ -830,10 +830,10 @@ setclose(Q_, b0)
 # =============== Idaho finds out too late (the same hall, evening) ===============
 O_, b0 = begin('LATE', (2400, 0, 0))
 prim('plane', 'ofl', (0, 0, 0), (9, 12, 1), PLANK, coll=GROUND)
-boxes_obj('ow', [(0, 4.5, 3, 16, .3, 6, 0), (-5, 0, 3, .3, 14, 6, 0), (5, 0, 3, .3, 14, 6, 0)] + [(0, 4.3, .3 + i * .5, 12, .06, .05, 1) for i in range(12)] + [(-4.8, 0, .3 + i * .5, .06, 14, .05, 1) for i in range(12)] + [(4.8, 0, .3 + i * .5, .06, 14, .05, 1) for i in range(12)], [WOOD, WOODD]); wallmap('om', 0, 4.15, 3.5, .062, (('ID', AMB), ('MT', MTB)))
+boxes_obj('ow', [(0, 4.5, 3, 16, .3, 6, 0), (-5, 0, 3, .3, 14, 6, 0), (5, 0, 3, .3, 14, 6, 0)] + [(0, 4.3, .3 + i * .5, 12, .06, .05, 1) for i in range(12)] + [(-4.8, 0, .3 + i * .5, .06, 14, .05, 1) for i in range(12)] + [(4.8, 0, .3 + i * .5, .06, 14, .05, 1) for i in range(12)] + [(0, 0, 6.15, 12, 14, .1, 0), (0, 2, 5.9, 12, .35, .35, 1)], [WOOD, WOODD]); wallmap('om', 0, 4.15, 3.5, .062, (('ID', AMB), ('MT', MTB)))
 boxes_obj('otb', [(0, .5, .86, 3.0, 1.3, .1, 0), (0, .5, .45, 2.6, .9, .75, 1)], [WOOD, WOODD])
-prim('box', 'onp', (0, .35, 1.32), (.62, .02, .42), CREAM, rot=(-.35, 0, 0)); 
-for i in range(5): prim('box', f'onl{i}', (0, .3 - .0 + .0, 1.52 - i * .09), (.5, .012, .012 if i else .035), DARK, coll=NOINK, rot=(-.35, 0, 0))
+prim('box', 'onp', (0, .3, 1.08), (.5, .015, .26), CREAM, rot=(-.7, 0, 0)); 
+for i in range(5): prim('box', f'onl{i}', (0, .27 - .02 + (.13 - i * .065) * .64, 1.09 + (.13 - i * .065) * .77 + .0), (.4, .008, .010 if i else .028), DARK, coll=NOINK, rot=(-.7, 0, 0))
 for i, x in enumerate((-1.0, .0, 1.05)):
     gent(f'og{i}', x, 1.65, math.pi, i + 60, hat=('top', '', 'wide')[i]); h = bpy.data.objects[f'og{i}_hd']; h.animation_data_clear(); h.rotation_euler = (.25, 0, 0); 
     for s_ in (-1, 1): reach(f'og{i}', s_, 1.05 if i == 1 else 2.35, .5 if i == 1 else 1.9); 
@@ -862,6 +862,8 @@ q = gent('zr', 1.5, 2.6, math.pi, 92, hat='wide'); prim('box', 'zrod', (1.12, 2.
 for i, (x, y, s) in enumerate(((-5.5, 8, 1.5), (-4, 11, 1.2), (5.4, 8, 1.6), (6.6, 12, 1.3))): fir(f'zfr{i}', x, y, s, False)
 shot('Z', B['z'], B['f'] - 1, (.9, -5.2, 2.0), (0, 4, 1.9), (.5, -4.5, 1.95), (0, 4, 1.95), 24)
 setclose(Z_, b0)
+
+for o_ in [o for o in bpy.data.objects if o.name.endswith('_shd')]: bpy.data.objects.remove(o_)
 
 cut()
 # ---------------- 15 fps plate: person gait drivers were written for frame/30 ----------------
