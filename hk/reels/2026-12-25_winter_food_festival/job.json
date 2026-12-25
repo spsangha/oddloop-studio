@@ -52,16 +52,16 @@
  ],
  "lines": [
   {
-   "text": "This food festival is half price if you come early.",
+   "text": "Come early and this food festival's half price.",
    "zh": "呢個美食節 早到即半價",
    "caps": [
     [
-     4,
-     "呢個美食節"
+     2,
+     "早啲嚟"
     ],
     [
      6,
-     "早到入場 即半價"
+     "美食節半價"
     ]
    ]
   },
@@ -436,12 +436,12 @@
    60,
    276
   ],
-  "until": 2.5
+  "until": 2.4
  },
  "topic": {
   "place": "Hong Kong Winter Food Festival, HKCEC, Wan Chai (灣仔會展 香港冬日美食節)",
   "angle": "half-price HK$15 door ticket 10-11:30 am on 26 and 27 Dec, HK$1 bun at 3J29, HK$10 pineapple bun, free food 2 pm and 5 pm, Exit B3 footbridge",
-  "category": "deal",
+  "category": "event",
   "tags": [
    "winter food festival",
    "hkcec",

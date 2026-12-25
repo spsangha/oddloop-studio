@@ -260,7 +260,7 @@
   }
  ],
  "caveat": {
-  "at": 1.95,
+  "at": 1.4,
   "text": "Found on Port Island",
   "zh": "在赤洲發現的化石",
   "tag": "caveat",
@@ -268,7 +268,7 @@
    60,
    276
   ],
-  "until": "L2-0.02"
+  "until": 2.4
  },
  "topic": {
   "place": "Hong Kong Heritage Discovery Centre, Kowloon Park, Tsim Sha Tsui (九龍公園 香港文物探知館)",
