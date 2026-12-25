@@ -22,7 +22,7 @@ The run follows this table for its date. A bigger verified deal that day may sti
 | Tue 22 Dec | Eat | Winter Solstice (Dongzhi, 22 Dec): tong yuen and famous dessert shops, prices | USED 2026-12-22 kai_kai_tong_yuen (main, F2 Food hero, week A; Kai Kai Dessert, Jordan, HK$38) and solstice_holiday_skit (quick, F19 Skit) |
 | Wed 23 Dec | Free deal / getaway | Stanley Plaza Christmas Market by the sea | USED 2026-12-23 stanley_christmas_market (main 12:30, F1 Deal alert swapped in for F3: free shuttle) and vietnam_real_fare (quick 20:30, F1 fare alert, getaway of the week: fly). Next getaway: high-speed rail |
 | Thu 24 Dec | Macau | Christmas Eve in Macau: free Christmas spots, from HK by bridge bus |
-| Fri 25 Dec | Event | Hong Kong Winter Food Festival, HKCEC (24-28 Dec): entry price, best stalls; plus Christmas Day free things |
+| Fri 25 Dec | Event | Hong Kong Winter Food Festival, HKCEC (24-28 Dec): entry price, best stalls; plus Christmas Day free things | USED 2026-12-25 winter_food_festival (main 12:30, F1) and kowloon_park_dinosaurs (quick 20:30, F15) |
 | Sat 26 Dec | Guangdong / getaway | Holiday trip: Guangzhou dim sum by high-speed rail (list 43), built as F27 weekend in Guangzhou for HK$Y (counts as the rail getaway) |
 | Sun 27 Dec | Beach + BBQ | Free beach BBQ pits in winter: Shek O / Big Wave Bay (lists 71, 72, 79) |
 | Mon 28 Dec | Attraction | Christmas Village at The Peak (18 Dec-3 Jan) with Peak Tram tips (list 4) |
