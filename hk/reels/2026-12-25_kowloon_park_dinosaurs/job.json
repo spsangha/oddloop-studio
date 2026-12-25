@@ -27,11 +27,11 @@
   "Animation drawn in code by HK Unlocked (Blender)",
   "Map data © OpenStreetMap contributors (ODbL)"
  ],
- "theme": "TILE",
+ "theme": "MARKET",
  "category": "free",
  "route_guide": true,
  "content_format": "F15 This weekend in HK (QUICK, Friday)",
- "opener_pattern": "Scene-first claim: Hong Kong has its own dinosaur fossils, low angle under a mounted skeleton",
+ "opener_pattern": "Scene-first claim: Hong Kong dinosaur fossils, low angle under a mounted skeleton",
  "gate": {
   "dur": [
    10,
@@ -52,11 +52,11 @@
  ],
  "lines": [
   {
-   "text": "Hong Kong's own dinosaur fossils are free to see.",
+   "text": "Hong Kong's dinosaur fossils are free to see.",
    "zh": "香港出土恐龍化石 免費睇",
    "caps": [
     [
-     5,
+     4,
      "香港出土恐龍化石"
     ],
     [
@@ -260,7 +260,7 @@
   }
  ],
  "caveat": {
-  "at": 1.4,
+  "at": 1.95,
   "text": "Found on Port Island",
   "zh": "在赤洲發現的化石",
   "tag": "caveat",
@@ -268,7 +268,7 @@
    60,
    276
   ],
-  "until": 2.9
+  "until": "L2-0.02"
  },
  "topic": {
   "place": "Hong Kong Heritage Discovery Centre, Kowloon Park, Tsim Sha Tsui (九龍公園 香港文物探知館)",
@@ -286,7 +286,7 @@
   "new": "first dinosaur skeleton, fossil gallery, badge table, magic stage and former barracks sets",
   "from": "content list Friday F15 slot"
  },
- "sameness": "checked vs today's main (TRAM, number-first exterior) and 24 Dec quick (HARBOUR clock): opens inside a gallery under a skeleton, TILE menu end card",
+ "sameness": "checked vs today's main (TRAM, number-first exterior) and 24 Dec quick (HARBOUR clock): opens inside a gallery under a skeleton, MARKET receipt end card",
  "map": {
   "area": "tst",
   "view": [
