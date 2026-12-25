@@ -1,0 +1,429 @@
+{
+ "slug": "kowloon_park_dinosaurs",
+ "voice": {
+  "voice": "en-US-AvaNeural",
+  "rate": "+4%",
+  "fx": "b2",
+  "gaps": {
+   "default": 0.25,
+   "inner": 0.3
+  },
+  "max_silence": 0.28,
+  "silence_rms": 0.03
+ },
+ "format": "map",
+ "look": "map_day",
+ "captions_from": 3.0,
+ "tail": 0.85,
+ "music": null,
+ "foley": true,
+ "zh_min": 44,
+ "proof_at": 1.4,
+ "no_photo_reason": "owner rule: no real photos or video and no AI images; the whole Reel is drawn in code in Blender (sketch-motion ink method) with an OSM map beat",
+ "date": "2026-12-25",
+ "out": "HKUnlocked_kowloon_park_dinosaurs.mp4",
+ "format_row": 0,
+ "credits": [
+  "Animation drawn in code by HK Unlocked (Blender)",
+  "Map data © OpenStreetMap contributors (ODbL)"
+ ],
+ "theme": "TILE",
+ "category": "free",
+ "route_guide": true,
+ "content_format": "F15 This weekend in HK (QUICK, Friday)",
+ "opener_pattern": "Scene-first claim: Hong Kong has its own dinosaur fossils, low angle under a mounted skeleton",
+ "gate": {
+  "dur": [
+   10,
+   20
+  ],
+  "words": [
+   28,
+   50
+  ],
+  "proof_tag": "caveat"
+ },
+ "palette": [
+  "2b2624",
+  "efe6d4",
+  "b4483f",
+  "eebc55",
+  "3f9f98"
+ ],
+ "lines": [
+  {
+   "text": "Hong Kong's own dinosaur fossils are free to see.",
+   "zh": "香港出土恐龍化石 免費睇",
+   "caps": [
+    [
+     5,
+     "香港出土恐龍化石"
+    ],
+    [
+     4,
+     "免費任睇"
+    ]
+   ]
+  },
+  {
+   "text": "This weekend adds games, badge making and a dinosaur photo spot, 10 am to 7 pm.",
+   "zh": "今個週末仲有遊戲 襟章 影相區",
+   "caps": [
+    [
+     4,
+     "今個週末有遊戲"
+    ],
+    [
+     2,
+     "整襟章"
+    ],
+    [
+     5,
+     "仲可以同恐龍影相"
+    ],
+    [
+     5,
+     "早上10點至晚上7點"
+    ]
+   ],
+   "say": "This weekend adds games, badge making and a dinosaur photo spot, ten a.m. to seven p.m."
+  },
+  {
+   "text": "Sunday has four magic shows.",
+   "zh": "星期日有四場魔術表演",
+   "caps": [
+    [
+     5,
+     "星期日有四場魔術"
+    ]
+   ]
+  },
+  {
+   "text": "Take Exit A1 at Tsim Sha Tsui, then walk five minutes into Kowloon Park.",
+   "zh": "尖沙咀站A1出口 行5分鐘入九龍公園",
+   "caps": [
+    [
+     7,
+     "尖沙咀站A1出口"
+    ],
+    [
+     3,
+     "行5分鐘"
+    ],
+    [
+     4,
+     "入九龍公園"
+    ]
+   ],
+   "say": "Take Exit A one at Tsim Sha Tsui, then walk five minutes into Kowloon Park."
+  },
+  {
+   "text": "Which dinosaur is your favourite?",
+   "zh": "你最鍾意邊隻恐龍？",
+   "caps": [
+    [
+     5,
+     "你最鍾意邊隻恐龍？"
+    ]
+   ]
+  }
+ ],
+ "headline": {
+  "en": "{Free} dinosaur fossils\nTsim Sha Tsui",
+  "zh": "{免費} 尖沙咀恐龍化石",
+  "until": 1.35,
+  "max_w": 760,
+  "size_en": 60,
+  "width": 830,
+  "flag": "快訊 NEW"
+ },
+ "plate": {
+  "file": "blender/plates/%04d.png",
+  "made_by": "HK Unlocked, Blender",
+  "frames": 228,
+  "blend": false,
+  "vignette": 0.1,
+  "keys": [
+   [
+    0,
+    0
+   ],
+   [
+    1.399,
+    20
+   ],
+   [
+    1.4,
+    21
+   ],
+   [
+    "L2-0.001",
+    44
+   ],
+   [
+    "L2",
+    45
+   ],
+   [
+    "L2+2.599",
+    83
+   ],
+   [
+    "L2+2.6",
+    84
+   ],
+   [
+    "L3-0.001",
+    125
+   ],
+   [
+    "L3",
+    126
+   ],
+   [
+    "L4-0.001",
+    157
+   ],
+   [
+    "L4",
+    158
+   ],
+   [
+    "L4+2.2",
+    190
+   ],
+   [
+    "L5-0.001",
+    190
+   ],
+   [
+    "L5",
+    191
+   ],
+   [
+    "end",
+    227
+   ]
+  ],
+  "tags": [
+   {
+    "from": "L2+0.5",
+    "until": "L3-0.1",
+    "en": "Free, until Sunday 27 Dec",
+    "zh": "免費 至12月27日星期日",
+    "kind": "chip"
+   },
+   {
+    "from": "L3+0.2",
+    "until": "L4-0.1",
+    "en": "12:45, 2:45, 4:30, 5:45",
+    "zh": "星期日 四場魔術",
+    "kind": "chip"
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "from": 0,
+   "kind": "plate"
+  },
+  {
+   "from": "L4+2.2",
+   "kind": "map"
+  },
+  {
+   "from": "L5",
+   "kind": "summary",
+   "on_plate": true,
+   "big": true,
+   "y": 330,
+   "title_en": "Free dinosaurs",
+   "title_zh": "九龍公園",
+   "rows": [
+    {
+     "en": "Games, badges, photos",
+     "zh": "至星期日 早上10點至晚上7點",
+     "value": "Free"
+    },
+    {
+     "en": "Fossil exhibition",
+     "zh": "恐龍化石展 至2027年5月12日",
+     "value": "Free"
+    },
+    {
+     "en": "Tsim Sha Tsui Exit A1",
+     "zh": "尖沙咀站A1出口 步行5分鐘",
+     "value": "5 min"
+    }
+   ],
+   "foot": "AMO and Development Bureau, 25 Dec 2026 · OSM"
+  }
+ ],
+ "caveat": {
+  "at": 1.4,
+  "text": "Found on Port Island",
+  "zh": "在赤洲發現的化石",
+  "tag": "caveat",
+  "pos": [
+   60,
+   276
+  ],
+  "until": 2.9
+ },
+ "topic": {
+  "place": "Hong Kong Heritage Discovery Centre, Kowloon Park, Tsim Sha Tsui (九龍公園 香港文物探知館)",
+  "angle": "Hong Kong's own dinosaur fossils plus free Christmas Fun Day 25-27 Dec: games, badges, photo spot, four magic shows on Sunday",
+  "category": "free",
+  "tags": [
+   "hong kong dinosaur fossils",
+   "heritage discovery centre",
+   "kowloon park",
+   "free weekend"
+  ]
+ },
+ "improve": {
+  "fixes": "short script, one chip per line",
+  "new": "first dinosaur skeleton, fossil gallery, badge table, magic stage and former barracks sets",
+  "from": "content list Friday F15 slot"
+ },
+ "sameness": "checked vs today's main (TRAM, number-first exterior) and 24 Dec quick (HARBOUR clock): opens inside a gallery under a skeleton, TILE menu end card",
+ "map": {
+  "area": "tst",
+  "view": [
+   114.166,
+   22.2935,
+   114.1755,
+   22.302
+  ],
+  "mpp": 0.42,
+  "route": [],
+  "extra_routes": [
+   {
+    "from": "L4+2.35",
+    "dur": 1.7,
+    "pts": [
+     [
+      114.17195,
+      22.298493
+     ],
+     [
+      114.171906,
+      22.298491
+     ],
+     [
+      114.171894,
+      22.298453
+     ],
+     [
+      114.171674,
+      22.298475
+     ],
+     [
+      114.17104,
+      22.298451
+     ],
+     [
+      114.170733,
+      22.298476
+     ],
+     [
+      114.170407,
+      22.298463
+     ],
+     [
+      114.170331,
+      22.299049
+     ],
+     [
+      114.16995,
+      22.299048
+     ]
+    ]
+   }
+  ],
+  "camera": [
+   [
+    0,
+    114.17095,
+    22.2987,
+    0.4
+   ],
+   [
+    "L4+2.2",
+    114.17095,
+    22.2987,
+    0.4
+   ],
+   [
+    "end",
+    114.17095,
+    22.2987,
+    0.385
+   ]
+  ],
+  "progress": [
+   [
+    0,
+    0.0
+   ],
+   [
+    "end",
+    0.0
+   ]
+  ],
+  "pins": [
+   {
+    "at": [
+     114.17195,
+     22.2985
+    ],
+    "col": "gold",
+    "from": "L4+2.2"
+   },
+   {
+    "at": [
+     114.16995,
+     22.29905
+    ],
+    "col": "teal",
+    "from": "L4+2.2"
+   }
+  ],
+  "labels": [
+   {
+    "en": "Tsim Sha Tsui Exit A1",
+    "zh": "尖沙咀站 A1出口",
+    "at": [
+     114.17195,
+     22.2985
+    ],
+    "off": [
+     -60,
+     70
+    ],
+    "anchor": "mt",
+    "size": 44,
+    "from": "L4+2.2",
+    "until": "L5"
+   },
+   {
+    "en": "Discovery Centre, free",
+    "zh": "香港文物探知館 免費",
+    "at": [
+     114.16995,
+     22.29905
+    ],
+    "off": [
+     90,
+     -90
+    ],
+    "anchor": "mb",
+    "size": 46,
+    "from": "L4+2.2",
+    "until": "L5"
+   }
+  ],
+  "waves": 0.0,
+  "north_land": true
+ }
+}

@@ -1,0 +1,641 @@
+{
+ "slug": "winter_food_festival",
+ "voice": {
+  "voice": "en-US-AvaNeural",
+  "rate": "+4%",
+  "fx": "b2",
+  "gaps": {
+   "default": 0.25,
+   "inner": 0.3
+  },
+  "max_silence": 0.28,
+  "silence_rms": 0.03
+ },
+ "format": "map",
+ "look": "map_day",
+ "captions_from": 3.0,
+ "tail": 0.85,
+ "music": null,
+ "foley": true,
+ "zh_min": 44,
+ "proof_at": 1.42,
+ "no_photo_reason": "owner rule: no real photos or video and no AI images; the whole Reel is drawn in code in Blender (sketch-motion ink method) with an OSM map beat",
+ "date": "2026-12-25",
+ "out": "HKUnlocked_winter_food_festival.mp4",
+ "format_row": 0,
+ "credits": [
+  "Animation drawn in code by HK Unlocked (Blender)",
+  "Map data © OpenStreetMap contributors (ODbL)"
+ ],
+ "theme": "TRAM",
+ "category": "deal",
+ "route_guide": true,
+ "content_format": "F1 Deal alert (MAIN, Friday, week A)",
+ "opener_pattern": "Number-first: HK$15 tag over the harbourfront Convention Centre, then the food hall and ticket queue",
+ "gate": {
+  "dur": [
+   30,
+   45
+  ],
+  "words": [
+   80,
+   110
+  ],
+  "proof_tag": "caveat"
+ },
+ "palette": [
+  "2b2624",
+  "efe6d4",
+  "b4483f",
+  "eebc55",
+  "3f9f98"
+ ],
+ "lines": [
+  {
+   "text": "This food festival is half price if you come early.",
+   "zh": "呢個美食節 早到即半價",
+   "caps": [
+    [
+     4,
+     "呢個美食節"
+    ],
+    [
+     6,
+     "早到入場 即半價"
+    ]
+   ]
+  },
+  {
+   "text": "Pay HK$15, not HK$30, at the ticket office from 10 to 11:30 am, Saturday or Sunday.",
+   "zh": "星期六日朝早10點至11點半 現場買飛$15",
+   "caps": [
+    [
+     4,
+     "正價$30 而家$15"
+    ],
+    [
+     4,
+     "要到現場售票處買"
+    ],
+    [
+     5,
+     "早上10點至11點半"
+    ],
+    [
+     3,
+     "星期六或星期日"
+    ]
+   ],
+   "say": "Pay fifteen dollars, not thirty, at the ticket office from ten to eleven thirty a.m., Saturday or Sunday."
+  },
+  {
+   "text": "It's the Winter Food Festival at the Convention Centre, Wan Chai.",
+   "zh": "灣仔會展 香港冬日美食節",
+   "caps": [
+    [
+     5,
+     "香港冬日美食節"
+    ],
+    [
+     6,
+     "就喺灣仔會展"
+    ]
+   ]
+  },
+  {
+   "text": "First stop, booth 3J29: a pan-fried bun for HK$1, first 100 people daily.",
+   "zh": "先去3J29 生煎包$1 每日首100名",
+   "caps": [
+    [
+     4,
+     "第一站 攤位3J29"
+    ],
+    [
+     5,
+     "生煎包一隻$1"
+    ],
+    [
+     4,
+     "每日首100名"
+    ]
+   ],
+   "say": "First stop, booth three J twenty-nine: a pan-fried bun for one dollar, first hundred people daily."
+  },
+  {
+   "text": "From 1 pm, mini sourdough pineapple buns are HK$10, half price.",
+   "zh": "下午1點起 酸種菠蘿油半價$10",
+   "caps": [
+    [
+     3,
+     "下午1點起"
+    ],
+    [
+     4,
+     "一口酸種菠蘿油"
+    ],
+    [
+     4,
+     "半價$10"
+    ]
+   ],
+   "say": "From one p.m., mini sourdough pineapple buns are ten dollars, half price."
+  },
+  {
+   "text": "At 2 and 5 pm, booth 3T38 gives out free food.",
+   "zh": "下午2點同5點 3T38免費派美食",
+   "caps": [
+    [
+     5,
+     "下午2點同5點"
+    ],
+    [
+     3,
+     "攤位3T38"
+    ],
+    [
+     3,
+     "免費派美食"
+    ]
+   ],
+   "say": "At two and five p.m., booth three T thirty-eight gives out free food."
+  },
+  {
+   "text": "One ticket covers all four fairs. Ages 3 and under, or 65 and over, go free.",
+   "zh": "一票睇四展 3歲或以下 65歲或以上免費",
+   "caps": [
+    [
+     6,
+     "一張飛 睇晒四個展"
+    ],
+    [
+     4,
+     "3歲或以下"
+    ],
+    [
+     6,
+     "65歲或以上都免費"
+    ]
+   ],
+   "say": "One ticket covers all four fairs. Ages three and under, or sixty-five and over, go free."
+  },
+  {
+   "text": "Take the East Rail Line to Exhibition Centre, Exit B3, then cross the footbridge.",
+   "zh": "東鐵綫會展站B3出口 行天橋",
+   "caps": [
+    [
+     5,
+     "搭東鐵綫"
+    ],
+    [
+     5,
+     "到會展站 B3出口"
+    ],
+    [
+     4,
+     "再行天橋就到"
+    ]
+   ],
+   "say": "Take the East Rail Line to Exhibition Centre, Exit B three, then cross the footbridge."
+  },
+  {
+   "text": "What would you eat first? Comment below.",
+   "zh": "你會先食邊樣？留言話我知",
+   "caps": [
+    [
+     5,
+     "你會先食邊樣？"
+    ],
+    [
+     2,
+     "留言話我知"
+    ]
+   ]
+  }
+ ],
+ "headline": {
+  "en": "{HK$15} food festival\nWan Chai",
+  "zh": "{$15} 灣仔美食節",
+  "until": 1.4,
+  "max_w": 760,
+  "size_en": 60,
+  "width": 830,
+  "flag": "快訊 NEW"
+ },
+ "plate": {
+  "file": "blender/plates/%04d.png",
+  "made_by": "HK Unlocked, Blender",
+  "frames": 581,
+  "blend": false,
+  "vignette": 0.1,
+  "keys": [
+   [
+    0,
+    0
+   ],
+   [
+    1.449,
+    21
+   ],
+   [
+    1.45,
+    22
+   ],
+   [
+    "L2-0.001",
+    38
+   ],
+   [
+    "L2",
+    39
+   ],
+   [
+    "L2+2.899",
+    82
+   ],
+   [
+    "L2+2.9",
+    83
+   ],
+   [
+    "L3-0.001",
+    132
+   ],
+   [
+    "L3",
+    133
+   ],
+   [
+    "L4-0.001",
+    184
+   ],
+   [
+    "L4",
+    185
+   ],
+   [
+    "L4+3.299",
+    234
+   ],
+   [
+    "L4+3.3",
+    235
+   ],
+   [
+    "L5-0.001",
+    276
+   ],
+   [
+    "L5",
+    277
+   ],
+   [
+    "L5+2.699",
+    317
+   ],
+   [
+    "L5+2.7",
+    318
+   ],
+   [
+    "L6-0.001",
+    346
+   ],
+   [
+    "L6",
+    347
+   ],
+   [
+    "L7-0.001",
+    404
+   ],
+   [
+    "L7",
+    405
+   ],
+   [
+    "L7+3.399",
+    455
+   ],
+   [
+    "L7+3.4",
+    456
+   ],
+   [
+    "L8-0.001",
+    500
+   ],
+   [
+    "L8",
+    501
+   ],
+   [
+    "L8+2.3",
+    535
+   ],
+   [
+    "L9-0.001",
+    535
+   ],
+   [
+    "L9",
+    536
+   ],
+   [
+    "end",
+    580
+   ]
+  ],
+  "tags": [
+   {
+    "from": "L2+0.5",
+    "until": "L3-0.1",
+    "en": "HK$15, door only",
+    "zh": "現場半價 原價$30",
+    "kind": "chip"
+   },
+   {
+    "from": "L3+0.7",
+    "until": "L4-0.1",
+    "en": "Until 28 December",
+    "zh": "12月24至28日",
+    "kind": "chip"
+   },
+   {
+    "from": "L4+0.6",
+    "until": "L5-0.1",
+    "en": "Booth 3J29: bun HK$1",
+    "zh": "3J29 生煎包 $1",
+    "kind": "chip"
+   },
+   {
+    "from": "L5+0.6",
+    "until": "L6-0.1",
+    "en": "Booth 3U19: 100 a day",
+    "zh": "3U19 每日100個",
+    "kind": "chip"
+   },
+   {
+    "from": "L6+0.6",
+    "until": "L7-0.1",
+    "en": "Free food until 27 Dec",
+    "zh": "免費美食 至12月27日",
+    "kind": "chip"
+   },
+   {
+    "from": "L7+3.4",
+    "until": "L8-0.1",
+    "en": "Free: 0-3 and 65+",
+    "zh": "3歲或以下 65歲或以上",
+    "kind": "chip"
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "from": 0,
+   "kind": "plate"
+  },
+  {
+   "from": "L8+2.3",
+   "kind": "map"
+  },
+  {
+   "from": "L9",
+   "kind": "summary",
+   "on_plate": true,
+   "big": true,
+   "y": 330,
+   "title_en": "Food festival",
+   "title_zh": "香港冬日美食節",
+   "rows": [
+    {
+     "en": "Sat, Sun 10-11:30 am",
+     "zh": "現場買飛 平時$30",
+     "value": "HK$15"
+    },
+    {
+     "en": "Pan-fried bun, 3J29",
+     "zh": "生煎包 每日首100名",
+     "value": "HK$1"
+    },
+    {
+     "en": "3T38, 2 pm and 5 pm",
+     "zh": "派美食 至12月27日",
+     "value": "Free"
+    }
+   ],
+   "foot": "Organiser's site and press release, 25 Dec 2026 · OSM"
+  }
+ ],
+ "caveat": {
+  "at": 1.42,
+  "text": "Sat, Sun 10-11:30 am",
+  "zh": "星期六日 早上10點至11點半",
+  "tag": "caveat",
+  "pos": [
+   60,
+   276
+  ],
+  "until": 2.5
+ },
+ "topic": {
+  "place": "Hong Kong Winter Food Festival, HKCEC, Wan Chai (灣仔會展 香港冬日美食節)",
+  "angle": "half-price HK$15 door ticket 10-11:30 am on 26 and 27 Dec, HK$1 bun at 3J29, HK$10 pineapple bun, free food 2 pm and 5 pm, Exit B3 footbridge",
+  "category": "deal",
+  "tags": [
+   "winter food festival",
+   "hkcec",
+   "hk$15 ticket",
+   "hk$1 bun"
+  ]
+ },
+ "improve": {
+  "fixes": "price and place in first second; each chip only inside its own line",
+  "new": "first HKCEC harbour set with Golden Bauhinia, exhibition hall, bun pan, bakery trays, four-fair gates and Exit B3 footbridge",
+  "from": "content list Friday deal slot"
+ },
+ "sameness": "checked vs 24 Dec (FESTIVE Macau market, HARBOUR MTR clock) and 13 Dec Brands Expo (Victoria Park, outdoor, free after 7 pm): new venue, indoor hall sets, TRAM enamel end card",
+ "map": {
+  "area": "wanchai",
+  "view": [
+   114.17,
+   22.2778,
+   114.1785,
+   22.2855
+  ],
+  "mpp": 0.3,
+  "route": [],
+  "extra_routes": [
+   {
+    "from": "L8+2.45",
+    "dur": 1.7,
+    "pts": [
+     [
+      114.175401,
+      22.281754
+     ],
+     [
+      114.17535,
+      22.281758
+     ],
+     [
+      114.175295,
+      22.281763
+     ],
+     [
+      114.175213,
+      22.28177
+     ],
+     [
+      114.17513,
+      22.281778
+     ],
+     [
+      114.175062,
+      22.281784
+     ],
+     [
+      114.174905,
+      22.281791
+     ],
+     [
+      114.174501,
+      22.28181
+     ],
+     [
+      114.174416,
+      22.281935
+     ],
+     [
+      114.174308,
+      22.281932
+     ],
+     [
+      114.174304,
+      22.281974
+     ],
+     [
+      114.174128,
+      22.281995
+     ],
+     [
+      114.174119,
+      22.282045
+     ],
+     [
+      114.173967,
+      22.282064
+     ],
+     [
+      114.173982,
+      22.282161
+     ],
+     [
+      114.173992,
+      22.28226
+     ],
+     [
+      114.174001,
+      22.282323
+     ],
+     [
+      114.174041,
+      22.282343
+     ],
+     [
+      114.174077,
+      22.282385
+     ],
+     [
+      114.174081,
+      22.282459
+     ]
+    ]
+   }
+  ],
+  "camera": [
+   [
+    0,
+    114.1747,
+    22.28215,
+    0.31
+   ],
+   [
+    "L8+2.3",
+    114.1747,
+    22.28215,
+    0.31
+   ],
+   [
+    "end",
+    114.1747,
+    22.28215,
+    0.3
+   ]
+  ],
+  "progress": [
+   [
+    0,
+    0.0
+   ],
+   [
+    "end",
+    0.0
+   ]
+  ],
+  "pins": [
+   {
+    "at": [
+     114.1754,
+     22.28175
+    ],
+    "col": "gold",
+    "from": "L8+2.3"
+   },
+   {
+    "at": [
+     114.17408,
+     22.28247
+    ],
+    "col": "teal",
+    "from": "L8+2.3"
+   }
+  ],
+  "labels": [
+   {
+    "en": "Exhibition Centre B3",
+    "zh": "會展站 B3出口",
+    "at": [
+     114.1754,
+     22.28175
+    ],
+    "off": [
+     -60,
+     70
+    ],
+    "anchor": "mt",
+    "size": 44,
+    "from": "L8+2.3",
+    "until": "L9"
+   },
+   {
+    "en": "Food festival, HKCEC",
+    "zh": "會展 香港冬日美食節",
+    "at": [
+     114.17408,
+     22.28247
+    ],
+    "off": [
+     90,
+     -90
+    ],
+    "anchor": "mb",
+    "size": 46,
+    "from": "L8+2.3",
+    "until": "L9"
+   }
+  ],
+  "waves": 0.0,
+  "north_land": false
+ }
+}
