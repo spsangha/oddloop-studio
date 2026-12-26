@@ -27,8 +27,8 @@
   "Animation drawn in code by HK Unlocked (Blender)",
   "Map data © OpenStreetMap contributors (ODbL)"
  ],
- "theme": "LANTERN",
- "category": "free",
+ "theme": "TRAIL",
+ "category": "attraction",
  "route_guide": true,
  "content_format": "F9 Guess the price (QUICK, Saturday)",
  "opener_pattern": "Question first: guess the price, harbour skyline from the roof deck",
@@ -41,7 +41,11 @@
    28,
    56
   ],
-  "proof_tag": "caveat"
+  "proof_tag": "caveat",
+  "wps": [
+   2.3,
+   3.4
+  ]
  },
  "palette": [
   "2b2624",
@@ -301,7 +305,7 @@
  "topic": {
   "place": "Sky Corridor, Hong Kong West Kowloon Station (香港西九龍站 天空走廊)",
   "angle": "Guess the price: free harbour view on the station roof, be up by 5:30 pm for the 5:48 sunset",
-  "category": "free",
+  "category": "attraction",
   "tags": [
    "sky corridor",
    "west kowloon station",
@@ -314,7 +318,7 @@
   "new": "station roof, Sky Corridor steps and deck skyline sets",
   "from": "content list Saturday F9"
  },
- "sameness": "checked vs today's main (TILE, comparison claim on a train) and 25 Dec quick (MARKET, scene-first claim): question first on a rooftop, LANTERN signboard end card",
+ "sameness": "checked vs today's main (TILE, comparison claim on a train) and 25 Dec quick (MARKET, scene-first claim): question first on a rooftop, TRAIL signpost end card",
  "map": {
   "area": "wkstn",
   "view": [
