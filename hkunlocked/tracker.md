@@ -18,6 +18,8 @@ Every daily run adds one row per Reel. The owner's Insights numbers (views, reac
 | 2026-12-24 | Quick 20:30 | MTR all night on Christmas Eve, three exceptions: Airport Express, Disneyland Resort Line, East Rail to Lo Wu and Lok Ma Chau | F1 News alert | A | none | hk/reels/2026-12-24_mtr_all_night | | | | | |
 | 2026-12-25 | Main 12:30 | Winter Food Festival, HKCEC Wan Chai: HK$15 door ticket 10-11:30 am Sat/Sun, HK$1 bun 3J29, HK$10 pineapple bun, free food 3T38, Exit B3 | F1 Deal alert | A | KKday (bio line) | hk/reels/2026-12-25_winter_food_festival | | | | | |
 | 2026-12-25 | Quick 20:30 | Hong Kong dinosaur fossils free at Heritage Discovery Centre, Kowloon Park; Fun Day 25-27 Dec, four magic shows Sunday, Exit A1 | F15 This weekend | A | none | hk/reels/2026-12-25_kowloon_park_dinosaurs | | | | | |
+| 2026-12-26 | Main 12:30 | Guangzhou weekend by high-speed rail, about HK$870 each: T5607 home HK$218, Chen Clan Academy, Yongqing Fang, Tao Tao Ju, Shamian | F27 Getaway | A | none | hk/reels/2026-12-26_guangzhou_weekend_870 | | | | | |
+| 2026-12-26 | Quick 20:30 | Sky Corridor, free harbour view on the roof of West Kowloon Station, sunset about 5:48 pm | F9 Guess the price | A | none | hk/reels/2026-12-26_west_kowloon_sky_corridor | | | | | |
 
 ## Weekly reviews
 

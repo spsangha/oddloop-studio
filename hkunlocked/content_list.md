@@ -23,7 +23,7 @@ The run follows this table for its date. A bigger verified deal that day may sti
 | Wed 23 Dec | Free deal / getaway | Stanley Plaza Christmas Market by the sea | USED 2026-12-23 stanley_christmas_market (main 12:30, F1 Deal alert swapped in for F3: free shuttle) and vietnam_real_fare (quick 20:30, F1 fare alert, getaway of the week: fly). Next getaway: high-speed rail |
 | Thu 24 Dec | Macau | Christmas Eve in Macau: free Christmas spots, from HK by bridge bus |
 | Fri 25 Dec | Event | Hong Kong Winter Food Festival, HKCEC (24-28 Dec): entry price, best stalls; plus Christmas Day free things | USED 2026-12-25 winter_food_festival (main 12:30, F1) and kowloon_park_dinosaurs (quick 20:30, F15) |
-| Sat 26 Dec | Guangdong / getaway | Holiday trip: Guangzhou dim sum by high-speed rail (list 43), built as F27 weekend in Guangzhou for HK$Y (counts as the rail getaway) |
+| Sat 26 Dec | Guangdong / getaway | Holiday trip: Guangzhou dim sum by high-speed rail (list 43), built as F27 weekend in Guangzhou for HK$Y (counts as the rail getaway) | USED 2026-12-26 guangzhou_weekend_870 (main, F27) and west_kowloon_sky_corridor (quick, F9) |
 | Sun 27 Dec | Beach + BBQ | Free beach BBQ pits in winter: Shek O / Big Wave Bay (lists 71, 72, 79) |
 | Mon 28 Dec | Attraction | Christmas Village at The Peak (18 Dec-3 Jan) with Peak Tram tips (list 4) |
 | Tue 29 Dec | Eat | Famous local eat from list 2 (winter claypot rice or a famous cha chaan teng) |
@@ -187,8 +187,8 @@ Schedule (from Mon 21 Dec 2026):
 39. HK to Shenzhen: MTR to Lo Wu vs high-speed rail to Futian, with prices and times.
 40. Shenzhen Sam's Club / Costco day trip: what HK people buy and how to pay.
 41. Shenzhen OCT Harbour or Window of the World: tickets and the route.
-42. Guangzhou day trip by high-speed rail: Canton Tower and Shamian Island.
-43. Guangzhou dim sum: famous teahouses, and the price compared with Hong Kong.
+42. Guangzhou day trip by high-speed rail: Canton Tower and Shamian Island. USED 2026-12-26 guangzhou_weekend_870
+43. Guangzhou dim sum: famous teahouses, and the price compared with Hong Kong. USED 2026-12-26 guangzhou_weekend_870
 44. Zhuhai Chimelong Ocean Kingdom by the bridge bus: tickets and timing.
 45. Foshan or Shunde food trip: double-skin milk and fish dishes.
 46. Paying in the mainland: setting up Alipay or WeChat Pay HK before you go.
