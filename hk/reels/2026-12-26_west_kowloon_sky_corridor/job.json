@@ -1,0 +1,449 @@
+{
+ "slug": "west_kowloon_sky_corridor",
+ "voice": {
+  "voice": "en-US-AvaNeural",
+  "rate": "+4%",
+  "fx": "b2",
+  "gaps": {
+   "default": 0.25,
+   "inner": 0.3
+  },
+  "max_silence": 0.28,
+  "silence_rms": 0.03
+ },
+ "format": "map",
+ "look": "map_day",
+ "captions_from": 3.0,
+ "tail": 0.85,
+ "music": null,
+ "foley": true,
+ "zh_min": 44,
+ "proof_at": 0.98,
+ "no_photo_reason": "owner rule: no real photos or video and no AI images; the whole Reel is drawn in code in Blender (sketch-motion ink method) with an OSM map beat",
+ "date": "2026-12-26",
+ "out": "HKUnlocked_west_kowloon_sky_corridor.mp4",
+ "format_row": 0,
+ "credits": [
+  "Animation drawn in code by HK Unlocked (Blender)",
+  "Map data © OpenStreetMap contributors (ODbL)"
+ ],
+ "theme": "LANTERN",
+ "category": "free",
+ "route_guide": true,
+ "content_format": "F9 Guess the price (QUICK, Saturday)",
+ "opener_pattern": "Question first: guess the price, harbour skyline from the roof deck",
+ "gate": {
+  "dur": [
+   10,
+   20
+  ],
+  "words": [
+   28,
+   56
+  ],
+  "proof_tag": "caveat"
+ },
+ "palette": [
+  "2b2624",
+  "efe6d4",
+  "b4483f",
+  "eebc55",
+  "3f9f98"
+ ],
+ "lines": [
+  {
+   "text": "Guess the price of this harbour view.",
+   "zh": "估下呢個維港靚景幾錢？",
+   "caps": [
+    [
+     4,
+     "估下幾錢？"
+    ],
+    [
+     3,
+     "呢個維港靚景"
+    ]
+   ]
+  },
+  {
+   "text": "It's free, on the roof of West Kowloon's high-speed rail station.",
+   "zh": "免費！高鐵西九龍站站頂",
+   "caps": [
+    [
+     2,
+     "係免費㗎"
+    ],
+    [
+     4,
+     "就喺站頂"
+    ],
+    [
+     5,
+     "高鐵香港西九龍站"
+    ]
+   ]
+  },
+  {
+   "text": "The Sky Corridor opens 7 am to 10 pm daily.",
+   "zh": "天空走廊 每日早上7點至晚上10點",
+   "caps": [
+    [
+     4,
+     "天空走廊開放"
+    ],
+    [
+     6,
+     "早上7點至晚上10點"
+    ]
+   ],
+   "say": "The Sky Corridor opens seven a.m. to ten p.m., daily."
+  },
+  {
+   "text": "This week the sun sets about 5:50, so go up by 5:30.",
+   "zh": "今個禮拜約5:50日落 5:30前上去",
+   "caps": [
+    [
+     7,
+     "約下午5:50日落"
+    ],
+    [
+     5,
+     "5:30前上到去"
+    ]
+   ],
+   "say": "This week the sun sets about five fifty, so go up by five thirty."
+  },
+  {
+   "text": "Start from Austin Station and follow the green path up.",
+   "zh": "由柯士甸站行過去 沿綠化步道上",
+   "caps": [
+    [
+     4,
+     "由柯士甸站出發"
+    ],
+    [
+     6,
+     "沿綠化步道行上去"
+    ]
+   ]
+  },
+  {
+   "text": "Where's your favourite free view?",
+   "zh": "你最鍾意邊個免費靚景？",
+   "caps": [
+    [
+     5,
+     "你最鍾意邊個免費景？"
+    ]
+   ]
+  }
+ ],
+ "headline": {
+  "en": "Guess the {price}\nWest Kowloon",
+  "zh": "估下{幾錢} 西九龍靚景",
+  "until": 0.95,
+  "max_w": 760,
+  "size_en": 60,
+  "width": 830
+ },
+ "plate": {
+  "file": "blender/plates/%04d.png",
+  "made_by": "HK Unlocked, Blender",
+  "frames": 222,
+  "blend": false,
+  "vignette": 0.1,
+  "keys": [
+   [
+    0,
+    0
+   ],
+   [
+    0.899,
+    13
+   ],
+   [
+    0.9,
+    14
+   ],
+   [
+    "L2-0.001",
+    26
+   ],
+   [
+    "L2",
+    27
+   ],
+   [
+    "L2+1.799",
+    53
+   ],
+   [
+    "L2+1.8",
+    54
+   ],
+   [
+    "L3-0.001",
+    80
+   ],
+   [
+    "L3",
+    81
+   ],
+   [
+    "L4-0.001",
+    132
+   ],
+   [
+    "L4",
+    133
+   ],
+   [
+    "L4+2.299",
+    167
+   ],
+   [
+    "L4+2.3",
+    168
+   ],
+   [
+    "L5-0.001",
+    185
+   ],
+   [
+    "L5",
+    185
+   ],
+   [
+    "L6-0.001",
+    185
+   ],
+   [
+    "L6",
+    186
+   ],
+   [
+    "end",
+    221
+   ]
+  ],
+  "tags": [
+   {
+    "from": "L2+0.3",
+    "until": "L3-0.1",
+    "en": "Free entry",
+    "zh": "免費入場",
+    "kind": "chip"
+   },
+   {
+    "from": "L3+0.3",
+    "until": "L4-0.1",
+    "en": "7 am to 10 pm",
+    "zh": "惡劣天氣或會關閉",
+    "kind": "chip"
+   },
+   {
+    "from": "L4+0.3",
+    "until": "L5-0.1",
+    "en": "Sunset 5:48 pm",
+    "zh": "今個週末日落時間",
+    "kind": "chip"
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "from": 0,
+   "kind": "plate"
+  },
+  {
+   "from": "L5",
+   "kind": "map"
+  },
+  {
+   "from": "L6",
+   "kind": "summary",
+   "on_plate": true,
+   "big": true,
+   "y": 330,
+   "title_en": "Free harbour view",
+   "title_zh": "天空走廊",
+   "rows": [
+    {
+     "en": "Sky Corridor",
+     "zh": "香港西九龍站站頂",
+     "value": "Free"
+    },
+    {
+     "en": "Open daily",
+     "zh": "每日開放",
+     "value": "7am-10pm"
+    },
+    {
+     "en": "Be up there by",
+     "zh": "日落前上到去",
+     "value": "5:30 pm"
+    }
+   ],
+   "foot": "MTR, HK Observatory, 26 Dec 2026 · OSM"
+  }
+ ],
+ "caveat": {
+  "at": 0.98,
+  "text": "On a station roof",
+  "zh": "在車站屋頂",
+  "tag": "caveat",
+  "pos": [
+   60,
+   276
+  ],
+  "until": 1.75
+ },
+ "topic": {
+  "place": "Sky Corridor, Hong Kong West Kowloon Station (香港西九龍站 天空走廊)",
+  "angle": "Guess the price: free harbour view on the station roof, be up by 5:30 pm for the 5:48 sunset",
+  "category": "free",
+  "tags": [
+   "sky corridor",
+   "west kowloon station",
+   "free harbour view",
+   "sunset"
+  ]
+ },
+ "improve": {
+  "fixes": "short script, one chip per line",
+  "new": "station roof, Sky Corridor steps and deck skyline sets",
+  "from": "content list Saturday F9"
+ },
+ "sameness": "checked vs today's main (TILE, comparison claim on a train) and 25 Dec quick (MARKET, scene-first claim): question first on a rooftop, LANTERN signboard end card",
+ "map": {
+  "area": "wkstn",
+  "view": [
+   114.1632,
+   22.3011,
+   114.1688,
+   22.3073
+  ],
+  "mpp": 0.24,
+  "route": [],
+  "extra_routes": [
+   {
+    "from": "L5+0.35",
+    "dur": 1.7,
+    "pts": [
+     [
+      114.166336,
+      22.304471
+     ],
+     [
+      114.165978,
+      22.30434
+     ],
+     [
+      114.16585,
+      22.30452
+     ],
+     [
+      114.16572,
+      22.30471
+     ],
+     [
+      114.16575,
+      22.30455
+     ],
+     [
+      114.16585,
+      22.30396
+     ],
+     [
+      114.1657,
+      22.30379
+     ]
+    ]
+   }
+  ],
+  "camera": [
+   [
+    0,
+    114.16595,
+    22.3042,
+    0.245
+   ],
+   [
+    "L5",
+    114.16595,
+    22.3042,
+    0.245
+   ],
+   [
+    "end",
+    114.16595,
+    22.3042,
+    0.235
+   ]
+  ],
+  "progress": [
+   [
+    0,
+    0.0
+   ],
+   [
+    "end",
+    0.0
+   ]
+  ],
+  "pins": [
+   {
+    "at": [
+     114.166336,
+     22.304471
+    ],
+    "col": "gold",
+    "from": "L5"
+   },
+   {
+    "at": [
+     114.1657,
+     22.30379
+    ],
+    "col": "teal",
+    "from": "L5"
+   }
+  ],
+  "labels": [
+   {
+    "en": "Austin Station Exit C",
+    "zh": "柯士甸站 C出口",
+    "at": [
+     114.166336,
+     22.304471
+    ],
+    "off": [
+     20,
+     -125
+    ],
+    "anchor": "mb",
+    "size": 46,
+    "from": "L5",
+    "until": "L6"
+   },
+   {
+    "en": "Sky Corridor",
+    "zh": "天空走廊",
+    "at": [
+     114.1657,
+     22.30379
+    ],
+    "off": [
+     0,
+     70
+    ],
+    "anchor": "mt",
+    "size": 48,
+    "from": "L5",
+    "until": "L6"
+   }
+  ],
+  "waves": 0.0,
+  "north_land": true
+ }
+}

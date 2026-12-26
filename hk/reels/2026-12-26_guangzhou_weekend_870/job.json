@@ -1,0 +1,684 @@
+{
+ "slug": "guangzhou_weekend_870",
+ "voice": {
+  "voice": "en-US-AvaNeural",
+  "rate": "+4%",
+  "fx": "b2",
+  "gaps": {
+   "default": 0.25,
+   "inner": 0.3
+  },
+  "max_silence": 0.28,
+  "silence_rms": 0.03
+ },
+ "format": "map",
+ "look": "map_day",
+ "captions_from": 3.0,
+ "tail": 0.85,
+ "music": null,
+ "foley": true,
+ "zh_min": 44,
+ "proof_at": 1.42,
+ "no_photo_reason": "owner rule: no real photos or video and no AI images; the whole Reel is drawn in code in Blender (sketch-motion ink method) with an OSM map beat",
+ "date": "2026-12-26",
+ "out": "HKUnlocked_guangzhou_weekend_870.mp4",
+ "format_row": 0,
+ "credits": [
+  "Animation drawn in code by HK Unlocked (Blender)",
+  "Map data © OpenStreetMap contributors (ODbL)"
+ ],
+ "theme": "TILE",
+ "category": "crossborder",
+ "route_guide": true,
+ "content_format": "F27 Weekend in Guangzhou (MAIN, Week B Saturday)",
+ "opener_pattern": "Comparison claim: one train costs less, high-speed train passing Canton Tower",
+ "gate": {
+  "dur": [
+   30,
+   45
+  ],
+  "words": [
+   80,
+   110
+  ],
+  "proof_tag": "caveat"
+ },
+ "palette": [
+  "2b2624",
+  "efe6d4",
+  "b4483f",
+  "eebc55",
+  "3f9f98"
+ ],
+ "lines": [
+  {
+   "text": "One train home from Guangzhou costs less.",
+   "zh": "廣州返港 有一班車平啲",
+   "caps": [
+    [
+     4,
+     "廣州返香港"
+    ],
+    [
+     3,
+     "有一班車平啲"
+    ]
+   ]
+  },
+  {
+   "text": "T5607 on Sunday at 13:20 is HK$218. The rest are HK$251.",
+   "zh": "T5607 13:20開 $218 其他$251",
+   "caps": [
+    [
+     5,
+     "T5607 星期日13:20開"
+    ],
+    [
+     2,
+     "二等座$218"
+    ],
+    [
+     4,
+     "其他班次$251"
+    ]
+   ],
+   "say": "T fifty-six oh seven, on Sunday at one twenty, is two hundred and eighteen dollars. The rest are two fifty-one."
+  },
+  {
+   "text": "Go Saturday at 9:28 and reach Guangzhou East at 11:11. Metro Line 1 runs to the old town.",
+   "zh": "星期六9:28去 11:11到廣州東",
+   "caps": [
+    [
+     4,
+     "星期六9:28出發"
+    ],
+    [
+     6,
+     "11:11到廣州東站"
+    ],
+    [
+     8,
+     "地鐵1號線直達老城"
+    ]
+   ],
+   "say": "Go Saturday at nine twenty-eight, and reach Guangzhou East at eleven eleven. Metro Line One runs to the old town."
+  },
+  {
+   "text": "Bring your travel permit or passport, and Alipay.",
+   "zh": "帶回鄉證或護照 同支付寶",
+   "caps": [
+    [
+     6,
+     "帶回鄉證或護照"
+    ],
+    [
+     2,
+     "同支付寶"
+    ]
+   ]
+  },
+  {
+   "text": "Chen Clan Academy is RMB10. Book first, and never on Tuesday.",
+   "zh": "陳家祠人民幣10元 要預約 星期二休館",
+   "caps": [
+    [
+     5,
+     "陳家祠 人民幣10元"
+    ],
+    [
+     2,
+     "要先預約"
+    ],
+    [
+     4,
+     "星期二休館"
+    ]
+   ],
+   "say": "Chen Clan Academy is ten yuan. Book first, and never on Tuesday."
+  },
+  {
+   "text": "Yongqing Fang's old lanes are free all evening.",
+   "zh": "永慶坊老街 夜晚免費行",
+   "caps": [
+    [
+     5,
+     "永慶坊老街"
+    ],
+    [
+     3,
+     "夜晚都免費行"
+    ]
+   ]
+  },
+  {
+   "text": "Share a budget room near Changshou Lu for about HK$250.",
+   "zh": "長壽路附近 雙人房約$250",
+   "caps": [
+    [
+     4,
+     "兩個人分一間房"
+    ],
+    [
+     3,
+     "長壽路站附近"
+    ],
+    [
+     3,
+     "一晚約$250"
+    ]
+   ],
+   "say": "Share a budget room near Chang Show Loo, for about two hundred and fifty dollars."
+  },
+  {
+   "text": "Sunday, dim sum at Tao Tao Ju, then free Shamian Island.",
+   "zh": "星期日 陶陶居飲茶 再去沙面",
+   "caps": [
+    [
+     3,
+     "星期日去飲茶"
+    ],
+    [
+     4,
+     "老字號陶陶居"
+    ],
+    [
+     4,
+     "再去沙面 免費"
+    ]
+   ],
+   "say": "Sunday, dim sum at Tao Tao Joo, then free Sha Mee-en Island."
+  },
+  {
+   "text": "Leave the old town by 11:45 for T5607 at Guangzhou South.",
+   "zh": "11:45前離開老城 去廣州南站",
+   "caps": [
+    [
+     6,
+     "11:45前離開老城"
+    ],
+    [
+     5,
+     "去廣州南站搭T5607"
+    ]
+   ],
+   "say": "Leave the old town by eleven forty-five, for T fifty-six oh seven at Guangzhou South."
+  },
+  {
+   "text": "That's about HK$870 each, all in. Who's coming with you?",
+   "zh": "每人全包約$870 你同邊個去？",
+   "caps": [
+    [
+     6,
+     "每人全包約$870"
+    ],
+    [
+     4,
+     "你會同邊個去？"
+    ]
+   ],
+   "say": "That's about eight hundred and seventy dollars each, all in. Who's coming with you?"
+  }
+ ],
+ "headline": {
+  "en": "Guangzhou weekend\n{HK$870} all in",
+  "zh": "廣州週末 {全包約$870}",
+  "until": 1.35,
+  "max_w": 760,
+  "size_en": 60,
+  "width": 830,
+  "flag": "快訊 NEW"
+ },
+ "plate": {
+  "file": "blender/plates/%04d.png",
+  "made_by": "HK Unlocked, Blender",
+  "frames": 610,
+  "blend": false,
+  "vignette": 0.1,
+  "keys": [
+   [
+    0,
+    0
+   ],
+   [
+    1.399,
+    20
+   ],
+   [
+    1.4,
+    21
+   ],
+   [
+    "L2-0.001",
+    37
+   ],
+   [
+    "L2",
+    38
+   ],
+   [
+    "L2+3.799",
+    94
+   ],
+   [
+    "L2+3.8",
+    95
+   ],
+   [
+    "L3-0.001",
+    141
+   ],
+   [
+    "L3",
+    142
+   ],
+   [
+    "L3+2.499",
+    179
+   ],
+   [
+    "L3+2.5",
+    179
+   ],
+   [
+    "L4-0.001",
+    179
+   ],
+   [
+    "L4",
+    180
+   ],
+   [
+    "L5-0.001",
+    224
+   ],
+   [
+    "L5",
+    225
+   ],
+   [
+    "L5+2.199",
+    257
+   ],
+   [
+    "L5+2.2",
+    258
+   ],
+   [
+    "L6-0.001",
+    289
+   ],
+   [
+    "L6",
+    290
+   ],
+   [
+    "L7-0.001",
+    334
+   ],
+   [
+    "L7",
+    335
+   ],
+   [
+    "L7+2.299",
+    369
+   ],
+   [
+    "L7+2.3",
+    370
+   ],
+   [
+    "L8-0.001",
+    397
+   ],
+   [
+    "L8",
+    398
+   ],
+   [
+    "L8+2.049",
+    428
+   ],
+   [
+    "L8+2.05",
+    429
+   ],
+   [
+    "L9-0.001",
+    455
+   ],
+   [
+    "L9",
+    456
+   ],
+   [
+    "L9+2.849",
+    498
+   ],
+   [
+    "L9+2.85",
+    499
+   ],
+   [
+    "L10-0.001",
+    532
+   ],
+   [
+    "L10",
+    533
+   ],
+   [
+    "end",
+    609
+   ]
+  ],
+  "tags": [
+   {
+    "from": "L2+0.4",
+    "until": "L2+3.7",
+    "en": "From Mon 28 Dec",
+    "zh": "12月28日起 新車次",
+    "kind": "chip",
+    "pos": [
+     97,
+     285
+    ]
+   },
+   {
+    "from": "L2+4.4",
+    "until": "L3-0.1",
+    "en": "Save HK$33",
+    "zh": "慳$33",
+    "kind": "chip"
+   },
+   {
+    "from": "L3+0.3",
+    "until": "L3+2.4",
+    "en": "Saturday 9:28, HK$251",
+    "zh": "T5824 星期六早上",
+    "kind": "chip"
+   },
+   {
+    "from": "L4+0.4",
+    "until": "L5-0.1",
+    "en": "Permit or passport",
+    "zh": "只帶身份證不可過關",
+    "kind": "chip"
+   },
+   {
+    "from": "L5+0.3",
+    "until": "L5+2.1",
+    "en": "RMB10, about HK$12",
+    "zh": "早上9:00至下午5:30",
+    "kind": "chip"
+   },
+   {
+    "from": "L5+2.4",
+    "until": "L6-0.1",
+    "en": "Closed Tuesdays",
+    "zh": "星期二休館 要預約",
+    "kind": "chip"
+   },
+   {
+    "from": "L6+0.4",
+    "until": "L7-0.1",
+    "en": "Free to enter",
+    "zh": "免費入場",
+    "kind": "chip"
+   },
+   {
+    "from": "L7+0.4",
+    "until": "L8-0.1",
+    "en": "HK$125 each",
+    "zh": "每人約$125",
+    "kind": "chip"
+   },
+   {
+    "from": "L8+0.3",
+    "until": "L8+1.95",
+    "en": "About HK$117",
+    "zh": "每人約 人民幣100元",
+    "kind": "chip",
+    "pos": [
+     97,
+     350
+    ]
+   },
+   {
+    "from": "L8+2.3",
+    "until": "L9-0.1",
+    "en": "Free to walk",
+    "zh": "沙面島 免費",
+    "kind": "chip"
+   },
+   {
+    "from": "L9+0.3",
+    "until": "L10-0.1",
+    "en": "Allow 1.5 hours",
+    "zh": "預1.5小時去車站",
+    "kind": "chip"
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "from": 0,
+   "kind": "plate"
+  },
+  {
+   "from": "L3+2.5",
+   "kind": "map"
+  },
+  {
+   "from": "L4",
+   "kind": "plate"
+  },
+  {
+   "from": "L10",
+   "kind": "summary",
+   "on_plate": true,
+   "big": true,
+   "y": 330,
+   "title_en": "Guangzhou weekend",
+   "title_zh": "廣州週末",
+   "rows": [
+    {
+     "en": "Two trains",
+     "zh": "T5824去 T5607返",
+     "value": "HK$469"
+    },
+    {
+     "en": "Room, shared",
+     "zh": "雙人房 每人計",
+     "value": "HK$125"
+    },
+    {
+     "en": "Food, metro, entry",
+     "zh": "飲食 地鐵 入場",
+     "value": "HK$275"
+    }
+   ],
+   "foot": "MTR, 12306, 26 Dec 2026 · OSM"
+  }
+ ],
+ "caveat": {
+  "at": 1.42,
+  "text": "T5607 only",
+  "zh": "只限T5607",
+  "tag": "caveat",
+  "pos": [
+   60,
+   276
+  ],
+  "until": 2.4
+ },
+ "topic": {
+  "place": "Guangzhou: Chen Clan Academy, Yongqing Fang, Tao Tao Ju, Shamian (廣州 陳家祠 永慶坊 陶陶居 沙面)",
+  "angle": "Weekend for about HK$870 each; T5607 is the only cheaper direct Guangzhou to Hong Kong train from 28 Dec (HK$218 against HK$251)",
+  "category": "crossborder",
+  "tags": [
+   "guangzhou weekend",
+   "T5607",
+   "high speed rail",
+   "chen clan academy",
+   "yongqing fang"
+  ]
+ },
+ "improve": {
+  "fixes": "one chip per line, checked every fare on 12306 itself",
+  "new": "Canton Tower, departures board, high-speed platform, Chen Clan, Yongqing Fang, dim sum and Shamian sets",
+  "from": "content list Week B Saturday F27"
+ },
+ "sameness": "checked vs 25 Dec main (TRAM, number-first exhibition exterior) and quick (MARKET, gallery): opens on a moving train and Canton Tower, TILE menu-board end card",
+ "map": {
+  "area": "prd",
+  "view": [
+   113.02,
+   21.68,
+   114.45,
+   23.44
+  ],
+  "mpp": 100,
+  "route": [],
+  "extra_routes": [
+   {
+    "from": "L3+2.6",
+    "dur": 2.4,
+    "pts": [
+     [
+      114.1649,
+      22.3037
+     ],
+     [
+      114.118,
+      22.34
+     ],
+     [
+      114.06,
+      22.46
+     ],
+     [
+      114.055,
+      22.533
+     ],
+     [
+      114.0239,
+      22.612
+     ],
+     [
+      114.03,
+      22.75
+     ],
+     [
+      114.0653,
+      22.848
+     ],
+     [
+      114.0006,
+      22.986
+     ],
+     [
+      113.8532,
+      23.0922
+     ],
+     [
+      113.65,
+      23.125
+     ],
+     [
+      113.48,
+      23.128
+     ],
+     [
+      113.3194,
+      23.1525
+     ]
+    ]
+   }
+  ],
+  "camera": [
+   [
+    0,
+    113.742,
+    22.736,
+    100
+   ],
+   [
+    "L3+2.5",
+    113.742,
+    22.736,
+    100
+   ],
+   [
+    "end",
+    113.742,
+    22.736,
+    99
+   ]
+  ],
+  "progress": [
+   [
+    0,
+    0.0
+   ],
+   [
+    "end",
+    0.0
+   ]
+  ],
+  "pins": [
+   {
+    "at": [
+     114.1649,
+     22.3037
+    ],
+    "col": "gold",
+    "from": "L3+2.5"
+   },
+   {
+    "at": [
+     113.3194,
+     23.1525
+    ],
+    "col": "teal",
+    "from": "L3+2.5"
+   }
+  ],
+  "labels": [
+   {
+    "en": "West Kowloon 9:28",
+    "zh": "香港西九龍",
+    "at": [
+     114.1649,
+     22.3037
+    ],
+    "off": [
+     -60,
+     -170
+    ],
+    "anchor": "mb",
+    "size": 46,
+    "from": "L3+2.5",
+    "until": "L4"
+   },
+   {
+    "en": "Guangzhou East 11:11",
+    "zh": "廣州東站",
+    "at": [
+     113.3194,
+     23.1525
+    ],
+    "off": [
+     130,
+     50
+    ],
+    "anchor": "mt",
+    "size": 46,
+    "from": "L3+2.5",
+    "until": "L4"
+   }
+  ],
+  "waves": 0.0,
+  "north_land": true
+ }
+}
