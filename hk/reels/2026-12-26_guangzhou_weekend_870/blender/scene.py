@@ -809,7 +809,7 @@ prim('plane', 'cpr', (0, -16, .03), (170, 7.5, 1), PAVE, coll=GROUND); boxes_obj
 for i in range(9): x_walker(200 + i, -11 - (i % 4) * 2.4, -8 + i * 4, (1, -1)[i % 2], 1.1, -14, 30, kid=(i == 4))
 tn2 = train('ctr2', 84); tn2.location = (0, 8, 6.0); drv(tn2, 'location', 0, f'-36+5*max(0,frame-{F["S10"]})/15'); vis([o for o in bpy.data.objects if o.name.startswith('ctr2') and o.type == 'MESH'], F['S10']); vis([o for o in bpy.data.objects if o.name.startswith('ctr') and not o.name.startswith('ctr2') and o.type == 'MESH'], 0, F['S1b'])
 shot('S1', 0, 20, (21, -31, 3.2), (6, 30, 26), (19.5, -30, 3.2), (6, 30, 26.5), 20)
-shot('S10', F['S10'], 609, (17, -40, 6), (6, 40, 14), (14, -37, 6), (6, 40, 14.5), 25)
+shot('S10', F['S10'], 609, (17, -40, 6), (-13, 40, 14), (14, -37, 6), (-14, 40, 14.5), 25)
 setclose(C_, b0)
 # =============== BOARD: departures at the ticket hall ===============
 B_, b0 = begin('BOARD', (900, 0, 0)); prim('plane', 'bf', (0, 0, 0), (20, 16, 1), FLOOR, coll=GROUND)
@@ -817,7 +817,7 @@ boxes_obj('bw', [(0, 8, 5, 40, .3, 10, 0), (0, 7.8, 9.2, 40, .2, .5, 1), (0, 0, 
 BD = toon('brd', hx('20303f'), mottle=.03); prim('box', 'bb', (0, 7.2, 5.2), (3.3, .14, 2.9), BD); prim('box', 'bbh', (0, 7.1, 7.55), (3.3, .1, .56), toon('brdh', hx('2f5d9a')))
 def bt(nm, s, x, z, sz, m, par='bb'): text(nm, s, (x, 6.98, z), sz, m)['same_idx'] = par
 bt('bt1', '廣州南 → 香港', 0, 7.72, .52, BOARDW, 'bbh'); bt('bt2', 'Guangzhou South to Hong Kong', 0, 7.27, .29, BOARDW, 'bbh')
-prim('box', 'brw', (0, 7.08, 5.75), (3.1, .06, .85), toon('brow', hx('f2c14a'))); bt('bt3', 'T5607', -1.75, 5.95, .66, INKT, 'brw'); bt('bt4', '13:20', -1.75, 5.32, .46, INKT, 'brw'); o = text('bt5', 'HK$218', (1.35, 6.95, 5.72), .92, REDT); o['same_idx'] = 'brw'
+prim('box', 'brw', (0, 7.08, 5.75), (3.1, .06, .85), toon('brow', hx('f2c14a'))); bt('bt3', 'T5607', -1.75, 5.95, .66, INKT, 'brw'); bt('bt4', '13:20', -1.75, 5.32, .46, INKT, 'brw'); o = text('bt5', 'HK$218', (1.2, 6.95, 5.72), .8, REDT); o['same_idx'] = 'brw'
 for a in range(3): drv(o, 'scale', a, '1+0.05*sin(frame*0.5)')
 bt('bt6', '其他班次', -1.55, 4.15, .5, BOARDW); bt('bt7', 'Other trains', -1.55, 3.62, .36, BOARDW); bt('bt8', 'HK$251', 1.4, 3.9, .7, toon('greyt', hx('b8c2ca'), mottle=0)); bt('bt9', '二等座 2nd class', 0, 2.8, .34, YEL)
 for i, (x, k_) in enumerate(((-1.5, 0), (-.7, 0), (1.5, 0), (2.4, 1), (-2.6, 0))): still(f'bp{i}', x, 3.8 - (i % 2) * .5, (i - 2) * .12, seed=70 + i, kid=bool(k_), bag='back' if i % 2 else 'strap')

@@ -18,7 +18,7 @@
  "music": null,
  "foley": true,
  "zh_min": 44,
- "proof_at": 1.42,
+ "proof_at": 1.04,
  "no_photo_reason": "owner rule: no real photos or video and no AI images; the whole Reel is drawn in code in Blender (sketch-motion ink method) with an OSM map beat",
  "date": "2026-12-26",
  "out": "HKUnlocked_guangzhou_weekend_870.mp4",
@@ -222,7 +222,7 @@
  "headline": {
   "en": "Guangzhou weekend\n{HK$870} all in",
   "zh": "廣州週末 {全包約$870}",
-  "until": 1.35,
+  "until": 0.98,
   "max_w": 760,
   "size_en": 60,
   "width": 830,
@@ -240,11 +240,11 @@
     0
    ],
    [
-    1.399,
-    20
+    0.999,
+    15
    ],
    [
-    1.4,
+    1.0,
     21
    ],
    [
@@ -502,7 +502,7 @@
   }
  ],
  "caveat": {
-  "at": 1.42,
+  "at": 1.04,
   "text": "T5607 only",
   "zh": "只限T5607",
   "tag": "caveat",
@@ -510,7 +510,7 @@
    60,
    276
   ],
-  "until": 2.4
+  "until": 2.0
  },
  "topic": {
   "place": "Guangzhou: Chen Clan Academy, Yongqing Fang, Tao Tao Ju, Shamian (廣州 陳家祠 永慶坊 陶陶居 沙面)",
