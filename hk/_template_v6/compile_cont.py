@@ -44,17 +44,18 @@ for i, it in enumerate(clips):
     src = f"{ROOT}/{it['clip']}"; fol = os.path.dirname(src)
     rj = json.load(open(f'{fol}/job.json')); w = json.load(open(f'{fol}/words.json'))
     n = sum(len(l['text'].split()) for l in rj['lines'][:-1]); last = rj['lines'][-1]['text']
-    assert re.search(r'comment|save this|follow', last, re.I), f'last line is not a CTA: {last}'
+    assert re.search(r'comment|save this|follow|\?\s*$', last, re.I), f'last line is not a CTA: {last}'
+    f0 = sum(len(l['text'].split()) for l in rj['lines'][:it.get('start_line', 1) - 1]); ss = max(0, w[f0][1] - 0.04) if f0 else 0.0   # start_line: skip dated opening lines
     pe, cs = w[n - 1][2], w[n][1]; cut = max(pe + 0.06, min(pe + 0.25, cs - 0.03))
-    nf = int(round(cut * FPS)); L = nf / FPS
-    fz = err(['ffmpeg', '-nostats', '-t', f'{L:.3f}', '-i', src, '-an', '-vf', 'freezedetect=n=0.003:d=0.5', '-f', 'null', '-'])
+    nf = int(round((cut - ss) * FPS)); L = nf / FPS
+    fz = err(['ffmpeg', '-nostats', '-ss', f'{ss:.3f}', '-t', f'{L:.3f}', '-i', src, '-an', '-vf', 'freezedetect=n=0.003:d=0.5', '-f', 'null', '-'])
     fs = [float(x) for x in re.findall(r'freeze_start: ([0-9.]+)', fz)]; fe_ = [float(x) for x in re.findall(r'freeze_end: ([0-9.]+)', fz)]
     fe_ += [L] * (len(fs) - len(fe_)); win = [(max(0, s - 0.25), min(L, e + 0.25)) for s, e in zip(fs, fe_)]
     z = '1+0.006*(' + ('+'.join(f'clip(t-{a:.3f},0,{b - a:.3f})' for a, b in win) or '0') + ')'
     say(f'{i + 1}/{N} {it["clip"]} src {dur(src):.2f}s cut at {L:.3f}s (prev word ends {pe:.3f}, CTA "{last}" at {cs:.3f}); holds {[(round(a, 2), round(b, 2)) for a, b in win]}')
     vf = (f"scale=w='trunc({W}*({z})/2)*2':h='trunc({H}*({z})/2)*2':eval=frame:flags=bicubic,crop={W}:{H},setsar=1,fps={FPS}") if win else f'scale={W}:{H}:flags=lanczos,setsar=1,fps={FPS}'
     out = f'{T}/{i:02d}.mp4'
-    run(['ffmpeg', '-v', 'error', '-y', '-i', src, '-vf', vf, '-frames:v', str(nf),
+    run(['ffmpeg', '-v', 'error', '-y', '-ss', f'{ss:.3f}', '-i', src, '-vf', vf, '-frames:v', str(nf),
          '-af', f'loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000,aformat=channel_layouts=stereo,apad,atrim=0:{L:.4f},afade=t=out:st={L - 0.1:.4f}:d=0.1',
          '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '16', '-pix_fmt', 'yuv420p', '-c:a', 'pcm_s16le', '-map_metadata', '-1', out.replace('.mp4', '.mkv')])
     parts.append(out.replace('.mp4', '.mkv')); lens.append(L)
