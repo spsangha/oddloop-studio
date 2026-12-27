@@ -1,0 +1,81 @@
+{
+ "mode": "continuous",
+ "out": "HKUnlocked_week_2026-12-21_27_facebook.mp4",
+ "left_out": {
+  "2026-12-21_kai_tak_balloon_day": "parade ended 27 Dec, dates in the Reel are over",
+  "2026-12-22_solstice_holiday_skit": "dated: 22 and 25 Dec passed",
+  "2026-12-23_stanley_christmas_market": "last day 27 Dec",
+  "2026-12-23_vietnam_real_fare": "sale ended 23 Dec",
+  "2026-12-24_mtr_all_night": "24 Dec only",
+  "2026-12-25_winter_food_festival": "weekend half price over, fair closes 28 Dec",
+  "2026-12-25_kowloon_park_dinosaurs": "Christmas Fun Day ended 27 Dec, 7 pm"
+ },
+ "intro": {
+  "en": "This week on HK Unlocked: 7 tips",
+  "zh": "本週7個實用貼士"
+ },
+ "outro": {
+  "en": "Which one helped you most?",
+  "zh": "邊條最幫到你？留言話我知"
+ },
+ "items": [
+  {
+   "title": "1. Macau's free merry-go-round, to 2 Jan / 澳門免費旋轉木馬 至1月2日",
+   "clip": "hk/reels/2026-12-24_macau_christmas_market/HKUnlocked_macau_christmas_market.mp4",
+   "banner": {
+    "en": "Macau: free rides",
+    "zh": "澳門免費旋轉木馬"
+   }
+  },
+  {
+   "title": "2. Free harbour view: Sky Corridor / 天空走廊 免費睇維港",
+   "clip": "hk/reels/2026-12-26_west_kowloon_sky_corridor/HKUnlocked_west_kowloon_sky_corridor.mp4",
+   "banner": {
+    "en": "Free harbour view",
+    "zh": "天空走廊 免費靚景"
+   }
+  },
+  {
+   "title": "3. Guangzhou weekend for about HK$870 / 廣州週末 約$870",
+   "clip": "hk/reels/2026-12-26_guangzhou_weekend_870/HKUnlocked_guangzhou_weekend_870.mp4",
+   "banner": {
+    "en": "Guangzhou weekend",
+    "zh": "廣州週末 約$870"
+   }
+  },
+  {
+   "title": "4. Kai Tak was Hong Kong's airport / 啟德舊機場",
+   "clip": "hk/reels/2026-12-21_kai_tak_airport_fact/HKUnlocked_kai_tak_airport_fact.mp4",
+   "banner": {
+    "en": "Kai Tak: old airport",
+    "zh": "啟德舊機場"
+   }
+  },
+  {
+   "title": "5. Kai Kai Dessert, HK$38 a bowl / 佳佳甜品 $38一碗",
+   "clip": "hk/reels/2026-12-22_kai_kai_tong_yuen/HKUnlocked_kai_kai_tong_yuen.mp4",
+   "banner": {
+    "en": "Kai Kai Dessert: HK$38",
+    "zh": "佳佳甜品 湯圓$38"
+   },
+   "start_line": 2
+  },
+  {
+   "title": "6. Free seaside BBQ at Shek O / 石澳海邊免費燒烤",
+   "clip": "hk/reels/2026-12-27_shek_o_bbq/HKUnlocked_shek_o_bbq.mp4",
+   "banner": {
+    "en": "Shek O: free BBQ",
+    "zh": "石澳免費燒烤"
+   }
+  },
+  {
+   "title": "7. Is it free? Ask in Cantonese / 廣東話：有冇人呀？",
+   "clip": "hk/reels/2026-12-27_cantonese_is_it_free/HKUnlocked_cantonese_is_it_free.mp4",
+   "banner": {
+    "en": "Say it in Cantonese",
+    "zh": "廣東話：有冇人呀？"
+   }
+  }
+ ],
+ "note": "21-27 Dec 2026 week, evergreen or still running only"
+}
