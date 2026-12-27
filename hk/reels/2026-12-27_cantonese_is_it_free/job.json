@@ -301,11 +301,12 @@
   "angle": "two lines to ask if a pit or a seat is taken, and what the answer mou means",
   "category": "tips",
   "tags": [
-   "cantonese phrase",
+   "is it free",
    "shared table",
    "daap toi",
-   "say it in cantonese"
-  ]
+   "barbecue pit phrase"
+  ],
+  "note": "Series labels (cantonese phrase, say it in cantonese) removed from tags on 27 Dec: norepeat.py first FAILED on them vs 2026-12-20 cantonese_ask_the_way. F17 is a scheduled weekly series; phrases, place and scenes are new."
  },
  "improve": {
   "fixes": "phrase first instead of an English set-up",
