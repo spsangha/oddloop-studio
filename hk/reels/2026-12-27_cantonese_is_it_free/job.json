@@ -1,0 +1,316 @@
+{
+ "slug": "cantonese_is_it_free",
+ "voice": {
+  "voice": "en-US-AvaNeural",
+  "rate": "+4%",
+  "fx": "b2",
+  "gaps": {
+   "default": 0.25,
+   "inner": 0.3
+  },
+  "max_silence": 0.28,
+  "silence_rms": 0.03
+ },
+ "format": "map",
+ "look": "map_day",
+ "captions_from": 3.0,
+ "tail": 0.85,
+ "music": null,
+ "foley": true,
+ "zh_min": 44,
+ "proof_at": 0.98,
+ "no_photo_reason": "owner rule: no real photos or video and no AI images; the whole Reel is drawn in code in Blender",
+ "date": "2026-12-27",
+ "out": "HKUnlocked_cantonese_is_it_free.mp4",
+ "format_row": 0,
+ "credits": [
+  "Animation drawn in code by HK Unlocked (Blender)"
+ ],
+ "theme": "LANTERN",
+ "category": "tips",
+ "route_guide": false,
+ "content_format": "F17 Say it in Cantonese (QUICK, Sunday)",
+ "opener_pattern": "Phrase first: a Cantonese speaker asks before any English",
+ "gate": {
+  "dur": [
+   10,
+   20
+  ],
+  "words": [
+   28,
+   56
+  ],
+  "proof_tag": "caveat",
+  "wps": [
+   2.3,
+   3.4
+  ]
+ },
+ "palette": [
+  "2b2624",
+  "efe6d4",
+  "b4483f",
+  "eebc55",
+  "3f9f98"
+ ],
+ "lines": [
+  {
+   "text": "Ni go lou yau mou yan yung?",
+   "zh": "呢個爐有冇人用呀？",
+   "caps": [
+    [
+     7,
+     "呢個爐有冇人用呀？"
+    ]
+   ],
+   "say": "呢個爐有冇人用呀？",
+   "voice": "zh-HK-HiuMaanNeural",
+   "rate": "-12%"
+  },
+  {
+   "text": "That's how you ask if a barbecue pit is free.",
+   "zh": "問人個燒烤爐有冇人用 就咁講",
+   "caps": [
+    [
+     5,
+     "問人個爐吉唔吉"
+    ],
+    [
+     5,
+     "就係咁講"
+    ]
+   ]
+  },
+  {
+   "text": "At a shared table, ask about the seat:",
+   "zh": "搭枱嘅時候 就問個位",
+   "caps": [
+    [
+     4,
+     "去餐廳搭枱"
+    ],
+    [
+     4,
+     "就問個位"
+    ]
+   ]
+  },
+  {
+   "text": "Ni dou yau mou yan cho?",
+   "zh": "呢度有冇人坐呀？",
+   "caps": [
+    [
+     6,
+     "呢度有冇人坐呀？"
+    ]
+   ],
+   "say": "呢度有冇人坐呀？",
+   "voice": "zh-HK-HiuMaanNeural",
+   "rate": "-12%"
+  },
+  {
+   "text": "If they say mou, nobody's there. Sit down.",
+   "zh": "佢答「冇」 即係冇人 坐低啦",
+   "caps": [
+    [
+     4,
+     "佢答「冇」"
+    ],
+    [
+     2,
+     "即係冇人"
+    ],
+    [
+     2,
+     "坐低啦"
+    ]
+   ],
+   "say": "If they say moe, nobody's there. Sit down."
+  },
+  {
+   "text": "Where would you use it first?",
+   "zh": "你會喺邊度用先？",
+   "caps": [
+    [
+     6,
+     "你會喺邊度用先？"
+    ]
+   ]
+  }
+ ],
+ "headline": {
+  "en": "Is this {free}?\nAsk in Cantonese",
+  "zh": "廣東話{點問}",
+  "until": 0.95,
+  "max_w": 760,
+  "size_en": 60,
+  "width": 830
+ },
+ "plate": {
+  "file": "blender/plates/%04d.png",
+  "made_by": "HK Unlocked, Blender",
+  "frames": 216,
+  "blend": false,
+  "vignette": 0.1,
+  "keys": [
+   [
+    0,
+    0
+   ],
+   [
+    0.999,
+    14
+   ],
+   [
+    1.0,
+    15
+   ],
+   [
+    "L2-0.001",
+    30
+   ],
+   [
+    "L2",
+    31
+   ],
+   [
+    "L3-0.001",
+    66
+   ],
+   [
+    "L3",
+    67
+   ],
+   [
+    "L4-0.001",
+    103
+   ],
+   [
+    "L4",
+    104
+   ],
+   [
+    "L5-0.001",
+    131
+   ],
+   [
+    "L5",
+    132
+   ],
+   [
+    "L5+1.599",
+    155
+   ],
+   [
+    "L5+1.6",
+    156
+   ],
+   [
+    "L6-0.001",
+    176
+   ],
+   [
+    "L6",
+    177
+   ],
+   [
+    "end",
+    215
+   ]
+  ],
+  "tags": [
+   {
+    "from": "L2+0.1",
+    "until": "L3-0.05",
+    "en": "Ni go lou yau mou yan yung?",
+    "zh": "呢個爐有冇人用呀？",
+    "kind": "chip",
+    "pos": [
+     97,
+     285
+    ],
+    "size": 38
+   },
+   {
+    "from": "L4",
+    "until": "L5-0.05",
+    "en": "Ni dou yau mou yan cho?",
+    "zh": "呢度有冇人坐呀？",
+    "kind": "chip",
+    "pos": [
+     97,
+     285
+    ],
+    "size": 42
+   },
+   {
+    "from": "L5+0.3",
+    "until": "L6-0.1",
+    "en": "Mou = nobody",
+    "zh": "即係冇人",
+    "kind": "chip",
+    "pos": [
+     97,
+     285
+    ]
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "from": 0,
+   "kind": "plate"
+  },
+  {
+   "from": "L6",
+   "kind": "summary",
+   "on_plate": true,
+   "y": 380,
+   "title_en": "Is it free?",
+   "title_zh": "有冇人呀？",
+   "rows": [
+    {
+     "en": "Ni go lou yau mou yan yung?",
+     "zh": "呢個爐有冇人用呀？"
+    },
+    {
+     "en": "Ni dou yau mou yan cho?",
+     "zh": "呢度有冇人坐呀？"
+    },
+    {
+     "en": "Mou = nobody, it is free",
+     "zh": "冇"
+    }
+   ],
+   "foot": "HK Unlocked · Cantonese phrases · 27 Dec 2026"
+  }
+ ],
+ "caveat": {
+  "at": 1.04,
+  "text": "Is anyone using this grill?",
+  "zh": "呢個爐有冇人用呀？",
+  "tag": "caveat",
+  "pos": [
+   60,
+   276
+  ],
+  "until": 2.0
+ },
+ "topic": {
+  "place": "Cantonese phrase: is it free (barbecue pit, shared table)",
+  "angle": "two lines to ask if a pit or a seat is taken, and what the answer mou means",
+  "category": "tips",
+  "tags": [
+   "cantonese phrase",
+   "shared table",
+   "daap toi",
+   "say it in cantonese"
+  ]
+ },
+ "improve": {
+  "fixes": "phrase first instead of an English set-up",
+  "new": "shared cafe table set, asker character carried through both scenes",
+  "from": "content list F17"
+ },
+ "sameness": "20 Dec quick taught asking the way; this teaches asking if something is taken. Phrase-first opening, LANTERN card; differs from today main POV and SKETCHBOOK card"
+}

@@ -1,0 +1,928 @@
+{
+ "slug": "shek_o_bbq",
+ "voice": {
+  "voice": "en-US-AvaNeural",
+  "rate": "+4%",
+  "fx": "b2",
+  "gaps": {
+   "default": 0.25,
+   "inner": 0.3
+  },
+  "max_silence": 0.28,
+  "silence_rms": 0.03
+ },
+ "format": "map",
+ "look": "map_day",
+ "captions_from": 3.0,
+ "tail": 0.85,
+ "music": null,
+ "foley": true,
+ "zh_min": 44,
+ "proof_at": 1.04,
+ "no_photo_reason": "owner rule: no real photos or video and no AI images; the whole Reel is drawn in code in Blender (sketch-motion ink method) with an OSM map beat",
+ "date": "2026-12-27",
+ "out": "HKUnlocked_shek_o_bbq.mp4",
+ "format_row": 0,
+ "credits": [
+  "Animation drawn in code by HK Unlocked (Blender)",
+  "Map data © OpenStreetMap contributors (ODbL)"
+ ],
+ "theme": "SKETCHBOOK",
+ "category": "beach",
+ "route_guide": true,
+ "content_format": "F11 POV (MAIN, Week B Sunday)",
+ "opener_pattern": "POV scene-first: your own forks over a seaside fire, then not today",
+ "gate": {
+  "dur": [
+   30,
+   45
+  ],
+  "words": [
+   80,
+   110
+  ],
+  "proof_tag": "caveat"
+ },
+ "palette": [
+  "2b2624",
+  "efe6d4",
+  "b4483f",
+  "eebc55",
+  "3f9f98"
+ ],
+ "lines": [
+  {
+   "text": "You're grilling by the sea for free.",
+   "zh": "對住個海燒嘢食 個爐免費",
+   "caps": [
+    [
+     5,
+     "對住個海燒嘢食"
+    ],
+    [
+     2,
+     "個爐免費"
+    ]
+   ]
+  },
+  {
+   "text": "This is Shek O Beach, with 39 public pits, open 24 hours.",
+   "zh": "石澳泳灘 39個公眾爐 全日開放",
+   "caps": [
+    [
+     5,
+     "呢度係石澳泳灘"
+    ],
+    [
+     4,
+     "39個公眾燒烤爐"
+    ],
+    [
+     3,
+     "24小時開放"
+    ]
+   ],
+   "say": "This is Sheck Oh Beach, with thirty-nine public pits, open twenty-four hours."
+  },
+  {
+   "text": "But not today. The fire danger warning is red, so wait.",
+   "zh": "但今日唔好去 紅色火災危險警告",
+   "caps": [
+    [
+     3,
+     "但係今日唔好去"
+    ],
+    [
+     6,
+     "紅色火災危險警告"
+    ],
+    [
+     2,
+     "等多幾日先"
+    ]
+   ]
+  },
+  {
+   "text": "Thursday looks best: sunny periods and up to 23 degrees.",
+   "zh": "星期四最啱 部分時間有陽光 最高23度",
+   "caps": [
+    [
+     3,
+     "星期四最啱去"
+    ],
+    [
+     2,
+     "部分時間有陽光"
+    ],
+    [
+     5,
+     "最高23度"
+    ]
+   ],
+   "say": "Thursday looks best: sunny periods, and up to twenty-three degrees."
+  },
+  {
+   "text": "From Shau Kei Wan Exit A3, take bus 9 to the last stop, HK$9.4.",
+   "zh": "筲箕灣站A3出口 9號巴士坐到總站 $9.4",
+   "caps": [
+    [
+     6,
+     "筲箕灣站A3出口"
+    ],
+    [
+     3,
+     "搭9號巴士"
+    ],
+    [
+     5,
+     "坐到總站 $9.4"
+    ]
+   ],
+   "say": "From Shao Kay Wahn Exit A three, take bus nine to the last stop, nine dollars forty."
+  },
+  {
+   "text": "Stock up in Shau Kei Wan first. Beach shops cost more.",
+   "zh": "喺筲箕灣買定嘢食 沙灘士多貴啲",
+   "caps": [
+    [
+     7,
+     "喺筲箕灣買定嘢食"
+    ],
+    [
+     4,
+     "沙灘士多貴啲"
+    ]
+   ],
+   "say": "Stock up in Shao Kay Wahn first. Beach shops cost more."
+  },
+  {
+   "text": "Bring charcoal, forks, firelighters and water.",
+   "zh": "帶炭、燒烤叉、炭精同水",
+   "caps": [
+    [
+     3,
+     "帶炭同燒烤叉"
+    ],
+    [
+     3,
+     "炭精同水"
+    ]
+   ]
+  },
+  {
+   "text": "There's no booking, so come early to claim a pit.",
+   "zh": "唔使預約 早啲去霸爐",
+   "caps": [
+    [
+     3,
+     "唔使預約"
+    ],
+    [
+     7,
+     "早啲去霸個爐"
+    ]
+   ]
+  },
+  {
+   "text": "No lifeguards until April, so don't swim.",
+   "zh": "4月前冇救生員 唔好落水",
+   "caps": [
+    [
+     4,
+     "4月前冇救生員"
+    ],
+    [
+     3,
+     "唔好落水游"
+    ]
+   ]
+  },
+  {
+   "text": "Put the coals out, take your rubbish, and ride bus 9 home.",
+   "zh": "淋熄啲炭 帶走垃圾 搭9號返屋企",
+   "caps": [
+    [
+     4,
+     "淋熄啲炭"
+    ],
+    [
+     3,
+     "帶走垃圾"
+    ],
+    [
+     5,
+     "搭9號巴士返屋企"
+    ]
+   ],
+   "say": "Put the coals out, take your rubbish, and ride bus nine home."
+  },
+  {
+   "text": "Who's bringing the chicken wings?",
+   "zh": "邊個負責帶雞翼？",
+   "caps": [
+    [
+     5,
+     "邊個負責帶雞翼？"
+    ]
+   ]
+  }
+ ],
+ "headline": {
+  "en": "Seaside BBQ: {free}\nShek O Beach",
+  "zh": "石澳海邊燒烤 {免費}",
+  "until": 0.98,
+  "max_w": 760,
+  "size_en": 60,
+  "width": 830
+ },
+ "plate": {
+  "file": "blender/plates/%04d.png",
+  "made_by": "HK Unlocked, Blender",
+  "frames": 581,
+  "blend": false,
+  "vignette": 0.1,
+  "keys": [
+   [
+    0,
+    0
+   ],
+   [
+    0.999,
+    14
+   ],
+   [
+    1.0,
+    15
+   ],
+   [
+    "L2-0.001",
+    29
+   ],
+   [
+    "L2",
+    30
+   ],
+   [
+    "L2+2.329",
+    64
+   ],
+   [
+    "L2+2.33",
+    65
+   ],
+   [
+    "L3-0.001",
+    100
+   ],
+   [
+    "L3",
+    101
+   ],
+   [
+    "L4-0.001",
+    151
+   ],
+   [
+    "L4",
+    152
+   ],
+   [
+    "L4+2.129",
+    183
+   ],
+   [
+    "L4+2.13",
+    184
+   ],
+   [
+    "L5-0.001",
+    214
+   ],
+   [
+    "L5",
+    215
+   ],
+   [
+    "L5+2.899",
+    258
+   ],
+   [
+    "L6-0.001",
+    258
+   ],
+   [
+    "L6-0.001",
+    296
+   ],
+   [
+    "L6",
+    297
+   ],
+   [
+    "L7-0.001",
+    351
+   ],
+   [
+    "L7",
+    352
+   ],
+   [
+    "L8-0.001",
+    400
+   ],
+   [
+    "L8",
+    401
+   ],
+   [
+    "L9-0.001",
+    442
+   ],
+   [
+    "L9",
+    443
+   ],
+   [
+    "L10-0.001",
+    485
+   ],
+   [
+    "L10",
+    486
+   ],
+   [
+    "L10+1.729",
+    511
+   ],
+   [
+    "L10+1.73",
+    512
+   ],
+   [
+    "L11-0.001",
+    539
+   ],
+   [
+    "L11",
+    540
+   ],
+   [
+    "end",
+    580
+   ]
+  ],
+  "tags": [
+   {
+    "from": "L2+0.3",
+    "until": "L2+2.2",
+    "en": "39 pits, free",
+    "zh": "39個爐 免費",
+    "kind": "chip",
+    "pos": [
+     97,
+     285
+    ]
+   },
+   {
+    "from": "L2+2.6",
+    "until": "L3-0.1",
+    "en": "Open 24 hours",
+    "zh": "全日24小時開放",
+    "kind": "chip",
+    "pos": [
+     97,
+     285
+    ]
+   },
+   {
+    "from": "L3+0.4",
+    "until": "L4-0.1",
+    "en": "Red warning on 27 Dec",
+    "zh": "今日紅色火災危險警告",
+    "kind": "chip",
+    "pos": [
+     97,
+     285
+    ]
+   },
+   {
+    "from": "L4+0.4",
+    "until": "L5-0.1",
+    "en": "Thu 31 Dec: 19 to 23°C",
+    "zh": "星期四 短暫時間有陽光",
+    "kind": "chip",
+    "pos": [
+     97,
+     285
+    ]
+   },
+   {
+    "from": "L5+0.3",
+    "until": "L5+2.8",
+    "en": "HK$9.4, about 31 min",
+    "zh": "筲箕灣站A3出口",
+    "kind": "chip",
+    "pos": [
+     97,
+     285
+    ]
+   },
+   {
+    "from": "L6+0.3",
+    "until": "L7-0.1",
+    "en": "Main Street East market",
+    "zh": "筲箕灣東大街 街市",
+    "kind": "chip",
+    "pos": [
+     97,
+     285
+    ]
+   },
+   {
+    "from": "L7+0.3",
+    "until": "L8-0.1",
+    "en": "Pits come empty",
+    "zh": "爐位冇炭冇叉",
+    "kind": "chip",
+    "pos": [
+     97,
+     285
+    ]
+   },
+   {
+    "from": "L8+0.3",
+    "until": "L9-0.1",
+    "en": "First come, first served",
+    "zh": "先到先得 不設預約",
+    "kind": "chip",
+    "pos": [
+     97,
+     285
+    ]
+   },
+   {
+    "from": "L10+0.3",
+    "until": "L11-0.1",
+    "en": "Last bus about midnight",
+    "zh": "尾班車約午夜12點",
+    "kind": "chip",
+    "pos": [
+     97,
+     285
+    ]
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "from": 0,
+   "kind": "plate"
+  },
+  {
+   "from": "L5+2.9",
+   "kind": "map"
+  },
+  {
+   "from": "L6",
+   "kind": "plate"
+  },
+  {
+   "from": "L11",
+   "kind": "summary",
+   "on_plate": true,
+   "big": true,
+   "y": 330,
+   "title_en": "Shek O seaside BBQ",
+   "title_zh": "石澳海邊燒烤",
+   "rows": [
+    {
+     "en": "39 pits, 24 hours",
+     "zh": "39個爐 全日開放",
+     "value": "Free"
+    },
+    {
+     "en": "Bus 9, Exit A3",
+     "zh": "筲箕灣站 9號巴士",
+     "value": "HK$9.4"
+    },
+    {
+     "en": "Best day",
+     "zh": "紅色警告取消先好去",
+     "value": "Thu 31"
+    }
+   ],
+   "foot": "LCSD, HK Observatory, 27 Dec 2026 · OSM"
+  }
+ ],
+ "caveat": {
+  "at": 1.04,
+  "text": "Not today",
+  "zh": "今日唔好去",
+  "tag": "caveat",
+  "pos": [
+   60,
+   276
+  ],
+  "until": 1.9
+ },
+ "topic": {
+  "place": "Shek O Beach barbecue area (石澳泳灘燒烤場)",
+  "angle": "39 free seaside pits by bus 9, but not under the red fire danger warning: go Thursday 31 Dec if it is lifted",
+  "category": "beach",
+  "tags": [
+   "shek o",
+   "free bbq",
+   "bus 9",
+   "seaside barbecue"
+  ]
+ },
+ "improve": {
+  "fixes": "one chip per spoken line; warning said in the first two seconds",
+  "new": "Shek O beach, headland, pits, fire danger board, bus terminus, street stalls and lifeguard tower sets; OSM bus 9 route",
+  "from": "content list F11 POV"
+ },
+ "sameness": "checked vs 26 Dec (TILE comparison claim, TRAIL question): POV scene-first, SKETCHBOOK end card; 22 Nov Reel used Big Wave Bay pits, not Shek O",
+ "map": {
+  "area": "sheko27",
+  "view": [
+   114.2005,
+   22.1705,
+   114.2945,
+   22.3195
+  ],
+  "mpp": 7.2,
+  "route": [],
+  "extra_routes": [
+   {
+    "from": "L5+3.0",
+    "dur": 1.7,
+    "pts": [
+     [
+      114.228297,
+      22.278264
+     ],
+     [
+      114.228433,
+      22.278742
+     ],
+     [
+      114.228091,
+      22.278718
+     ],
+     [
+      114.227438,
+      22.278092
+     ],
+     [
+      114.227178,
+      22.277549
+     ],
+     [
+      114.230818,
+      22.275548
+     ],
+     [
+      114.231275,
+      22.274177
+     ],
+     [
+      114.232582,
+      22.272982
+     ],
+     [
+      114.233439,
+      22.270958
+     ],
+     [
+      114.233071,
+      22.270728
+     ],
+     [
+      114.233032,
+      22.26937
+     ],
+     [
+      114.232215,
+      22.26822
+     ],
+     [
+      114.232204,
+      22.26695
+     ],
+     [
+      114.23167,
+      22.265652
+     ],
+     [
+      114.229801,
+      22.262659
+     ],
+     [
+      114.227806,
+      22.262024
+     ],
+     [
+      114.227182,
+      22.262273
+     ],
+     [
+      114.226373,
+      22.263166
+     ],
+     [
+      114.225421,
+      22.263005
+     ],
+     [
+      114.22576,
+      22.2621
+     ],
+     [
+      114.225537,
+      22.261356
+     ],
+     [
+      114.2257,
+      22.259849
+     ],
+     [
+      114.225603,
+      22.25812
+     ],
+     [
+      114.225844,
+      22.257895
+     ],
+     [
+      114.228031,
+      22.257626
+     ],
+     [
+      114.228315,
+      22.257179
+     ],
+     [
+      114.230174,
+      22.256275
+     ],
+     [
+      114.230518,
+      22.255684
+     ],
+     [
+      114.230179,
+      22.249211
+     ],
+     [
+      114.232934,
+      22.248253
+     ],
+     [
+      114.234287,
+      22.246785
+     ],
+     [
+      114.234842,
+      22.24505
+     ],
+     [
+      114.235673,
+      22.243594
+     ],
+     [
+      114.236591,
+      22.243428
+     ],
+     [
+      114.237252,
+      22.243698
+     ],
+     [
+      114.238177,
+      22.242722
+     ],
+     [
+      114.238412,
+      22.241872
+     ],
+     [
+      114.237852,
+      22.241389
+     ],
+     [
+      114.237609,
+      22.240663
+     ],
+     [
+      114.238271,
+      22.239048
+     ],
+     [
+      114.237948,
+      22.237718
+     ],
+     [
+      114.23806,
+      22.236726
+     ],
+     [
+      114.238909,
+      22.235086
+     ],
+     [
+      114.239674,
+      22.23421
+     ],
+     [
+      114.240325,
+      22.232382
+     ],
+     [
+      114.240303,
+      22.231033
+     ],
+     [
+      114.239507,
+      22.229925
+     ],
+     [
+      114.239582,
+      22.229063
+     ],
+     [
+      114.239357,
+      22.228374
+     ],
+     [
+      114.239958,
+      22.226405
+     ],
+     [
+      114.240565,
+      22.225574
+     ],
+     [
+      114.241325,
+      22.22494
+     ],
+     [
+      114.242308,
+      22.224425
+     ],
+     [
+      114.243,
+      22.224375
+     ],
+     [
+      114.243644,
+      22.224698
+     ],
+     [
+      114.245249,
+      22.226671
+     ],
+     [
+      114.245926,
+      22.227021
+     ],
+     [
+      114.246746,
+      22.227798
+     ],
+     [
+      114.246901,
+      22.228369
+     ],
+     [
+      114.246318,
+      22.228733
+     ],
+     [
+      114.246236,
+      22.229048
+     ],
+     [
+      114.246877,
+      22.231104
+     ],
+     [
+      114.247322,
+      22.231862
+     ],
+     [
+      114.247349,
+      22.232708
+     ],
+     [
+      114.248327,
+      22.236748
+     ],
+     [
+      114.248618,
+      22.237288
+     ],
+     [
+      114.248952,
+      22.23448
+     ],
+     [
+      114.248918,
+      22.23267
+     ],
+     [
+      114.249288,
+      22.232117
+     ],
+     [
+      114.251097,
+      22.230732
+     ]
+    ]
+   }
+  ],
+  "camera": [
+   [
+    0,
+    114.246,
+    22.2556,
+    7.4
+   ],
+   [
+    "L5+2.9",
+    114.246,
+    22.2556,
+    7.4
+   ],
+   [
+    "end",
+    114.246,
+    22.2556,
+    7.2
+   ]
+  ],
+  "progress": [
+   [
+    0,
+    0.0
+   ],
+   [
+    "end",
+    0.0
+   ]
+  ],
+  "pins": [
+   {
+    "at": [
+     114.228297,
+     22.278264
+    ],
+    "col": "gold",
+    "from": "L5"
+   },
+   {
+    "at": [
+     114.251097,
+     22.230732
+    ],
+    "col": "teal",
+    "from": "L5"
+   }
+  ],
+  "labels": [
+   {
+    "en": "Shau Kei Wan Exit A3",
+    "zh": "筲箕灣站 A3出口",
+    "at": [
+     114.228297,
+     22.278264
+    ],
+    "off": [
+     60,
+     -40
+    ],
+    "anchor": "mb",
+    "size": 46,
+    "from": "L5",
+    "until": "L6"
+   },
+   {
+    "en": "Shek O, last stop",
+    "zh": "石澳 總站",
+    "at": [
+     114.251097,
+     22.230732
+    ],
+    "off": [
+     60,
+     -115
+    ],
+    "anchor": "mb",
+    "size": 48,
+    "from": "L5",
+    "until": "L6"
+   }
+  ],
+  "waves": 0.0,
+  "north_land": true
+ }
+}
