@@ -24,7 +24,7 @@ The run follows this table for its date. A bigger verified deal that day may sti
 | Thu 24 Dec | Macau | Christmas Eve in Macau: free Christmas spots, from HK by bridge bus |
 | Fri 25 Dec | Event | Hong Kong Winter Food Festival, HKCEC (24-28 Dec): entry price, best stalls; plus Christmas Day free things | USED 2026-12-25 winter_food_festival (main 12:30, F1) and kowloon_park_dinosaurs (quick 20:30, F15) |
 | Sat 26 Dec | Guangdong / getaway | Holiday trip: Guangzhou dim sum by high-speed rail (list 43), built as F27 weekend in Guangzhou for HK$Y (counts as the rail getaway) | USED 2026-12-26 guangzhou_weekend_870 (main, F27) and west_kowloon_sky_corridor (quick, F9) |
-| Sun 27 Dec | Beach + BBQ | Free beach BBQ pits in winter: Shek O / Big Wave Bay (lists 71, 72, 79) |
+| Sun 27 Dec | Beach + BBQ | Free beach BBQ pits in winter: Shek O / Big Wave Bay (lists 71, 72, 79) | USED 2026-12-27 shek_o_bbq (main, F11) and cantonese_is_it_free (quick, F17) |
 | Mon 28 Dec | Attraction | Christmas Village at The Peak (18 Dec-3 Jan) with Peak Tram tips (list 4) |
 | Tue 29 Dec | Eat | Famous local eat from list 2 (winter claypot rice or a famous cha chaan teng) |
 | Wed 30 Dec | Event | New Year's Eve fireworks guide: 15 min from midnight, 50,000+ fireworks, the 8 official viewing spots, MTR and crowd plan (list 49) |
@@ -87,7 +87,7 @@ Main Reel, 3-week cycle (Week A from Sat 19 Dec, Week B from Sat 26 Dec, Week C 
 | Day | Week A | Week B | Week C |
 |---|---|---|---|
 | Sat (Guangdong / getaway) | F7 mistakes to avoid | F27 weekend in X for HK$Y or F28 cruise check (section 13) | F8 this vs that | USED week A 2026-12-19 F7 shenzhen_3_mistakes |
-| Sun (hike/beach/family) | F24 route map | F11 POV | F24 route map | USED week A 2026-12-20 F24 sunset_peak_route |
+| Sun (hike/beach/family) | F24 route map | F11 POV | F24 route map | USED week A 2026-12-20 F24 sunset_peak_route; week B 2026-12-27 F11 shek_o_bbq |
 | Mon (attraction) | F6 a day for HK$X | F14 locals vs tourists | F21 is it worth it | USED week A 2026-12-21 F6 kai_tak_balloon_day |
 | Tue (eat) | F2 food hero | F12 ranked | F16 you asked |
 | Wed (hidden gem) | F3 skip this, go here | F4 place reveal | F18 then and now |
@@ -95,9 +95,10 @@ Main Reel, 3-week cycle (Week A from Sat 19 Dec, Week B from Sat 26 Dec, Week C 
 | Fri (event) | F1 deal alert | F8 this vs that | F11 POV |
 Quick Reel, weekly cycle (every quick type within 7 days): Sat F9 guess the price, Sun F17 say it in Cantonese, Mon F22 fact drop, Tue F19 skit, Wed F26 getaway of the week (fly -> high-speed rail -> ferry -> cruise, section 13; from 23 Dec), Thu F19 skit or F22 fact, Fri F15 this weekend in HK. F23 save-this calendar replaces the quick Reel on the last day of each month (first: Thu 31 Dec). F20 news replaces the quick Reel whenever useful news breaks.
 - USED 2026-12-19 quick Sat F9 guess the price: lowu_fare_guess (Sheung Shui to Lo Wu fare, 20:30)
+- USED 2026-12-27 quick Sun F17 say it in Cantonese: cantonese_is_it_free (呢個爐有冇人用呀？ / 呢度有冇人坐呀？ 20:30)
 - USED 2026-12-20 quick Sun F17 say it in Cantonese: cantonese_ask_the_way (唔該，大東山點行？ ask the way on a trail, 20:30)
 - USED 2026-12-21 quick Mon F22 fact drop: kai_tak_airport_fact (Kai Tak Airport closed 6 July 1998, 22:00)
-F25 Facebook compilation every Sunday 20:00. USED 2026-12-20 F25 2026-12-20_week (14-20 Dec, 9 chapters, 3:20, continuous: no static cards, overlay banners; Ocean Park left out, SOLD OUT; Tim Ho Wan left out, card-only).
+F25 Facebook compilation every Sunday 20:00. USED 2026-12-27 F25 2026-12-27_week (21-27 Dec, 7 chapters, 3:05, continuous; seven dated Reels left out). USED 2026-12-20 F25 2026-12-20_week (14-20 Dec, 9 chapters, 3:20, continuous: no static cards, overlay banners; Ocean Park left out, SOLD OUT; Tim Ho Wan left out, card-only).
 Coverage: all quick types by Fri 25 Dec, the calendar on 31 Dec, every main type by Fri 8 Jan 2027 (21 days). Log each day's types in the USED notes; the Sunday review checks nothing was skipped and moves any missed type into the next week.
 
 Techniques to use in every format (Blossom technique data, https://blossai.com/blog/travel-tactic-benchmarks): text hook on screen in the first second, talk to "you", fast cuts synced to the beat, a looping ending. The owner can add a trending sound in the Meta app when posting.
@@ -229,7 +230,7 @@ Already posted: Lion Rock, Dragon's Back, Lamma, East Dam. Every hike Reel gives
 ## 9. Beaches (Sun and Fri; owner 18 Dec 2026 12:54 HKT: "Beaches")
 Already posted: Turtle Cove. Give the bus/minibus from MTR with fare and time, lifeguard season and hours (LCSD), shark nets, showers and changing rooms, food nearby, water quality grade (EPD), and the drawn route map. Winter angle: quiet beaches, sunset, walks; summer angle: swimming.
 70. Repulse Bay: bus 6/6X/260 from Central, the easiest famous beach.
-71. Shek O: bus 9 from Shau Kei Wan, beach plus Thai food and Shek O village.
+71. Shek O: bus 9 from Shau Kei Wan, beach plus Thai food and Shek O village. BBQ pits USED 2026-12-27 shek_o_bbq; the village and Thai food are still open.
 72. Big Wave Bay (HK Island): surfing beach, minibus 9 or the Dragon's Back finish.
 73. Tai Long Wan (Sai Kung): HK's most famous beaches, the hard way vs the speedboat.
 74. Pui O / Cheung Sha (Lantau): long sandy beaches, buffalo, bus 1/2/3M.
@@ -240,7 +241,7 @@ Already posted: Turtle Cove. Give the bus/minibus from MTR with fare and time, l
 
 ## 10. BBQ (Sun and Fri; owner 18 Dec 2026 12:54 HKT: "Bbq")
 Hong Kong's free public BBQ pits (AFCD country parks and LCSD beaches) are a classic weekend outing. Every BBQ Reel gives: the site, how to get there, number of pits, first come first served (no booking) or bookable, what to bring (charcoal, forks, fire starter), where to buy supplies nearby with prices, rules (no BBQ on red fire-danger days, take rubbish away), toilets and the drawn map. Check AFCD/LCSD on the day.
-79. Free BBQ at the beach: Deep Water Bay, Shek O, Big Wave Bay or Silverstrand.
+79. Free BBQ at the beach: Deep Water Bay, Shek O, Big Wave Bay or Silverstrand. Shek O USED 2026-12-27 shek_o_bbq.
 80. Pok Fu Lam / Aberdeen country park BBQ sites near the city.
 81. Sai Kung BBQ sites plus a seafood market for supplies.
 82. Tai Tam / Shing Mun reservoir BBQ with a family walk.

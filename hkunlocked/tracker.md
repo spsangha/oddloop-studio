@@ -20,8 +20,22 @@ Every daily run adds one row per Reel. The owner's Insights numbers (views, reac
 | 2026-12-25 | Quick 20:30 | Hong Kong dinosaur fossils free at Heritage Discovery Centre, Kowloon Park; Fun Day 25-27 Dec, four magic shows Sunday, Exit A1 | F15 This weekend | A | none | hk/reels/2026-12-25_kowloon_park_dinosaurs | | | | | |
 | 2026-12-26 | Main 12:30 | Guangzhou weekend by high-speed rail, about HK$870 each: T5607 home HK$218, Chen Clan Academy, Yongqing Fang, Tao Tao Ju, Shamian | F27 Getaway | A | none | hk/reels/2026-12-26_guangzhou_weekend_870 | | | | | |
 | 2026-12-26 | Quick 20:30 | Sky Corridor, free harbour view on the roof of West Kowloon Station, sunset about 5:48 pm | F9 Guess the price | A | none | hk/reels/2026-12-26_west_kowloon_sky_corridor | | | | | |
+| 2026-12-27 | Main 12:30 | Shek O Beach: 39 free seaside BBQ pits, not today (red fire danger warning), Thu 31 Dec looks best; bus 9 HK$9.4 from Shau Kei Wan Exit A3 | F11 POV | B | none | hk/reels/2026-12-27_shek_o_bbq | | | | | |
+| 2026-12-27 | Quick 20:30 | Say it in Cantonese: is it free? (呢個爐有冇人用呀？ / 呢度有冇人坐呀？) for a BBQ pit and a shared table | F17 Say it in Cantonese | B | none | hk/reels/2026-12-27_cantonese_is_it_free | | | | | |
+| 2026-12-27 | Facebook 20:00 | Weekly compilation 21-27 Dec: 7 Reels back to back, 3:05, continuous; seven dated Reels left out | F25 Weekly compilation | B | none | hk/compilations/2026-12-27_week | | | | | |
 
 ## Weekly reviews
+
+### Week 21-27 Dec 2026 (review on Sun 27 Dec; format cycle week B started Sat 26 Dec)
+- Made this week: 14 Reels (two a day) + 1 Facebook compilation.
+- Main types: F6 (Mon Kai Tak balloon day), F2 (Tue Kai Kai Dessert), F1 (Wed Stanley, took the F3 slot), F1 (Thu Macau market, took the F5 slot), F1 (Fri food festival), F27 (Sat Guangzhou weekend), F11 (Sun Shek O).
+- Quick types: F22 (Mon Kai Tak airport), F19 (Tue solstice skit), F1 fare alert as the getaway (Wed Vietnam), F1 news alert (Thu MTR all night), F15 (Fri dinosaurs), F9 (Sat Sky Corridor), F17 (Sun Cantonese). F25 compilation on Sunday.
+- Types missed: F3 skip this go here, F5 10 spots in 20 s, F10 shopping finds. Move into next week when no verified deal is stronger: F3 on Tue 29 Dec if the ranked eats list can't be verified, F10 on Fri 1 Jan, F5 on Sat 2 Jan. F23 save-this calendar is due Thu 31 Dec.
+- Insights numbers: none sent yet for the Reels. Baseline on 25 Dec: Facebook 2,400 followers, Instagram 1,150. The "reach falls two weeks in a row" test can't be run until reach numbers arrive.
+- Best / worst topic and type: n/a until Insights arrive.
+- What we noticed: seven of the week's Reels were tied to a date and could not go into Sunday's compilation. They stop being useful within days.
+- Quality note: the automatic checks passed a Shek O render with one second of plain blue screen. Look at a 4-frames-a-second sheet of every Reel before hand-over. F17 topic tags must name the phrase, not the series.
+- One change for next week: at least one of the two daily Reels must stay useful for a month or more (no end date in its first line), so it keeps earning views and can go into the compilation.
 
 ### Week 14-20 Dec 2026 (review on Sun 20 Dec; format cycle week A started Sat 19 Dec)
 - Posted this week: 11 Reels + 1 Facebook compilation. 14 Dec Disneyland 2 visits HK$879 (deal); 15 Dec Tim Ho Wan (Citi card-only deal, left out of the compilation); 16 Dec Nan Lian Garden free + Ocean Park HK$50 how to buy (SOLD OUT by 20 Dec, never repost); 17 Dec AIA Carnival pay less + HK to Macau bridge bus vs ferry; 18 Dec WestK Christmas free; 19 Dec Shenzhen 3 mistakes (F7) + Sheung Shui to Lo Wu fare (F9); 20 Dec Sunset Peak route (F24) + Say it in Cantonese (F17); Facebook compilation (F25).

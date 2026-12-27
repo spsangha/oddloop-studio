@@ -5,3 +5,4 @@ Run 82327c08, Reel (A). F11 POV, Week B Sunday. SKETCHBOOK theme. 11 lines, 105 
 - KKday line: no, a free public place. Klook line: no, on hold.
 - Known limits: sets are drawn interpretations; the fire danger board on the slope is illustrative; the Thursday forecast can change.
 - Not a repeat: 22 Nov Dragon's Back used Big Wave Bay's pits.
+- Fixed after viewing: 12.3-13.3 s showed only blue (camera against a figure); the automatic checks missed it. The map beat now zooms gently so it never holds still.

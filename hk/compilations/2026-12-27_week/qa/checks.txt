@@ -1,0 +1,20 @@
+1/7 hk/reels/2026-12-24_macau_christmas_market/HKUnlocked_macau_christmas_market.mp4 src 40.47s cut at 37.433s (prev word ends 37.280, CTA "What would you ride first? Comment below." at 37.462); holds []
+2/7 hk/reels/2026-12-26_west_kowloon_sky_corridor/HKUnlocked_west_kowloon_sky_corridor.mp4 src 17.93s cut at 15.733s (prev word ends 15.640, CTA "Where's your favourite free view?" at 15.761); holds []
+3/7 hk/reels/2026-12-26_guangzhou_weekend_870/HKUnlocked_guangzhou_weekend_870.mp4 src 44.93s cut at 39.767s (prev word ends 39.640, CTA "That's about HK$870 each, all in. Who's coming with you?" at 39.806); holds [(11.95, 13.58), (13.08, 14.08), (13.68, 16.48)]
+4/7 hk/reels/2026-12-21_kai_tak_airport_fact/HKUnlocked_kai_tak_airport_fact.mp4 src 18.48s cut at 15.233s (prev word ends 15.063, CTA "Ever flown from Kai Tak? Comment below." at 15.255); holds []
+5/7 hk/reels/2026-12-22_kai_kai_tong_yuen/HKUnlocked_kai_kai_tong_yuen.mp4 src 38.37s cut at 31.167s (prev word ends 35.261, CTA "Sesame or ginger? Comment below." at 35.273); holds [(22.92, 24.02), (23.52, 24.66), (24.16, 25.16)]
+6/7 hk/reels/2026-12-27_shek_o_bbq/HKUnlocked_shek_o_bbq.mp4 src 38.30s cut at 35.933s (prev word ends 35.830, CTA "Who's bringing the chicken wings?" at 35.974); holds []
+7/7 hk/reels/2026-12-27_cantonese_is_it_free/HKUnlocked_cantonese_is_it_free.mp4 src 13.90s cut at 11.800s (prev word ends 11.640, CTA "Where would you use it first?" at 11.816); holds []
+total 185.267 s; starts [0.0, 37.13, 52.57, 92.03, 106.97, 137.83, 173.47]
+0:00 1. Macau's free merry-go-round, to 2 Jan / 澳門免費旋轉木馬 至1月2日
+0:37 2. Free harbour view: Sky Corridor / 天空走廊 免費睇維港
+0:52 3. Guangzhou weekend for about HK$870 / 廣州週末 約$870
+1:32 4. Kai Tak was Hong Kong's airport / 啟德舊機場
+1:46 5. Kai Kai Dessert, HK$38 a bowl / 佳佳甜品 $38一碗
+2:17 6. Free seaside BBQ at Shek O / 石澳海邊免費燒烤
+2:53 7. Is it free? Ask in Cantonese / 廣東話：有冇人呀？
+
+freezedetect n=0.003 d=0.6: none
+silencedetect n=-45dB d=0.4: none
+first sound (silence at start): ['silence_start: 0', 'silence_end: 0.0297917']
+loudness: I:         -14.0 LUFS | LRA:         1.6 LU | Peak:       -1.4 dBFS
