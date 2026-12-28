@@ -1,0 +1,1043 @@
+{
+ "slug": "peak_christmas_village",
+ "voice": {
+  "voice": "en-US-AvaNeural",
+  "rate": "+4%",
+  "fx": "b2",
+  "gaps": {
+   "default": 0.25,
+   "inner": 0.3
+  },
+  "max_silence": 0.28,
+  "silence_rms": 0.03
+ },
+ "format": "map",
+ "look": "map_day",
+ "captions_from": 3.0,
+ "tail": 0.85,
+ "music": null,
+ "foley": true,
+ "zh_min": 44,
+ "proof_at": 1.04,
+ "no_photo_reason": "owner rule: no real photos or video and no AI images; the whole Reel is drawn in code in Blender (sketch-motion ink method) with an OSM map beat",
+ "date": "2026-12-28",
+ "out": "HKUnlocked_peak_christmas_village.mp4",
+ "format_row": 0,
+ "credits": [
+  "Animation drawn in code by HK Unlocked (Blender)",
+  "Map data © OpenStreetMap contributors (ODbL)"
+ ],
+ "theme": "FESTIVE",
+ "category": "event",
+ "route_guide": true,
+ "content_format": "F14 Locals vs tourists (MAIN, Monday)",
+ "opener_pattern": "Locals-versus-tourists contrast: the local price first, over the village, then the visitor price",
+ "gate": {
+  "dur": [
+   30,
+   45
+  ],
+  "words": [
+   80,
+   110
+  ],
+  "proof_tag": "caveat"
+ },
+ "palette": [
+  "7d1f26",
+  "f6ecd9",
+  "d9a441",
+  "2f5d46",
+  "f0c46a"
+ ],
+ "lines": [
+  {
+   "text": "Locals reach this Christmas village for HK$11.8.",
+   "zh": "本地人$11.8就去到呢個聖誕村",
+   "caps": [
+    [
+     5,
+     "本地人去呢個聖誕村"
+    ],
+    [
+     2,
+     "只需$11.8"
+    ]
+   ],
+   "say": "Locals reach this Christmas village for eleven dollars eighty."
+  },
+  {
+   "text": "Tourists pay HK$82 for the Peak Tram, one way.",
+   "zh": "遊客搭山頂纜車 單程$82",
+   "caps": [
+    [
+     3,
+     "遊客俾$82"
+    ],
+    [
+     6,
+     "搭山頂纜車 單程"
+    ]
+   ],
+   "say": "Tourists pay eighty-two dollars for the Peak Tram, one way."
+  },
+  {
+   "text": "Locals take green minibus 1 from Hong Kong Station. It's about 26 minutes.",
+   "zh": "本地人喺香港站搭1號小巴 約26分鐘",
+   "caps": [
+    [
+     5,
+     "本地人搭1號小巴"
+    ],
+    [
+     4,
+     "喺香港站上車"
+    ],
+    [
+     4,
+     "車程約26分鐘"
+    ]
+   ],
+   "say": "Locals take green minibus one from Hong Kong Station. It's about twenty-six minutes."
+  },
+  {
+   "text": "The village is outside the Peak Tower until 3 January, with no entry fee listed.",
+   "zh": "聖誕村喺凌霄閣外 至1月3日 未列入場費",
+   "caps": [
+    [
+     7,
+     "聖誕村喺凌霄閣外"
+    ],
+    [
+     3,
+     "開到1月3日"
+    ],
+    [
+     5,
+     "官方未列入場費"
+    ]
+   ],
+   "say": "The village is outside the Peak Tower until the third of January, with no entry fee listed."
+  },
+  {
+   "text": "Tram queues are longest around dusk, so go up by four.",
+   "zh": "黃昏纜車最多人排隊 4點前上山",
+   "caps": [
+    [
+     6,
+     "黃昏纜車最多人排"
+    ],
+    [
+     5,
+     "4點前上山"
+    ]
+   ]
+  },
+  {
+   "text": "Tourists pay HK$80 for the rooftop. Locals walk one minute to Lions Pavilion, for free.",
+   "zh": "遊客俾$80上天台 本地人行1分鐘去獅子亭 免費",
+   "caps": [
+    [
+     6,
+     "遊客俾$80上摩天台"
+    ],
+    [
+     4,
+     "本地人行1分鐘"
+    ],
+    [
+     5,
+     "去獅子亭 免費"
+    ]
+   ],
+   "say": "Tourists pay eighty dollars for the rooftop. Locals walk one minute to Lions Pavilion, for free."
+  },
+  {
+   "text": "Come back for the free light show at 7:30, 8:30 or 9:30.",
+   "zh": "返嚟睇免費光影匯演 7:30、8:30、9:30",
+   "caps": [
+    [
+     7,
+     "返嚟睇免費光影匯演"
+    ],
+    [
+     5,
+     "7:30、8:30、9:30"
+    ]
+   ],
+   "say": "Come back for the free light show, at seven thirty, eight thirty, or nine thirty."
+  },
+  {
+   "text": "Stalls close at nine, or 9:30 on New Year's Eve and New Year's Day.",
+   "zh": "攤檔9點收 除夕同元旦9:30收",
+   "caps": [
+    [
+     4,
+     "攤檔夜晚9點收"
+    ],
+    [
+     10,
+     "除夕同元旦9:30收"
+    ]
+   ],
+   "say": "Stalls close at nine, or nine thirty on New Year's Eve and New Year's Day."
+  },
+  {
+   "text": "Bring a jacket. It's colder up here.",
+   "zh": "帶件外套 山頂凍啲",
+   "caps": [
+    [
+     3,
+     "帶件外套"
+    ],
+    [
+     4,
+     "山頂凍啲"
+    ]
+   ]
+  },
+  {
+   "text": "What's your own Peak trick?",
+   "zh": "你上山頂有咩秘技？",
+   "caps": [
+    [
+     5,
+     "你上山頂有咩秘技？"
+    ]
+   ]
+  }
+ ],
+ "headline": {
+  "en": "{HK$11.8} to the Peak\nChristmas village",
+  "zh": "{$11.8} 上山頂聖誕村",
+  "until": 0.98,
+  "max_w": 760,
+  "size_en": 60,
+  "width": 830
+ },
+ "plate": {
+  "file": "blender/plates/%04d.png",
+  "made_by": "HK Unlocked, Blender",
+  "frames": 586,
+  "blend": false,
+  "vignette": 0.1,
+  "keys": [
+   [
+    0,
+    0
+   ],
+   [
+    0.999,
+    14
+   ],
+   [
+    1.0,
+    15
+   ],
+   [
+    2.099,
+    30
+   ],
+   [
+    2.1,
+    31
+   ],
+   [
+    "L2-0.001",
+    49
+   ],
+   [
+    "L2",
+    50
+   ],
+   [
+    "L3-0.001",
+    99
+   ],
+   [
+    "L3",
+    100
+   ],
+   [
+    "L3+2.899",
+    143
+   ],
+   [
+    "L4-0.001",
+    143
+   ],
+   [
+    "L4",
+    144
+   ],
+   [
+    "L4+3.049",
+    189
+   ],
+   [
+    "L4+3.05",
+    190
+   ],
+   [
+    "L5-0.001",
+    232
+   ],
+   [
+    "L5",
+    233
+   ],
+   [
+    "L6-0.001",
+    282
+   ],
+   [
+    "L6",
+    283
+   ],
+   [
+    "L6+2.519",
+    320
+   ],
+   [
+    "L6+2.52",
+    321
+   ],
+   [
+    "L7-0.001",
+    369
+   ],
+   [
+    "L7",
+    370
+   ],
+   [
+    "L8-0.001",
+    438
+   ],
+   [
+    "L8",
+    439
+   ],
+   [
+    "L8+2.599",
+    477
+   ],
+   [
+    "L8+2.6",
+    478
+   ],
+   [
+    "L9-0.001",
+    515
+   ],
+   [
+    "L9",
+    516
+   ],
+   [
+    "L9+1.399",
+    535
+   ],
+   [
+    "L9+1.4",
+    550
+   ],
+   [
+    "end",
+    585
+   ]
+  ],
+  "tags": [
+   {
+    "from": "L2+0.4",
+    "until": "L3-0.1",
+    "en": "Peak Tram: HK$82 one way",
+    "zh": "纜車單程 成人$82",
+    "kind": "chip",
+    "pos": [
+     97,
+     285
+    ]
+   },
+   {
+    "from": "L3+0.3",
+    "until": "L3+2.8",
+    "en": "Minibus 1: HK$11.8",
+    "zh": "1號專線小巴 成人$11.8",
+    "kind": "chip",
+    "pos": [
+     97,
+     285
+    ]
+   },
+   {
+    "from": "L4+0.4",
+    "until": "L5-0.1",
+    "en": "Until 3 January",
+    "zh": "至1月3日 中午12點起",
+    "kind": "chip",
+    "pos": [
+     97,
+     285
+    ]
+   },
+   {
+    "from": "L5+0.4",
+    "until": "L6-0.1",
+    "en": "Busiest: 5 to 8 pm",
+    "zh": "纜車最多人 下午5至8點",
+    "kind": "chip",
+    "pos": [
+     97,
+     285
+    ]
+   },
+   {
+    "from": "L6+0.3",
+    "until": "L6+2.4",
+    "en": "Sky Terrace 428: HK$80",
+    "zh": "摩天台428 成人$80",
+    "kind": "chip",
+    "pos": [
+     97,
+     285
+    ]
+   },
+   {
+    "from": "L6+2.8",
+    "until": "L7-0.1",
+    "en": "Lions Pavilion: free",
+    "zh": "獅子亭 免費",
+    "kind": "chip",
+    "pos": [
+     97,
+     285
+    ]
+   },
+   {
+    "from": "L7+0.4",
+    "until": "L8-0.1",
+    "en": "Free show, every night",
+    "zh": "每晚免費光影匯演",
+    "kind": "chip",
+    "pos": [
+     97,
+     285
+    ]
+   },
+   {
+    "from": "L8+0.3",
+    "until": "L9-0.1",
+    "en": "31 Dec, 1 Jan: 9:30 pm",
+    "zh": "除夕、元旦 晚上9:30收",
+    "kind": "chip",
+    "pos": [
+     97,
+     285
+    ]
+   },
+   {
+    "from": "L9+0.1",
+    "until": "L9+1.35",
+    "en": "Today: 12 to 17°C",
+    "zh": "市區今日12至17度",
+    "kind": "chip",
+    "pos": [
+     97,
+     285
+    ]
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "from": 0,
+   "kind": "plate"
+  },
+  {
+   "from": "L3+2.9",
+   "kind": "map"
+  },
+  {
+   "from": "L4",
+   "kind": "plate"
+  },
+  {
+   "from": "L9+1.4",
+   "kind": "summary",
+   "on_plate": true,
+   "big": true,
+   "y": 330,
+   "title_en": "The Peak, local way",
+   "title_zh": "本地人上山頂",
+   "rows": [
+    {
+     "en": "Minibus 1, not the tram",
+     "zh": "香港站 1號小巴",
+     "value": "HK$11.8"
+    },
+    {
+     "en": "Lions Pavilion view",
+     "zh": "獅子亭 行1分鐘",
+     "value": "Free"
+    },
+    {
+     "en": "Village, until 3 Jan",
+     "zh": "聖誕村 中午12點起",
+     "value": "To 9 pm"
+    }
+   ],
+   "foot": "thepeak.com.hk, Transport Dept, HKTB, 28 Dec 2026 · OSM"
+  }
+ ],
+ "caveat": {
+  "at": 1.04,
+  "text": "Village: until 3 Jan",
+  "zh": "聖誕村 至1月3日",
+  "tag": "caveat",
+  "pos": [
+   60,
+   276
+  ],
+  "until": 2.05
+ },
+ "topic": {
+  "place": "Peak Road Garden Christmas Village (山頂冬日聖誕村)",
+  "angle": "how locals do the Peak's Christmas village: HK$11.8 minibus 1 instead of the HK$82 tram, up by four, Lions Pavilion instead of the HK$80 rooftop, free light show",
+  "category": "event",
+  "tags": [
+   "peak christmas village",
+   "peak road garden",
+   "minibus 1 peak",
+   "lions pavilion"
+  ],
+  "note": "29 Nov Reel was the HK$13 bus and circle walk; this one is the Christmas village, minibus 1, Lions Pavilion and the light show"
+ },
+ "improve": {
+  "fixes": "price and three pictures inside the first three seconds; one chip per spoken line",
+  "new": "Peak Tower, Christmas village, tram terminus queue, minibus stop, mountain road, Lions Pavilion and light-show sets; OSM minibus 1 route",
+  "from": "content list F14 locals vs tourists"
+ },
+ "sameness": "checked vs 27 Dec (POV fire scene, SKETCHBOOK; phrase-first, LANTERN): contrast opener on price, FESTIVE gift-tag end card",
+ "map": {
+  "area": "peak28",
+  "view": [
+   114.125,
+   22.248,
+   114.188,
+   22.31
+  ],
+  "mpp": 3.2,
+  "route": [],
+  "extra_routes": [
+   {
+    "from": "L3+3.0",
+    "dur": 1.4,
+    "pts": [
+     [
+      114.15674,
+      22.28625
+     ],
+     [
+      114.156392,
+      22.286444
+     ],
+     [
+      114.156121,
+      22.286417
+     ],
+     [
+      114.156245,
+      22.286018
+     ],
+     [
+      114.156441,
+      22.285777
+     ],
+     [
+      114.156693,
+      22.285663
+     ],
+     [
+      114.157129,
+      22.285678
+     ],
+     [
+      114.157726,
+      22.285509
+     ],
+     [
+      114.159544,
+      22.284435
+     ],
+     [
+      114.159007,
+      22.283582
+     ],
+     [
+      114.15989,
+      22.283022
+     ],
+     [
+      114.159757,
+      22.282384
+     ],
+     [
+      114.160692,
+      22.282015
+     ],
+     [
+      114.16293,
+      22.28144
+     ],
+     [
+      114.163672,
+      22.281023
+     ],
+     [
+      114.163824,
+      22.28072
+     ],
+     [
+      114.163684,
+      22.280396
+     ],
+     [
+      114.163458,
+      22.280277
+     ],
+     [
+      114.162766,
+      22.279542
+     ],
+     [
+      114.160581,
+      22.277769
+     ],
+     [
+      114.158956,
+      22.277427
+     ],
+     [
+      114.158084,
+      22.276929
+     ],
+     [
+      114.157064,
+      22.276774
+     ],
+     [
+      114.155479,
+      22.276394
+     ],
+     [
+      114.155295,
+      22.276262
+     ],
+     [
+      114.155069,
+      22.275799
+     ],
+     [
+      114.156318,
+      22.276601
+     ],
+     [
+      114.15505,
+      22.27575
+     ],
+     [
+      114.155052,
+      22.275546
+     ],
+     [
+      114.15566,
+      22.27512
+     ],
+     [
+      114.156094,
+      22.275014
+     ],
+     [
+      114.156683,
+      22.274676
+     ],
+     [
+      114.15769,
+      22.27455
+     ],
+     [
+      114.15832,
+      22.27386
+     ],
+     [
+      114.15846,
+      22.273872
+     ],
+     [
+      114.158989,
+      22.274239
+     ],
+     [
+      114.159582,
+      22.273985
+     ],
+     [
+      114.159631,
+      22.273878
+     ],
+     [
+      114.15955,
+      22.273817
+     ],
+     [
+      114.159256,
+      22.273984
+     ],
+     [
+      114.158997,
+      22.27398
+     ],
+     [
+      114.15862,
+      22.273481
+     ],
+     [
+      114.158172,
+      22.273297
+     ],
+     [
+      114.158215,
+      22.27317
+     ],
+     [
+      114.159009,
+      22.273621
+     ],
+     [
+      114.159167,
+      22.273643
+     ],
+     [
+      114.159797,
+      22.273168
+     ],
+     [
+      114.160447,
+      22.273216
+     ],
+     [
+      114.160769,
+      22.272909
+     ],
+     [
+      114.161018,
+      22.272811
+     ],
+     [
+      114.161657,
+      22.272899
+     ],
+     [
+      114.161826,
+      22.272849
+     ],
+     [
+      114.162306,
+      22.272367
+     ],
+     [
+      114.162695,
+      22.271764
+     ],
+     [
+      114.162843,
+      22.271325
+     ],
+     [
+      114.163484,
+      22.270677
+     ],
+     [
+      114.163714,
+      22.270273
+     ],
+     [
+      114.163741,
+      22.269799
+     ],
+     [
+      114.163928,
+      22.269694
+     ],
+     [
+      114.164462,
+      22.269604
+     ],
+     [
+      114.164913,
+      22.269649
+     ],
+     [
+      114.165438,
+      22.26934
+     ],
+     [
+      114.165472,
+      22.269139
+     ],
+     [
+      114.165201,
+      22.268926
+     ],
+     [
+      114.163081,
+      22.268339
+     ],
+     [
+      114.162191,
+      22.267687
+     ],
+     [
+      114.161652,
+      22.267536
+     ],
+     [
+      114.160011,
+      22.266587
+     ],
+     [
+      114.158828,
+      22.266449
+     ],
+     [
+      114.158042,
+      22.266755
+     ],
+     [
+      114.157442,
+      22.266672
+     ],
+     [
+      114.157006,
+      22.266371
+     ],
+     [
+      114.156771,
+      22.265715
+     ],
+     [
+      114.15604,
+      22.265361
+     ],
+     [
+      114.155891,
+      22.265192
+     ],
+     [
+      114.155942,
+      22.264926
+     ],
+     [
+      114.156537,
+      22.264432
+     ],
+     [
+      114.156507,
+      22.264131
+     ],
+     [
+      114.155617,
+      22.263283
+     ],
+     [
+      114.154678,
+      22.263074
+     ],
+     [
+      114.154084,
+      22.263295
+     ],
+     [
+      114.153919,
+      22.263456
+     ],
+     [
+      114.153873,
+      22.263654
+     ],
+     [
+      114.153996,
+      22.26387
+     ],
+     [
+      114.154519,
+      22.264054
+     ],
+     [
+      114.154734,
+      22.264278
+     ],
+     [
+      114.154779,
+      22.264518
+     ],
+     [
+      114.15467,
+      22.265424
+     ],
+     [
+      114.153718,
+      22.266027
+     ],
+     [
+      114.153504,
+      22.266025
+     ],
+     [
+      114.152898,
+      22.265745
+     ],
+     [
+      114.152619,
+      22.265777
+     ],
+     [
+      114.152386,
+      22.265906
+     ],
+     [
+      114.152241,
+      22.266126
+     ],
+     [
+      114.152193,
+      22.266557
+     ],
+     [
+      114.15207,
+      22.266749
+     ],
+     [
+      114.151844,
+      22.266971
+     ],
+     [
+      114.151344,
+      22.26716
+     ],
+     [
+      114.15121,
+      22.267309
+     ],
+     [
+      114.151193,
+      22.267501
+     ],
+     [
+      114.151442,
+      22.268459
+     ],
+     [
+      114.151261,
+      22.268985
+     ],
+     [
+      114.149842,
+      22.26973
+     ]
+    ]
+   }
+  ],
+  "camera": [
+   [
+    0,
+    114.157,
+    22.2752,
+    2.75
+   ],
+   [
+    "L3+2.8",
+    114.157,
+    22.2752,
+    2.75
+   ],
+   [
+    "L4",
+    114.157,
+    22.2752,
+    2.5
+   ],
+   [
+    "end",
+    114.157,
+    22.2752,
+    2.5
+   ]
+  ],
+  "progress": [
+   [
+    0,
+    0.0
+   ],
+   [
+    "end",
+    0.0
+   ]
+  ],
+  "pins": [
+   {
+    "at": [
+     114.15674,
+     22.28625
+    ],
+    "col": "gold",
+    "from": "L3+2.8"
+   },
+   {
+    "at": [
+     114.149842,
+     22.26973
+    ],
+    "col": "teal",
+    "from": "L3+2.8"
+   }
+  ],
+  "labels": [
+   {
+    "en": "Hong Kong Station",
+    "zh": "香港站 1號小巴站",
+    "at": [
+     114.15674,
+     22.28625
+    ],
+    "off": [
+     40,
+     -60
+    ],
+    "anchor": "mb",
+    "size": 46,
+    "from": "L3+2.8",
+    "until": "L4"
+   },
+   {
+    "en": "The Peak, about 26 min",
+    "zh": "山頂 約26分鐘",
+    "at": [
+     114.149842,
+     22.26973
+    ],
+    "off": [
+     110,
+     70
+    ],
+    "anchor": "mt",
+    "size": 46,
+    "from": "L3+2.8",
+    "until": "L4"
+   }
+  ],
+  "waves": 0.0,
+  "north_land": false
+ }
+}

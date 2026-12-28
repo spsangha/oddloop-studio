@@ -1,0 +1,326 @@
+{
+ "slug": "peak_tram_governor_seat",
+ "voice": {
+  "voice": "en-US-AvaNeural",
+  "rate": "+4%",
+  "fx": "b2",
+  "gaps": {
+   "default": 0.25,
+   "inner": 0.3
+  },
+  "max_silence": 0.28,
+  "silence_rms": 0.03
+ },
+ "format": "map",
+ "look": "map_day",
+ "captions_from": 3.0,
+ "tail": 0.85,
+ "music": null,
+ "foley": true,
+ "zh_min": 44,
+ "proof_at": 0.98,
+ "no_photo_reason": "owner rule: no real photos or video and no AI images; the whole Reel is drawn in code in Blender",
+ "date": "2026-12-28",
+ "out": "HKUnlocked_peak_tram_governor_seat.mp4",
+ "format_row": 0,
+ "credits": [
+  "Animation drawn in code by HK Unlocked (Blender)"
+ ],
+ "theme": "TRAM",
+ "category": "brief",
+ "route_guide": false,
+ "content_format": "F22 Fact drop (QUICK, Monday)",
+ "opener_pattern": "Forbidden-seat mystery: two empty seats in a full 1908 tram, then who they were for",
+ "gate": {
+  "dur": [
+   10,
+   20
+  ],
+  "words": [
+   28,
+   56
+  ],
+  "proof_tag": "caveat",
+  "wps": [
+   2.3,
+   3.4
+  ]
+ },
+ "palette": [
+  "1f4a3a",
+  "f4ead2",
+  "e0b23f",
+  "8a5a34",
+  "c8a25a"
+ ],
+ "lines": [
+  {
+   "text": "Nobody could sit in these two seats.",
+   "zh": "呢兩個位 冇人坐得",
+   "caps": [
+    [
+     4,
+     "冇人坐得"
+    ],
+    [
+     3,
+     "呢兩個位"
+    ]
+   ]
+  },
+  {
+   "text": "On the Peak Tram, they were kept for the Governor.",
+   "zh": "山頂纜車留俾港督嘅座位",
+   "caps": [
+    [
+     4,
+     "喺山頂纜車上面"
+    ],
+    [
+     6,
+     "係留俾港督坐嘅"
+    ]
+   ]
+  },
+  {
+   "text": "A brass plaque said so, from 1908 to 1949.",
+   "zh": "1908至1949年 有塊銅牌寫明",
+   "caps": [
+    [
+     5,
+     "有塊銅牌寫明"
+    ],
+    [
+     4,
+     "由1908至1949年"
+    ]
+   ],
+   "say": "A brass plaque said so, from nineteen oh eight to nineteen forty-nine."
+  },
+  {
+   "text": "Two minutes before departure, if he hadn't come, anyone could sit.",
+   "zh": "開車前兩分鐘佢未到 先可以坐",
+   "caps": [
+    [
+     4,
+     "開車前兩分鐘"
+    ],
+    [
+     4,
+     "港督仲未到"
+    ],
+    [
+     3,
+     "其他人先坐得"
+    ]
+   ]
+  },
+  {
+   "text": "Today's tram has 167 seats. Which one would you pick?",
+   "zh": "而家有167個座位 你會揀邊個？",
+   "caps": [
+    [
+     5,
+     "而家有167個座位"
+    ],
+    [
+     5,
+     "你會揀邊個？"
+    ]
+   ],
+   "say": "Today's tram has a hundred and sixty-seven seats. Which one would you pick?"
+  }
+ ],
+ "headline": {
+  "en": "The {forbidden} seats\nPeak Tram, 1908",
+  "zh": "山頂纜車嘅{禁座}",
+  "until": 0.98,
+  "max_w": 760,
+  "size_en": 60,
+  "width": 830
+ },
+ "plate": {
+  "file": "blender/plates/%04d.png",
+  "made_by": "HK Unlocked, Blender",
+  "frames": 259,
+  "blend": false,
+  "vignette": 0.1,
+  "keys": [
+   [
+    0,
+    0
+   ],
+   [
+    0.999,
+    14
+   ],
+   [
+    1.0,
+    15
+   ],
+   [
+    "L2-0.001",
+    29
+   ],
+   [
+    "L2",
+    30
+   ],
+   [
+    "L3-0.001",
+    69
+   ],
+   [
+    "L3",
+    70
+   ],
+   [
+    "L3+1.899",
+    97
+   ],
+   [
+    "L3+1.9",
+    98
+   ],
+   [
+    "L4-0.001",
+    130
+   ],
+   [
+    "L4",
+    131
+   ],
+   [
+    "L4+1.849",
+    158
+   ],
+   [
+    "L4+1.85",
+    159
+   ],
+   [
+    "L5-0.001",
+    186
+   ],
+   [
+    "L5",
+    187
+   ],
+   [
+    "L5+2.4",
+    222
+   ],
+   [
+    "L5+2.401",
+    223
+   ],
+   [
+    "end",
+    258
+   ]
+  ],
+  "tags": [
+   {
+    "from": "L2+0.4",
+    "until": "L3-0.1",
+    "en": "For the Governor only",
+    "zh": "港督專用",
+    "kind": "chip",
+    "pos": [
+     97,
+     285
+    ]
+   },
+   {
+    "from": "L3+2.0",
+    "until": "L4-0.1",
+    "en": "1908 to 1949",
+    "zh": "1908至1949年",
+    "kind": "chip",
+    "pos": [
+     97,
+     285
+    ]
+   },
+   {
+    "from": "L4+0.2",
+    "until": "L5-0.1",
+    "en": "2 minutes to go",
+    "zh": "開車前兩分鐘",
+    "kind": "chip",
+    "pos": [
+     97,
+     285
+    ]
+   },
+   {
+    "from": "L5+0.2",
+    "until": "L5+2.3",
+    "en": "Today: 167 seats",
+    "zh": "而家167個座位",
+    "kind": "chip",
+    "pos": [
+     97,
+     285
+    ]
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "from": 0,
+   "kind": "plate"
+  },
+  {
+   "from": "L5+2.4",
+   "kind": "summary",
+   "on_plate": true,
+   "big": true,
+   "y": 330,
+   "title_en": "The Governor's seats",
+   "title_zh": "港督專座",
+   "rows": [
+    {
+     "en": "Front two, 1908 to 1949",
+     "zh": "車頭兩個位"
+    },
+    {
+     "en": "Kept until 2 min before",
+     "zh": "開車前兩分鐘先開放"
+    },
+    {
+     "en": "Tram opened in 1888",
+     "zh": "纜車1888年通車"
+    }
+   ],
+   "foot": "thepeak.com.hk, history of the Peak Tram"
+  }
+ ],
+ "caveat": {
+  "at": 1.04,
+  "text": "Front seats: keep off",
+  "zh": "車頭兩個位 唔坐得",
+  "tag": "caveat",
+  "pos": [
+   60,
+   276
+  ],
+  "until": 1.9
+ },
+ "topic": {
+  "place": "Peak Tram governor's seats (山頂纜車港督專座)",
+  "angle": "fact drop: the front two seats of the 1908 tram were held for the Governor until two minutes before departure",
+  "category": "brief",
+  "tags": [
+   "governor's seat",
+   "peak tram history"
+  ],
+  "note": "history fact, not a ticket guide"
+ },
+ "improve": {
+  "fixes": "mystery first, answer in the second line",
+  "new": "1908 open-front tram car, brass plaque, pocket-watch platform and modern cabin sets",
+  "from": "content list F22 fact drop"
+ },
+ "sameness": "21 Dec fact drop was Kai Tak airport; this opens on an object nobody may use, TRAM enamel card; main today is a price contrast with a gift-tag card"
+}
