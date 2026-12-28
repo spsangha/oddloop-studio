@@ -349,6 +349,17 @@
   ],
   "tags": [
    {
+    "from": 2.45,
+    "until": "L2-0.05",
+    "en": "Minibus 1: HK$11.8",
+    "zh": "1號小巴 成人$11.8",
+    "kind": "chip",
+    "pos": [
+     97,
+     285
+    ]
+   },
+   {
     "from": "L2+0.4",
     "until": "L3-0.1",
     "en": "Peak Tram: HK$82 one way",
@@ -362,8 +373,8 @@
    {
     "from": "L3+0.3",
     "until": "L3+2.8",
-    "en": "Minibus 1: HK$11.8",
-    "zh": "1號專線小巴 成人$11.8",
+    "en": "Stop: Two IFC",
+    "zh": "香港站公共運輸交匯處",
     "kind": "chip",
     "pos": [
      97,
@@ -499,7 +510,7 @@
    60,
    276
   ],
-  "until": 2.05
+  "until": 2.1
  },
  "topic": {
   "place": "Peak Road Garden Christmas Village (山頂冬日聖誕村)",

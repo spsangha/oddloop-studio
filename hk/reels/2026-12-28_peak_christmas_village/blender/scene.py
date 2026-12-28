@@ -968,6 +968,8 @@ for i in range(34):
     o = prim('ico' if i % 3 else 'sph', f'lsd{i}', (u, 43.3, z), (.62 + .25 * (i % 3), .05, .62 + .25 * (i % 3)), LC[i % 5], coll=NOINK); drv(o, 'location', 0, f'{u:.2f}+1.6*sin(frame*0.12+{i})'); drv(o, 'location', 2, f'{z:.2f}+.6*sin(frame*0.17+{a:.1f})')
 for i in range(5): prim('cone', f'lst{i}', (0, 43.2 - i * .03, 4.6 + i * 2.1), (3.6 - i * .66, .05, 1.5), LC[(2, 1)[i % 2]], coll=NOINK, seg=3 if 0 else 12)
 for i in range(4): o = prim('box', f'lsb{i}', (-7.8 + i * 5.2, 43.6, 8), (.35, .04, 6.6), LC[(0, 3, 4, 1)[i]], coll=NOINK); drv(o, 'rotation_euler', 1, f'.5*sin(frame*0.1+{i * 1.3})')
+for q, (y_, z_) in enumerate(((33.0, 13.9), (33.4, 15.6), (33.8, 17.4))): bulb_string(f'lsw{q}', (-9, y_, z_), (12, y_, z_), 13, sag=.9)
+for i in range(22): prim('ico' if i % 3 else 'sph', f'lsk{i}', (-10 + i * 1.05, 33.6, 13.6 + (i * 1.7) % 5.0), (.2 + .07 * (i % 3), .05, .2 + .07 * (i % 3)), LC[i % 5], coll=NOINK)
 vis([o for o in bpy.data.objects if o not in s0], F['S7'], F['S9'])
 for i in range(9): still(f'ln{i}', -3.6 + i * .9, 24.6 + (i % 3) * .9, .1 * (i % 3 - 1), seed=330 + i, kid=(i % 4 == 2)); 
 phone('ln1'); phone('ln5'); reach('ln3', 1, 2.3, .2)
