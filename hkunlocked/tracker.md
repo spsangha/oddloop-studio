@@ -23,6 +23,8 @@ Every daily run adds one row per Reel. The owner's Insights numbers (views, reac
 | 2026-12-27 | Main 12:30 | Shek O Beach: 39 free seaside BBQ pits, not today (red fire danger warning), Thu 31 Dec looks best; bus 9 HK$9.4 from Shau Kei Wan Exit A3 | F11 POV | B | none | hk/reels/2026-12-27_shek_o_bbq | | | | | |
 | 2026-12-27 | Quick 20:30 | Say it in Cantonese: is it free? (呢個爐有冇人用呀？ / 呢度有冇人坐呀？) for a BBQ pit and a shared table | F17 Say it in Cantonese | B | none | hk/reels/2026-12-27_cantonese_is_it_free | | | | | |
 | 2026-12-27 | Facebook 20:00 | Weekly compilation 21-27 Dec: 7 Reels back to back, 3:05, continuous; seven dated Reels left out | F25 Weekly compilation | B | none | hk/compilations/2026-12-27_week | | | | | |
+| 2026-12-28 | Main 12:30 | The Peak's Christmas village the local way: minibus 1 HK$11.8 vs tram HK$82, Lions Pavilion free, free light show; until 3 Jan | F14 Locals vs tourists | B | none | hk/reels/2026-12-28_peak_christmas_village | | | | | |
+| 2026-12-28 | Quick 20:30 | Peak Tram's two seats kept for the Governor, 1908 to 1949 | F22 Fact drop | B | none | hk/reels/2026-12-28_peak_tram_governor_seat | | | | | |
 
 ## Weekly reviews
 
