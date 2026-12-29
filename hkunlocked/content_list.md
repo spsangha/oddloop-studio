@@ -42,7 +42,7 @@ Evidence: Buffer (2.1M posts) - follower growth rises with every step up to 10+ 
 Every day (Instagram and Facebook, same files):
 1. MAIN REEL (12:30 HKT): the dated-schedule or weekday topic, full build, 30-45 s, one of formats F1-F18.
 2. QUICK REEL (20:30 HKT): 10-20 s, a light format (F9 guess the price, F19 skit, F22 fact drop, F17 Cantonese, F15 weekend list on Fri), built from the MAIN REEL's art and voice where possible so it costs little. Different hook and topic angle; never a re-cut of the same video. On Instagram post it as a Trial Reel when it is a test idea.
-Each week also: one 3-5 minute Facebook compilation on Sunday at 20:00; a save-this calendar on the last day of each month.
+Each month also: a save-this calendar on the last day of each month.
 Total: 14 Reels a week. NO carousels and NO Stories (owner 18 Dec 2026 13:04 HKT: "No carousel and no stories").
 Rules: quality first - if the QUICK REEL fails any check, post only the MAIN REEL that day. Review Insights every Sunday: if reach per Reel falls for two weeks in a row, drop to one Reel a day. Each run delivers both Reels, one caption block each, and the posting times.
 
@@ -76,13 +76,13 @@ Research: Blossom data (https://blossai.com/blog/travel-format-benchmarks, https
 | F22 | Fact drop | "HK has 260+ islands", "Why HK drives on the left": one surprising fact, then where to see it | Sun or a slow news day |
 | F23 | Save-this calendar | "Your January in HK": every date to plan around | Last days of each month |
 | F24 | Route map | Animated map with exits, bus numbers and walking time | Hikes, beaches, border trips |
-| F25 | Weekly compilation (Facebook) | The week's Reels joined into one 3-5 minute guide with chapters | Sunday evening, Facebook only |
+| F25 | Weekly compilation (Facebook) | The week's Reels joined into one 3-5 minute guide with chapters | DROPPED by owner 29 Dec 2026: do not make |
 | F26 | Cheapest way to X | Fly vs rail vs ferry, all-in price and door-to-door time, a winner | Getaway series (section 13) |
 | F27 | Weekend in X for HK$Y | Transport + one night + food, running total, documents | Getaway main Reel (section 13) |
 | F28 | Cruise check | Per-person twin-share price, nights, ports, included vs extra, terminal access | Cruise weeks (section 13) |
 
 FORMAT CYCLE: EVERY TYPE IS COVERED (owner 18 Dec 2026 13:08 HKT: "All content type must be covered? How many days it will be covered")
-Main Reel types: F1-F8, F10-F14, F16, F18, F21, F24 (17 types). Quick Reel types: F9, F15, F17, F19, F20, F22, F23. Weekly: F25.
+Main Reel types: F1-F8, F10-F14, F16, F18, F21, F24 (17 types). Quick Reel types: F9, F15, F17, F19, F20, F22, F23. F25 dropped 29 Dec 2026.
 Main Reel, 3-week cycle (Week A from Sat 19 Dec, Week B from Sat 26 Dec, Week C from Sat 2 Jan, then repeat). Every main type appears at least once in 21 days. A verified deal may turn any day into F1 (deal alert); then use the planned type on the next free day.
 | Day | Week A | Week B | Week C |
 |---|---|---|---|
@@ -100,7 +100,7 @@ Quick Reel, weekly cycle (every quick type within 7 days): Sat F9 guess the pric
 - USED 2026-12-29 quick Tue F19 relatable: let_us_have_tea (得閒飲茶 is usually a goodbye; a real invitation names a day and place)
 - USED 2026-12-28 quick Mon F22 fact drop: peak_tram_governor_seat (front two seats kept for the Governor, 1908-1949)
 - USED 2026-12-21 quick Mon F22 fact drop: kai_tak_airport_fact (Kai Tak Airport closed 6 July 1998, 22:00)
-F25 Facebook compilation every Sunday 20:00. USED 2026-12-27 F25 2026-12-27_week (21-27 Dec, 7 chapters, 3:05, continuous; seven dated Reels left out). USED 2026-12-20 F25 2026-12-20_week (14-20 Dec, 9 chapters, 3:20, continuous: no static cards, overlay banners; Ocean Park left out, SOLD OUT; Tim Ho Wan left out, card-only).
+F25 Facebook compilation: DROPPED by owner 29 Dec 2026. Past ones: USED 2026-12-27 F25 2026-12-27_week (21-27 Dec, 7 chapters, 3:05, continuous; seven dated Reels left out). USED 2026-12-20 F25 2026-12-20_week (14-20 Dec, 9 chapters, 3:20, continuous: no static cards, overlay banners; Ocean Park left out, SOLD OUT; Tim Ho Wan left out, card-only).
 Coverage: all quick types by Fri 25 Dec, the calendar on 31 Dec, every main type by Fri 8 Jan 2027 (21 days). Log each day's types in the USED notes; the Sunday review checks nothing was skipped and moves any missed type into the next week.
 
 Techniques to use in every format (Blossom technique data, https://blossai.com/blog/travel-tactic-benchmarks): text hook on screen in the first second, talk to "you", fast cuts synced to the beat, a looping ending. The owner can add a trending sound in the Meta app when posting.
@@ -120,7 +120,7 @@ Formats for this series (add to REEL FORMATS):
 | F26 | Cheapest way to X | Fly vs rail vs ferry side by side, all-in price and door-to-door time, a winner | Getaway series, weekly quick or main |
 | F27 | Weekend in X for HK$Y | Transport + one night + food with a running total, documents and payment line | Getaway main Reel |
 | F28 | Cruise check | Price per person (twin share), nights, ports, what's included and extra, how to reach the terminal | Cruise weeks |
-| F29 | Weekly long video (How Hong Kong Got Here) | 10-12 min deep dive, two masters from one edit: Facebook 1080x1920 and YouTube 1920x1080 + 1280x720 thumbnail; traveller door to door with live clock and HK$ counter, 1910-vs-today history, chapters, fact-pops, 3 price quizzes, spend vs budget, EN + 繁中 captions burned in | Every Wednesday 20:00 HKT (plan: long_video_plan.md). Ep 1 Wed 30 Dec 2026: Hong Kong to Guangzhou by high-speed train (2026-12-30_long_guangzhou; re-check trains and fares 28-29 Dec). Ep 2 Wed 6 Jan 2027: the Star Ferry |
+| F29 | Weekly long video (How Hong Kong Got Here) | 10-12 min deep dive, two masters from one edit: Facebook 1080x1920 and YouTube 1920x1080 + 1280x720 thumbnail; traveller door to door with live clock and HK$ counter, 1910-vs-today history, chapters, fact-pops, 3 price quizzes, spend vs budget, EN + 繁中 captions burned in | ON HOLD until the owner restarts it (plan: long_video_plan.md). Ep 1 Guangzhou by train: DROPPED by owner 29 Dec 2026. Star Ferry episode: no date |
 Schedule (from Mon 21 Dec 2026):
 - Every Wednesday QUICK Reel (20:30) = the getaway of the week (F26 or F1 fare alert), rotating fly -> high-speed rail -> ferry -> cruise. This replaces "Wed F9 guess the place" (F9 stays on Saturday).
 - Week B Saturday MAIN Reel (12:30) = a full getaway guide (F27 or F28) instead of the Guangdong slot when the Guangdong topic is not by train or ferry; a Guangdong trip by XRL or ferry counts as both.
