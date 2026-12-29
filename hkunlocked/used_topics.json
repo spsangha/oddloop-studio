@@ -1,0 +1,1253 @@
+[
+ {
+  "date": "2026-11-15",
+  "slug": "clockenflap",
+  "place": "Central Harbourfront",
+  "angle": "Clockenflap festival guide",
+  "tags": [
+   "clockenflap",
+   "central harbourfront",
+   "music festival"
+  ],
+  "category": "event"
+ },
+ {
+  "date": "2026-11-15",
+  "slug": "np360",
+  "place": "Ngong Ping 360",
+  "angle": "crystal cabin price, cheaper ticket",
+  "tags": [
+   "ngong ping 360",
+   "cable car",
+   "tung chung",
+   "lantau"
+  ],
+  "category": "attraction"
+ },
+ {
+  "date": "2026-11-16",
+  "slug": "thisweek",
+  "place": "Hong Kong",
+  "angle": "what's on this week 16 Nov",
+  "tags": [
+   "this week"
+  ],
+  "category": "brief"
+ },
+ {
+  "date": "2026-11-17",
+  "slug": "peninsula_tea",
+  "place": "The Peninsula",
+  "angle": "festive afternoon tea price",
+  "tags": [
+   "peninsula",
+   "afternoon tea",
+   "tsim sha tsui"
+  ],
+  "category": "eats"
+ },
+ {
+  "date": "2026-11-17",
+  "slug": "song_cheap_rides",
+  "place": "Victoria Harbour",
+  "angle": "night out for HK$8.30: tram, Star Ferry, Symphony of Lights",
+  "tags": [
+   "tram",
+   "star ferry",
+   "symphony of lights",
+   "night out"
+  ],
+  "category": "transport"
+ },
+ {
+  "date": "2026-11-19",
+  "slug": "east_dam",
+  "place": "High Island Reservoir East Dam",
+  "angle": "rock columns by minibus 9A HK$12.8",
+  "tags": [
+   "east dam",
+   "high island reservoir",
+   "sai kung",
+   "geopark",
+   "minibus 9a"
+  ],
+  "category": "hike"
+ },
+ {
+  "date": "2026-11-20",
+  "slug": "winterfest_lights",
+  "place": "Hong Kong",
+  "angle": "3 free winter light shows",
+  "tags": [
+   "winterfest",
+   "light show",
+   "christmas lights"
+  ],
+  "category": "free"
+ },
+ {
+  "date": "2026-11-22",
+  "slug": "maritime_museum_free",
+  "place": "Hong Kong Maritime Museum",
+  "angle": "free entry Sunday",
+  "tags": [
+   "maritime museum",
+   "central pier 8"
+  ],
+  "category": "free"
+ },
+ {
+  "date": "2026-11-22",
+  "slug": "helpers_sunday_festival",
+  "place": "Hong Kong",
+  "angle": "free festival for Sunday off",
+  "tags": [
+   "helpers",
+   "sunday festival"
+  ],
+  "category": "event"
+ },
+ {
+  "date": "2026-11-22",
+  "slug": "farmfest_free",
+  "place": "Fa Hui Park",
+  "angle": "FarmFest 2027 free entry",
+  "tags": [
+   "farmfest",
+   "fa hui park",
+   "mong kok"
+  ],
+  "category": "event",
+  "hook": "Hong Kong's FarmFest is free to enter."
+ },
+ {
+  "date": "2026-11-22",
+  "slug": "dragons_back_bbq",
+  "place": "Dragon's Back",
+  "angle": "hike, beach and free BBQ pits",
+  "tags": [
+   "dragon's back",
+   "big wave bay",
+   "shek o",
+   "bbq"
+  ],
+  "category": "hike",
+  "hook": "Hike Dragon's Back, then barbecue for free."
+ },
+ {
+  "date": "2026-11-22",
+  "slug": "hk_today_brief",
+  "place": "Hong Kong",
+  "angle": "HK Today briefing 22 Nov",
+  "tags": [
+   "hk today",
+   "briefing"
+  ],
+  "category": "brief",
+  "hook": "Hong Kong this week: cooler by Tuesday."
+ },
+ {
+  "date": "2026-11-22",
+  "slug": "hunghom_baker_circle",
+  "place": "Baker Circle Hung Hom",
+  "angle": "2 new restaurants",
+  "tags": [
+   "hung hom",
+   "baker circle",
+   "whampoa",
+   "ho man tin",
+   "uncle's barbecue",
+   "spice & spark grill"
+  ],
+  "category": "opening",
+  "hook": "Two new spots, one Hung Hom building."
+ },
+ {
+  "date": "2026-11-22",
+  "slug": "red_taxi_tour",
+  "place": "Red taxi",
+  "angle": "taxi tour of famous spots Central, Causeway Bay, TST, Mong Kok",
+  "tags": [
+   "red taxi",
+   "taxi tour"
+  ],
+  "category": "transport",
+  "hook": "Ride a red taxi past four famous spots."
+ },
+ {
+  "date": "2026-11-23",
+  "slug": "happy_valley_hk10",
+  "place": "Happy Valley Racecourse",
+  "angle": "HK$10 night at the races",
+  "tags": [
+   "happy valley",
+   "racecourse",
+   "horse racing"
+  ],
+  "category": "attraction"
+ },
+ {
+  "date": "2026-11-22",
+  "slug": "ask_audience",
+  "place": "Hong Kong",
+  "angle": "audience poll: what should we post next",
+  "tags": [
+   "poll",
+   "ask audience"
+  ],
+  "category": "poll"
+ },
+ {
+  "date": "2026-11-22",
+  "slug": "star_ferry_hk4",
+  "place": "Star Ferry",
+  "angle": "harbour crossing for HK$4",
+  "category": "transport",
+  "tags": [
+   "star ferry",
+   "tsim sha tsui",
+   "central",
+   "ferry"
+  ],
+  "hook": "Cross Victoria Harbour for four Hong Kong dollars."
+ },
+ {
+  "date": "2026-11-23",
+  "slug": "kungwo_tofu_pudding",
+  "place": "Kung Wo Beancurd Factory",
+  "angle": "tofu pudding under HK$20, exit B2 walk",
+  "category": "eats",
+  "tags": [
+   "kung wo",
+   "sham shui po",
+   "tofu pudding",
+   "pei ho street"
+  ],
+  "hook": "Silky tofu pudding, under twenty Hong Kong dollars."
+ },
+ {
+  "date": "2026-11-24",
+  "slug": "light_up_macao",
+  "place": "Light up Macao 2026 (Macao Science Center)",
+  "angle": "Macau free nightly light festival from 5 Dec, 11 days to go (visitors and residents)",
+  "category": "crossborder",
+  "tags": [
+   "light up macao",
+   "macau light festival",
+   "macao science center",
+   "macau"
+  ],
+  "hook": "Macau's free light festival starts December fifth."
+ },
+ {
+  "date": "2026-11-25",
+  "slug": "locals_love_hate",
+  "place": "Hong Kong",
+  "angle": "visitor etiquette: love and hate",
+  "category": "tips",
+  "tags": [
+   "etiquette",
+   "mtr-food-fine",
+   "litter-fine"
+  ],
+  "hook": "Visiting Hong Kong? Locals love this, hate that.",
+  "look": "neon",
+  "format_row": 1,
+  "opener_pattern": "Planning...? question"
+ },
+ {
+  "date": "2026-11-24",
+  "slug": "turtle_cove_beach",
+  "place": "Turtle Cove Beach",
+  "angle": "hidden cove one HK$12.1 bus ride from Sai Wan Ho",
+  "category": "beach",
+  "tags": [
+   "turtle cove",
+   "tai tam",
+   "beach",
+   "citybus 14",
+   "sai wan ho"
+  ],
+  "hook": "A hidden Hong Kong cove. One bus ride from the MTR.",
+  "look": "sketch",
+  "format_row": 0,
+  "opener_pattern": "hidden / secret place",
+  "route_guide": true
+ },
+ {
+  "date": "2026-11-25",
+  "slug": "tai_cheong_egg_tart",
+  "place": "Tai Cheong Bakery",
+  "angle": "egg tart about HK$12, walk from Central Exit D2",
+  "category": "eats",
+  "tags": [
+   "tai cheong",
+   "egg tart",
+   "central",
+   "lyndhurst terrace",
+   "bakery"
+  ],
+  "hook": "Forget pricey cake. Egg tarts here: about HK$12.",
+  "look": "map_day",
+  "format_row": 0,
+  "opener_pattern": "Forget X… Y has everything",
+  "route_guide": true
+ },
+ {
+  "date": "2026-11-26",
+  "slug": "kadoorie_farm",
+  "place": "Kadoorie Farm and Botanic Garden",
+  "angle": "HK$50 entry, HK$30 shuttle up the hillside, bus 64K",
+  "category": "attraction",
+  "tags": [
+   "kadoorie farm",
+   "kfbg",
+   "tai po",
+   "lam kam road",
+   "bus 64k"
+  ],
+  "hook": "You don't need to hike this farm.",
+  "look": "sketch",
+  "format_row": 4,
+  "opener_pattern": "You don't need to X…",
+  "route_guide": false
+ },
+ {
+  "date": "2026-11-27",
+  "slug": "temple_street_night_market",
+  "place": "Temple Street Night Market",
+  "angle": "free entry, fish balls HK$10, Hing Kee claypot HK$75, Jordan Exit A",
+  "category": "shopping",
+  "tags": [
+   "temple street",
+   "night market",
+   "jordan",
+   "yau ma tei",
+   "hing kee"
+  ],
+  "hook": "Hong Kong's most famous night market is free.",
+  "look": "map_day",
+  "format_row": 0,
+  "opener_pattern": "most famous X is free",
+  "route_guide": true
+ },
+ {
+  "date": "2026-11-27",
+  "slug": "glenealy_walkway",
+  "place": "Glenealy Flyover footbridge",
+  "angle": "free hidden walkway under the Glenealy flyover, walk from Central Exit D2",
+  "category": "free",
+  "tags": [
+   "glenealy",
+   "flyover",
+   "footbridge",
+   "robinson road",
+   "mid-levels"
+  ],
+  "hook": "A free, secret walkway under Central's flyover.",
+  "look": "sketch",
+  "format_row": 0,
+  "opener_pattern": "secret X under the city (free)",
+  "route_guide": true
+ },
+ {
+  "date": "2026-11-28",
+  "slug": "kennedy_town_court",
+  "place": "Kennedy Town Playground basketball court",
+  "angle": "viral photo spot down Davis Street to the sea: Exit C route, come at 8 am",
+  "category": "tips",
+  "tags": [
+   "kennedy town",
+   "basketball court",
+   "davis street",
+   "forbes street",
+   "photo spot"
+  ],
+  "hook": "Everyone queues here. Come at 8 am instead.",
+  "look": "map_day",
+  "format_row": 0,
+  "opener_pattern": "crowd/queue reveal (beat the queue)",
+  "route_guide": true
+ },
+ {
+  "date": "2026-11-28",
+  "slug": "dq_zanmai_firsts",
+  "place": "Dairy Queen One Causeway Bay + Sushi Zanmai One Humphreys",
+  "angle": "two first-in-HK openings: DQ Upside Down Blizzard HK$25 to 30 Nov, Zanmai 3 free tuna sushi first 300/day to 23 Dec",
+  "category": "opening",
+  "tags": [
+   "dairy queen",
+   "sushi zanmai",
+   "causeway bay",
+   "tsim sha tsui",
+   "opening"
+  ],
+  "hook": "Two famous chains just opened in Hong Kong.",
+  "look": "map_day",
+  "format_row": 0,
+  "opener_pattern": "two firsts in one (opening news)",
+  "route_guide": false
+ },
+ {
+  "date": "2026-11-29",
+  "slug": "peak_circle_walk",
+  "place": "Peak Circle Walk (Lugard Road + Harlech Road)",
+  "angle": "free flat loop at the Peak: bus 15 HK$13 instead of the HK$116 tram, Lugard Road first for the harbour view",
+  "category": "hike",
+  "tags": [
+   "peak circle walk",
+   "lugard road",
+   "harlech road",
+   "victoria peak",
+   "bus 15"
+  ],
+  "hook": "The tram gets the hype. Bus 15 is HK$13.",
+  "look": "map_day",
+  "format_row": 0,
+  "opener_pattern": "\"X gets all the hype, but Y…\" (Peak Tram vs bus 15)",
+  "route_guide": true
+ },
+ {
+  "date": "2026-11-30",
+  "slug": "hku_cheap_eats",
+  "place": "Belcher's Street & Smithfield eats near HKU: Sun Hing, Ho Ho, Ba Fang Dumpling",
+  "angle": "student eats near uni ep 1: three meals under HK$130 near Kennedy Town MTR, ask viewers for cheaper spots",
+  "category": "eats",
+  "tags": [
+   "hku",
+   "cheap eats",
+   "sun hing dim sum",
+   "student eats",
+   "belcher's street"
+  ],
+  "hook": "Three meals near HKU for under HK$130.",
+  "look": "map_day",
+  "format_row": 4,
+  "opener_pattern": "price promise with a running balance: \"3 meals for under HK$130\" while a drawn Octopus card ticks down",
+  "route_guide": true
+ },
+ {
+  "date": "2026-11-29",
+  "slug": "midlevels_escalator",
+  "place": "Central-Mid-Levels Escalator",
+  "angle": "timing trick: direction switch at 10:20, stops at Hollywood Rd and SoHo, 782 steps down",
+  "category": "transport",
+  "tags": [
+   "mid-levels escalator",
+   "central",
+   "soho",
+   "escalator timing"
+  ],
+  "hook": "Go before 10:20? You'll walk the whole hill.",
+  "look": "map_day",
+  "format_row": 5,
+  "opener_pattern": "timing trick: \"Go before 10:20? You'll walk the whole hill.\" with a drawn clock flipping 10:19 to 10:20 and the arrow flipping down to up",
+  "route_guide": false,
+  "note": "date corrected 1 Dec: handed over and posted 29 Nov (posted_log.md); folder is dated 30 Nov"
+ },
+ {
+  "date": "2026-11-30",
+  "slug": "hk_name",
+  "place": "Aberdeen (香港仔) and the name Hong Kong",
+  "angle": "myth-bust: three stories behind the name Hong Kong (pirate Auntie Heung, waterfall, incense trade); historians favour incense and the Aberdeen bay",
+  "category": "brief",
+  "tags": [
+   "hong kong name",
+   "fragrant harbour",
+   "aberdeen",
+   "incense",
+   "hk history"
+  ],
+  "hook": "Heung Gong means Fragrant Harbour. But why? Three stories.",
+  "look": "map_day",
+  "format_row": 8,
+  "opener_pattern": "myth-bust vote: \"香港 means Fragrant Harbour. But why? Three stories.\" brush already writing 香港, then 3 numbered cards to vote on",
+  "route_guide": false
+ },
+ {
+  "date": "2026-11-30",
+  "slug": "pacific_storybook",
+  "place": "Pacific Place & Starstreet Precinct (Admiralty) Christmas",
+  "angle": "7 free Christmas installations on one walk from Admiralty Exit F to Star Street, hours and the members-only Santa catch",
+  "category": "event",
+  "tags": [
+   "christmas",
+   "pacific place",
+   "admiralty",
+   "starstreet",
+   "free event"
+  ],
+  "hook": "Seven free Christmas spots, one walk, zero dollars.",
+  "look": "map_day",
+  "format_row": 0,
+  "opener_pattern": "pop-up storybook: frame 0 a page is mid-turn and a moon pops up, headline '7 free Christmas spots, 1 walk' (practical first)",
+  "route_guide": true
+ },
+ {
+  "date": "2026-12-01",
+  "slug": "airport_a21",
+  "place": "Hong Kong Airport to Tsim Sha Tsui (Citybus A21 vs Airport Express)",
+  "angle": "A21 HK$34.6 direct to Mong Kok/Yau Ma Tei/Jordan/TST instead of the HK$105 Airport Express to Kowloon; same-day return half price HK$17.3 with the same Octopus",
+  "category": "transport",
+  "tags": [
+   "airport bus",
+   "a21",
+   "airport express",
+   "citybus",
+   "tsim sha tsui"
+  ],
+  "hook": "Forget the HK$105 airport train.",
+  "look": "map_day",
+  "format_row": 0,
+  "opener_pattern": "\"Forget X… Y\" (Forget the HK$105 airport train → A21 HK$34.6); frame 0 = the drawn A21 double-decker full-width with the crossed-out train",
+  "route_guide": true
+ },
+ {
+  "date": "2026-12-02",
+  "slug": "chiikawa_clinic",
+  "place": "Chiikawa Clinic zone, CHIIKAWA SHOP in HONG KONG 2/F, MOKO Mong Kok",
+  "angle": "first Chiikawa Clinic in HK: free entry with a free Klook slot (max 2 per booking, 15-min late rule), Mong Kok East Exit D, walk-in hours planned from 11 Dec, until 12 Jan",
+  "category": "opening",
+  "tags": [
+   "chiikawa",
+   "chiikawa clinic",
+   "moko",
+   "mong kok east",
+   "character pop-up"
+  ],
+  "hook": "Chiikawa just opened a clinic in Mong Kok.",
+  "look": "map_day",
+  "format_row": 0,
+  "opener_pattern": "\"X just opened\" news opener (Secret NYC style): \"Chiikawa just opened a clinic in Mong Kok.\" with FREE + book-first in the headline; frame 0 = the drawn clinic shopfront full-frame with an ECG line already beating",
+  "route_guide": false
+ },
+ {
+  "date": "2026-12-03",
+  "slug": "mplus_free_spaces",
+  "place": "M+ West Kowloon",
+  "angle": "free spaces without a ticket (Roof Garden, Mediatheque, Grand Stair, Found Space, B1, B2) vs HK$190 galleries; closed Mondays, Fri 4 Dec closes 18:00",
+  "category": "free",
+  "tags": [
+   "mplus",
+   "m+",
+   "westk",
+   "west kowloon",
+   "museum",
+   "free"
+  ],
+  "hook": "Galleries cost HK$190, but these spots are free.",
+  "look": "sketch",
+  "format_row": 8,
+  "opener_pattern": "X gets all the hype, but Y…",
+  "route_guide": false
+ },
+ {
+  "date": "2026-12-04",
+  "slug": "one_dim_sum",
+  "place": "One Dim Sum (一點心), Tung Choi Street, Prince Edward",
+  "angle": "Friday group dim sum: six plates plus tea for four about HK$52 each, Prince Edward Exit A two-minute walk, queue usually calmer after 8 pm, open till 11",
+  "category": "eats",
+  "tags": [
+   "one dim sum",
+   "prince edward",
+   "tung choi street",
+   "playing field road",
+   "dim sum night"
+  ],
+  "hook": "Planning a cheap Friday dim sum night?",
+  "look": "map_day",
+  "format_row": 0,
+  "opener_pattern": "Planning ... ? X should be top of your list",
+  "route_guide": true
+ },
+ {
+  "date": "2026-12-05",
+  "slug": "lamma_ferry_hike",
+  "place": "Lamma Island Family Trail, Yung Shue Wan to Sok Kwu Wan (南丫島家樂徑)",
+  "angle": "Saturday outdoor outing: HKKF ferry from Central Pier 4 (HK$24.90 out to Yung Shue Wan, HK$30.90 back from Sok Kwu Wan, Mon-Sat), about 5 km paved trail past Hung Shing Yeh Beach, allow 2.5 h; return boats from Sok Kwu Wan up to two hours apart, last 22:40",
+  "category": "hike",
+  "tags": [
+   "lamma island",
+   "yung shue wan",
+   "sok kwu wan",
+   "family trail",
+   "hung shing yeh beach"
+  ],
+  "hook": "Forget the mall: take a ferry hike.",
+  "look": "map_day",
+  "format_row": 0,
+  "opener_pattern": "Forget X... Y has everything",
+  "route_guide": true
+ },
+ {
+  "date": "2026-12-06",
+  "slug": "tram_pay_front",
+  "place": "Hong Kong Tramways (ding ding), Kennedy Town to Shau Kei Wan",
+  "angle": "board at the back, flat HK$3.30 adult fare paid at the front exit by Octopus, card, QR or exact coins; no change on board",
+  "category": "transport",
+  "tags": [
+   "tram",
+   "ding ding",
+   "hong kong tramways",
+   "shau kei wan",
+   "flat fare"
+  ],
+  "hook": "Surprise: on Hong Kong trams, you pay last.",
+  "look": "sketch",
+  "format_row": 5,
+  "opener_pattern": "Legend has it… / one surprising fact",
+  "route_guide": false
+ },
+ {
+  "date": "2026-12-07",
+  "slug": "kwai_chung_siu_mai",
+  "place": "Handmade siu mai stall (手工燒賣粉果專門店), Kwai Chung Plaza G/F A48B, Kwai Fong",
+  "angle": "HK$10 for six handmade fish siu mai, five flavours, Kwai Fong Exit D, opens 12 noon, sells out before 7 pm, queue 15-60 min",
+  "category": "eats",
+  "tags": [
+   "kwai chung plaza",
+   "kwai fong",
+   "siu mai",
+   "handmade siu mai",
+   "ten dollar siu mai"
+  ],
+  "hook": "Skip the teahouse: HK$10 buys six siu mai.",
+  "look": "map_day",
+  "format_row": 0,
+  "opener_pattern": "Forget X... Y has everything",
+  "route_guide": true
+ },
+ {
+  "date": "2026-12-07",
+  "slug": "stanley_bus6",
+  "place": "Stanley (赤柱) by Citybus route 6 from Central (Exchange Square)",
+  "angle": "day out: Citybus 6 top deck HK$11.4 from Exchange Square (Hong Kong station Exit B1) over Wong Nai Chung Gap and Repulse Bay Road to Stanley Village, about an hour, vs about HK$140 by taxi on the TD fare table",
+  "category": "attraction",
+  "tags": [
+   "stanley",
+   "citybus 6",
+   "repulse bay road",
+   "exchange square",
+   "stanley market"
+  ],
+  "hook": "Stanley for HK$11.4, not a HK$140 taxi.",
+  "look": "3d_mini",
+  "format_row": 8,
+  "opener_pattern": "Place for HK$X, not HK$Y",
+  "route_guide": true
+ },
+ {
+  "date": "2026-12-07",
+  "slug": "lkf_wanchai_nightlife",
+  "place": "Lan Kwai Fong and Lockhart Road, Wan Chai (bar streets)",
+  "angle": "bar-hop LKF and Wan Chai in happy hour: Trafalgar pints HK$60 until 9pm, tram HK$3.30, China Bar beers 40% off until 10pm, last train about 1am",
+  "category": "nightlife",
+  "tags": [
+   "lan kwai fong",
+   "lockhart road",
+   "happy hour",
+   "bar hop",
+   "wan chai nightlife"
+  ],
+  "hook": "Wan Chai pints HK$60, LKF beer 40% off.",
+  "look": "map_day",
+  "theme": "LANTERN",
+  "format_row": 0,
+  "opener_pattern": "famous thing + smarter way, both prices in the headline + timing hack; frame 0 = the drawn sloping LKF lane at dusk with paper lanterns",
+  "route_guide": true
+ },
+ {
+  "date": "2026-12-12",
+  "slug": "ocean_park_50",
+  "place": "Ocean Park",
+  "angle": "HK$50 entry for HKID holders on 10 Jan 2027 (50th birthday), winter gala now",
+  "category": "attraction",
+  "tags": [
+   "ocean park",
+   "hk$50",
+   "50th anniversary",
+   "hkid",
+   "winter gala"
+  ],
+  "hook": "Ocean Park for HK$50, not HK$538.",
+  "look": "3d_mini",
+  "theme": "FESTIVE",
+  "format_row": 8,
+  "opener_pattern": "Place for HK$X, not HK$Y",
+  "route_guide": true
+ },
+ {
+  "date": "2026-12-13",
+  "slug": "brands_expo_free_7pm",
+  "place": "Victoria Park, Causeway Bay",
+  "angle": "promote the 60th Brands and Products Expo: free after 7pm (not 4 Jan), 900 booths, Lee Kum Kee / Apollo / On Kee abalone bag $248, seniors and small kids free, visitor free ticket, Tin Hau A2",
+  "category": "event",
+  "tags": [
+   "brands and products expo",
+   "工展會",
+   "victoria park",
+   "free entry",
+   "causeway bay"
+  ],
+  "hook": "The 60th Brands Expo: free after 7 pm.",
+  "look": "map_day",
+  "theme": "MARKET",
+  "format_row": 0,
+  "opener_pattern": "Place free after X",
+  "route_guide": true
+ },
+ {
+  "date": "2026-12-14",
+  "slug": "disneyland_879",
+  "place": "Hong Kong Disneyland, Penny's Bay, Lantau",
+  "angle": "cheapest official ways in this Christmas: HKID Double the Fun 2 visits HK$879 (child/senior HK$669, to 31 Mar 2027), Midweek Getaway Wednesday 20% off from HK$535 (16/30 Dec), normal 1-day from HK$669, proof at gate, MTR Disneyland Resort",
+  "category": "attraction",
+  "tags": [
+   "hong kong disneyland",
+   "double the fun",
+   "midweek getaway",
+   "penny's bay"
+  ],
+  "hook": "Disneyland: two visits for HK$879.",
+  "look": "map_day",
+  "theme": "TRAIL",
+  "format_row": 0,
+  "opener_pattern": "Place: N visits for HK$X",
+  "route_guide": true
+ },
+ {
+  "date": "2026-12-15",
+  "slug": "tim_ho_wan_ssp",
+  "place": "Tim Ho Wan, 9-11 Fuk Wing Street, Sham Shui Po",
+  "angle": "Citi HK cards 10% off a la carte on HK$100+ to 31 Dec 2026 (tell staff, pay in full by Citi card, not catering, no stacking); MICHELIN Bib Gourmand 2026 (not starred); must-orders baked BBQ pork buns, har gow, beef balls; weekday afternoon queue tip; MTR Sham Shui Po Exit B2 via Pei Ho St to Fuk Wing St",
+  "category": "eats",
+  "tags": [
+   "tim ho wan",
+   "citi dining",
+   "bib gourmand",
+   "fuk wing street",
+   "dim sum"
+  ],
+  "hook": "Tim Ho Wan: 10% off on HK$100+.",
+  "look": "map_day",
+  "theme": "TILE",
+  "format_row": 0,
+  "opener_pattern": "Place: X% off on HK$Y",
+  "route_guide": true
+ },
+ {
+  "date": "2026-12-16",
+  "slug": "nan_lian_free",
+  "place": "Nan Lian Garden and Chi Lin Nunnery, 60 Fung Tak Road, Diamond Hill",
+  "angle": "Free entry for everyone: Nan Lian Garden daily 7am-9pm (LCSD), Chi Lin Nunnery daily 9am-4:30pm (chilin.org); Golden Pavilion of Absolute Perfection with red bridges; cypress wooden halls built with no nails (HKTB); keep quiet and no photos inside the halls; no wedding/graduation gowns (LCSD FAQ); MTR Diamond Hill Exit C2 along Fung Tak Road",
+  "category": "free",
+  "tags": [
+   "nan lian garden",
+   "chi lin nunnery",
+   "golden pavilion",
+   "diamond hill",
+   "free garden"
+  ],
+  "hook": "Nan Lian Garden: free entry, 7am to 9pm.",
+  "look": "map_day",
+  "theme": "HARBOUR",
+  "format_row": 0,
+  "opener_pattern": "Place: free, open hours",
+  "route_guide": true
+ },
+ {
+  "date": "2026-12-16",
+  "slug": "op50_how_to_buy",
+  "place": "Ocean Park",
+  "angle": "how to buy the HK$50 50th-anniversary ticket: sale Fri 18 Dec 4pm on Klook and Trip.com only (not gate or official site), entry 10 Jan 2027, adult and child same price, show HKID",
+  "category": "tips",
+  "tags": [
+   "ocean park",
+   "hk$50 ticket",
+   "klook",
+   "trip.com",
+   "how to buy"
+  ],
+  "hook": "Ocean Park HK$50 tickets drop Friday at 4pm.",
+  "look": "map_day",
+  "theme": "LANTERN",
+  "format_row": 8,
+  "opener_pattern": "Deal: day + time, where to buy",
+  "route_guide": false,
+  "deal_status": "SOLD OUT (owner 20 Dec 2026): never repost"
+ },
+ {
+  "date": "2026-12-17",
+  "slug": "aia_carnival",
+  "place": "AIA Carnival 2026-27, Central Harbourfront Event Space, 9 Lung Wo Road, Central",
+  "angle": "How to pay less: online adult + 10 tokens HK$140/160/180 (off-peak/standard/peak) vs gate HK$160/180/190; child 3-11 + 7 tokens HK$95/105/115; off-peak days 22-23 Dec and most January weekdays (12pm-10pm), peak 24-27 Dec, 31 Dec, 1 Jan (11am-11pm); free for under-3s, 65+ and people with disabilities (ID may be required); closed 15-16 Jan; runs 22 Dec 2026 (opens 5pm) to 21 Feb 2027; Central Exit A / Hong Kong Station via IFC footbridge to the Central Piers, entrance by Pier 10 beside the Observation Wheel",
+  "category": "event",
+  "tags": [
+   "aia carnival",
+   "central harbourfront",
+   "off-peak tickets",
+   "free for seniors",
+   "christmas hong kong"
+  ],
+  "hook": "AIA Carnival: HK$140 online, from 22 December.",
+  "look": "map_day",
+  "theme": "FESTIVE",
+  "format_row": 0,
+  "opener_pattern": "Event: HK$X online from date, how to pay less",
+  "route_guide": true
+ },
+ {
+  "date": "2026-12-17",
+  "slug": "macau_bridge_vs_ferry",
+  "place": "Hong Kong to Macau: HZMB shuttle bus (HZMB Hong Kong Port, Lantau) vs ferry (Hong Kong-Macau Ferry Terminal, Shun Tak Centre, Sheung Wan)",
+  "angle": "Cheapest way: HZMB shuttle bus HK$65 day (06:00-23:59) / HK$70 night (00:00-05:59), concession HK$33/35 for children under 12 or under 1.2 m, people with disabilities and 65+ (counter), under-3s/95 cm without a seat free; 24 hours, every 5-10 min by day; adults tap Octopus / WeChat Pay / Alipay at the HK Port gates; reach the port by A11 (Central, HK$41.9), A21 (Hung Hom, HK$34.6), B4 (airport, HK$9.8), B6 / B5 (Tung Chung); ferry from Sheung Wan about 1 hour, Cotai Water Jet Cotai Class HK$192 weekday day to Taipa, TurboJET Economy HK$194 weekday day to the Outer Harbour; no Macau sailings from TST China Ferry Terminal now; HK permanent ID card holders enter without a passport, visitors check the PSP visa-free list; MOP 103.20 = HK$100, HK$ accepted in Macau, change may be in patacas",
+  "category": "crossborder",
+  "tags": [
+   "macau",
+   "hzmb",
+   "bridge bus",
+   "ferry",
+   "day trip"
+  ],
+  "hook": "HK to Macau for HK$65 by day? Take the bridge bus.",
+  "look": "map_day",
+  "theme": "TRAM",
+  "format_row": 0,
+  "opener_pattern": "Place to place for HK$X: the cheapest way",
+  "route_guide": true
+ },
+ {
+  "date": "2026-12-18",
+  "slug": "westk_christmas_free",
+  "place": "AIA Presents: WestK Christmas 2026, Art Park, West Kowloon Cultural District (Harbourside West Lawn: Christmas Town; Harbourside East Lawn: Christmas Market)",
+  "angle": "Free entry, open to everyone, 4 Dec 2026 - 3 Jan 2027; this weekend 19-20 Dec: Christmas Town with the 12-metre tree noon-11pm (weekends), Christmas Market 2-9pm (18-23 Dec), over 100 shows in the season, Sat 19 Dec Rockin' Night, Sun 20 Dec Chill Night; Kowloon Station Exit C1/D1 through ELEMENTS and the Artist Square Bridge, about 10-15 min",
+  "category": "free",
+  "tags": [
+   "westk christmas 2026",
+   "art park christmas town",
+   "12m christmas tree",
+   "themed nights"
+  ],
+  "hook": "WestK Christmas is free this weekend.",
+  "look": "map_day",
+  "theme": "MARKET",
+  "format_row": 0,
+  "opener_pattern": "Free event: place + FREE in line 1, hours, what is on this weekend, how to get there",
+  "route_guide": true
+ },
+ {
+  "date": "2026-12-19",
+  "slug": "shenzhen_3_mistakes",
+  "place": "Shenzhen day trip from Hong Kong (East Rail Line to Lo Wu / Luohu Port)",
+  "angle": "3 first-trip mistakes: returning late via Lok Ma Chau Spur Line (closes 10:30 pm; Lo Wu open 6:30 am to midnight), the wrong papers (HK residents need a Home Return Permit; visitors from the 49 visa-free countries get 30 days, extended to 31 Dec 2028, others check their passport), paying with Octopus (Shenzhen shops use Alipay / WeChat Pay, the HK wallets work); fare Admiralty to Lo Wu HK$52.2 adult Octopus (single HK$55.5), about 45 min",
+  "category": "crossborder",
+  "tags": [
+   "shenzhen day trip",
+   "home return permit",
+   "lok ma chau spur line",
+   "luohu port",
+   "alipayhk"
+  ],
+  "hook": "3 mistakes on your first Shenzhen day trip.",
+  "look": "map_day",
+  "theme": "TRAIL",
+  "format_row": 1,
+  "opener_pattern": "N mistakes on your first X: warning hook, three fixes",
+  "route_guide": true
+ },
+ {
+  "date": "2026-12-19",
+  "slug": "lowu_fare_guess",
+  "place": "MTR East Rail fare Sheung Shui to Lo Wu (one stop) vs Admiralty to Lo Wu",
+  "angle": "Guess the price: the one-stop Sheung Shui to Lo Wu fare is HK$26.5 by adult Octopus, about half the HK$52.2 whole ride from Admiralty (both from MTR open data; no surcharge claim)",
+  "category": "transport",
+  "tags": [
+   "mtr fare quiz",
+   "sheung shui",
+   "east rail fare",
+   "octopus fare"
+  ],
+  "hook": "Guess the MTR fare for ONE stop.",
+  "look": "map_day",
+  "theme": "TILE",
+  "format_row": 2,
+  "opener_pattern": "Guess the fare for ONE stop: comment, then the reveal",
+  "route_guide": false
+ },
+ {
+  "date": "2026-12-20",
+  "slug": "cantonese_ask_the_way",
+  "place": "Cantonese phrase: asking the way on a hiking trail",
+  "angle": "one Cantonese line to ask the way, m goi ... dim haang (excuse me, which way to ...), heard twice from a native Cantonese voice, with the meaning of each part and where to use it (any trail, the AFCD guides at Pak Kung Au)",
+  "category": "tips",
+  "tags": [
+   "cantonese phrase",
+   "ask the way",
+   "say it in cantonese"
+  ],
+  "hook": "Ask the way on any trail in Cantonese.",
+  "look": "map_day",
+  "theme": "LANTERN",
+  "format_row": 5,
+  "opener_pattern": "One Cantonese line, heard from a native Cantonese voice twice, then where to use it",
+  "route_guide": false
+ },
+ {
+  "date": "2026-12-20",
+  "slug": "sunset_peak_route",
+  "place": "Sunset Peak (Tai Tung Shan), Lantau: Lantau Trail Stage 2 from Pak Kung Au to Nam Shan",
+  "angle": "late-season silvergrass route from MTR: Tung Chung Line to Tung Chung (HK$24.3 from Central, adult Octopus), NLB 3M to Pak Kung Au (HK$19.6 Sundays/holidays, HK$12.5 weekdays), Lantau Trail Stage 2 over the 869 m summit to Nam Shan (6.5 km, about 3 h), 3M back; AFCD silvergrass interpretation at Pak Kung Au weekends until 1 Jan 2027; sunset 5:44 pm 20 Dec; safety: start by noon, water, grippy shoes, no hiking in storm warnings",
+  "category": "hike",
+  "tags": [
+   "sunset peak",
+   "silvergrass",
+   "lantau trail stage 2",
+   "pak kung au",
+   "nlb 3m"
+  ],
+  "hook": "Sunset Peak silvergrass: the route from MTR.",
+  "look": "map_day",
+  "theme": "HARBOUR",
+  "format_row": 1,
+  "opener_pattern": "Place + season hook, then the route from MTR step by step on an animated map",
+  "route_guide": true
+ },
+ {
+  "date": "2026-12-21",
+  "slug": "kai_tak_balloon_day",
+  "place": "Merry Balloon Park (大型IP氣球市集), East Village, Kai Tak Sports Park, 18-27 Dec 2026, 10:00-20:00; free Merry Balloon Parade at Dining Cove Sun 27 Dec",
+  "angle": "a whole balloon-market day costed from Central: MTR Central to Kai Tak HK$13.2 (adult Octopus; change at Admiralty and Hung Hom, then the Tuen Ma Line), market admission HK$60 (kids 3-11 HK$40) + HK$8 HK Ticketing fee, 120 min, bounce and tokens extra, MTR home HK$13.2 = HK$94.4; free parade 27 Dec 2:30-4 pm",
+  "category": "event",
+  "tags": [
+   "kai tak sports park",
+   "merry balloon",
+   "east village",
+   "tuen ma line"
+  ],
+  "hook": "A Kai Tak balloon day for HK$94.4.",
+  "look": "map_day",
+  "theme": "FESTIVE",
+  "format_row": 4,
+  "opener_pattern": "Price-first hook (a whole day for HK$94.4), then a running total stop by stop: MTR, ticket, inside, MTR home, free parade, map",
+  "route_guide": true
+ },
+ {
+  "date": "2026-12-21",
+  "slug": "kai_tak_airport_fact",
+  "place": "Former Kai Tak Airport (closed 1998), the land under today's sports park",
+  "angle": "fact drop: the stadium stands on Hong Kong's old airport; Kai Tak Airport closed 6 July 1998 after 73 years; the sports park is on its former northern tarmac; see it by Tuen Ma Line to Kai Tak Exit D",
+  "category": "attraction",
+  "tags": [
+   "kai tak airport",
+   "fact drop",
+   "old airport",
+   "hong kong history"
+  ],
+  "hook": "Until 1998, this was Hong Kong's airport.",
+  "look": "map_day",
+  "theme": "TRAM",
+  "format_row": 5,
+  "opener_pattern": "One surprising fact with a date, then where to see it today by MTR",
+  "route_guide": false
+ },
+ {
+  "date": "2026-12-22",
+  "slug": "kai_kai_tong_yuen",
+  "place": "Kai Kai Dessert (佳佳甜品), 113-115 Parkes Street, Jordan",
+  "angle": "Winter Solstice tong yuen: sesame soup HK$30 + 3 tong yuen HK$8 = HK$38, or ginger Ningbo HK$29; take a number first; Jordan Exit A route; open to 1 am",
+  "category": "eats",
+  "tags": [
+   "kai kai dessert",
+   "tong yuen",
+   "winter solstice",
+   "parkes street"
+  ],
+  "hook": "Winter Solstice tonight? Tong yuen in Jordan, HK$38 a bowl.",
+  "look": "map_day",
+  "theme": "MARKET",
+  "format_row": 2,
+  "opener_pattern": "Occasion question (Winter Solstice tonight?) over the opened tong yuen, then cut to the shopfront with the bowl price",
+  "route_guide": true
+ },
+ {
+  "date": "2026-12-22",
+  "slug": "solstice_holiday_skit",
+  "place": "Hong Kong statutory holidays: Winter Solstice (22 Dec 2026) or Christmas Day",
+  "angle": "office skit: the law gives Winter Solstice or Christmas Day as a statutory holiday at the employer's option",
+  "category": "brief",
+  "tags": [
+   "winter solstice holiday",
+   "statutory holiday",
+   "office skit",
+   "labour department"
+  ],
+  "hook": "Boss, it's Winter Solstice. Can I have today off?",
+  "look": "map_day",
+  "theme": "TILE",
+  "format_row": 7,
+  "opener_pattern": "Two-person office skit: a worker asks the boss for the day off",
+  "route_guide": false
+ },
+ {
+  "date": "2026-12-23",
+  "slug": "vietnam_real_fare",
+  "place": "HK Express Vietnam flash sale: Da Nang and Phu Quoc from Hong Kong",
+  "angle": "HK$68 headline fare vs the real all-in return (about HK$959 Da Nang, about HK$1,051 Phu Quoc), e-visa for HKSAR passports, sale ends 23 Dec 11:45 pm",
+  "category": "transport",
+  "tags": [
+   "hk express vietnam sale",
+   "da nang flight",
+   "phu quoc flight",
+   "vietnam e-visa"
+  ],
+  "hook": "HK$68 to Vietnam? Really about HK$959 return.",
+  "look": "map_day",
+  "theme": "TRAIL",
+  "format_row": 1,
+  "opener_pattern": "Price-first question, then the real all-in price on a booking phone",
+  "route_guide": false
+ },
+ {
+  "date": "2026-12-23",
+  "slug": "stanley_christmas_market",
+  "place": "Upbeat by the Sea Christmas market, Stanley Plaza and Murray House (赤柱廣場 海濱節拍聖誕市集)",
+  "angle": "free shuttle from Admiralty Exit A on 24-27 Dec, tokens 30 min before, take the 4 pm bus for sunset, free vinyl show, free return from Stanley Plaza 5/F",
+  "category": "free",
+  "tags": [
+   "stanley plaza christmas market",
+   "free shuttle bus",
+   "upbeat by the sea",
+   "murray house vinyl show"
+  ],
+  "hook": "Free bus to Stanley's seaside Christmas market. Starting tomorrow.",
+  "look": "map_day",
+  "theme": "LANTERN",
+  "format_row": 0,
+  "opener_pattern": "Scene-first statement: free bus, over the market lane and Murray House, then the coach at Admiralty",
+  "route_guide": true
+ },
+ {
+  "date": "2026-12-24",
+  "slug": "mtr_all_night",
+  "place": "MTR overnight service, Christmas Eve 2026 (港鐵平安夜通宵)",
+  "angle": "which three services do not run all night, East Rail ends at Sheung Shui, about every 20 minutes after 2:30 am",
+  "category": "brief",
+  "tags": [
+   "mtr overnight",
+   "christmas eve",
+   "last train"
+  ],
+  "hook": "The MTR runs all night tonight.",
+  "look": "map_day",
+  "theme": "HARBOUR",
+  "format_row": 0,
+  "opener_pattern": "Night news statement over a platform clock at 00:40 with a train running in",
+  "route_guide": false
+ },
+ {
+  "date": "2026-12-24",
+  "slug": "macau_christmas_market",
+  "place": "Tap Seac Square Christmas market, Macau (塔石廣場聖誕市集)",
+  "angle": "free merry-go-round, little train and maze 3-10 pm, midnight closing on 24, 25, 31 Dec, bridge bus HK$65 plus bus 101, 15-minute walk from the Senado Square light tree",
+  "category": "crossborder",
+  "tags": [
+   "tap seac square",
+   "macau christmas market",
+   "free merry-go-round",
+   "senado square light tree"
+  ],
+  "hook": "This Macau merry-go-round costs nothing.",
+  "look": "map_day",
+  "theme": "FESTIVE",
+  "format_row": 0,
+  "opener_pattern": "Scene-first: a turning carousel at dusk, then a rider close-up with the free line",
+  "route_guide": true
+ },
+ {
+  "date": "2026-12-25",
+  "slug": "kowloon_park_dinosaurs",
+  "place": "Hong Kong Heritage Discovery Centre, Kowloon Park, Tsim Sha Tsui (九龍公園 香港文物探知館)",
+  "angle": "Hong Kong's own dinosaur fossils plus free Christmas Fun Day 25-27 Dec: games, badges, photo spot, four magic shows on Sunday",
+  "category": "free",
+  "tags": [
+   "hong kong dinosaur fossils",
+   "heritage discovery centre",
+   "kowloon park",
+   "free weekend"
+  ],
+  "hook": "Hong Kong's dinosaur fossils are free to see.",
+  "look": "map_day",
+  "theme": "MARKET",
+  "format_row": 0,
+  "opener_pattern": "Scene-first claim: Hong Kong dinosaur fossils, low angle under a mounted skeleton",
+  "route_guide": true
+ },
+ {
+  "date": "2026-12-25",
+  "slug": "winter_food_festival",
+  "place": "Hong Kong Winter Food Festival, HKCEC, Wan Chai (灣仔會展 香港冬日美食節)",
+  "angle": "half-price HK$15 door ticket 10-11:30 am on 26 and 27 Dec, HK$1 bun at 3J29, HK$10 pineapple bun, free food 2 pm and 5 pm, Exit B3 footbridge",
+  "category": "event",
+  "tags": [
+   "winter food festival",
+   "hkcec",
+   "hk$15 ticket",
+   "hk$1 bun"
+  ],
+  "hook": "Come early and this food festival's half price.",
+  "look": "map_day",
+  "theme": "TRAM",
+  "format_row": 0,
+  "opener_pattern": "Number-first: HK$15 tag over the harbourfront Convention Centre, then the food hall and ticket queue",
+  "route_guide": true
+ },
+ {
+  "date": "2026-12-26",
+  "slug": "west_kowloon_sky_corridor",
+  "place": "Sky Corridor, Hong Kong West Kowloon Station (香港西九龍站 天空走廊)",
+  "angle": "Guess the price: free harbour view on the station roof, be up by 5:30 pm for the 5:48 sunset",
+  "category": "attraction",
+  "tags": [
+   "sky corridor",
+   "west kowloon station",
+   "free harbour view",
+   "sunset"
+  ],
+  "hook": "Guess the price of this harbour view.",
+  "look": "map_day",
+  "theme": "TRAIL",
+  "format_row": 0,
+  "opener_pattern": "Question first: guess the price, harbour skyline from the roof deck",
+  "route_guide": true
+ },
+ {
+  "date": "2026-12-26",
+  "slug": "guangzhou_weekend_870",
+  "place": "Guangzhou: Chen Clan Academy, Yongqing Fang, Tao Tao Ju, Shamian (廣州 陳家祠 永慶坊 陶陶居 沙面)",
+  "angle": "Weekend for about HK$870 each; T5607 is the only cheaper direct Guangzhou to Hong Kong train from 28 Dec (HK$218 against HK$251)",
+  "category": "crossborder",
+  "tags": [
+   "guangzhou weekend",
+   "T5607",
+   "high speed rail",
+   "chen clan academy",
+   "yongqing fang"
+  ],
+  "hook": "One train home from Guangzhou costs less.",
+  "look": "map_day",
+  "theme": "TILE",
+  "format_row": 0,
+  "opener_pattern": "Comparison claim: one train costs less, high-speed train passing Canton Tower",
+  "route_guide": true
+ },
+ {
+  "date": "2026-12-27",
+  "slug": "cantonese_is_it_free",
+  "place": "Cantonese phrase: is it free (barbecue pit, shared table)",
+  "angle": "two lines to ask if a pit or a seat is taken, and what the answer mou means",
+  "category": "tips",
+  "tags": [
+   "is it free",
+   "shared table",
+   "daap toi",
+   "barbecue pit phrase"
+  ],
+  "hook": "Ni go lou yau mou yan yung?",
+  "look": "map_day",
+  "theme": "LANTERN",
+  "format_row": 0,
+  "opener_pattern": "Phrase first: a Cantonese speaker asks before any English",
+  "route_guide": false
+ },
+ {
+  "date": "2026-12-27",
+  "slug": "shek_o_bbq",
+  "place": "Shek O Beach barbecue area (石澳泳灘燒烤場)",
+  "angle": "39 free seaside pits by bus 9, but not under the red fire danger warning: go Thursday 31 Dec if it is lifted",
+  "category": "beach",
+  "tags": [
+   "shek o",
+   "free bbq",
+   "bus 9",
+   "seaside barbecue"
+  ],
+  "hook": "You're grilling by the sea for free.",
+  "look": "map_day",
+  "theme": "SKETCHBOOK",
+  "format_row": 0,
+  "opener_pattern": "POV scene-first: your own forks over a seaside fire, then not today",
+  "route_guide": true
+ },
+ {
+  "date": "2026-12-28",
+  "slug": "peak_tram_governor_seat",
+  "place": "Peak Tram governor's seats (山頂纜車港督專座)",
+  "angle": "fact drop: the front two seats of the 1908 tram were held for the Governor until two minutes before departure",
+  "category": "brief",
+  "tags": [
+   "governor's seat",
+   "peak tram history"
+  ],
+  "hook": "Nobody could sit in these two seats.",
+  "look": "map_day",
+  "theme": "MARKET",
+  "format_row": 0,
+  "opener_pattern": "Forbidden-seat mystery: two empty seats in a full 1908 tram, then who they were for",
+  "route_guide": false
+ },
+ {
+  "date": "2026-12-28",
+  "slug": "peak_christmas_village",
+  "place": "Peak Road Garden Christmas Village (山頂冬日聖誕村)",
+  "angle": "how locals do the Peak's Christmas village: HK$11.8 minibus 1 instead of the HK$82 tram, up by four, Lions Pavilion instead of the HK$80 rooftop, free light show",
+  "category": "event",
+  "tags": [
+   "peak christmas village",
+   "peak road garden",
+   "minibus 1 peak",
+   "lions pavilion"
+  ],
+  "hook": "Locals reach this Christmas village for HK$11.8.",
+  "look": "map_day",
+  "theme": "FESTIVE",
+  "format_row": 0,
+  "opener_pattern": "Locals-versus-tourists contrast: the local price first, over the village, then the visitor price",
+  "route_guide": true
+ },
+ {
+  "date": "2026-12-29",
+  "slug": "let_us_have_tea",
+  "place": "Hong Kong phrase: dak haan yum cha (得閒飲茶)",
+  "angle": "relatable skit: 'let's have tea sometime' is usually a friendly goodbye; a real invitation names a day and a place",
+  "category": "brief",
+  "tags": [
+   "dak haan yum cha",
+   "hong kong etiquette"
+  ],
+  "hook": "“Let's have tea sometime!” “Great, which day?”",
+  "look": "map_day",
+  "theme": "HARBOUR",
+  "format_row": 0,
+  "opener_pattern": "Two-person skit: an invitation, a real answer, then silence",
+  "route_guide": false
+ },
+ {
+  "date": "2026-12-29",
+  "slug": "tsing_yi_three_deals",
+  "place": "Maritime Square, Tsing Yi Station (青衣城)",
+  "angle": "three live food deals in one mall, ranked by percentage saved: GODIVA soft serve buy one get one, Cafe de Coral snake soup set HK$99, Super Super whole pigeon HK$39",
+  "category": "eats",
+  "tags": [
+   "godiva soft serve bogo",
+   "super super pigeon",
+   "cafe de coral snake soup",
+   "maritime square"
+  ],
+  "hook": "Three food deals, one mall, ranked by saving.",
+  "look": "map_day",
+  "theme": "TRAM",
+  "format_row": 0,
+  "opener_pattern": "Countdown ranked by percentage saved: all three foods on one table, one mall, then number three",
+  "route_guide": true
+ }
+]

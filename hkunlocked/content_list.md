@@ -26,7 +26,7 @@ The run follows this table for its date. A bigger verified deal that day may sti
 | Sat 26 Dec | Guangdong / getaway | Holiday trip: Guangzhou dim sum by high-speed rail (list 43), built as F27 weekend in Guangzhou for HK$Y (counts as the rail getaway) | USED 2026-12-26 guangzhou_weekend_870 (main, F27) and west_kowloon_sky_corridor (quick, F9) |
 | Sun 27 Dec | Beach + BBQ | Free beach BBQ pits in winter: Shek O / Big Wave Bay (lists 71, 72, 79) | USED 2026-12-27 shek_o_bbq (main, F11) and cantonese_is_it_free (quick, F17) |
 | Mon 28 Dec | Attraction | Christmas Village at The Peak (18 Dec-3 Jan) with Peak Tram tips (list 4). USED 2026-12-28 peak_christmas_village (main, F14) and peak_tram_governor_seat (quick, F22) |
-| Tue 29 Dec | Eat | Famous local eat from list 2 (winter claypot rice or a famous cha chaan teng) |
+| Tue 29 Dec | Eat | Three live food deals in Maritime Square, Tsing Yi (swapped in for the famous eat: deals first). USED 2026-12-29 tsing_yi_three_deals (main, F12) and let_us_have_tea (quick, F19). Unused idea: Kam Wah Cafe pineapple bun |
 | Wed 30 Dec | Event | New Year's Eve fireworks guide: 15 min from midnight, 50,000+ fireworks, the 8 official viewing spots, MTR and crowd plan (list 49) |
 | Thu 31 Dec | Macau | Macau New Year's Eve countdown, or HK day-of NYE road closures if Macau has no confirmed event |
 | Fri 1 Jan | Event | New Year's Day: Hong Kong Trade Fair at Victoria Park (to 4 Jan) and free things on the holiday |
@@ -89,7 +89,7 @@ Main Reel, 3-week cycle (Week A from Sat 19 Dec, Week B from Sat 26 Dec, Week C 
 | Sat (Guangdong / getaway) | F7 mistakes to avoid | F27 weekend in X for HK$Y or F28 cruise check (section 13) | F8 this vs that | USED week A 2026-12-19 F7 shenzhen_3_mistakes |
 | Sun (hike/beach/family) | F24 route map | F11 POV | F24 route map | USED week A 2026-12-20 F24 sunset_peak_route; week B 2026-12-27 F11 shek_o_bbq |
 | Mon (attraction) | F6 a day for HK$X | F14 locals vs tourists | F21 is it worth it | USED week A 2026-12-21 F6 kai_tak_balloon_day; week B 2026-12-28 F14 peak_christmas_village |
-| Tue (eat) | F2 food hero | F12 ranked | F16 you asked |
+| Tue (eat) | F2 food hero | F12 ranked | F16 you asked | USED week B 2026-12-29 F12 tsing_yi_three_deals |
 | Wed (hidden gem) | F3 skip this, go here | F4 place reveal | F18 then and now |
 | Thu (Macau) | F5 10 spots in 20 s | F13 story behind it | F7 mistakes to avoid |
 | Fri (event) | F1 deal alert | F8 this vs that | F11 POV |
@@ -97,6 +97,7 @@ Quick Reel, weekly cycle (every quick type within 7 days): Sat F9 guess the pric
 - USED 2026-12-19 quick Sat F9 guess the price: lowu_fare_guess (Sheung Shui to Lo Wu fare, 20:30)
 - USED 2026-12-27 quick Sun F17 say it in Cantonese: cantonese_is_it_free (呢個爐有冇人用呀？ / 呢度有冇人坐呀？ 20:30)
 - USED 2026-12-20 quick Sun F17 say it in Cantonese: cantonese_ask_the_way (唔該，大東山點行？ ask the way on a trail, 20:30)
+- USED 2026-12-29 quick Tue F19 relatable: let_us_have_tea (得閒飲茶 is usually a goodbye; a real invitation names a day and place)
 - USED 2026-12-28 quick Mon F22 fact drop: peak_tram_governor_seat (front two seats kept for the Governor, 1908-1949)
 - USED 2026-12-21 quick Mon F22 fact drop: kai_tak_airport_fact (Kai Tak Airport closed 6 July 1998, 22:00)
 F25 Facebook compilation every Sunday 20:00. USED 2026-12-27 F25 2026-12-27_week (21-27 Dec, 7 chapters, 3:05, continuous; seven dated Reels left out). USED 2026-12-20 F25 2026-12-20_week (14-20 Dec, 9 chapters, 3:20, continuous: no static cards, overlay banners; Ocean Park left out, SOLD OUT; Tim Ho Wan left out, card-only).
