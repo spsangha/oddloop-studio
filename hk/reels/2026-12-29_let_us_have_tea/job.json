@@ -1,0 +1,288 @@
+{
+ "slug": "let_us_have_tea",
+ "voice": {
+  "voice": "en-US-AvaNeural",
+  "rate": "+4%",
+  "fx": "b2",
+  "gaps": {
+   "default": 0.25,
+   "inner": 0.3
+  },
+  "max_silence": 0.28,
+  "silence_rms": 0.03
+ },
+ "format": "map",
+ "look": "map_day",
+ "captions_from": 1.0,
+ "tail": 0.85,
+ "music": null,
+ "foley": true,
+ "zh_min": 44,
+ "proof_at": 0.98,
+ "no_photo_reason": "owner rule: no real photos or video and no AI images; the whole Reel is drawn in code in Blender",
+ "date": "2026-12-29",
+ "out": "HKUnlocked_let_us_have_tea.mp4",
+ "format_row": 0,
+ "credits": [
+  "Animation drawn in code by HK Unlocked (Blender)"
+ ],
+ "theme": "HARBOUR",
+ "category": "brief",
+ "route_guide": false,
+ "content_format": "F19 Relatable Hong Kong (QUICK, Tuesday)",
+ "opener_pattern": "Two-person skit: an invitation, a real answer, then silence",
+ "gate": {
+  "dur": [
+   10,
+   20
+  ],
+  "words": [
+   28,
+   56
+  ],
+  "proof_tag": "caveat",
+  "wps": [
+   2.3,
+   3.4
+  ]
+ },
+ "palette": [
+  "1d4e6b",
+  "f3ead6",
+  "e0a93f",
+  "b5483a",
+  "8fc0c9"
+ ],
+ "lines": [
+  {
+   "text": "“Let's have tea sometime!” “Great, which day?”",
+   "zh": "「得閒飲茶！」「好呀，邊日？」",
+   "caps": [
+    [
+     4,
+     "「得閒飲茶！」"
+    ],
+    [
+     3,
+     "「好呀 邊日？」"
+    ]
+   ],
+   "say": "Let's have tea sometime! Great! Which day?"
+  },
+  {
+   "text": "Silence. In Hong Kong, that's usually just a warm goodbye.",
+   "zh": "靜晒…喺香港 呢句通常只係講再見",
+   "caps": [
+    [
+     1,
+     "靜晒…"
+    ],
+    [
+     3,
+     "喺香港呢句說話"
+    ],
+    [
+     6,
+     "通常只係講再見"
+    ]
+   ]
+  },
+  {
+   "text": "In Cantonese it's dak haan yum cha.",
+   "zh": "廣東話：得閒飲茶",
+   "caps": [
+    [
+     3,
+     "廣東話就係"
+    ],
+    [
+     4,
+     "「得閒飲茶」"
+    ]
+   ],
+   "say": "In Cantonese, it's duck hahn, yum chah."
+  },
+  {
+   "text": "If they really mean it, you'll hear a day and a place.",
+   "zh": "真係約你 會講埋日子同地方",
+   "caps": [
+    [
+     5,
+     "如果真係想約你"
+    ],
+    [
+     7,
+     "會講埋日子同地方"
+    ]
+   ]
+  },
+  {
+   "text": "Who still owes you that tea?",
+   "zh": "邊個仲爭你餐茶？",
+   "caps": [
+    [
+     6,
+     "邊個仲爭你餐茶？"
+    ]
+   ]
+  }
+ ],
+ "headline": {
+  "en": "{“Let's have tea!”}\nsays every HK friend",
+  "zh": "「{得閒飲茶}！」",
+  "until": 0.98,
+  "max_w": 760,
+  "size_en": 60,
+  "width": 830
+ },
+ "plate": {
+  "file": "blender/plates/%04d.png",
+  "made_by": "HK Unlocked, Blender",
+  "frames": 241,
+  "blend": false,
+  "vignette": 0.1,
+  "keys": [
+   [
+    0,
+    0
+   ],
+   [
+    0.999,
+    14
+   ],
+   [
+    1.0,
+    15
+   ],
+   [
+    1.999,
+    30
+   ],
+   [
+    2.0,
+    31
+   ],
+   [
+    "L2-0.001",
+    42
+   ],
+   [
+    "L2",
+    43
+   ],
+   [
+    "L2+1.999",
+    72
+   ],
+   [
+    "L2+2.0",
+    73
+   ],
+   [
+    "L3-0.001",
+    104
+   ],
+   [
+    "L3",
+    105
+   ],
+   [
+    "L4-0.001",
+    146
+   ],
+   [
+    "L4",
+    147
+   ],
+   [
+    "L5-0.001",
+    191
+   ],
+   [
+    "L5",
+    192
+   ],
+   [
+    "end",
+    240
+   ]
+  ],
+  "tags": [
+   {
+    "from": "L2+2.1",
+    "until": "L3-0.1",
+    "en": "Means: see you around",
+    "zh": "意思：下次再見",
+    "kind": "chip",
+    "pos": [
+     97,
+     285
+    ]
+   },
+   {
+    "from": "L3+0.3",
+    "until": "L4-0.1",
+    "en": "dak1 haan4 jam2 caa4",
+    "zh": "得閒飲茶",
+    "kind": "chip",
+    "pos": [
+     97,
+     285
+    ]
+   },
+   {
+    "from": "L4+0.3",
+    "until": "L5-0.1",
+    "en": "A real invitation",
+    "zh": "真係約你",
+    "kind": "chip",
+    "pos": [
+     97,
+     285
+    ]
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "from": 0,
+   "kind": "plate"
+  },
+  {
+   "from": "L5+0.3",
+   "kind": "summary",
+   "on_plate": true,
+   "big": true,
+   "y": 330,
+   "title_en": "“Let's have tea”",
+   "title_zh": "得閒飲茶",
+   "rows": [
+    {
+     "en": "No date? A goodbye",
+     "zh": "冇講日子 即係再見"
+    },
+    {
+     "en": "Day and place? Go",
+     "zh": "有日子有地方 真係約"
+    }
+   ],
+   "foot": "words.hk, hkdictionary.com, iknow.hk"
+  }
+ ],
+ "topic": {
+  "place": "Hong Kong phrase: dak haan yum cha (得閒飲茶)",
+  "angle": "relatable skit: 'let's have tea sometime' is usually a friendly goodbye; a real invitation names a day and a place",
+  "category": "brief",
+  "tags": [
+   "dak haan yum cha",
+   "hong kong etiquette"
+  ],
+  "note": "social meaning, not a phrase-to-order lesson"
+ },
+ "improve": {
+  "fixes": "joke lands inside three seconds, meaning by line two",
+  "new": "street skit with two friends, dim sum tea house, table for two with phone plan",
+  "from": "content list F19 relatable"
+ },
+ "sameness": "27 Dec phrase Reel taught 'is it free'; this one is a skit about what people mean; HARBOUR card; main today is a ranked countdown"
+}
