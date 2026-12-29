@@ -30,7 +30,7 @@ The run follows this table for its date. A bigger verified deal that day may sti
 | Wed 30 Dec | Event | New Year's Eve fireworks guide: 15 min from midnight, 50,000+ fireworks, the 8 official viewing spots, MTR and crowd plan (list 49) |
 | Thu 31 Dec | Macau | Macau New Year's Eve countdown, or HK day-of NYE road closures if Macau has no confirmed event |
 | Fri 1 Jan | Event | New Year's Day: Hong Kong Trade Fair at Victoria Park (to 4 Jan) and free things on the holiday |
-| Sat 2 Jan | Guangdong | Zhuhai Chimelong by bridge bus (list 44) or Shenzhen shopping |
+| Sat 2 Jan | Guangdong | Zhuhai Chimelong by bridge bus (list 44) or Shenzhen shopping (main: NOT F8, because the quick Reel is a comparison). QUICK 20:30: F30 no. 1, last airport train (section 14) |
 | Sun 3 Jan | Hike | Tai Mo Shan winter frost and sea of clouds (list 59) |
 Next: (dropped: Ocean Park HK$50 is SOLD OUT, owner 20 Dec; no reminder, never repost the deal); Lunar New Year markets and fireworks (7 Feb 2027) from late January.
 
@@ -80,9 +80,10 @@ Research: Blossom data (https://blossai.com/blog/travel-format-benchmarks, https
 | F26 | Cheapest way to X | Fly vs rail vs ferry, all-in price and door-to-door time, a winner | Getaway series (section 13) |
 | F27 | Weekend in X for HK$Y | Transport + one night + food, running total, documents | Getaway main Reel (section 13) |
 | F28 | Cruise check | Per-person twin-share price, nights, ports, included vs extra, terminal access | Cruise weeks (section 13) |
+| F30 | Hong Kong vs other cities | One traveller question, Hong Kong beside another city, a fair winner, one Hong Kong tip | Saturday quick Reel (section 14) |
 
 FORMAT CYCLE: EVERY TYPE IS COVERED (owner 18 Dec 2026 13:08 HKT: "All content type must be covered? How many days it will be covered")
-Main Reel types: F1-F8, F10-F14, F16, F18, F21, F24 (17 types). Quick Reel types: F9, F15, F17, F19, F20, F22, F23. F25 dropped 29 Dec 2026.
+Main Reel types: F1-F8, F10-F14, F16, F18, F21, F24 (17 types). Quick Reel types: F9, F15, F17, F19, F20, F22, F23, F30. F25 dropped 29 Dec 2026.
 Main Reel, 3-week cycle (Week A from Sat 19 Dec, Week B from Sat 26 Dec, Week C from Sat 2 Jan, then repeat). Every main type appears at least once in 21 days. A verified deal may turn any day into F1 (deal alert); then use the planned type on the next free day.
 | Day | Week A | Week B | Week C |
 |---|---|---|---|
@@ -93,7 +94,7 @@ Main Reel, 3-week cycle (Week A from Sat 19 Dec, Week B from Sat 26 Dec, Week C 
 | Wed (hidden gem) | F3 skip this, go here | F4 place reveal | F18 then and now |
 | Thu (Macau) | F5 10 spots in 20 s | F13 story behind it | F7 mistakes to avoid |
 | Fri (event) | F1 deal alert | F8 this vs that | F11 POV |
-Quick Reel, weekly cycle (every quick type within 7 days): Sat F9 guess the price, Sun F17 say it in Cantonese, Mon F22 fact drop, Tue F19 skit, Wed F26 getaway of the week (fly -> high-speed rail -> ferry -> cruise, section 13; from 23 Dec), Thu F19 skit or F22 fact, Fri F15 this weekend in HK. F23 save-this calendar replaces the quick Reel on the last day of each month (first: Thu 31 Dec). F20 news replaces the quick Reel whenever useful news breaks.
+Quick Reel, weekly cycle (every quick type within 7 days): Sat F30 Hong Kong vs other cities (section 14, from 2 Jan 2027; F9 guess the price only on a Saturday when F30 fails its checks, or on a free quick slot), Sun F17 say it in Cantonese, Mon F22 fact drop, Tue F19 skit, Wed F26 getaway of the week (fly -> high-speed rail -> ferry -> cruise, section 13; from 23 Dec), Thu F19 skit or F22 fact, Fri F15 this weekend in HK. F23 save-this calendar replaces the quick Reel on the last day of each month (first: Thu 31 Dec). F20 news replaces the quick Reel whenever useful news breaks.
 - USED 2026-12-19 quick Sat F9 guess the price: lowu_fare_guess (Sheung Shui to Lo Wu fare, 20:30)
 - USED 2026-12-27 quick Sun F17 say it in Cantonese: cantonese_is_it_free (呢個爐有冇人用呀？ / 呢度有冇人坐呀？ 20:30)
 - USED 2026-12-20 quick Sun F17 say it in Cantonese: cantonese_ask_the_way (唔該，大東山點行？ ask the way on a trail, 20:30)
@@ -122,7 +123,7 @@ Formats for this series (add to REEL FORMATS):
 | F28 | Cruise check | Price per person (twin share), nights, ports, what's included and extra, how to reach the terminal | Cruise weeks |
 | F29 | Weekly long video (How Hong Kong Got Here) | 10-12 min deep dive, two masters from one edit: Facebook 1080x1920 and YouTube 1920x1080 + 1280x720 thumbnail; traveller door to door with live clock and HK$ counter, 1910-vs-today history, chapters, fact-pops, 3 price quizzes, spend vs budget, EN + 繁中 captions burned in | ON HOLD until the owner restarts it (plan: long_video_plan.md). Ep 1 Guangzhou by train: DROPPED by owner 29 Dec 2026. Star Ferry episode: no date |
 Schedule (from Mon 21 Dec 2026):
-- Every Wednesday QUICK Reel (20:30) = the getaway of the week (F26 or F1 fare alert), rotating fly -> high-speed rail -> ferry -> cruise. This replaces "Wed F9 guess the place" (F9 stays on Saturday).
+- Every Wednesday QUICK Reel (20:30) = the getaway of the week (F26 or F1 fare alert), rotating fly -> high-speed rail -> ferry -> cruise. This replaces "Wed F9 guess the place" (F9 was Saturday until F30 took the slot on 2 Jan 2027).
 - Week B Saturday MAIN Reel (12:30) = a full getaway guide (F27 or F28) instead of the Guangdong slot when the Guangdong topic is not by train or ferry; a Guangdong trip by XRL or ferry counts as both.
 - A verified, open-to-everyone flight, rail, ferry or cruise sale may take any day's quick slot as F1 (log the swap). Keep border/abroad Reels spread out: never two getaway or border Reels in a row on the same slot.
 - USED notes as usual: date + slug + mode.
@@ -426,3 +427,21 @@ Dates come from the listed source on 18 Dec 2026; re-check on the official site 
 
 ### 12d. Big concerts (one "concerts this month" Reel each month, no ticket resale)
 212. January: BABYMONSTER (9-10 Jan), BOYNEXTDOOR (16 Jan), YOASOBI (21-22 Jan), Westlife (27 Jan), KATSEYE (1 Feb). https://partnernet.hktb.com/japan/jp/destination/events_festivals/index.html
+
+## 14. F30 Hong Kong vs other cities, for travellers (owner 29 Dec 2026: "Hongkong vs other", "For travellers", "Yes some Hong Kong win some other")
+Saturday QUICK Reel, 20:30 HKT, 15-20 s, from 2 Jan 2027. Replaces that day's F9; not an extra Reel. The same day's main Reel must not be F8.
+Rules:
+- MIXED WINNERS: some Hong Kong wins, some the other city wins. Alternate them; never bend the numbers to pick a winner. If the check on the day flips the winner, say the true one and reorder the list.
+- One question per Reel that helps a visitor plan. Like for like only (same kind of train, ticket or bill); if not, say so in the caveat pill.
+- Never mock the other city. End with one tip to use in Hong Kong.
+- Both cities drawn as moving Blender sets. Each city's chip shows only during its own line (max 1 chip + 1 subtitle).
+- Check both sides on the official site that day; show local currency plus HK$ and the date.
+| No. | Date | Question | Expected winner | Figures so far (re-check) |
+|---|---|---|---|---|
+| 1 | Sat 2 Jan | Landing late: last train to the city | Hong Kong | HK 00:48 (mtr.com.hk timetable). Tokyo Haneda T3 00:10 monorail (Narita Skyliner 23:00). Seoul T1 23:38 all-stop (express 22:48: do NOT use as the last train). Singapore 23:18 to the city (changiairport.com); 00:06 goes to Pasir Ris only |
+| 2 | Sat 9 Jan | Cheapest train from the airport | Singapore | HK Airport Express HK$120; Singapore MRT about S$2.24 to City Hall. Not like for like: express vs metro, say so. Tip: A21 bus HK$34.6 |
+| 3 | Sat 16 Jan | What gets added to the restaurant bill | Hong Kong | Singapore 10% service + 9% GST = 19.9%; HK often 10% service, no sales tax |
+| 4 | Sat 23 Jan | Cheapest Disneyland day ticket | Tokyo | HK from HK$669, Tokyo from 8,900 yen, Shanghai from CNY 475. Tip: HK 2-day ticket value |
+| 5 | Sat 30 Jan | Forms before you fly | Hong Kong | Singapore arrival card within 3 days before arrival; HK no arrival form. Visa rules depend on passport |
+| 6 | Sat 6 Feb | Trains after midnight | New York | New York subway runs 24 hours; MTR closes about 1 am, all night only on special dates. Tip: HK night buses (N routes) |
+Dropped: skyscrapers, Big Mac (fun, no travel use); overall cost of living (sources contradict each other).
