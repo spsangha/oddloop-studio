@@ -13,8 +13,8 @@
  },
  "format": "map",
  "look": "map_day",
- "captions_from": 1.0,
- "tail": 0.85,
+ "captions_from": 3.0,
+ "tail": 1.45,
  "music": null,
  "foley": true,
  "zh_min": 44,
@@ -284,5 +284,16 @@
   "new": "street skit with two friends, dim sum tea house, table for two with phone plan",
   "from": "content list F19 relatable"
  },
- "sameness": "27 Dec phrase Reel taught 'is it free'; this one is a skit about what people mean; HARBOUR card; main today is a ranked countdown"
+ "sameness": "27 Dec phrase Reel taught 'is it free'; this one is a skit about what people mean; HARBOUR card; main today is a ranked countdown",
+ "caveat": {
+  "at": 1.04,
+  "text": "“Great, which day?”",
+  "zh": "「好呀，邊日？」",
+  "tag": "caveat",
+  "pos": [
+   60,
+   276
+  ],
+  "until": 2.8
+ }
 }
