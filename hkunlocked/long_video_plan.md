@@ -1,5 +1,7 @@
 # HK Unlocked weekly long video plan (F29)
 
+**ON HOLD (owner, 29 Dec 2026): build nothing from this plan until the owner restarts it. Guangzhou episode dropped; all dates below are void.**
+
 Every Wednesday at 20:00 HKT, Facebook only, 10-12 minutes, one topic.
 Each episode covers how it started (history), the place or thing today (full practical guide with checked prices), what's new and what's coming next, entertaining story beats and quizzes, and subtitles in English and Traditional Chinese.
 Working series name: How Hong Kong Got Here. Building starts after the long-video study is approved. Never Ocean Park. Topics are checked against posted_index.md so nothing repeats. Festival dates marked 'check' are verified before building.
