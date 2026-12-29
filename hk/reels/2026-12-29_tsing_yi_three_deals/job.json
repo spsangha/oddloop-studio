@@ -28,7 +28,7 @@
   "Map data © OpenStreetMap contributors (ODbL)"
  ],
  "theme": "TRAM",
- "category": "eat",
+ "category": "eats",
  "route_guide": true,
  "content_format": "F12 Ranked list (MAIN, Tuesday)",
  "opener_pattern": "Countdown ranked by percentage saved: all three foods on one table, one mall, then number three",
@@ -353,6 +353,17 @@
   ],
   "tags": [
    {
+    "from": 2.45,
+    "until": "L2-0.05",
+    "en": "Maritime Square, 3 deals",
+    "zh": "青衣城 三個優惠",
+    "kind": "chip",
+    "pos": [
+     97,
+     285
+    ]
+   },
+   {
     "from": "L2+0.3",
     "until": "L2+3.6",
     "en": "Was HK$58, now HK$39",
@@ -519,7 +530,7 @@
  "topic": {
   "place": "Maritime Square, Tsing Yi Station (青衣城)",
   "angle": "three live food deals in one mall, ranked by percentage saved: GODIVA soft serve buy one get one, Cafe de Coral snake soup set HK$99, Super Super whole pigeon HK$39",
-  "category": "eat",
+  "category": "eats",
   "tags": [
    "godiva soft serve bogo",
    "super super pigeon",
