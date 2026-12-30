@@ -245,6 +245,17 @@
   ],
   "tags": [
    {
+    "from": "L2+0.1",
+    "until": "L2+2.25",
+    "en": "Bring permit or passport",
+    "zh": "記得帶回鄉證或護照",
+    "kind": "chip",
+    "pos": [
+     97,
+     285
+    ]
+   },
+   {
     "from": "L2+2.4",
     "until": "L3-0.1",
     "en": "December fare, one way",
@@ -340,7 +351,7 @@
  },
  "sameness": "26 Dec Guangzhou Reel was a two-day budget; this is one name fix and one train; TRAIL luggage-tag card; main today is an event guide",
  "caveat": {
-  "at": 2.74,
+  "at": 1.04,
   "text": "Bring permit or passport",
   "zh": "記得帶回鄉證或護照",
   "tag": "caveat",
@@ -348,7 +359,7 @@
    60,
    276
   ],
-  "until": 4.89
+  "until": 1.98
  },
  "map": {
   "area": "chao30b",
@@ -524,7 +535,7 @@
     "until": "L4"
    }
   ],
-  "waves": 0.5,
+  "waves": 2.0,
   "north_land": true
  }
 }
