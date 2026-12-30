@@ -80,10 +80,11 @@ Research: Blossom data (https://blossai.com/blog/travel-format-benchmarks, https
 | F26 | Cheapest way to X | Fly vs rail vs ferry, all-in price and door-to-door time, a winner | Getaway series (section 13) |
 | F27 | Weekend in X for HK$Y | Transport + one night + food, running total, documents | Getaway main Reel (section 13) |
 | F28 | Cruise check | Per-person twin-share price, nights, ports, included vs extra, terminal access | Cruise weeks (section 13) |
+| F31 | Hong Kong local brands | One Hong Kong-born brand: the object everyone knows, one surprising checked fact, where to buy or see it and the price | Thursday quick Reel (section 15) |
 | F30 | Hong Kong vs other cities | One traveller question, Hong Kong beside another city, a fair winner, one Hong Kong tip | Saturday quick Reel (section 14) |
 
 FORMAT CYCLE: EVERY TYPE IS COVERED (owner 18 Dec 2026 13:08 HKT: "All content type must be covered? How many days it will be covered")
-Main Reel types: F1-F8, F10-F14, F16, F18, F21, F24 (17 types). Quick Reel types: F9, F15, F17, F19, F20, F22, F23, F30. F25 dropped 29 Dec 2026.
+Main Reel types: F1-F8, F10-F14, F16, F18, F21, F24 (17 types). Quick Reel types: F9, F15, F17, F19, F20, F22, F23, F30, F31. F25 dropped 29 Dec 2026.
 Main Reel, 3-week cycle (Week A from Sat 19 Dec, Week B from Sat 26 Dec, Week C from Sat 2 Jan, then repeat). Every main type appears at least once in 21 days. A verified deal may turn any day into F1 (deal alert); then use the planned type on the next free day.
 | Day | Week A | Week B | Week C |
 |---|---|---|---|
@@ -94,7 +95,7 @@ Main Reel, 3-week cycle (Week A from Sat 19 Dec, Week B from Sat 26 Dec, Week C 
 | Wed (hidden gem) | F3 skip this, go here | F4 place reveal | F18 then and now |
 | Thu (Macau) | F5 10 spots in 20 s | F13 story behind it | F7 mistakes to avoid |
 | Fri (event) | F1 deal alert | F8 this vs that | F11 POV |
-Quick Reel, weekly cycle (every quick type within 7 days): Sat F30 Hong Kong vs other cities (section 14, from 2 Jan 2027; F9 guess the price only on a Saturday when F30 fails its checks, or on a free quick slot), Sun F17 say it in Cantonese, Mon F22 fact drop, Tue F19 skit, Wed F26 getaway of the week (fly -> high-speed rail -> ferry -> cruise, section 13; from 23 Dec), Thu F19 skit or F22 fact, Fri F15 this weekend in HK. F23 save-this calendar replaces the quick Reel on the last day of each month (first: Thu 31 Dec). F20 news replaces the quick Reel whenever useful news breaks.
+Quick Reel, weekly cycle (every quick type within 7 days): Sat F30 Hong Kong vs other cities (section 14, from 2 Jan 2027; F9 guess the price only on a Saturday when F30 fails its checks, or on a free quick slot), Sun F17 say it in Cantonese, Mon F22 fact drop, Tue F19 skit, Wed F26 getaway of the week (fly -> high-speed rail -> ferry -> cruise, section 13; from 23 Dec), Thu F31 Hong Kong local brands (section 15, from 7 Jan 2027; before that F19 skit or F22 fact), Fri F15 this weekend in HK. F23 save-this calendar replaces the quick Reel on the last day of each month (first: Thu 31 Dec). F20 news replaces the quick Reel whenever useful news breaks.
 - USED 2026-12-19 quick Sat F9 guess the price: lowu_fare_guess (Sheung Shui to Lo Wu fare, 20:30)
 - USED 2026-12-27 quick Sun F17 say it in Cantonese: cantonese_is_it_free (呢個爐有冇人用呀？ / 呢度有冇人坐呀？ 20:30)
 - USED 2026-12-20 quick Sun F17 say it in Cantonese: cantonese_ask_the_way (唔該，大東山點行？ ask the way on a trail, 20:30)
@@ -446,3 +447,24 @@ Rules:
 | 5 | Sat 30 Jan | Forms before you fly | Hong Kong | Singapore arrival card within 3 days before arrival; HK no arrival form. Visa rules depend on passport |
 | 6 | Sat 6 Feb | Trains after midnight | New York | New York subway runs 24 hours; MTR closes about 1 am, all night only on special dates. Tip: HK night buses (N routes) |
 Dropped: skyscrapers, Big Mac (fun, no travel use); overall cost of living (sources contradict each other).
+
+## 15. F31 Hong Kong local brands (owner 30 Dec 2026 23:35 HKT: "Add one content type Hongkong local brands")
+Slot: every Thursday QUICK Reel, 20:30 HKT, 10-20 s, from Thu 7 Jan 2027. If the last day of a month is a Thursday, F23 takes the slot and the brand moves to the next Thursday. A brand with a big story may also fill a free MAIN slot (30-45 s), never the same brand twice.
+Shape: (1) the object everyone knows, big, in its real setting; (2) one surprising checked fact; (3) where to buy or see it: shop, MTR exit, hours, price; (4) one real question. One brand per Reel. Change the opening each week.
+Rules:
+- Qualifies: started or grew up in Hong Kong and is still trading. Say plainly if it began elsewhere (Lee Kung Man and Two Girls: Guangzhou) or if products are now made elsewhere. Say "made in Hong Kong" only when the brand or a solid source says so today.
+- On the day, check it is still open, plus address, hours and price on the brand's own site or shop. Many old shops closed in 2026: https://www.stheadline.com/loadnext/1/3651088
+- Unpaid and independent: never suggest the brand sponsored or approved the Reel. Draw the product, not a copied logo; plain lettering for the name. If a brand ever pays or gives a gift, stop and ask the owner about the Paid partnership label.
+- No alcohol, tobacco, betting, medicines or health claims. No "best" or "oldest" unless sourced. No card-only offers. Never repeat a brand or place already posted (Kung Wo tofu, Tim Ho Wan, Tai Ping Koon, Star Ferry, trams).
+Order (facts checked 30 Dec 2026, recheck on the day):
+| Date | Brand | Angle | Checked facts | Sources |
+|---|---|---|---|---|
+| Thu 7 Jan | Red A 紅A | The red lamp in every wet market | Founded 1949; still based at 25 Tai Yau St, San Po Kong; lamp in the catalogue since the late 1960s, 100% made in Hong Kong; 100,000 buckets in the 1960s drought | https://starreda.com/history/ https://zolimacitymag.com/hong-kong-industrial-objects-red-a-market-lamps/ |
+| Thu 14 Jan | Leung So Kee 梁蘇記 | An umbrella with free rib repairs for life | Since 1885 (Guangzhou, then Hong Kong); one shop, G36 Park Lane, 111-181 Nathan Rd, TST, daily 11:30-20:00; folding from HK$438 | https://xn--zzvu34dizc.com/pages/contact-us https://xn--zzvu34dizc.com/pages/%E5%93%81%E7%89%8C%E5%BB%B6%E7%BA%8C |
+| Thu 21 Jan | Yu Kwen Yick 余均益 | The chilli sauce first sold from a shoulder pole | 1922; shop 66A Third St, Sai Ying Pun; Mon-Fri 8-5, Sat 9-1 (one guide says 9-5: call); HKTB page still shows the old Second St address; price to check | https://g1166501.wixsite.com/yukwenyick-en/blank |
+| Thu 28 Jan | Twemco | The flip clock that knows 29 February | Since 1968, made in Hong Kong; direct sales suspended, buy at authorised retailers; QT-30 HK$890 at Fortress | https://twemco.com/ https://www.fortress.com.hk/en/product/battery-quartz-table-wall-flip-clock-qt-30/p/BP_12661762 |
+| Thu 4 Feb | Garden 嘉頓 | Named after a real garden | 1926, 100 years in 2026; named after the Botanical Gardens; the landmark building is 58 Castle Peak Rd, Sham Shui Po | https://www.garden.com.hk/en/milestones/ https://www.aab.gov.hk/filemanager/aab/common/historicbuilding/en/N331_Appraisal_En.pdf |
+| Thu 11 Feb | Duck Shing Ho 德成號 | Hong Kong's hardest egg rolls to buy reopen tomorrow | Shop sales closed Dec and Jan, back 12 Feb 2027; 64 Java Rd, North Point; normally Thu-Sat; 400 g from HK$135; purchase limit | https://www.weekendhk.com/%E7%9F%9A%E7%9B%AE%E8%A9%B1%E9%A1%8C/%E5%BE%B7%E6%88%90%E8%99%9F%E8%9B%8B%E5%8D%B7%E9%96%80%E5%B8%8212%E6%9C%88%E5%8F%8A1%E6%9C%88%E6%9A%AB%E5%81%9C-2027%E5%B9%B42%E6%9C%8812%E6%97%A5%E6%81%A2%E5%BE%A9%E7%87%9F%E6%A5%AD-3570334/ |
+| Thu 18 Feb | Yuet Tung China Works 粵東磁廠 | A hand-painted porcelain factory you can walk into | 1928; Units 1-3, 3/F, Kowloon Bay Industrial Centre; Mon-Sat 9-12:30 and 2-5, call first | https://www.discoverhongkong.com/eng/place-to-go/travel.guide-yuet-tung-china-works.html https://above.guide/hong-kong/things-to-do/made-in-hong-kong/yuet-tung-china-works |
+| Thu 25 Feb | Vitasoy 維他奶 | Soy milk made as an affordable stand-in for dairy | 1940; paper packs 1975; lemon tea 1979 | https://www.vitasoy.com/our-roots/ |
+Reserve, facts still to check: Lee Kung Man 利工民 (Bruce Lee's undershirt), G.O.D. 住好啲 (four shops, https://god.com.hk/pages/retail-store-locations), Two Girls 雙妹嚜 (Causeway Place shop 283), Shiu Shing Hong 兆成行 (scent oils, Sheung Wan; never say it supplies the hotels), Kee Wah 奇華, Rings Brand 三環牌 milk-tea pots (made on the mainland now), Camel 駱駝牌 flasks, Kowloon Soy 九龍醬園.
