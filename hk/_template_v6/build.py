@@ -688,11 +688,8 @@ class Reel:
         if u > 0.05 and a + 1 <= nmax: im = Image.blend(im, load(a + 1), u)
         return im
 
-    def scene_plate(self, fr, t, sc):
-        im = self.plate_frame(t).convert('RGBA'); a = np.array(im)[:, :, [2, 1, 0, 3]].copy()
-        s2 = cairo.ImageSurface.create_for_data(a, cairo.FORMAT_ARGB32, W, H)
-        fr.cr.set_source_surface(s2, 0, 0); fr.cr.paint(); del s2
-        j = self.job; pl = j['plate']
+    def embers(self, fr, t):
+        pl = self.job['plate']
         em = pl.get('embers')                                # opt-in firework sparks drifting down a night sky (drawn in code)
         if em and any(self.T(p) <= t < self.T(q) for p, q in em['when']):
             rr = random.Random(5); y0, y1 = em.get('y', [20, 640]); cr = fr.cr
@@ -701,6 +698,13 @@ class Reel:
                 y = y0 + (ph * (y1 - y0) + v * t) % (y1 - y0); q = (y - y0) / (y1 - y0); al = min(1, (1 - q) * 3) * (.62 + .38 * math.sin(t * 7 + i * 1.9)); x += 9 * math.sin(t * 1.3 + i)
                 for rad, k in ((r * 3.2, .16), (r, .95)): cr.set_source_rgba(*c, al * k); cr.arc(x, y, rad, 0, 2 * math.pi); cr.fill()
                 cr.set_source_rgba(*c, al * .35); cr.set_line_width(r * .8); cr.move_to(x, y); cr.line_to(x + 1.5, y - r * 6); cr.stroke()
+
+    def scene_plate(self, fr, t, sc):
+        im = self.plate_frame(t).convert('RGBA'); a = np.array(im)[:, :, [2, 1, 0, 3]].copy()
+        s2 = cairo.ImageSurface.create_for_data(a, cairo.FORMAT_ARGB32, W, H)
+        fr.cr.set_source_surface(s2, 0, 0); fr.cr.paint(); del s2
+        j = self.job; pl = j['plate']
+        self.embers(fr, t)
         pi = j.get('pill')                                   # the hook's second state: price pill (qa proof tag 'price_pin')
         cv = j.get('caveat', {}); cvim = None
         if cv.get('text') and t >= self.T(cv['at']) - 0.3 and t < self.T(cv.get('until', 3.0)) + 0.3:
@@ -741,6 +745,7 @@ class Reel:
         elif sc.get('on_plate') and self.job.get('plate'):                       # cheat sheet on a rendered object (booth board)
             im = self.plate_frame(t).convert('RGBA'); a = np.array(im)[:, :, [2, 1, 0, 3]].copy()
             s2 = cairo.ImageSurface.create_for_data(a, cairo.FORMAT_ARGB32, W, H); cr.set_source_surface(s2, 0, 0); cr.paint(); del s2
+            self.embers(fr, t)
         else: self.paint_panel_bg(fr, t, sc)
         big = sc.get('big', False); x0, w = 70, 830; rows = sc['rows']; rh = 138 if big else 112; h = 92 + len(rows) * rh + (56 if sc.get('foot') else 16)
         y = (1270 - h if onmap else sc.get('y', 380)) + (1 - k) * 60
