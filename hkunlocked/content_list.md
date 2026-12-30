@@ -27,7 +27,7 @@ The run follows this table for its date. A bigger verified deal that day may sti
 | Sun 27 Dec | Beach + BBQ | Free beach BBQ pits in winter: Shek O / Big Wave Bay (lists 71, 72, 79) | USED 2026-12-27 shek_o_bbq (main, F11) and cantonese_is_it_free (quick, F17) |
 | Mon 28 Dec | Attraction | Christmas Village at The Peak (18 Dec-3 Jan) with Peak Tram tips (list 4). USED 2026-12-28 peak_christmas_village (main, F14) and peak_tram_governor_seat (quick, F22) |
 | Tue 29 Dec | Eat | Three live food deals in Maritime Square, Tsing Yi (swapped in for the famous eat: deals first). USED 2026-12-29 tsing_yi_three_deals (main, F12) and let_us_have_tea (quick, F19). Unused idea: Kam Wah Cafe pineapple bun |
-| Wed 30 Dec | Event | New Year's Eve fireworks guide: 15 min from midnight, 50,000+ fireworks, the 8 official viewing spots, MTR and crowd plan (list 49) |
+| Wed 30 Dec | Event | New Year's Eve fireworks guide: 15 min from midnight, 50,000+ fireworks, the 8 official viewing spots, MTR and crowd plan (list 49). USED 2026-12-30 new_year_fireworks_spots (main) and chaozhou_wrong_station (quick, F26 getaway) |
 | Thu 31 Dec | Macau | Macau New Year's Eve countdown, or HK day-of NYE road closures if Macau has no confirmed event |
 | Fri 1 Jan | Event | New Year's Day: Hong Kong Trade Fair at Victoria Park (to 4 Jan) and free things on the holiday |
 | Sat 2 Jan | Guangdong | Zhuhai Chimelong by bridge bus (list 44) or Shenzhen shopping (main: NOT F8, because the quick Reel is a comparison). QUICK 20:30: F30 no. 1, last airport train (section 14) |
@@ -98,6 +98,7 @@ Quick Reel, weekly cycle (every quick type within 7 days): Sat F30 Hong Kong vs 
 - USED 2026-12-19 quick Sat F9 guess the price: lowu_fare_guess (Sheung Shui to Lo Wu fare, 20:30)
 - USED 2026-12-27 quick Sun F17 say it in Cantonese: cantonese_is_it_free (呢個爐有冇人用呀？ / 呢度有冇人坐呀？ 20:30)
 - USED 2026-12-20 quick Sun F17 say it in Cantonese: cantonese_ask_the_way (唔該，大東山點行？ ask the way on a trail, 20:30)
+- USED 2026-12-30 quick Wed F26 getaway: chaozhou_wrong_station (Chaozhou by high-speed rail: book Chaoshan, HK$322 December fare, then bus K1)
 - USED 2026-12-29 quick Tue F19 relatable: let_us_have_tea (得閒飲茶 is usually a goodbye; a real invitation names a day and place)
 - USED 2026-12-28 quick Mon F22 fact drop: peak_tram_governor_seat (front two seats kept for the Governor, 1908-1949)
 - USED 2026-12-21 quick Mon F22 fact drop: kai_tak_airport_fact (Kai Tak Airport closed 6 July 1998, 22:00)

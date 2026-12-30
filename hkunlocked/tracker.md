@@ -27,6 +27,8 @@ Every daily run adds one row per Reel. The owner's Insights numbers (views, reac
 | 2026-12-28 | Quick 20:30 | Peak Tram's two seats kept for the Governor, 1908 to 1949 | F22 Fact drop | B | none | hk/reels/2026-12-28_peak_tram_governor_seat | | | | | |
 | 2026-12-29 | Main 12:30 | Three food deals in Maritime Square ranked by saving: GODIVA soft serve 2 for 1 (to 30 Dec), Cafe de Coral snake soup set HK$99, Super Super pigeon HK$39 (to 31 Dec) | F12 Ranked list | B | none | hk/reels/2026-12-29_tsing_yi_three_deals | | | | | |
 | 2026-12-29 | Quick 20:30 | 'Let's have tea sometime' (得閒飲茶) is usually a goodbye | F19 Relatable | B | none | hk/reels/2026-12-29_let_us_have_tea | | | | | |
+| 2026-12-30 | Main 12:30 | New Year's Eve fireworks: 15 minutes free from midnight, 8 official viewing spots, which side to pick, TST roads from 6 pm, MTR all night with exceptions | Event guide | B | none | hk/reels/2026-12-30_new_year_fireworks_spots | | | | | |
+| 2026-12-30 | Quick 20:30 | Chaozhou by train: the station is called Chaoshan, HK$322 second class (Dec fare), T924, bus K1 | F26 Getaway | B | none | hk/reels/2026-12-30_chaozhou_wrong_station | | | | | |
 
 ## Weekly reviews
 

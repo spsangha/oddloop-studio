@@ -1249,5 +1249,43 @@
   "format_row": 0,
   "opener_pattern": "Countdown ranked by percentage saved: all three foods on one table, one mall, then number three",
   "route_guide": true
+ },
+ {
+  "date": "2026-12-30",
+  "slug": "chaozhou_wrong_station",
+  "place": "Chaozhou old town via Chaoshan Station (潮州古城, 潮汕站)",
+  "angle": "getaway of the week: Hong Kong's high-speed trains list Chaoshan, not Chaozhou; HK$322, T924 08:48 to 11:11, bus K1 to Paifang Street and Guangji Bridge",
+  "category": "transport",
+  "tags": [
+   "chaozhou",
+   "chaoshan station",
+   "t924",
+   "guangji bridge",
+   "paifang street"
+  ],
+  "hook": "Chaozhou isn't on Hong Kong's train list.",
+  "look": "map_day",
+  "theme": "TRAIL",
+  "format_row": 0,
+  "opener_pattern": "Flat denial: the name you search for is not on the board",
+  "route_guide": true
+ },
+ {
+  "date": "2026-12-30",
+  "slug": "new_year_fireworks_spots",
+  "place": "Victoria Harbour New Year's Eve fireworks (維港跨年煙花)",
+  "angle": "where to stand for the 2027 countdown fireworks: eight official spots, which one fills up, police alternatives, road closures and the overnight MTR",
+  "category": "tips",
+  "tags": [
+   "new year eve fireworks",
+   "countdown 2027",
+   "east coast park precinct"
+  ],
+  "hook": "Fifteen minutes of fireworks, free, tomorrow at midnight.",
+  "look": "map_day",
+  "theme": "TILE",
+  "format_row": 0,
+  "opener_pattern": "Event fact over the live scene: length, price and time in one line",
+  "route_guide": true
  }
 ]
