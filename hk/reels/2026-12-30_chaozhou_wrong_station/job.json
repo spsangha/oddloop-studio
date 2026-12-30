@@ -340,7 +340,7 @@
  },
  "sameness": "26 Dec Guangzhou Reel was a two-day budget; this is one name fix and one train; TRAIL luggage-tag card; main today is an event guide",
  "caveat": {
-  "at": "L2+0.1",
+  "at": 2.74,
   "text": "Bring permit or passport",
   "zh": "記得帶回鄉證或護照",
   "tag": "caveat",
@@ -348,15 +348,15 @@
    60,
    276
   ],
-  "until": "L2+2.25"
+  "until": 4.89
  },
  "map": {
-  "area": "chao30",
+  "area": "chao30b",
   "view": [
-   113.75,
-   21.95,
-   117.15,
-   24.05
+   113.65,
+   21.45,
+   117.25,
+   24.75
   ],
   "mpp": 170,
   "route": [],
@@ -440,25 +440,25 @@
    [
     0,
     114.6,
-    22.75,
+    23.08,
     170
    ],
    [
     "L3+0.2",
     114.6,
-    22.75,
+    23.08,
     170
    ],
    [
     "L3+2.1",
     116.1,
-    22.75,
+    23.08,
     170
    ],
    [
     "end",
     116.1,
-    22.75,
+    23.08,
     170
    ]
   ],
@@ -499,13 +499,13 @@
      22.3037
     ],
     "off": [
-     60,
-     -230
+     360,
+     -120
     ],
-    "anchor": "mb",
+    "anchor": "mt",
     "size": 54,
     "from": "L3",
-    "until": "L4"
+    "until": "L3+1.15"
    },
    {
     "en": "Chaoshan 11:11",
@@ -515,8 +515,8 @@
      23.54
     ],
     "off": [
-     -150,
-     110
+     -430,
+     0
     ],
     "anchor": "mt",
     "size": 54,
