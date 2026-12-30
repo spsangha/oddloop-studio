@@ -1,0 +1,530 @@
+{
+ "slug": "chaozhou_wrong_station",
+ "voice": {
+  "voice": "en-US-AvaNeural",
+  "rate": "+4%",
+  "fx": "b2",
+  "gaps": {
+   "default": 0.25,
+   "inner": 0.3
+  },
+  "max_silence": 0.28,
+  "silence_rms": 0.03
+ },
+ "format": "map",
+ "look": "map_day",
+ "captions_from": 3.0,
+ "tail": 1.45,
+ "music": null,
+ "foley": true,
+ "zh_min": 44,
+ "proof_at": 0.98,
+ "no_photo_reason": "owner rule: no real photos or video and no AI images; the whole Reel is drawn in code in Blender",
+ "date": "2026-12-30",
+ "out": "HKUnlocked_chaozhou_wrong_station.mp4",
+ "format_row": 0,
+ "credits": [
+  "Animation drawn in code by HK Unlocked (Blender)"
+ ],
+ "theme": "TRAIL",
+ "category": "transport",
+ "route_guide": true,
+ "content_format": "F26 Getaway of the week (QUICK, Wednesday)",
+ "opener_pattern": "Flat denial: the name you search for is not on the board",
+ "gate": {
+  "dur": [
+   10,
+   20
+  ],
+  "words": [
+   28,
+   56
+  ],
+  "proof_tag": "caveat",
+  "wps": [
+   2.3,
+   3.4
+  ]
+ },
+ "palette": [
+  "b5634a",
+  "f6ead2",
+  "f5c25a",
+  "3f8f6a",
+  "1d2b3c"
+ ],
+ "lines": [
+  {
+   "text": "Chaozhou isn't on Hong Kong's train list.",
+   "zh": "香港高鐵站表 搵唔到「潮州」",
+   "caps": [
+    [
+     4,
+     "香港高鐵站表"
+    ],
+    [
+     3,
+     "搵唔到「潮州」"
+    ]
+   ],
+   "say": "Chow-joe isn't on Hong Kong's train list."
+  },
+  {
+   "text": "Book Chaoshan instead: HK$322 in second class, from West Kowloon.",
+   "zh": "要買「潮汕」站 西九龍出發 二等座$322",
+   "caps": [
+    [
+     3,
+     "要買「潮汕」站"
+    ],
+    [
+     4,
+     "二等座$322"
+    ],
+    [
+     3,
+     "西九龍站出發"
+    ]
+   ],
+   "say": "Book Chow-shahn instead. Three hundred twenty-two dollars in second class, from West Kowloon."
+  },
+  {
+   "text": "Leave at 8:48, and you're there by 11:11.",
+   "zh": "8:48開車 11:11到",
+   "caps": [
+    [
+     3,
+     "早上8:48開車"
+    ],
+    [
+     5,
+     "11:11就到"
+    ]
+   ],
+   "say": "Leave at eight forty-eight, and you're there by eleven eleven."
+  },
+  {
+   "text": "Bus K1 takes you to the old town's stone arches,",
+   "zh": "再搭K1巴士去古城牌坊街",
+   "caps": [
+    [
+     5,
+     "再搭K1巴士"
+    ],
+    [
+     5,
+     "去古城牌坊街"
+    ]
+   ],
+   "say": "Bus K one takes you to the old town's stone arches,"
+  },
+  {
+   "text": "and a bridge with boats in the middle.",
+   "zh": "仲有條中間係船嘅廣濟橋",
+   "caps": [
+    [
+     3,
+     "仲有條橋"
+    ],
+    [
+     5,
+     "中間係用船連住"
+    ]
+   ]
+  },
+  {
+   "text": "What would you eat there first?",
+   "zh": "你去到會先食乜？",
+   "caps": [
+    [
+     6,
+     "你去到會先食乜？"
+    ]
+   ]
+  }
+ ],
+ "headline": {
+  "en": "{Chaozhou}?\nNot on the board",
+  "zh": "高鐵站表冇「{潮州}」",
+  "until": 0.98,
+  "max_w": 760,
+  "size_en": 60,
+  "width": 830
+ },
+ "plate": {
+  "file": "blender/plates/%04d.png",
+  "made_by": "HK Unlocked, Blender",
+  "frames": 238,
+  "blend": false,
+  "vignette": 0.1,
+  "keys": [
+   [
+    0,
+    0
+   ],
+   [
+    0.999,
+    14
+   ],
+   [
+    1.0,
+    15
+   ],
+   [
+    1.999,
+    30
+   ],
+   [
+    2.0,
+    31
+   ],
+   [
+    "L2-0.001",
+    40
+   ],
+   [
+    "L2",
+    41
+   ],
+   [
+    "L2+2.309",
+    75
+   ],
+   [
+    "L2+2.31",
+    76
+   ],
+   [
+    "L2+4.249",
+    103
+   ],
+   [
+    "L2+4.25",
+    104
+   ],
+   [
+    "L3-0.001",
+    121
+   ],
+   [
+    "L4-0.001",
+    121
+   ],
+   [
+    "L4",
+    122
+   ],
+   [
+    "L4+1.759",
+    147
+   ],
+   [
+    "L4+1.76",
+    148
+   ],
+   [
+    "L5-0.001",
+    168
+   ],
+   [
+    "L5",
+    169
+   ],
+   [
+    "L6-0.001",
+    196
+   ],
+   [
+    "L6",
+    197
+   ],
+   [
+    "end",
+    237
+   ]
+  ],
+  "tags": [
+   {
+    "from": "L2+2.4",
+    "until": "L3-0.1",
+    "en": "December fare, one way",
+    "zh": "12月票價 單程",
+    "kind": "chip",
+    "pos": [
+     97,
+     285
+    ]
+   },
+   {
+    "from": "L4+0.3",
+    "until": "L5-0.1",
+    "en": "Bus K1, about 40 min",
+    "zh": "K1巴士 約40分鐘",
+    "kind": "chip",
+    "pos": [
+     97,
+     285
+    ]
+   },
+   {
+    "from": "L5+0.3",
+    "until": "L6-0.1",
+    "en": "Guangji Bridge, RMB20",
+    "zh": "廣濟橋 人民幣20元",
+    "kind": "chip",
+    "pos": [
+     97,
+     285
+    ]
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "from": 0,
+   "kind": "plate"
+  },
+  {
+   "from": "L3",
+   "kind": "map"
+  },
+  {
+   "from": "L4",
+   "kind": "plate"
+  },
+  {
+   "from": "L6+0.3",
+   "kind": "summary",
+   "on_plate": true,
+   "big": true,
+   "y": 330,
+   "title_en": "Chaozhou by train",
+   "title_zh": "高鐵去潮州",
+   "rows": [
+    {
+     "en": "Book “Chaoshan”",
+     "zh": "買「潮汕」站 二等座",
+     "value": "HK$322"
+    },
+    {
+     "en": "8:48 to 11:11",
+     "zh": "西九龍出發",
+     "value": "T924"
+    },
+    {
+     "en": "Then bus K1",
+     "zh": "往古城牌坊街",
+     "value": "40 min"
+    }
+   ],
+   "foot": "MTR High Speed Rail, 30 Dec 2026 · OSM"
+  }
+ ],
+ "topic": {
+  "place": "Chaozhou old town via Chaoshan Station (潮州古城, 潮汕站)",
+  "angle": "getaway of the week: Hong Kong's high-speed trains list Chaoshan, not Chaozhou; HK$322, T924 08:48 to 11:11, bus K1 to Paifang Street and Guangji Bridge",
+  "category": "transport",
+  "tags": [
+   "chaozhou",
+   "chaoshan station",
+   "t924",
+   "guangji bridge",
+   "paifang street"
+  ],
+  "note": "first Chaozhou Reel"
+ },
+ "improve": {
+  "fixes": "one useful correction, solved by line two",
+  "new": "departure board that flips to the right name, ticket close-up, Paifang Street arches, Guangji Bridge with 18 boats, Chaozhou snack stall; Guangdong coast map",
+  "from": "content list F26 getaway"
+ },
+ "sameness": "26 Dec Guangzhou Reel was a two-day budget; this is one name fix and one train; TRAIL luggage-tag card; main today is an event guide",
+ "caveat": {
+  "at": "L2+0.1",
+  "text": "Bring permit or passport",
+  "zh": "記得帶回鄉證或護照",
+  "tag": "caveat",
+  "pos": [
+   60,
+   276
+  ],
+  "until": "L2+2.25"
+ },
+ "map": {
+  "area": "chao30",
+  "view": [
+   113.75,
+   21.95,
+   117.15,
+   24.05
+  ],
+  "mpp": 170,
+  "route": [],
+  "extra_routes": [
+   {
+    "from": "L3+0.15",
+    "dur": 2.0,
+    "pts": [
+     [
+      114.1649,
+      22.3037
+     ],
+     [
+      114.118,
+      22.34
+     ],
+     [
+      114.06,
+      22.46
+     ],
+     [
+      114.055,
+      22.533
+     ],
+     [
+      114.0239,
+      22.612
+     ],
+     [
+      114.1,
+      22.68
+     ],
+     [
+      114.28,
+      22.72
+     ],
+     [
+      114.46,
+      22.77
+     ],
+     [
+      114.72,
+      22.8
+     ],
+     [
+      114.98,
+      22.82
+     ],
+     [
+      115.33,
+      22.83
+     ],
+     [
+      115.62,
+      22.92
+     ],
+     [
+      115.9,
+      22.98
+     ],
+     [
+      116.15,
+      23.1
+     ],
+     [
+      116.35,
+      23.28
+     ],
+     [
+      116.5,
+      23.43
+     ],
+     [
+      116.59,
+      23.54
+     ]
+    ]
+   }
+  ],
+  "camera": [
+   [
+    0,
+    114.6,
+    22.75,
+    170
+   ],
+   [
+    "L3+0.2",
+    114.6,
+    22.75,
+    170
+   ],
+   [
+    "L3+2.1",
+    116.1,
+    22.75,
+    170
+   ],
+   [
+    "end",
+    116.1,
+    22.75,
+    170
+   ]
+  ],
+  "progress": [
+   [
+    0,
+    0.0
+   ],
+   [
+    "end",
+    0.0
+   ]
+  ],
+  "pins": [
+   {
+    "at": [
+     114.1649,
+     22.3037
+    ],
+    "col": "gold",
+    "from": "L3"
+   },
+   {
+    "at": [
+     116.59,
+     23.54
+    ],
+    "col": "teal",
+    "from": "L3+0.3"
+   }
+  ],
+  "labels": [
+   {
+    "en": "West Kowloon 8:48",
+    "zh": "香港西九龍",
+    "at": [
+     114.1649,
+     22.3037
+    ],
+    "off": [
+     60,
+     -230
+    ],
+    "anchor": "mb",
+    "size": 54,
+    "from": "L3",
+    "until": "L4"
+   },
+   {
+    "en": "Chaoshan 11:11",
+    "zh": "潮汕站",
+    "at": [
+     116.59,
+     23.54
+    ],
+    "off": [
+     -150,
+     110
+    ],
+    "anchor": "mt",
+    "size": 54,
+    "from": "L3+1.5",
+    "until": "L4"
+   }
+  ],
+  "waves": 0.5,
+  "north_land": true
+ }
+}

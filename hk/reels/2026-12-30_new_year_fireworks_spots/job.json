@@ -1,0 +1,654 @@
+{
+ "slug": "new_year_fireworks_spots",
+ "voice": {
+  "voice": "en-US-AvaNeural",
+  "rate": "+4%",
+  "fx": "b2",
+  "gaps": {
+   "default": 0.25,
+   "inner": 0.3
+  },
+  "max_silence": 0.28,
+  "silence_rms": 0.03
+ },
+ "format": "map",
+ "look": "map_day",
+ "captions_from": 3.0,
+ "tail": 1.45,
+ "music": null,
+ "foley": true,
+ "zh_min": 44,
+ "proof_at": 1.04,
+ "no_photo_reason": "owner rule: no real photos or video and no AI images; the whole Reel is drawn in code in Blender (sketch-motion ink method) with an OSM map beat",
+ "date": "2026-12-30",
+ "out": "HKUnlocked_new_year_fireworks_spots.mp4",
+ "format_row": 0,
+ "credits": [
+  "Animation drawn in code by HK Unlocked (Blender)",
+  "Map data © OpenStreetMap contributors (ODbL)"
+ ],
+ "theme": "TILE",
+ "category": "tips",
+ "route_guide": true,
+ "content_format": "F-event guide: where to watch (MAIN, Wednesday)",
+ "opener_pattern": "Event fact over the live scene: length, price and time in one line",
+ "gate": {
+  "dur": [
+   30,
+   45
+  ],
+  "words": [
+   80,
+   110
+  ],
+  "proof_tag": "caveat"
+ },
+ "palette": [
+  "2b3a78",
+  "f3f6ee",
+  "ffd35a",
+  "ff7a6a",
+  "7fe0c4"
+ ],
+ "lines": [
+  {
+   "text": "Fifteen minutes of fireworks, free, tomorrow at midnight.",
+   "zh": "明晚午夜 15分鐘煙花 免費睇",
+   "caps": [
+    [
+     4,
+     "15分鐘煙花匯演"
+    ],
+    [
+     1,
+     "免費睇"
+    ],
+    [
+     3,
+     "明晚午夜開始"
+    ]
+   ]
+  },
+  {
+   "text": "It's Hong Kong's longest New Year show ever, fired from 23 vessels.",
+   "zh": "歷來最長嘅跨年煙花 由23艘船發放",
+   "caps": [
+    [
+     8,
+     "香港歷來最長跨年煙花"
+    ],
+    [
+     4,
+     "由23艘船發放"
+    ]
+   ],
+   "say": "It's Hong Kong's longest New Year show ever, fired from twenty-three vessels."
+  },
+  {
+   "text": "There are eight official spots, four on each side.",
+   "zh": "官方推介8個觀賞點 兩岸各4個",
+   "caps": [
+    [
+     5,
+     "官方推介8個觀賞點"
+    ],
+    [
+     4,
+     "兩岸各4個"
+    ]
+   ]
+  },
+  {
+   "text": "Avenue of Stars faces the skyline, but police expect a huge crowd.",
+   "zh": "星光大道正對天際線 但警方料人潮極多",
+   "caps": [
+    [
+     6,
+     "星光大道 正對天際線"
+    ],
+    [
+     6,
+     "警方預計人潮極多"
+    ]
+   ]
+  },
+  {
+   "text": "Too full? Police suggest West Kowloon, or the East Tsim Sha Tsui waterfront.",
+   "zh": "太迫？警方建議去西九 或者尖東海濱",
+   "caps": [
+    [
+     2,
+     "太迫？"
+    ],
+    [
+     4,
+     "警方建議去西九"
+    ],
+    [
+     7,
+     "或者尖東海濱"
+    ]
+   ],
+   "say": "Too full? Police suggest West Kowloon, or the East Chim Sha Choy waterfront."
+  },
+  {
+   "text": "On the island, East Coast Park is seven minutes from Fortress Hill, Exit A.",
+   "zh": "港島可以去東岸公園 炮台山站A出口行7分鐘",
+   "caps": [
+    [
+     3,
+     "港島嗰邊"
+    ],
+    [
+     4,
+     "可以去東岸公園"
+    ],
+    [
+     7,
+     "炮台山站A出口 行7分鐘"
+    ]
+   ]
+  },
+  {
+   "text": "Roads in Tsim Sha Tsui start closing at six, so take the MTR.",
+   "zh": "尖沙咀傍晚6點開始封路 搭港鐵去",
+   "caps": [
+    [
+     9,
+     "尖沙咀傍晚6點起封路"
+    ],
+    [
+     4,
+     "所以搭港鐵去"
+    ]
+   ],
+   "say": "Roads in Chim Sha Choy start closing at six, so take the M.T.R."
+  },
+  {
+   "text": "Most lines run all night, so let the first crowd go home without you.",
+   "zh": "大部分綫通宵行車 等第一批人走咗先",
+   "caps": [
+    [
+     5,
+     "大部分綫通宵行車"
+    ],
+    [
+     9,
+     "唔使急 等第一批人走先"
+    ]
+   ]
+  },
+  {
+   "text": "So, which side: Kowloon, or the island?",
+   "zh": "你會喺九龍定港島睇？",
+   "caps": [
+    [
+     3,
+     "你會喺邊邊睇？"
+    ],
+    [
+     4,
+     "九龍定係港島？"
+    ]
+   ]
+  }
+ ],
+ "headline": {
+  "en": "{15 minutes} of\nfree fireworks",
+  "zh": "{免費}煙花 15分鐘",
+  "until": 0.98,
+  "max_w": 760,
+  "size_en": 60,
+  "width": 830
+ },
+ "plate": {
+  "file": "blender/plates/%04d.png",
+  "made_by": "HK Unlocked, Blender",
+  "frames": 535,
+  "blend": false,
+  "vignette": 0.1,
+  "keys": [
+   [
+    0,
+    0
+   ],
+   [
+    0.999,
+    14
+   ],
+   [
+    1.0,
+    15
+   ],
+   [
+    2.099,
+    30
+   ],
+   [
+    2.1,
+    31
+   ],
+   [
+    "L2-0.001",
+    54
+   ],
+   [
+    "L2",
+    55
+   ],
+   [
+    "L2+2.859",
+    97
+   ],
+   [
+    "L2+2.86",
+    98
+   ],
+   [
+    "L3-0.001",
+    122
+   ],
+   [
+    "L4-0.001",
+    122
+   ],
+   [
+    "L4",
+    123
+   ],
+   [
+    "L4+2.439",
+    159
+   ],
+   [
+    "L4+2.44",
+    160
+   ],
+   [
+    "L5-0.001",
+    195
+   ],
+   [
+    "L5",
+    196
+   ],
+   [
+    "L5+2.599",
+    234
+   ],
+   [
+    "L5+2.6",
+    235
+   ],
+   [
+    "L6-0.001",
+    267
+   ],
+   [
+    "L6",
+    268
+   ],
+   [
+    "L6+2.799",
+    309
+   ],
+   [
+    "L6+2.8",
+    310
+   ],
+   [
+    "L7-0.001",
+    341
+   ],
+   [
+    "L7",
+    342
+   ],
+   [
+    "L7+2.809",
+    383
+   ],
+   [
+    "L7+2.81",
+    384
+   ],
+   [
+    "L8-0.001",
+    403
+   ],
+   [
+    "L8",
+    404
+   ],
+   [
+    "L8+1.639",
+    427
+   ],
+   [
+    "L8+1.64",
+    428
+   ],
+   [
+    "L9-0.001",
+    464
+   ],
+   [
+    "L9",
+    465
+   ],
+   [
+    "end",
+    534
+   ]
+  ],
+  "tags": [
+   {
+    "from": 2.45,
+    "until": "L2-0.05",
+    "en": "31 Dec, 12 midnight",
+    "zh": "12月31日 午夜12時",
+    "kind": "chip",
+    "pos": [
+     97,
+     285
+    ]
+   },
+   {
+    "from": "L2+0.3",
+    "until": "L3-0.1",
+    "en": "12:00 to 12:15 am",
+    "zh": "凌晨0:00至0:15",
+    "kind": "chip",
+    "pos": [
+     97,
+     285
+    ]
+   },
+   {
+    "from": "L4+0.3",
+    "until": "L5-0.1",
+    "en": "Avenue of Stars",
+    "zh": "星光大道",
+    "kind": "chip",
+    "pos": [
+     97,
+     285
+    ]
+   },
+   {
+    "from": "L5+0.3",
+    "until": "L5+2.5",
+    "en": "West Kowloon",
+    "zh": "西九文化區",
+    "kind": "chip",
+    "pos": [
+     97,
+     285
+    ]
+   },
+   {
+    "from": "L5+2.7",
+    "until": "L6-0.1",
+    "en": "East TST waterfront",
+    "zh": "尖東海濱",
+    "kind": "chip",
+    "pos": [
+     97,
+     285
+    ]
+   },
+   {
+    "from": "L6+0.3",
+    "until": "L7-0.1",
+    "en": "Fortress Hill Exit A",
+    "zh": "炮台山站 A出口",
+    "kind": "chip",
+    "pos": [
+     97,
+     285
+    ]
+   },
+   {
+    "from": "L7+0.3",
+    "until": "L8-0.1",
+    "en": "TST roads: from 6 pm",
+    "zh": "尖沙咀 傍晚6點起封路",
+    "kind": "chip",
+    "pos": [
+     97,
+     285
+    ]
+   },
+   {
+    "from": "L8+0.3",
+    "until": "L9-0.1",
+    "en": "Not all lines",
+    "zh": "機場快綫等除外",
+    "kind": "chip",
+    "pos": [
+     97,
+     285
+    ]
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "from": 0,
+   "kind": "plate"
+  },
+  {
+   "from": "L3",
+   "kind": "map"
+  },
+  {
+   "from": "L4",
+   "kind": "plate"
+  },
+  {
+   "from": "L9+0.5",
+   "kind": "summary",
+   "on_plate": true,
+   "big": true,
+   "y": 330,
+   "title_en": "Fireworks plan",
+   "title_zh": "跨年煙花 睇邊度",
+   "rows": [
+    {
+     "en": "Classic skyline view",
+     "zh": "星光大道 最多人",
+     "value": "Packed"
+    },
+    {
+     "en": "West Kowloon",
+     "zh": "西九、尖東 警方建議",
+     "value": "Try first"
+    },
+    {
+     "en": "East Coast Park",
+     "zh": "炮台山站A出口",
+     "value": "7 min"
+    }
+   ],
+   "foot": "HKTB, Police, Transport Dept, 30 Dec 2026 · OSM"
+  }
+ ],
+ "caveat": {
+  "at": 1.04,
+  "text": "Some exits may close",
+  "zh": "部分港鐵出口或關閉",
+  "tag": "caveat",
+  "pos": [
+   60,
+   276
+  ],
+  "until": 2.1
+ },
+ "topic": {
+  "place": "Victoria Harbour New Year's Eve fireworks (維港跨年煙花)",
+  "angle": "where to stand for the 2027 countdown fireworks: eight official spots, which one fills up, police alternatives, road closures and the overnight MTR",
+  "category": "tips",
+  "tags": [
+   "new year eve fireworks",
+   "countdown 2027",
+   "east coast park precinct"
+  ],
+  "note": "first fireworks Reel; the 24 Dec Reel covered Christmas Eve MTR only"
+ },
+ "improve": {
+  "fixes": "payoff (fireworks) on frame one; each spot shown as its own scene",
+  "new": "night harbour set with 23 launch vessels, procedural fireworks with water reflections, HKCEC countdown clock, Avenue of Stars crowd, lawn, island park steps, closed street, urban line train; two-shore pin map",
+  "from": "seasonal event list"
+ },
+ "sameness": "checked vs 29 Dec (ranked countdown, TRAM; skit, HARBOUR): event scene opener, night palette, TILE menu-board end card",
+ "map": {
+  "area": "nye30",
+  "view": [
+   114.14,
+   22.24,
+   114.206,
+   22.338
+  ],
+  "mpp": 3.0,
+  "route": [],
+  "extra_routes": [],
+  "camera": [
+   [
+    0,
+    114.1735,
+    22.2912,
+    4.75
+   ],
+   [
+    "L3",
+    114.1735,
+    22.2912,
+    4.75
+   ],
+   [
+    "L4",
+    114.1735,
+    22.2912,
+    4.45
+   ],
+   [
+    "end",
+    114.1735,
+    22.2912,
+    4.45
+   ]
+  ],
+  "progress": [
+   [
+    0,
+    0.0
+   ],
+   [
+    "end",
+    0.0
+   ]
+  ],
+  "pins": [
+   {
+    "at": [
+     114.156,
+     22.2996
+    ],
+    "col": "gold",
+    "from": "L3+0.45"
+   },
+   {
+    "at": [
+     114.1702,
+     22.2932
+    ],
+    "col": "gold",
+    "from": "L3+0.61"
+   },
+   {
+    "at": [
+     114.175,
+     22.2934
+    ],
+    "col": "gold",
+    "from": "L3+0.77"
+   },
+   {
+    "at": [
+     114.18,
+     22.2972
+    ],
+    "col": "gold",
+    "from": "L3+0.93"
+   },
+   {
+    "at": [
+     114.1618,
+     22.2852
+    ],
+    "col": "coral",
+    "from": "L3+1.45"
+   },
+   {
+    "at": [
+     114.1738,
+     22.2846
+    ],
+    "col": "coral",
+    "from": "L3+1.57"
+   },
+   {
+    "at": [
+     114.179,
+     22.2832
+    ],
+    "col": "coral",
+    "from": "L3+1.69"
+   },
+   {
+    "at": [
+     114.1912,
+     22.289
+    ],
+    "col": "coral",
+    "from": "L3+1.81"
+   }
+  ],
+  "labels": [
+   {
+    "en": "Kowloon: 4 spots",
+    "zh": "九龍 4個觀賞點",
+    "at": [
+     114.17,
+     22.2996
+    ],
+    "off": [
+     0,
+     -190
+    ],
+    "anchor": "mb",
+    "size": 54,
+    "from": "L3+0.5",
+    "until": "L4"
+   },
+   {
+    "en": "Island: 4 spots",
+    "zh": "港島 4個觀賞點",
+    "at": [
+     114.1755,
+     22.2832
+    ],
+    "off": [
+     0,
+     120
+    ],
+    "anchor": "mt",
+    "size": 54,
+    "from": "L3+1.45",
+    "until": "L4"
+   }
+  ],
+  "waves": 0.5,
+  "north_land": false
+ }
+}
