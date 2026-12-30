@@ -14,7 +14,7 @@ usage:
 Everything is drawn in code (cairo + PIL). No AI imagery, no tile images, no whoosh, no music unless job.json names a
 licensed file that ships in the kit.
 """
-import asyncio, json, math, os, re, subprocess, sys, time
+import asyncio, json, math, os, random, re, subprocess, sys, time
 import numpy as np
 import cairo
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
@@ -693,6 +693,14 @@ class Reel:
         s2 = cairo.ImageSurface.create_for_data(a, cairo.FORMAT_ARGB32, W, H)
         fr.cr.set_source_surface(s2, 0, 0); fr.cr.paint(); del s2
         j = self.job; pl = j['plate']
+        em = pl.get('embers')                                # opt-in firework sparks drifting down a night sky (drawn in code)
+        if em and any(self.T(p) <= t < self.T(q) for p, q in em['when']):
+            rr = random.Random(5); y0, y1 = em.get('y', [20, 640]); cr = fr.cr
+            for i in range(em.get('n', 46)):
+                x = rr.uniform(20, W - 20); ph = rr.random(); v = rr.uniform(26, 60); r = rr.uniform(2.6, 5.2); c = rr.choice(((1, .86, .52), (1, .74, .42), (1, .95, .80), (.72, .90, 1)))
+                y = y0 + (ph * (y1 - y0) + v * t) % (y1 - y0); q = (y - y0) / (y1 - y0); al = min(1, (1 - q) * 3) * (.62 + .38 * math.sin(t * 7 + i * 1.9)); x += 9 * math.sin(t * 1.3 + i)
+                for rad, k in ((r * 3.2, .16), (r, .95)): cr.set_source_rgba(*c, al * k); cr.arc(x, y, rad, 0, 2 * math.pi); cr.fill()
+                cr.set_source_rgba(*c, al * .35); cr.set_line_width(r * .8); cr.move_to(x, y); cr.line_to(x + 1.5, y - r * 6); cr.stroke()
         pi = j.get('pill')                                   # the hook's second state: price pill (qa proof tag 'price_pin')
         cv = j.get('caveat', {}); cvim = None
         if cv.get('text') and t >= self.T(cv['at']) - 0.3 and t < self.T(cv.get('until', 3.0)) + 0.3:
