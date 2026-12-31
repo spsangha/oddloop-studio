@@ -1,0 +1,219 @@
+{
+ "slug": "hsbc_cannons_story",
+ "voice": {
+  "voice": "en-US-AvaNeural",
+  "rate": "+4%",
+  "fx": "b2",
+  "gaps": {
+   "default": 0.42,
+   "inner": 0.34
+  },
+  "max_silence": 0.45,
+  "silence_rms": 0.03
+ },
+ "format": "map",
+ "look": "map_day",
+ "captions_from": 3.0,
+ "tail": 1.45,
+ "music": null,
+ "foley": true,
+ "zh_min": 44,
+ "proof_at": 1.04,
+ "no_photo_reason": "owner rule: no real photos or video and no AI images; whole Reel drawn in code in Blender",
+ "date": "2026-12-31",
+ "out": "HKUnlocked_hsbc_cannons_story.mp4",
+ "format_row": 0,
+ "credits": [
+  "Animation drawn in code by HK Unlocked (Blender)"
+ ],
+ "theme": "SKETCHBOOK",
+ "category": "attraction",
+ "route_guide": false,
+ "content_format": "Story behind the place, storyteller style (EXTRA, owner request)",
+ "opener_pattern": "Second person: look up, a bank with cannons",
+ "gate": {
+  "dur": [
+   30,
+   45
+  ],
+  "words": [
+   80,
+   110
+  ],
+  "proof_tag": "caveat"
+ },
+ "palette": [
+  "b5543c",
+  "f6f0e2",
+  "f2c14a",
+  "2f7f8a",
+  "2b3444"
+ ],
+ "lines": [
+  {
+   "text": "Look up. This bank is pointing cannons at its neighbour.",
+   "zh": "抬頭望 呢間銀行 有大炮指住隔籬",
+   "caps": [
+    [
+     2,
+     "抬頭望"
+    ],
+    [
+     8,
+     "呢間銀行 用大炮指住鄰居"
+    ]
+   ]
+  },
+  {
+   "text": "You're in Central, underneath HSBC, where anyone can walk straight through.",
+   "zh": "中環滙豐總行樓底 邊個都可以行過",
+   "caps": [
+    [
+     5,
+     "你喺中環 滙豐總行樓底"
+    ],
+    [
+     6,
+     "邊個都可以直行直過"
+    ]
+   ],
+   "say": "You're in Central, underneath H S B C, where anyone can walk straight through."
+  },
+  {
+   "text": "The neighbour is the Bank of China Tower. All edges, like a blade.",
+   "zh": "鄰居係中銀大廈 成座都係稜角 好似把刀",
+   "caps": [
+    [
+     8,
+     "鄰居係中銀大廈"
+    ],
+    [
+     5,
+     "稜角分明 好似把刀"
+    ]
+   ]
+  },
+  {
+   "text": "In feng shui, a sharp corner cuts. People said one pointed right here.",
+   "zh": "風水講 尖角會傷人 有人話刀鋒正正指住呢度",
+   "caps": [
+    [
+     7,
+     "風水上 尖角係煞"
+    ],
+    [
+     6,
+     "有人話 刀鋒正指住呢度"
+    ]
+   ],
+   "say": "In fung shway, a sharp corner cuts. People said one pointed right here."
+  },
+  {
+   "text": "So the bank, they say, rolled out cannons, and aimed back.",
+   "zh": "於是傳說 銀行架起大炮 對準返佢",
+   "caps": [
+    [
+     8,
+     "傳說銀行就架起大炮"
+    ],
+    [
+     3,
+     "瞄準返對面"
+    ]
+   ]
+  },
+  {
+   "text": "It's a story Hong Kong loves to tell. It isn't true.",
+   "zh": "香港人好鍾意講呢個故事 但唔係真㗎",
+   "caps": [
+    [
+     8,
+     "香港人好鍾意講呢個故事"
+    ],
+    [
+     3,
+     "但唔係真㗎"
+    ]
+   ]
+  },
+  {
+   "text": "They're cranes, for cleaning windows. They were up there in 1985. The tower came in 1990.",
+   "zh": "其實係抹窗吊臂 1985年已經喺度 中銀1990年先落成",
+   "caps": [
+    [
+     5,
+     "其實係抹窗用嘅吊臂"
+    ],
+    [
+     6,
+     "1985年已經喺度"
+    ],
+    [
+     5,
+     "中銀1990年先落成"
+    ]
+   ],
+   "say": "They're cranes, for cleaning windows. They were up there in nineteen eighty-five. The tower came in nineteen ninety."
+  },
+  {
+   "text": "But the architect did ask a feng shui master. Look at the escalators.",
+   "zh": "但建築師真係請教過風水師 望下條扶手電梯",
+   "caps": [
+    [
+     9,
+     "但建築師真係問過風水師"
+    ],
+    [
+     4,
+     "望下啲扶手電梯"
+    ]
+   ],
+   "say": "But the architect did ask a fung shway master. Look at the escalators."
+  },
+  {
+   "text": "They sit at an angle, close to the line he drew.",
+   "zh": "佢哋斜斜咁擺 貼近風水師畫嘅線",
+   "caps": [
+    [
+     5,
+     "佢哋係斜住擺"
+    ],
+    [
+     6,
+     "貼近風水師畫嘅方向"
+    ]
+   ]
+  },
+  {
+   "text": "So stand here, and look up. Which story would you tell?",
+   "zh": "企喺度 抬頭望 你會講邊個故事？",
+   "caps": [
+    [
+     6,
+     "企喺度 抬頭望"
+    ],
+    [
+     5,
+     "你會講邊個故事？"
+    ]
+   ]
+  }
+ ],
+ "topic": {
+  "place": "Tsim Sha Tsui Clock Tower (尖沙咀鐘樓)",
+  "angle": "the chime you hear is digital; the 1919 one-ton bell stopped in 1950 because four motors drifted apart, and now rests on the ground floor",
+  "category": "attraction",
+  "tags": [
+   "tst clock tower",
+   "former kowloon-canton railway clock tower",
+   "bell"
+  ],
+  "note": "first Clock Tower Reel"
+ },
+ "improve": {
+  "fixes": "one story told in order, each line has its own moving scene",
+  "new": "full Clock Tower model, 1915 terminus and its demolition, bamboo scaffold bell hoist, belfry with swinging bell, four-face motor view, three hours of light; synthesised hour strike",
+  "from": "content list F13"
+ },
+ "sameness": "30 Dec main was an event guide (TILE), quick a train name fix (TRAIL); this is a history story with sound opener, SKETCHBOOK end card"
+}
