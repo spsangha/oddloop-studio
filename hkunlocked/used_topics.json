@@ -1287,5 +1287,41 @@
   "format_row": 0,
   "opener_pattern": "Event fact over the live scene: length, price and time in one line",
   "route_guide": true
+ },
+ {
+  "date": "2026-12-31",
+  "slug": "january_dates_2027",
+  "place": "Hong Kong events calendar, January 2027 (香港1月活動)",
+  "angle": "five dates to save: lion dances, tennis open, marathon, SailGP on TV, Lunar New Year fairs",
+  "category": "brief",
+  "tags": [
+   "january 2027",
+   "month ahead",
+   "hong kong events"
+  ],
+  "hook": "Save this: your January in Hong Kong.",
+  "look": "map_day",
+  "theme": "LANTERN",
+  "format_row": 0,
+  "opener_pattern": "Save-this request over a tear-off calendar",
+  "route_guide": false
+ },
+ {
+  "date": "2026-12-31",
+  "slug": "tst_clock_tower_bell",
+  "place": "Tsim Sha Tsui Clock Tower (尖沙咀鐘樓)",
+  "angle": "the chime you hear is digital; the 1919 one-ton bell stopped in 1950 because four motors drifted apart, and now rests on the ground floor",
+  "category": "attraction",
+  "tags": [
+   "tst clock tower",
+   "former kowloon-canton railway clock tower",
+   "bell"
+  ],
+  "hook": "Hear that chime? The real bell doesn't ring anymore.",
+  "look": "map_day",
+  "theme": "SKETCHBOOK",
+  "format_row": 0,
+  "opener_pattern": "Sound question then flat denial over the ringing tower",
+  "route_guide": true
  }
 ]
