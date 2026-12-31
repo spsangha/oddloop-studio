@@ -28,7 +28,7 @@
   "Map data © OpenStreetMap contributors (ODbL)"
  ],
  "theme": "SKETCHBOOK",
- "category": "history",
+ "category": "attraction",
  "route_guide": true,
  "content_format": "F13 Story behind the place (MAIN, Thursday)",
  "opener_pattern": "Sound question then flat denial over the ringing tower",
@@ -66,11 +66,11 @@
    ]
   },
   {
-   "text": "This is the Tsim Sha Tsui Clock Tower, built in 1915 for a railway terminus.",
+   "text": "Tsim Sha Tsui Clock Tower, built in 1915 for a railway terminus.",
    "zh": "尖沙咀鐘樓 1915年 本來係火車總站",
    "caps": [
     [
-     8,
+     5,
      "尖沙咀鐘樓"
     ],
     [
@@ -78,10 +78,10 @@
      "1915年 為火車總站而建"
     ]
    ],
-   "say": "This is the Chim Sha Choy Clock Tower, built in nineteen fifteen for a railway terminus."
+   "say": "Chim Sha Choy Clock Tower, built in nineteen fifteen for a railway terminus."
   },
   {
-   "text": "The station was knocked down in 1978. Only the tower still stands.",
+   "text": "The station was knocked down in 1978. Only the tower stands.",
    "zh": "1978年拆站 只留低鐘樓",
    "caps": [
     [
@@ -89,11 +89,11 @@
      "火車站1978年拆卸"
     ],
     [
-     5,
+     4,
      "只留低鐘樓"
     ]
    ],
-   "say": "The station was knocked down in nineteen seventy-eight. Only the tower still stands."
+   "say": "The station was knocked down in nineteen seventy-eight. Only the tower stands."
   },
   {
    "text": "Its one-ton bell came from Britain, and first rang in 1921.",
@@ -140,7 +140,7 @@
    "say": "So in nineteen fifty, the bell stopped, for seventy-one years."
   },
   {
-   "text": "Now a digital chime rings every hour, from 8 am to midnight.",
+   "text": "Now a digital chime rings every hour, 8 am to midnight.",
    "zh": "而家每小時數碼報時 早上8點至午夜",
    "caps": [
     [
@@ -148,22 +148,22 @@
      "而家每小時數碼報時"
     ],
     [
-     5,
+     4,
      "早上8點至午夜"
     ]
    ],
-   "say": "Now a digital chime rings every hour, from eight a.m. to midnight."
+   "say": "Now a digital chime rings every hour, eight a.m. to midnight."
   },
   {
-   "text": "And the real bell? It's on the ground floor, opened only for tours.",
+   "text": "The real bell? On the ground floor, open only for tours.",
    "zh": "原裝銅鐘喺鐘樓地下 導賞團先睇到",
    "caps": [
     [
-     4,
+     3,
      "原裝個鐘呢？"
     ],
     [
-     5,
+     4,
      "就喺鐘樓地下"
     ],
     [
@@ -173,26 +173,26 @@
    ]
   },
   {
-   "text": "From East Tsim Sha Tsui, take Exit L6 and walk to the harbour.",
+   "text": "East Tsim Sha Tsui Exit L6, then walk to the harbour.",
    "zh": "尖東站L6出口 向海邊行",
    "caps": [
     [
-     5,
-     "由尖東站出發"
+     6,
+     "尖東站L6出口"
     ],
     [
-     8,
-     "L6出口 向海邊行"
+     5,
+     "向海邊行"
     ]
    ],
-   "say": "From East Chim Sha Choy, take Exit L six and walk to the harbour."
+   "say": "East Chim Sha Choy, Exit L six, then walk to the harbour."
   },
   {
-   "text": "Be there just before the hour. It's free.",
+   "text": "Come just before the hour. It's free.",
    "zh": "整點前到就聽到 免費",
    "caps": [
     [
-     6,
+     5,
      "整點之前到"
     ],
     [
@@ -350,11 +350,11 @@
     366
    ],
    [
-    "L7+2.949",
+    "L7+2.699",
     384
    ],
    [
-    "L7+2.95",
+    "L7+2.7",
     404
    ],
    [
@@ -529,7 +529,7 @@
  "topic": {
   "place": "Tsim Sha Tsui Clock Tower (尖沙咀鐘樓)",
   "angle": "the chime you hear is digital; the 1919 one-ton bell stopped in 1950 because four motors drifted apart, and now rests on the ground floor",
-  "category": "history",
+  "category": "attraction",
   "tags": [
    "tst clock tower",
    "former kowloon-canton railway clock tower",
@@ -721,7 +721,7 @@
     "until": "L10"
    }
   ],
-  "waves": 0,
+  "waves": 0.8,
   "north_land": true
  }
 }

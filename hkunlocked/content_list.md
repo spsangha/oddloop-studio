@@ -28,7 +28,7 @@ The run follows this table for its date. A bigger verified deal that day may sti
 | Mon 28 Dec | Attraction | Christmas Village at The Peak (18 Dec-3 Jan) with Peak Tram tips (list 4). USED 2026-12-28 peak_christmas_village (main, F14) and peak_tram_governor_seat (quick, F22) |
 | Tue 29 Dec | Eat | Three live food deals in Maritime Square, Tsing Yi (swapped in for the famous eat: deals first). USED 2026-12-29 tsing_yi_three_deals (main, F12) and let_us_have_tea (quick, F19). Unused idea: Kam Wah Cafe pineapple bun |
 | Wed 30 Dec | Event | New Year's Eve fireworks guide: 15 min from midnight, 50,000+ fireworks, the 8 official viewing spots, MTR and crowd plan (list 49). USED 2026-12-30 new_year_fireworks_spots (main) and chaozhou_wrong_station (quick, F26 getaway) |
-| Thu 31 Dec | Macau | Macau New Year's Eve countdown, or HK day-of NYE road closures if Macau has no confirmed event |
+| Thu 31 Dec | Macau | Macau New Year's Eve countdown, or HK day-of NYE road closures if Macau has no confirmed event. USED 2026-12-31 tst_clock_tower_bell (main, F13; Macau skipped because 30 Dec quick was Chaozhou, no two border Reels in a row) and january_dates_2027 (quick, F23) |
 | Fri 1 Jan | Event | New Year's Day: Hong Kong Trade Fair at Victoria Park (to 4 Jan) and free things on the holiday |
 | Sat 2 Jan | Guangdong | Zhuhai Chimelong by bridge bus (list 44) or Shenzhen shopping (main: NOT F8, because the quick Reel is a comparison). QUICK 20:30: F30 no. 1, last airport train (section 14) |
 | Sun 3 Jan | Hike | Tai Mo Shan winter frost and sea of clouds (list 59) |
@@ -447,6 +447,8 @@ Rules:
 | 5 | Sat 30 Jan | Forms before you fly | Hong Kong | Singapore arrival card within 3 days before arrival; HK no arrival form. Visa rules depend on passport |
 | 6 | Sat 6 Feb | Trains after midnight | New York | New York subway runs 24 hours; MTR closes about 1 am, all night only on special dates. Tip: HK night buses (N routes) |
 Dropped: skyscrapers, Big Mac (fun, no travel use); overall cost of living (sources contradict each other).
+
+> Moved 31 Dec: the Macau F13 main goes to Thu 7 Jan 2027, 12:30 HKT, with F31 Red A as that day's quick.
 
 ## 15. F31 Hong Kong local brands (owner 30 Dec 2026 23:35 HKT: "Add one content type Hongkong local brands")
 Slot: every Thursday QUICK Reel, 20:30 HKT, 10-20 s, from Thu 7 Jan 2027. If the last day of a month is a Thursday, F23 takes the slot and the brand moves to the next Thursday. A brand with a big story may also fill a free MAIN slot (30-45 s), never the same brand twice.

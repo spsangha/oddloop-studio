@@ -27,7 +27,7 @@
   "Animation drawn in code by HK Unlocked (Blender)"
  ],
  "theme": "LANTERN",
- "category": "events",
+ "category": "brief",
  "route_guide": false,
  "content_format": "F23 Month ahead calendar (QUICK, last day of month)",
  "opener_pattern": "Save-this request over a tear-off calendar",
@@ -349,7 +349,7 @@
  "topic": {
   "place": "Hong Kong events calendar, January 2027 (香港1月活動)",
   "angle": "five dates to save: lion dances, tennis open, marathon, SailGP on TV, Lunar New Year fairs",
-  "category": "events",
+  "category": "brief",
   "tags": [
    "january 2027",
    "month ahead",
