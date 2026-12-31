@@ -31,6 +31,7 @@ Every daily run adds one row per Reel. The owner's Insights numbers (views, reac
 | 2026-12-30 | Quick 20:30 | Chaozhou by train: the station is called Chaoshan, HK$322 second class (Dec fare), T924, bus K1 | F26 Getaway | B | none | hk/reels/2026-12-30_chaozhou_wrong_station | | | | | |
 | 2026-12-31 | Main 12:30 | TST Clock Tower: the hourly chime is digital; the 1919 one-ton bell stopped in 1950 because four motors drifted; East TST Exit L6, 4 min, free | F13 Story behind it | B | none | hk/reels/2026-12-31_tst_clock_tower_bell | | | | | |
 | 2026-12-31 | Quick 20:30 | January 2027 in five dates: lion dances, Tennis Open, marathon, SailGP on TV, Lunar New Year fairs | F23 Save-this calendar | B | none | hk/reels/2026-12-31_january_dates_2027 | | | | | |
+| 2026-12-31 | EXTRA (owner request) | HSBC roof cannons: a feng shui legend, really window-cleaning cranes from 1985 | Storyteller style (like Detour) | B | none | hk/reels/2026-12-31_hsbc_cannons_story | | | | | |
 
 ## Weekly reviews
 

@@ -1323,5 +1323,24 @@
   "format_row": 0,
   "opener_pattern": "Sound question then flat denial over the ringing tower",
   "route_guide": true
+ },
+ {
+  "date": "2026-12-31",
+  "slug": "hsbc_cannons_story",
+  "place": "HSBC Main Building (滙豐總行大廈)",
+  "angle": "the roof cannons aimed at the Bank of China Tower are window-cleaning cranes from 1985, but the architect did ask a feng shui master",
+  "category": "attraction",
+  "tags": [
+   "hsbc building",
+   "bank of china tower",
+   "feng shui",
+   "urban legend"
+  ],
+  "hook": "Look up. This bank is pointing cannons at its neighbour.",
+  "look": "comic_ink",
+  "theme": "STORY",
+  "format_row": 0,
+  "opener_pattern": "Second person: look up",
+  "route_guide": false
  }
 ]

@@ -470,3 +470,7 @@ Order (facts checked 30 Dec 2026, recheck on the day):
 | Thu 18 Feb | Yuet Tung China Works 粵東磁廠 | A hand-painted porcelain factory you can walk into | 1928; Units 1-3, 3/F, Kowloon Bay Industrial Centre; Mon-Sat 9-12:30 and 2-5, call first | https://www.discoverhongkong.com/eng/place-to-go/travel.guide-yuet-tung-china-works.html https://above.guide/hong-kong/things-to-do/made-in-hong-kong/yuet-tung-china-works |
 | Thu 25 Feb | Vitasoy 維他奶 | Soy milk made as an affordable stand-in for dairy | 1940; paper packs 1975; lemon tea 1979 | https://www.vitasoy.com/our-roots/ |
 Reserve, facts still to check: Lee Kung Man 利工民 (Bruce Lee's undershirt), G.O.D. 住好啲 (four shops, https://god.com.hk/pages/retail-store-locations), Two Girls 雙妹嚜 (Causeway Place shop 283), Shiu Shing Hong 兆成行 (scent oils, Sheung Wan; never say it supplies the hotels), Kee Wah 奇華, Rings Brand 三環牌 milk-tea pots (made on the mainland now), Camel 駱駝牌 flasks, Kowloon Soy 九龍醬園.
+
+
+## Extra Reels asked for by the owner
+- USED 2026-12-31 hsbc_cannons_story: storyteller style (comic ink, serif captions). Reuse the style only if the owner approves it.

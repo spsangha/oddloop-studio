@@ -77,3 +77,5 @@
 - 2026-12-31 LESSON: the first render of both Reels failed after 6 minutes because blender/ink.py was not copied into the new folders. Before starting a render, check that git ls-files shows scene.py, ink.py, job.json, words.json and vo.wav for the folder.
 - 2026-12-31 [january_dates_2027] FIXED: five dates in under 20 seconds, one scene each | NEW: tear-off calendar, two lion costumes, tennis court, Nathan Road start arch, foiling catamarans, living-room TV, Lunar New Year fair | FROM: content list F23
 - 2026-12-31 [tst_clock_tower_bell] FIXED: one story told in order, each line has its own moving scene | NEW: full Clock Tower model, 1915 terminus and its demolition, bamboo scaffold bell hoist, belfry with swinging bell, four-face motor view, three hours of light; synthesised hour strike | FROM: content list F13
+
+- 2026-12-31 [hsbc_cannons_story] EXTRA, storyteller style | NEW: comic-ink pass, HSBC Building, Bank of China Tower, roof cranes, double-deck tram, lopan, plaza with angled escalators; finish.py with serif captions that light the spoken word | LESSON: put the lead person within 3 m of a low camera in tall-building shots, or she drops out of frame.
