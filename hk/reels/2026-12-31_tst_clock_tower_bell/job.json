@@ -1,0 +1,727 @@
+{
+ "slug": "tst_clock_tower_bell",
+ "voice": {
+  "voice": "en-US-AvaNeural",
+  "rate": "+4%",
+  "fx": "b2",
+  "gaps": {
+   "default": 0.25,
+   "inner": 0.3
+  },
+  "max_silence": 0.28,
+  "silence_rms": 0.03
+ },
+ "format": "map",
+ "look": "map_day",
+ "captions_from": 3.0,
+ "tail": 1.45,
+ "music": null,
+ "foley": true,
+ "zh_min": 44,
+ "proof_at": 1.04,
+ "no_photo_reason": "owner rule: no real photos or video and no AI images; the whole Reel is drawn in code in Blender (sketch-motion ink method) with an OSM map beat",
+ "date": "2026-12-31",
+ "out": "HKUnlocked_tst_clock_tower_bell.mp4",
+ "format_row": 0,
+ "credits": [
+  "Animation drawn in code by HK Unlocked (Blender)",
+  "Map data © OpenStreetMap contributors (ODbL)"
+ ],
+ "theme": "SKETCHBOOK",
+ "category": "history",
+ "route_guide": true,
+ "content_format": "F13 Story behind the place (MAIN, Thursday)",
+ "opener_pattern": "Sound question then flat denial over the ringing tower",
+ "gate": {
+  "dur": [
+   30,
+   45
+  ],
+  "words": [
+   80,
+   110
+  ],
+  "proof_tag": "caveat"
+ },
+ "palette": [
+  "b5543c",
+  "f6f0e2",
+  "f2c14a",
+  "2f7f8a",
+  "2b3444"
+ ],
+ "lines": [
+  {
+   "text": "Hear that chime? The real bell doesn't ring anymore.",
+   "zh": "你聽到嘅鐘聲 唔係原裝個鐘",
+   "caps": [
+    [
+     3,
+     "聽到鐘聲嗎？"
+    ],
+    [
+     6,
+     "原裝個鐘 已經唔再響"
+    ]
+   ]
+  },
+  {
+   "text": "This is the Tsim Sha Tsui Clock Tower, built in 1915 for a railway terminus.",
+   "zh": "尖沙咀鐘樓 1915年 本來係火車總站",
+   "caps": [
+    [
+     8,
+     "尖沙咀鐘樓"
+    ],
+    [
+     7,
+     "1915年 為火車總站而建"
+    ]
+   ],
+   "say": "This is the Chim Sha Choy Clock Tower, built in nineteen fifteen for a railway terminus."
+  },
+  {
+   "text": "The station was knocked down in 1978. Only the tower still stands.",
+   "zh": "1978年拆站 只留低鐘樓",
+   "caps": [
+    [
+     7,
+     "火車站1978年拆卸"
+    ],
+    [
+     5,
+     "只留低鐘樓"
+    ]
+   ],
+   "say": "The station was knocked down in nineteen seventy-eight. Only the tower still stands."
+  },
+  {
+   "text": "Its one-ton bell came from Britain, and first rang in 1921.",
+   "zh": "一噸重嘅銅鐘 英國製造 1921年首次敲響",
+   "caps": [
+    [
+     6,
+     "一噸重銅鐘 英國製造"
+    ],
+    [
+     5,
+     "1921年首次敲響"
+    ]
+   ],
+   "say": "Its one-ton bell came from Britain, and first rang in nineteen twenty-one."
+  },
+  {
+   "text": "But each clock face had its own motor, and they drifted apart.",
+   "zh": "但四面鐘各有馬達 時間越行越唔同",
+   "caps": [
+    [
+     8,
+     "但每面鐘各有馬達"
+    ],
+    [
+     4,
+     "時間越行越唔同"
+    ]
+   ]
+  },
+  {
+   "text": "So in 1950, the bell stopped, for 71 years.",
+   "zh": "1950年起停響 一停71年",
+   "caps": [
+    [
+     6,
+     "1950年 鐘聲停咗"
+    ],
+    [
+     3,
+     "一停就71年"
+    ]
+   ],
+   "say": "So in nineteen fifty, the bell stopped, for seventy-one years."
+  },
+  {
+   "text": "Now a digital chime rings every hour, from 8 am to midnight.",
+   "zh": "而家每小時數碼報時 早上8點至午夜",
+   "caps": [
+    [
+     7,
+     "而家每小時數碼報時"
+    ],
+    [
+     5,
+     "早上8點至午夜"
+    ]
+   ],
+   "say": "Now a digital chime rings every hour, from eight a.m. to midnight."
+  },
+  {
+   "text": "And the real bell? It's on the ground floor, opened only for tours.",
+   "zh": "原裝銅鐘喺鐘樓地下 導賞團先睇到",
+   "caps": [
+    [
+     4,
+     "原裝個鐘呢？"
+    ],
+    [
+     5,
+     "就喺鐘樓地下"
+    ],
+    [
+     4,
+     "導賞團先睇到"
+    ]
+   ]
+  },
+  {
+   "text": "From East Tsim Sha Tsui, take Exit L6 and walk to the harbour.",
+   "zh": "尖東站L6出口 向海邊行",
+   "caps": [
+    [
+     5,
+     "由尖東站出發"
+    ],
+    [
+     8,
+     "L6出口 向海邊行"
+    ]
+   ],
+   "say": "From East Chim Sha Choy, take Exit L six and walk to the harbour."
+  },
+  {
+   "text": "Be there just before the hour. It's free.",
+   "zh": "整點前到就聽到 免費",
+   "caps": [
+    [
+     6,
+     "整點之前到"
+    ],
+    [
+     2,
+     "免費"
+    ]
+   ]
+  },
+  {
+   "text": "Have you ever heard it ring?",
+   "zh": "你有冇聽過佢響？",
+   "caps": [
+    [
+     6,
+     "你有冇聽過佢響？"
+    ]
+   ]
+  }
+ ],
+ "headline": {
+  "en": "The {silent bell}\nof TST Clock Tower",
+  "zh": "尖沙咀鐘樓 {失聲}嘅銅鐘",
+  "until": 0.98,
+  "max_w": 760,
+  "size_en": 60,
+  "width": 830
+ },
+ "plate": {
+  "file": "blender/plates/%04d.png",
+  "made_by": "HK Unlocked, Blender",
+  "frames": 555,
+  "blend": false,
+  "vignette": 0.1,
+  "bell": [
+   [
+    0.0,
+    0.13
+   ],
+   [
+    "L4+3.3",
+    0.07
+   ],
+   [
+    "L7+0.05",
+    0.13
+   ]
+  ],
+  "keys": [
+   [
+    0,
+    0
+   ],
+   [
+    0.999,
+    14
+   ],
+   [
+    1.0,
+    15
+   ],
+   [
+    1.749,
+    26
+   ],
+   [
+    1.75,
+    27
+   ],
+   [
+    "L2-0.001",
+    43
+   ],
+   [
+    "L2",
+    44
+   ],
+   [
+    "L2+2.169",
+    75
+   ],
+   [
+    "L2+2.17",
+    76
+   ],
+   [
+    "L3-0.001",
+    123
+   ],
+   [
+    "L3",
+    124
+   ],
+   [
+    "L4-0.001",
+    183
+   ],
+   [
+    "L4",
+    184
+   ],
+   [
+    "L4+2.399",
+    219
+   ],
+   [
+    "L4+2.4",
+    220
+   ],
+   [
+    "L5-0.001",
+    248
+   ],
+   [
+    "L5",
+    249
+   ],
+   [
+    "L5+2.049",
+    279
+   ],
+   [
+    "L5+2.05",
+    280
+   ],
+   [
+    "L6-0.001",
+    304
+   ],
+   [
+    "L6",
+    305
+   ],
+   [
+    "L6+1.999",
+    334
+   ],
+   [
+    "L6+2.0",
+    335
+   ],
+   [
+    "L7-0.001",
+    365
+   ],
+   [
+    "L7",
+    385
+   ],
+   [
+    "L7+1.249",
+    403
+   ],
+   [
+    "L7+1.25",
+    366
+   ],
+   [
+    "L7+2.949",
+    384
+   ],
+   [
+    "L7+2.95",
+    404
+   ],
+   [
+    "L8-0.001",
+    415
+   ],
+   [
+    "L8",
+    422
+   ],
+   [
+    "L8+1.819",
+    449
+   ],
+   [
+    "L8+1.82",
+    450
+   ],
+   [
+    "L9-0.001",
+    477
+   ],
+   [
+    "L10",
+    478
+   ],
+   [
+    "L11-0.001",
+    514
+   ],
+   [
+    "L11",
+    515
+   ],
+   [
+    "end",
+    554
+   ]
+  ],
+  "tags": [
+   {
+    "from": "L2+0.4",
+    "until": "L3-0.1",
+    "en": "44 m tall, from 1915",
+    "zh": "高44米 1915年落成",
+    "kind": "chip",
+    "pos": [
+     97,
+     285
+    ]
+   },
+   {
+    "from": "L3+0.3",
+    "until": "L4-0.1",
+    "en": "Station gone in 1978",
+    "zh": "火車站1978年拆卸",
+    "kind": "chip",
+    "pos": [
+     97,
+     285
+    ]
+   },
+   {
+    "from": "L4+0.3",
+    "until": "L5-0.1",
+    "en": "One-ton bronze bell",
+    "zh": "一噸重銅鐘",
+    "kind": "chip",
+    "pos": [
+     97,
+     285
+    ]
+   },
+   {
+    "from": "L5+0.3",
+    "until": "L6-0.1",
+    "en": "4 faces, 4 motors",
+    "zh": "四面鐘 四個馬達",
+    "kind": "chip",
+    "pos": [
+     97,
+     285
+    ]
+   },
+   {
+    "from": "L6+0.3",
+    "until": "L7-0.1",
+    "en": "Silent 1950 to 2021",
+    "zh": "1950至2021年 冇鐘聲",
+    "kind": "chip",
+    "pos": [
+     97,
+     285
+    ]
+   },
+   {
+    "from": "L7+0.3",
+    "until": "L8-0.1",
+    "en": "Hourly, 8 am to midnight",
+    "zh": "每小時 早8點至午夜",
+    "kind": "chip",
+    "pos": [
+     97,
+     285
+    ]
+   },
+   {
+    "from": "L8+0.3",
+    "until": "L9-0.1",
+    "en": "Seen on tours only",
+    "zh": "導賞團先睇到",
+    "kind": "chip",
+    "pos": [
+     97,
+     285
+    ]
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "from": 0,
+   "kind": "plate"
+  },
+  {
+   "from": "L9",
+   "kind": "map"
+  },
+  {
+   "from": "L10",
+   "kind": "plate"
+  },
+  {
+   "from": "L10+1.55",
+   "kind": "summary",
+   "on_plate": true,
+   "big": true,
+   "y": 330,
+   "title_en": "Hear it chime",
+   "title_zh": "聽尖沙咀鐘聲",
+   "rows": [
+    {
+     "en": "Every hour",
+     "zh": "每小時報時",
+     "value": "8 am-12 am"
+    },
+    {
+     "en": "From outside",
+     "zh": "喺廣場聽",
+     "value": "Free"
+    },
+    {
+     "en": "East TST Exit L6",
+     "zh": "尖東站L6出口",
+     "value": "4 min"
+    }
+   ],
+   "foot": "HKTB, LCSD, AMO, 31 Dec 2026 · OSM"
+  }
+ ],
+ "caveat": {
+  "at": 1.04,
+  "text": "Real bell: tours only",
+  "zh": "原裝銅鐘 導賞團先睇到",
+  "tag": "caveat",
+  "pos": [
+   60,
+   276
+  ],
+  "until": 2.1
+ },
+ "topic": {
+  "place": "Tsim Sha Tsui Clock Tower (尖沙咀鐘樓)",
+  "angle": "the chime you hear is digital; the 1919 one-ton bell stopped in 1950 because four motors drifted apart, and now rests on the ground floor",
+  "category": "history",
+  "tags": [
+   "tst clock tower",
+   "former kowloon-canton railway clock tower",
+   "bell"
+  ],
+  "note": "first Clock Tower Reel"
+ },
+ "improve": {
+  "fixes": "one story told in order, each line has its own moving scene",
+  "new": "full Clock Tower model, 1915 terminus and its demolition, bamboo scaffold bell hoist, belfry with swinging bell, four-face motor view, three hours of light; synthesised hour strike",
+  "from": "content list F13"
+ },
+ "sameness": "30 Dec main was an event guide (TILE), quick a train name fix (TRAIL); this is a history story with sound opener, SKETCHBOOK end card",
+ "map": {
+  "area": "tst",
+  "view": [
+   114.164,
+   22.292,
+   114.178,
+   22.304
+  ],
+  "mpp": 0.24,
+  "route": [],
+  "extra_routes": [
+   {
+    "from": "L9+0.9",
+    "dur": 2.4,
+    "pts": [
+     [
+      114.17064,
+      22.2951
+     ],
+     [
+      114.170649,
+      22.295058
+     ],
+     [
+      114.170476,
+      22.295023
+     ],
+     [
+      114.170508,
+      22.294856
+     ],
+     [
+      114.170446,
+      22.294739
+     ],
+     [
+      114.170357,
+      22.294703
+     ],
+     [
+      114.170199,
+      22.294668
+     ],
+     [
+      114.169996,
+      22.294633
+     ],
+     [
+      114.16967,
+      22.294577
+     ],
+     [
+      114.169535,
+      22.294579
+     ],
+     [
+      114.169483,
+      22.294546
+     ],
+     [
+      114.169548,
+      22.29439
+     ],
+     [
+      114.169574,
+      22.294349
+     ],
+     [
+      114.169485,
+      22.29429
+     ],
+     [
+      114.169401,
+      22.294188
+     ],
+     [
+      114.169373,
+      22.294024
+     ],
+     [
+      114.169286,
+      22.293795
+     ],
+     [
+      114.169374,
+      22.293713
+     ]
+    ]
+   }
+  ],
+  "camera": [
+   [
+    0,
+    114.17,
+    22.29425,
+    0.25
+   ],
+   [
+    "L9",
+    114.17,
+    22.29425,
+    0.25
+   ],
+   [
+    "L10",
+    114.17,
+    22.29425,
+    0.225
+   ],
+   [
+    "end",
+    114.17,
+    22.29425,
+    0.225
+   ]
+  ],
+  "progress": [
+   [
+    0,
+    0.0
+   ],
+   [
+    "end",
+    0.0
+   ]
+  ],
+  "pins": [
+   {
+    "at": [
+     114.17064,
+     22.2951
+    ],
+    "col": "gold",
+    "from": "L9+0.2"
+   },
+   {
+    "at": [
+     114.16936,
+     22.29368
+    ],
+    "col": "coral",
+    "from": "L9+2.6"
+   }
+  ],
+  "labels": [
+   {
+    "en": "East TST Exit L6",
+    "zh": "尖東站 L6出口",
+    "at": [
+     114.17064,
+     22.2951
+    ],
+    "off": [
+     -60,
+     -190
+    ],
+    "anchor": "mb",
+    "size": 54,
+    "from": "L9+0.3",
+    "until": "L10"
+   },
+   {
+    "en": "Clock Tower, 4 min",
+    "zh": "尖沙咀鐘樓 行4分鐘",
+    "at": [
+     114.16936,
+     22.29368
+    ],
+    "off": [
+     60,
+     130
+    ],
+    "anchor": "mt",
+    "size": 54,
+    "from": "L9+2.6",
+    "until": "L10"
+   }
+  ],
+  "waves": 0,
+  "north_land": true
+ }
+}

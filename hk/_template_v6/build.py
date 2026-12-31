@@ -930,6 +930,11 @@ class Reel:
                     i = int((k + dt) * sr)
                     if i + L < n: out[i:i + L] += (np.sin(2 * np.pi * 1050 * x) + 0.5 * np.sin(2 * np.pi * 1730 * x)) * np.exp(-x * 55) * 0.03
                 ev.append(('clapper', round(k, 2))); k += 0.95
+        for bt in pl.get('bell') or []:                                      # synthesised hour strike (E flat partials), never a recording
+            b0, g = (bt if isinstance(bt, list) else (bt, 0.1)); i = int(self.T(b0) * sr); L = min(int(3.2 * sr), n - i)
+            if L > 0:
+                x = np.arange(L) / sr; s = sum(a_ * np.sin(2 * np.pi * 311.1 * r * x) * np.exp(-x * d) for r, a_, d in ((.5, .5, .9), (1, .7, 1.3), (1.19, .45, 1.8), (1.5, .3, 2.2), (2, .8, 2.4), (2.67, .3, 3.5), (3.01, .25, 4.5), (4.1, .15, 7)))
+                out[i:i + L] += s * (1 - np.exp(-x * 900)) * np.clip((L / sr - x) / .2, 0, 1) * g / 2; ev.append(('bell', round(i / sr, 2)))
         return out
 
     def mix(self):
