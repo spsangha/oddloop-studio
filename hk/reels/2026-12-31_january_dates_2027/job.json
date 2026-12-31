@@ -1,0 +1,377 @@
+{
+ "slug": "january_dates_2027",
+ "voice": {
+  "voice": "en-US-AvaNeural",
+  "rate": "+4%",
+  "fx": "b2",
+  "gaps": {
+   "default": 0.25,
+   "inner": 0.3
+  },
+  "max_silence": 0.28,
+  "silence_rms": 0.03
+ },
+ "format": "map",
+ "look": "map_day",
+ "captions_from": 3.0,
+ "tail": 1.1,
+ "music": null,
+ "foley": true,
+ "zh_min": 44,
+ "proof_at": 0.98,
+ "no_photo_reason": "owner rule: no real photos or video and no AI images; the whole Reel is drawn in code in Blender",
+ "date": "2026-12-31",
+ "out": "HKUnlocked_january_dates_2027.mp4",
+ "format_row": 0,
+ "credits": [
+  "Animation drawn in code by HK Unlocked (Blender)"
+ ],
+ "theme": "LANTERN",
+ "category": "events",
+ "route_guide": false,
+ "content_format": "F23 Month ahead calendar (QUICK, last day of month)",
+ "opener_pattern": "Save-this request over a tear-off calendar",
+ "gate": {
+  "dur": [
+   10,
+   20
+  ],
+  "words": [
+   28,
+   56
+  ],
+  "proof_tag": "caveat",
+  "wps": [
+   2.3,
+   3.4
+  ]
+ },
+ "palette": [
+  "c23a2e",
+  "fbf0dc",
+  "f5c25a",
+  "2f7a5c",
+  "2b2430"
+ ],
+ "lines": [
+  {
+   "text": "Save this: your January in Hong Kong.",
+   "zh": "儲起佢 香港1月五個日子",
+   "caps": [
+    [
+     2,
+     "儲起佢"
+    ],
+    [
+     5,
+     "香港1月五個日子"
+    ]
+   ]
+  },
+  {
+   "text": "January 1 and 2: free lion dances, Tsim Sha Tsui.",
+   "zh": "1月1至2日 尖沙咀免費睇舞獅",
+   "caps": [
+    [
+     4,
+     "1月1至2日"
+    ],
+    [
+     6,
+     "尖沙咀免費睇舞獅"
+    ]
+   ],
+   "say": "January first and second: free lion dances, Chim Sha Choy."
+  },
+  {
+   "text": "The 3rd: tennis at Victoria Park.",
+   "zh": "1月3日起 維園網球賽",
+   "caps": [
+    [
+     2,
+     "1月3日開始"
+    ],
+    [
+     4,
+     "維園網球公開賽"
+    ]
+   ],
+   "say": "The third: tennis at Victoria Park."
+  },
+  {
+   "text": "The 17th: the marathon.",
+   "zh": "1月17日 馬拉松",
+   "caps": [
+    [
+     4,
+     "1月17日 馬拉松"
+    ]
+   ],
+   "say": "The seventeenth: the marathon."
+  },
+  {
+   "text": "The 23rd: Kai Tak sailing, sold out, free on TV.",
+   "zh": "1月23日 啟德帆船賽 門票售罄 電視免費睇",
+   "caps": [
+    [
+     5,
+     "1月23日 啟德帆船賽"
+    ],
+    [
+     5,
+     "門票售罄 電視免費睇"
+    ]
+   ],
+   "say": "The twenty-third: Kai Tak sailing, sold out, free on TV."
+  },
+  {
+   "text": "And the 31st: flower markets.",
+   "zh": "1月31日 年宵市場開鑼",
+   "caps": [
+    [
+     5,
+     "1月31日 年宵市場開鑼"
+    ]
+   ],
+   "say": "And the thirty-first: flower markets."
+  },
+  {
+   "text": "Which one's yours?",
+   "zh": "你會去邊個？",
+   "caps": [
+    [
+     3,
+     "你會去邊個？"
+    ]
+   ]
+  }
+ ],
+ "headline": {
+  "en": "{5 dates} for\nJanuary 2027",
+  "zh": "2027年1月 {5個日子}",
+  "until": 0.98,
+  "max_w": 760,
+  "size_en": 60,
+  "width": 830
+ },
+ "plate": {
+  "file": "blender/plates/%04d.png",
+  "made_by": "HK Unlocked, Blender",
+  "frames": 303,
+  "blend": false,
+  "vignette": 0.1,
+  "keys": [
+   [
+    0,
+    0
+   ],
+   [
+    "L2-0.001",
+    39
+   ],
+   [
+    "L2",
+    40
+   ],
+   [
+    "L2+2.199",
+    72
+   ],
+   [
+    "L2+2.2",
+    73
+   ],
+   [
+    "L3-0.001",
+    104
+   ],
+   [
+    "L3",
+    105
+   ],
+   [
+    "L4-0.001",
+    143
+   ],
+   [
+    "L4",
+    144
+   ],
+   [
+    "L5-0.001",
+    173
+   ],
+   [
+    "L5",
+    174
+   ],
+   [
+    "L5+2.599",
+    202
+   ],
+   [
+    "L5+2.6",
+    203
+   ],
+   [
+    "L6-0.001",
+    230
+   ],
+   [
+    "L6",
+    231
+   ],
+   [
+    "L7-0.001",
+    266
+   ],
+   [
+    "L7",
+    267
+   ],
+   [
+    "end",
+    302
+   ]
+  ],
+  "tags": [
+   {
+    "from": "L2+0.2",
+    "until": "L3-0.1",
+    "en": "1 Jan from 12 noon",
+    "zh": "1月1日 中午12時起",
+    "kind": "chip",
+    "pos": [
+     97,
+     285
+    ]
+   },
+   {
+    "from": "L3+0.2",
+    "until": "L4-0.1",
+    "en": "Runs to 10 January",
+    "zh": "至1月10日",
+    "kind": "chip",
+    "pos": [
+     97,
+     285
+    ]
+   },
+   {
+    "from": "L4+0.2",
+    "until": "L5-0.1",
+    "en": "Starts on Nathan Road",
+    "zh": "彌敦道起步",
+    "kind": "chip",
+    "pos": [
+     97,
+     285
+    ]
+   },
+   {
+    "from": "L5+0.2",
+    "until": "L5+2.5",
+    "en": "23 and 24 January",
+    "zh": "1月23及24日",
+    "kind": "chip",
+    "pos": [
+     97,
+     285
+    ]
+   },
+   {
+    "from": "L5+2.7",
+    "until": "L6-0.1",
+    "en": "Live on ViuTVsix",
+    "zh": "ViuTVsix 直播",
+    "kind": "chip",
+    "pos": [
+     97,
+     285
+    ]
+   },
+   {
+    "from": "L6+0.2",
+    "until": "L6+1.4",
+    "en": "Victoria Park and more",
+    "zh": "維園等14個地點",
+    "kind": "chip",
+    "pos": [
+     97,
+     285
+    ]
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "from": 0,
+   "kind": "plate"
+  },
+  {
+   "from": "L6+1.5",
+   "kind": "summary",
+   "on_plate": true,
+   "big": true,
+   "y": 300,
+   "title_en": "January 2027",
+   "title_zh": "香港1月 儲起佢",
+   "rows": [
+    {
+     "en": "Lion dances",
+     "zh": "尖沙咀 免費",
+     "value": "1-2 Jan"
+    },
+    {
+     "en": "Tennis Open",
+     "zh": "維園 網球",
+     "value": "3-10 Jan"
+    },
+    {
+     "en": "Marathon",
+     "zh": "馬拉松",
+     "value": "17 Jan"
+    },
+    {
+     "en": "SailGP",
+     "zh": "啟德帆船賽",
+     "value": "23-24 Jan"
+    },
+    {
+     "en": "Flower markets",
+     "zh": "年宵市場",
+     "value": "from 31 Jan"
+    }
+   ],
+   "foot": "HKTB, Brand HK, FEHD, 31 Dec 2026"
+  }
+ ],
+ "topic": {
+  "place": "Hong Kong events calendar, January 2027 (香港1月活動)",
+  "angle": "five dates to save: lion dances, tennis open, marathon, SailGP on TV, Lunar New Year fairs",
+  "category": "events",
+  "tags": [
+   "january 2027",
+   "month ahead",
+   "hong kong events"
+  ],
+  "note": "first F23 month-ahead Reel"
+ },
+ "improve": {
+  "fixes": "five dates in under 20 seconds, one scene each",
+  "new": "tear-off calendar, two lion costumes, tennis court, Nathan Road start arch, foiling catamarans, living-room TV, Lunar New Year fair",
+  "from": "content list F23"
+ },
+ "sameness": "yesterday's quick was one train name (TRAIL); this is a date list, LANTERN end card; main today is a history story",
+ "caveat": {
+  "at": 1.04,
+  "text": "Some need tickets",
+  "zh": "部分活動要門票",
+  "tag": "caveat",
+  "pos": [
+   60,
+   276
+  ],
+  "until": 2.4
+ }
+}
