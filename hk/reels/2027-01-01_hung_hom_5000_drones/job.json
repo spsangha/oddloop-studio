@@ -18,7 +18,7 @@
  "music": null,
  "foley": true,
  "zh_min": 44,
- "proof_at": 2.4,
+ "proof_at": 1.5,
  "no_photo_reason": "owner rule: no real photos or video and no AI images; the whole Reel is drawn in code in Blender (sketch-motion ink method) with an OSM map beat",
  "date": "2027-01-01",
  "out": "HKUnlocked_hung_hom_5000_drones.mp4",
@@ -210,8 +210,8 @@
  ],
  "headline": {
   "en": "{FREE} 5,000 drones\nHung Hom tonight",
-  "zh": "紅磡今晚 {免費}5,000架無人機",
-  "until": 2.3,
+  "zh": "紅磡{免費} 5,000架無人機",
+  "until": 1.15,
   "max_w": 760,
   "size_en": 60,
   "width": 830,
@@ -223,6 +223,7 @@
   "frames": 504,
   "blend": false,
   "vignette": 0.1,
+  "night_sky": true,
   "keys": [
    [
     0,
@@ -448,7 +449,7 @@
   }
  ],
  "caveat": {
-  "at": 2.4,
+  "at": 1.5,
   "text": "Weather may change it",
   "zh": "天氣或影響時間",
   "tag": "caveat",
@@ -571,10 +572,10 @@
   ],
   "camera": [
    [
-    0,
+    "L7+1.6",
     114.1822,
     22.3005,
-    0.84
+    0.91
    ],
    [
     "L8-0.2",
@@ -592,13 +593,13 @@
     "L9",
     114.1812,
     22.2993,
-    0.82
+    0.8
    ],
    [
     "end",
     114.1812,
     22.2993,
-    0.82
+    0.8
    ]
   ],
   "progress": [

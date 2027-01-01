@@ -677,6 +677,8 @@ class Reel:
                     a = a * (1 - w * k) + a * amb * 1.75 * w * k + w * 0.10 * amb * lum ** 0.6
                     a = a * ((1 - w) * np.array([0.92, 0.98, 1.08], np.float32) + w)
                     im = Image.fromarray((np.clip(a, 0, 1) * 255).astype(np.uint8))
+                if pl.get('night_sky'):                      # opt-in inked clouds and stars on an empty night sky
+                    import night_sky as _ns; im = _ns.apply(im, n)
                 vg = pl.get('vignette')                      # opt-in lens falloff for 3D-miniature plates (0-0.3)
                 if vg:
                     xx = np.linspace(-1, 1, W)[None, :]; yv = np.linspace(-1, 1, H)[:, None]
