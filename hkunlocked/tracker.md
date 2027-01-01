@@ -32,6 +32,8 @@ Every daily run adds one row per Reel. The owner's Insights numbers (views, reac
 | 2026-12-31 | Main 12:30 | TST Clock Tower: the hourly chime is digital; the 1919 one-ton bell stopped in 1950 because four motors drifted; East TST Exit L6, 4 min, free | F13 Story behind it | B | none | hk/reels/2026-12-31_tst_clock_tower_bell | | | | | |
 | 2026-12-31 | Quick 20:30 | January 2027 in five dates: lion dances, Tennis Open, marathon, SailGP on TV, Lunar New Year fairs | F23 Save-this calendar | B | none | hk/reels/2026-12-31_january_dates_2027 | | | | | |
 | 2026-12-31 | EXTRA (owner request) | HSBC roof cannons: a feng shui legend, really window-cleaning cranes from 1985 | Storyteller style (like Detour) | B | none | hk/reels/2026-12-31_hsbc_cannons_story | | | | | |
+| 2027-01-01 | Main 12:30 | Hung Hom 5,000-drone shows: 8 pm beats 9 pm because only it adds 200 firework drones; stand at Hung Hom, not near K11; Exit C3, 15-20 min, free | F8 This vs that | B | none | hk/reels/2027-01-01_hung_hom_5000_drones | | | | | |
+| 2027-01-01 | Quick 20:30 | Hong Kong Park: begonia show, aviary and craft stalls, all open together 12 to 5; Admiralty Exit C1, free | F15 This weekend | B | none | hk/reels/2027-01-01_hong_kong_park_three_free | | | | | |
 
 ## Weekly reviews
 

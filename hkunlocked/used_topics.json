@@ -1342,5 +1342,42 @@
   "format_row": 0,
   "opener_pattern": "Second person: look up",
   "route_guide": false
+ },
+ {
+  "date": "2027-01-01",
+  "slug": "hung_hom_5000_drones",
+  "place": "New Hung Hom Harbourfront drone show (紅磡新海濱無人機)",
+  "angle": "8 pm beats 9 pm because only it has 200 firework drones; stand at Hung Hom for a straight view, near K11 it may look squashed and reversed",
+  "category": "event",
+  "tags": [
+   "drone show",
+   "hung hom",
+   "new year 2027"
+  ],
+  "hook": "Free tonight: 5,000 drones. Pick the 8 pm show, not 9.",
+  "look": "map_day",
+  "theme": "HARBOUR",
+  "format_row": 8,
+  "opener_pattern": "Price and number fact, then a direct pick between two shows",
+  "route_guide": true
+ },
+ {
+  "date": "2027-01-01",
+  "slug": "hong_kong_park_three_free",
+  "place": "Hong Kong Park (香港公園)",
+  "angle": "begonia show, aviary and craft stalls only overlap from 12 to 5",
+  "category": "free",
+  "tags": [
+   "hong kong park",
+   "edward youde aviary",
+   "forsgate conservatory",
+   "arts corner"
+  ],
+  "hook": "One park. Three free things. This weekend.",
+  "look": "map_day",
+  "theme": "MARKET",
+  "format_row": 15,
+  "opener_pattern": "Count promise over a wide park view",
+  "route_guide": true
  }
 ]

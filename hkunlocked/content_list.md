@@ -474,3 +474,4 @@ Reserve, facts still to check: Lee Kung Man 利工民 (Bruce Lee's undershirt), 
 
 ## Extra Reels asked for by the owner
 - USED 2026-12-31 hsbc_cannons_story: storyteller style (comic ink, serif captions). Reuse the style only if the owner approves it.
+- USED 2027-01-01 hung_hom_5000_drones (main, F8; replaces HK Trade Fair, already posted 13 Dec) and hong_kong_park_three_free (quick, F15; item 134).
