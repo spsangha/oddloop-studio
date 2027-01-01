@@ -1,0 +1,518 @@
+{
+ "slug": "hong_kong_park_three_free",
+ "voice": {
+  "voice": "en-US-AvaNeural",
+  "rate": "+4%",
+  "fx": "b2",
+  "gaps": {
+   "default": 0.25,
+   "inner": 0.3
+  },
+  "max_silence": 0.28,
+  "silence_rms": 0.03
+ },
+ "format": "map",
+ "look": "map_day",
+ "captions_from": 3.0,
+ "tail": 0.95,
+ "music": null,
+ "foley": true,
+ "zh_min": 44,
+ "proof_at": 2.3,
+ "no_photo_reason": "owner rule: no real photos or video and no AI images; the whole Reel is drawn in code in Blender",
+ "date": "2027-01-01",
+ "out": "HKUnlocked_hong_kong_park_three_free.mp4",
+ "format_row": 0,
+ "credits": [
+  "Animation drawn in code by HK Unlocked (Blender)"
+ ],
+ "theme": "MARKET",
+ "category": "free",
+ "route_guide": true,
+ "content_format": "F15 This weekend in HK (QUICK)",
+ "opener_pattern": "Count promise over a wide park view",
+ "gate": {
+  "dur": [
+   10,
+   20
+  ],
+  "words": [
+   28,
+   56
+  ],
+  "proof_tag": "caveat",
+  "wps": [
+   2.3,
+   3.4
+  ]
+ },
+ "palette": [
+  "2f6b4c",
+  "fbf5e6",
+  "f2b84a",
+  "d8584a",
+  "26332b"
+ ],
+ "lines": [
+  {
+   "text": "One park. Three free things. This weekend.",
+   "zh": "一個公園 三樣免費 就今個週末",
+   "caps": [
+    [
+     2,
+     "一個公園"
+    ],
+    [
+     3,
+     "三樣免費嘢"
+    ],
+    [
+     2,
+     "就今個週末"
+    ]
+   ]
+  },
+  {
+   "text": "Hong Kong Park. First, 300 begonias in the glasshouse.",
+   "zh": "香港公園 溫室有300株秋海棠",
+   "caps": [
+    [
+     3,
+     "香港公園"
+    ],
+    [
+     6,
+     "溫室有300株秋海棠"
+    ]
+   ],
+   "say": "Hong Kong Park. First, three hundred begonias in the glasshouse."
+  },
+  {
+   "text": "Next door, walk in with over 500 birds.",
+   "zh": "旁邊觀鳥園 同500幾隻雀一齊行",
+   "caps": [
+    [
+     2,
+     "就喺旁邊"
+    ],
+    [
+     6,
+     "同500幾隻雀一齊行"
+    ]
+   ],
+   "say": "Next door, walk in with over five hundred birds."
+  },
+  {
+   "text": "Then craft stalls by the tea museum, from noon.",
+   "zh": "茶具文物館外 中午起有手作攤",
+   "caps": [
+    [
+     3,
+     "仲有手作攤位"
+    ],
+    [
+     6,
+     "茶具文物館外 中午起"
+    ]
+   ]
+  },
+  {
+   "text": "All three are open 12 to 5.",
+   "zh": "12點至5點 三樣都開",
+   "caps": [
+    [
+     7,
+     "12點至5點 三樣齊開"
+    ]
+   ],
+   "say": "All three are open twelve to five."
+  },
+  {
+   "text": "Admiralty, Exit C1.",
+   "zh": "金鐘站C1出口",
+   "caps": [
+    [
+     3,
+     "金鐘站C1出口"
+    ]
+   ],
+   "say": "Admiralty, Exit C one."
+  },
+  {
+   "text": "Which one first?",
+   "zh": "你會先去邊樣？",
+   "caps": [
+    [
+     3,
+     "你會先去邊樣？"
+    ]
+   ]
+  }
+ ],
+ "headline": {
+  "en": "{3 FREE} things\nHong Kong Park",
+  "zh": "香港公園 {3樣免費}",
+  "until": 2.3,
+  "max_w": 760,
+  "size_en": 60,
+  "width": 830
+ },
+ "plate": {
+  "file": "blender/plates/%04d.png",
+  "made_by": "HK Unlocked, Blender",
+  "frames": 268,
+  "blend": false,
+  "vignette": 0.1,
+  "keys": [
+   [
+    0,
+    0
+   ],
+   [
+    "L2-0.001",
+    44
+   ],
+   [
+    "L2",
+    45
+   ],
+   [
+    "L2+2.099",
+    76
+   ],
+   [
+    "L2+2.1",
+    77
+   ],
+   [
+    "L3-0.001",
+    110
+   ],
+   [
+    "L3",
+    111
+   ],
+   [
+    "L3+1.749",
+    136
+   ],
+   [
+    "L3+1.75",
+    137
+   ],
+   [
+    "L4-0.001",
+    160
+   ],
+   [
+    "L4",
+    161
+   ],
+   [
+    "L4+1.599",
+    184
+   ],
+   [
+    "L4+1.6",
+    185
+   ],
+   [
+    "L5-0.001",
+    205
+   ],
+   [
+    "L5",
+    206
+   ],
+   [
+    "L6-0.001",
+    238
+   ],
+   [
+    "L7",
+    239
+   ],
+   [
+    "end",
+    267
+   ]
+  ],
+  "tags": [
+   {
+    "from": "L2+0.3",
+    "until": "L3-0.1",
+    "en": "Begonias until 10 January",
+    "zh": "秋海棠 至1月10日",
+    "kind": "chip",
+    "pos": [
+     97,
+     285
+    ]
+   },
+   {
+    "from": "L3+0.3",
+    "until": "L4-0.1",
+    "en": "Aviary closes at 5 pm",
+    "zh": "觀鳥園 下午5點關",
+    "kind": "chip",
+    "pos": [
+     97,
+     285
+    ]
+   },
+   {
+    "from": "L4+0.3",
+    "until": "L5-0.1",
+    "en": "Craft stalls, 12 to 6",
+    "zh": "手作市集 12至6點",
+    "kind": "chip",
+    "pos": [
+     97,
+     285
+    ]
+   },
+   {
+    "from": "L5+0.2",
+    "until": "L6-0.1",
+    "en": "Go between 12 and 5",
+    "zh": "12至5點去 三樣齊",
+    "kind": "chip",
+    "pos": [
+     97,
+     285
+    ]
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "from": 0,
+   "kind": "plate"
+  },
+  {
+   "from": "L6",
+   "kind": "map"
+  },
+  {
+   "from": "L7",
+   "kind": "summary",
+   "on_plate": true,
+   "big": true,
+   "y": 310,
+   "title_en": "Hong Kong Park",
+   "title_zh": "呢個週末",
+   "rows": [
+    {
+     "en": "300 begonias",
+     "zh": "秋海棠展",
+     "value": "9 to 5"
+    },
+    {
+     "en": "Aviary",
+     "zh": "觀鳥園",
+     "value": "9 to 5"
+    },
+    {
+     "en": "Craft stalls",
+     "zh": "藝趣坊",
+     "value": "12 to 6"
+    }
+   ],
+   "foot": "LCSD and info.gov.hk, 1 Jan 2027 · OSM"
+  }
+ ],
+ "topic": {
+  "place": "Hong Kong Park (香港公園)",
+  "angle": "begonia show, aviary and craft stalls only overlap from 12 to 5",
+  "category": "free",
+  "tags": [
+   "hong kong park",
+   "edward youde aviary",
+   "forsgate conservatory",
+   "arts corner"
+  ],
+  "note": "first Hong Kong Park Reel"
+ },
+ "improve": {
+  "fixes": "three stops in one short walk, one time window",
+  "new": "Flagstaff House, barrel glasshouse with begonias, walk-through aviary with flying birds, ten craft stalls, twelve-to-five park clock",
+  "from": "content list F15"
+ },
+ "sameness": "main today is a night pick-one event; this is a daytime count list, MARKET receipt end card",
+ "caveat": {
+  "at": 2.3,
+  "text": "Crafts cost extra",
+  "zh": "手作要另外買",
+  "tag": "caveat",
+  "pos": [
+   60,
+   276
+  ],
+  "until": "L2"
+ },
+ "map": {
+  "area": "hkpark01",
+  "view": [
+   114.158,
+   22.272,
+   114.17,
+   22.283
+  ],
+  "mpp": 0.3,
+  "route": [],
+  "extra_routes": [
+   {
+    "from": "L6+0.3",
+    "dur": 1.1,
+    "pts": [
+     [
+      114.16572,
+      22.27716
+     ],
+     [
+      114.16561,
+      22.27718
+     ],
+     [
+      114.16553,
+      22.27731
+     ],
+     [
+      114.16559,
+      22.27748
+     ],
+     [
+      114.16502,
+      22.27754
+     ],
+     [
+      114.16462,
+      22.27759
+     ],
+     [
+      114.16428,
+      22.27761
+     ],
+     [
+      114.16422,
+      22.27753
+     ],
+     [
+      114.16389,
+      22.27708
+     ],
+     [
+      114.16363,
+      22.27756
+     ],
+     [
+      114.16334,
+      22.27767
+     ],
+     [
+      114.16291,
+      22.27777
+     ],
+     [
+      114.16268,
+      22.27773
+     ],
+     [
+      114.16248,
+      22.27763
+     ]
+    ]
+   }
+  ],
+  "camera": [
+   [
+    0,
+    114.16395,
+    22.27735,
+    0.4
+   ],
+   [
+    "L6",
+    114.16395,
+    22.27735,
+    0.4
+   ],
+   [
+    "L7",
+    114.16395,
+    22.27735,
+    0.38
+   ],
+   [
+    "end",
+    114.16395,
+    22.27735,
+    0.38
+   ]
+  ],
+  "progress": [
+   [
+    0,
+    0.0
+   ],
+   [
+    "end",
+    0.0
+   ]
+  ],
+  "pins": [
+   {
+    "at": [
+     114.16572,
+     22.27716
+    ],
+    "col": "gold",
+    "from": "L6"
+   },
+   {
+    "at": [
+     114.16248,
+     22.27763
+    ],
+    "col": "coral",
+    "from": "L6+0.7"
+   }
+  ],
+  "labels": [
+   {
+    "en": "Admiralty Exit C1",
+    "zh": "金鐘站 C1出口",
+    "at": [
+     114.16572,
+     22.27716
+    ],
+    "off": [
+     -130,
+     290
+    ],
+    "anchor": "mb",
+    "size": 54,
+    "from": "L6",
+    "until": "L7"
+   },
+   {
+    "en": "Glasshouse, 7 min",
+    "zh": "溫室 行7分鐘",
+    "at": [
+     114.16248,
+     22.27763
+    ],
+    "off": [
+     120,
+     -70
+    ],
+    "anchor": "mb",
+    "size": 54,
+    "from": "L6+0.7",
+    "until": "L7"
+   }
+  ],
+  "waves": 0,
+  "north_land": true
+ }
+}

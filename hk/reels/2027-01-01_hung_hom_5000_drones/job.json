@@ -1,0 +1,693 @@
+{
+ "slug": "hung_hom_5000_drones",
+ "voice": {
+  "voice": "en-US-AvaNeural",
+  "rate": "+4%",
+  "fx": "b2",
+  "gaps": {
+   "default": 0.25,
+   "inner": 0.3
+  },
+  "max_silence": 0.28,
+  "silence_rms": 0.03
+ },
+ "format": "map",
+ "look": "map_day",
+ "captions_from": 3.0,
+ "tail": 1.45,
+ "music": null,
+ "foley": true,
+ "zh_min": 44,
+ "proof_at": 2.4,
+ "no_photo_reason": "owner rule: no real photos or video and no AI images; the whole Reel is drawn in code in Blender (sketch-motion ink method) with an OSM map beat",
+ "date": "2027-01-01",
+ "out": "HKUnlocked_hung_hom_5000_drones.mp4",
+ "format_row": 0,
+ "credits": [
+  "Animation drawn in code by HK Unlocked (Blender)",
+  "Map data © OpenStreetMap contributors (ODbL)"
+ ],
+ "theme": "HARBOUR",
+ "category": "event",
+ "route_guide": true,
+ "content_format": "F8 This vs that (MAIN, Friday Week B)",
+ "opener_pattern": "Price and number fact, then a direct pick between two shows",
+ "gate": {
+  "dur": [
+   30,
+   45
+  ],
+  "words": [
+   80,
+   110
+  ],
+  "proof_tag": "caveat"
+ },
+ "palette": [
+  "1d2f5e",
+  "f2f4fb",
+  "ffc95a",
+  "e0605a",
+  "22283c"
+ ],
+ "lines": [
+  {
+   "text": "Free tonight: 5,000 drones. Pick the 8 pm show, not 9.",
+   "zh": "今晚免費睇5,000架無人機 揀8點場",
+   "caps": [
+    [
+     4,
+     "今晚免費 5,000架無人機"
+    ],
+    [
+     7,
+     "揀8點 唔好揀9點"
+    ]
+   ],
+   "say": "Free tonight: five thousand drones. Pick the eight p.m. show, not nine."
+  },
+  {
+   "text": "It's at the Hung Hom waterfront, at 8 and again at 9.",
+   "zh": "紅磡新海濱 免費 8點同9點各一場",
+   "caps": [
+    [
+     6,
+     "就喺紅磡新海濱"
+    ],
+    [
+     6,
+     "8點同9點各一場"
+    ]
+   ],
+   "say": "It's at the Hung Hom waterfront, at eight, and again at nine."
+  },
+  {
+   "text": "Both have 5,000 drones. Only 8 pm adds 200 that shoot fireworks.",
+   "zh": "兩場都有5,000架 8點場先有200架煙火無人機",
+   "caps": [
+    [
+     4,
+     "兩場都有5,000架"
+    ],
+    [
+     4,
+     "8點場先加多"
+    ],
+    [
+     4,
+     "200架煙火無人機"
+    ]
+   ],
+   "say": "Both have five thousand drones. Only eight p.m. adds two hundred that shoot fireworks."
+  },
+  {
+   "text": "Where you stand matters too.",
+   "zh": "企邊度睇都好重要",
+   "caps": [
+    [
+     5,
+     "企邊度都好重要"
+    ]
+   ]
+  },
+  {
+   "text": "From Hung Hom, you face the pictures straight on.",
+   "zh": "喺紅磡睇 圖案正面向住你",
+   "caps": [
+    [
+     3,
+     "喺紅磡睇"
+    ],
+    [
+     6,
+     "圖案正面向住你"
+    ]
+   ]
+  },
+  {
+   "text": "Near K11 Musea, they can look squashed, and words may read backwards.",
+   "zh": "K11 Musea附近睇 圖案可能變扁 字可能反轉",
+   "caps": [
+    [
+     3,
+     "喺K11 Musea附近"
+    ],
+    [
+     4,
+     "圖案可能睇落扁咗"
+    ],
+    [
+     5,
+     "啲字仲可能反轉"
+    ]
+   ],
+   "say": "Near K eleven Musea, they can look squashed, and words may read backwards."
+  },
+  {
+   "text": "Take Hung Hom Station Exit C3, then walk 15 to 20 minutes.",
+   "zh": "紅磡站C3出口 行15至20分鐘",
+   "caps": [
+    [
+     6,
+     "紅磡站C3出口"
+    ],
+    [
+     6,
+     "行15至20分鐘"
+    ]
+   ],
+   "say": "Take Hung Hom Station, Exit C three, then walk fifteen to twenty minutes."
+  },
+  {
+   "text": "Already in Tsim Sha Tsui? Use the east end of the promenade.",
+   "zh": "已經喺尖沙咀？去海濱長廊東面",
+   "caps": [
+    [
+     5,
+     "已經喺尖沙咀？"
+    ],
+    [
+     7,
+     "去海濱長廊東邊"
+    ]
+   ],
+   "say": "Already in Chim Sha Choy? Use the east end of the promenade."
+  },
+  {
+   "text": "Arrive by 7:15 with a jacket. It's windy, so check for changes first.",
+   "zh": "7點15分前到 著件外套 出門前睇有冇改動",
+   "caps": [
+    [
+     3,
+     "7點15分前到"
+    ],
+    [
+     3,
+     "記得著外套"
+    ],
+    [
+     7,
+     "今晚大風 出門前查改動"
+    ]
+   ],
+   "say": "Arrive by seven fifteen, with a jacket. It's windy, so check for changes first."
+  },
+  {
+   "text": "Hung Hom or Tsim Sha Tsui, where will you stand?",
+   "zh": "紅磡定尖沙咀 你企邊？",
+   "caps": [
+    [
+     6,
+     "紅磡定尖沙咀？"
+    ],
+    [
+     4,
+     "你會企邊度？"
+    ]
+   ],
+   "say": "Hung Hom or Chim Sha Choy, where will you stand?"
+  }
+ ],
+ "headline": {
+  "en": "{FREE} 5,000 drones\nHung Hom tonight",
+  "zh": "紅磡今晚 {免費}5,000架無人機",
+  "until": 2.3,
+  "max_w": 760,
+  "size_en": 60,
+  "width": 830,
+  "flag": "快訊 NEW"
+ },
+ "plate": {
+  "file": "blender/plates/%04d.png",
+  "made_by": "HK Unlocked, Blender",
+  "frames": 504,
+  "blend": false,
+  "vignette": 0.1,
+  "keys": [
+   [
+    0,
+    0
+   ],
+   [
+    2.399,
+    35
+   ],
+   [
+    2.4,
+    36
+   ],
+   [
+    "L2-0.001",
+    69
+   ],
+   [
+    "L2",
+    70
+   ],
+   [
+    "L2+1.999",
+    99
+   ],
+   [
+    "L2+2.0",
+    100
+   ],
+   [
+    "L3-0.001",
+    123
+   ],
+   [
+    "L3",
+    124
+   ],
+   [
+    "L3+1.899",
+    151
+   ],
+   [
+    "L3+1.9",
+    156
+   ],
+   [
+    "L4-0.001",
+    199
+   ],
+   [
+    "L4",
+    200
+   ],
+   [
+    "L5-0.001",
+    221
+   ],
+   [
+    "L5",
+    222
+   ],
+   [
+    "L6-0.001",
+    265
+   ],
+   [
+    "L6",
+    266
+   ],
+   [
+    "L6+2.999",
+    303
+   ],
+   [
+    "L6+3.0",
+    304
+   ],
+   [
+    "L7-0.001",
+    339
+   ],
+   [
+    "L7",
+    340
+   ],
+   [
+    "L7+1.599",
+    363
+   ],
+   [
+    "L9",
+    364
+   ],
+   [
+    "L9+2.599",
+    400
+   ],
+   [
+    "L9+2.6",
+    401
+   ],
+   [
+    "L10-0.001",
+    439
+   ],
+   [
+    "L10",
+    440
+   ],
+   [
+    "end",
+    503
+   ]
+  ],
+  "tags": [
+   {
+    "from": "L2+0.4",
+    "until": "L3-0.1",
+    "en": "Shows at 8 pm and 9 pm",
+    "zh": "晚上8點同9點 兩場",
+    "kind": "chip",
+    "pos": [
+     97,
+     285
+    ]
+   },
+   {
+    "from": "L3+2.0",
+    "until": "L4-0.1",
+    "en": "8 pm: 200 firework drones",
+    "zh": "8點場 加200架煙火機",
+    "kind": "chip",
+    "pos": [
+     97,
+     285
+    ]
+   },
+   {
+    "from": "L5+0.2",
+    "until": "L6-0.1",
+    "en": "Hung Hom: straight on",
+    "zh": "紅磡 正面睇到",
+    "kind": "chip",
+    "pos": [
+     97,
+     285
+    ]
+   },
+   {
+    "from": "L6+0.3",
+    "until": "L7-0.1",
+    "en": "Near K11: may look reversed",
+    "zh": "K11附近 字可能反轉",
+    "kind": "chip",
+    "pos": [
+     97,
+     285
+    ]
+   },
+   {
+    "from": "L9+0.3",
+    "until": "L9+2.4",
+    "en": "Be there by 7:15 pm",
+    "zh": "7點15分前到",
+    "kind": "chip",
+    "pos": [
+     97,
+     285
+    ]
+   },
+   {
+    "from": "L9+2.7",
+    "until": "L10-0.1",
+    "en": "North wind, force 4 to 5",
+    "zh": "北風4至5級",
+    "kind": "chip",
+    "pos": [
+     97,
+     285
+    ]
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "from": 0,
+   "kind": "plate"
+  },
+  {
+   "from": "L7+1.6",
+   "kind": "map"
+  },
+  {
+   "from": "L9",
+   "kind": "plate"
+  },
+  {
+   "from": "L10+1.2",
+   "kind": "summary",
+   "on_plate": true,
+   "big": true,
+   "y": 330,
+   "title_en": "Drones tonight",
+   "title_zh": "今晚 1月1日",
+   "rows": [
+    {
+     "en": "Pick this one",
+     "zh": "無人機加煙火",
+     "value": "8 pm"
+    },
+    {
+     "en": "Ticket",
+     "zh": "唔使買飛",
+     "value": "Free"
+    },
+    {
+     "en": "Hung Hom Exit C3",
+     "zh": "紅磡站C3出口",
+     "value": "15-20 min"
+    }
+   ],
+   "foot": "Bauhinia Magazine, HKO, 1 Jan 2027 · OSM"
+  }
+ ],
+ "caveat": {
+  "at": 2.4,
+  "text": "Weather may change it",
+  "zh": "天氣或影響時間",
+  "tag": "caveat",
+  "pos": [
+   60,
+   276
+  ],
+  "until": "L2"
+ },
+ "topic": {
+  "place": "New Hung Hom Harbourfront drone show (紅磡新海濱無人機)",
+  "angle": "8 pm beats 9 pm because only it has 200 firework drones; stand at Hung Hom for a straight view, near K11 it may look squashed and reversed",
+  "category": "event",
+  "tags": [
+   "drone show",
+   "hung hom",
+   "new year 2027"
+  ],
+  "note": "replaces HK Trade Fair, already posted 13 Dec"
+ },
+ "improve": {
+  "fixes": "one decision answered in the first 4 seconds",
+  "new": "1,500-light morphing drone formations, firework drones, the same picture seen straight, squashed and reversed, K11 terrace, Hung Hom Exit C3, flags in the wind",
+  "from": "content list F8"
+ },
+ "sameness": "31 Dec main was a history story (SKETCHBOOK), quick a date calendar (LANTERN); this is a night pick-one guide, HARBOUR ticket end card",
+ "map": {
+  "area": "hunghom01",
+  "view": [
+   114.172,
+   22.29,
+   114.192,
+   22.308
+  ],
+  "mpp": 0.5,
+  "route": [],
+  "extra_routes": [
+   {
+    "from": "L7+2.3",
+    "dur": 2.0,
+    "pts": [
+     [
+      114.18119,
+      22.30295
+     ],
+     [
+      114.18125,
+      22.30346
+     ],
+     [
+      114.18129,
+      22.30391
+     ],
+     [
+      114.18217,
+      22.30384
+     ],
+     [
+      114.1822,
+      22.30408
+     ],
+     [
+      114.18296,
+      22.30402
+     ],
+     [
+      114.18324,
+      22.30403
+     ],
+     [
+      114.18369,
+      22.30394
+     ],
+     [
+      114.18386,
+      22.30369
+     ],
+     [
+      114.184,
+      22.30374
+     ],
+     [
+      114.18394,
+      22.30362
+     ],
+     [
+      114.18393,
+      22.30024
+     ],
+     [
+      114.18403,
+      22.30023
+     ],
+     [
+      114.18406,
+      22.30012
+     ],
+     [
+      114.18464,
+      22.29892
+     ],
+     [
+      114.18423,
+      22.29876
+     ],
+     [
+      114.18384,
+      22.29956
+     ],
+     [
+      114.18281,
+      22.29956
+     ],
+     [
+      114.1828,
+      22.2989
+     ]
+    ]
+   }
+  ],
+  "camera": [
+   [
+    0,
+    114.1822,
+    22.3005,
+    0.84
+   ],
+   [
+    "L8-0.2",
+    114.1822,
+    22.3005,
+    0.84
+   ],
+   [
+    "L8+0.9",
+    114.1812,
+    22.2993,
+    0.84
+   ],
+   [
+    "L9",
+    114.1812,
+    22.2993,
+    0.82
+   ],
+   [
+    "end",
+    114.1812,
+    22.2993,
+    0.82
+   ]
+  ],
+  "progress": [
+   [
+    0,
+    0.0
+   ],
+   [
+    "end",
+    0.0
+   ]
+  ],
+  "pins": [
+   {
+    "at": [
+     114.18119,
+     22.30295
+    ],
+    "col": "gold",
+    "from": "L7+1.7"
+   },
+   {
+    "at": [
+     114.1828,
+     22.2989
+    ],
+    "col": "coral",
+    "from": "L7+3.0"
+   },
+   {
+    "at": [
+     114.17902,
+     22.2978
+    ],
+    "col": "gold",
+    "from": "L8+1.4"
+   }
+  ],
+  "labels": [
+   {
+    "en": "Hung Hom Exit C3",
+    "zh": "紅磡站 C3出口",
+    "at": [
+     114.18119,
+     22.30295
+    ],
+    "off": [
+     60,
+     230
+    ],
+    "anchor": "mb",
+    "size": 54,
+    "from": "L7+1.7",
+    "until": "L8+0.3"
+   },
+   {
+    "en": "Drone show",
+    "zh": "紅磡新海濱",
+    "at": [
+     114.1828,
+     22.2989
+    ],
+    "off": [
+     -60,
+     -70
+    ],
+    "anchor": "mb",
+    "size": 54,
+    "from": "L7+3.0",
+    "until": "L9"
+   },
+   {
+    "en": "East TST promenade",
+    "zh": "尖沙咀海濱 東面",
+    "at": [
+     114.17902,
+     22.2978
+    ],
+    "off": [
+     170,
+     260
+    ],
+    "anchor": "mb",
+    "size": 50,
+    "from": "L8+1.4",
+    "until": "L9"
+   }
+  ],
+  "waves": 0.8,
+  "north_land": true
+ }
+}
