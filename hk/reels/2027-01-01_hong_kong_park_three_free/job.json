@@ -18,7 +18,7 @@
  "music": null,
  "foley": true,
  "zh_min": 44,
- "proof_at": 1.5,
+ "proof_at": 1.43,
  "no_photo_reason": "owner rule: no real photos or video and no AI images; the whole Reel is drawn in code in Blender",
  "date": "2027-01-01",
  "out": "HKUnlocked_hong_kong_park_three_free.mp4",
@@ -340,7 +340,7 @@
  },
  "sameness": "main today is a night pick-one event; this is a daytime count list, MARKET receipt end card",
  "caveat": {
-  "at": 1.5,
+  "at": 1.43,
   "text": "Crafts cost extra",
   "zh": "手作要另外買",
   "tag": "caveat",
