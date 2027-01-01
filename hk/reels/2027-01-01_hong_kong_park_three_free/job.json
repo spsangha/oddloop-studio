@@ -14,11 +14,11 @@
  "format": "map",
  "look": "map_day",
  "captions_from": 3.0,
- "tail": 0.95,
+ "tail": 1.13,
  "music": null,
  "foley": true,
  "zh_min": 44,
- "proof_at": 2.3,
+ "proof_at": 1.5,
  "no_photo_reason": "owner rule: no real photos or video and no AI images; the whole Reel is drawn in code in Blender",
  "date": "2027-01-01",
  "out": "HKUnlocked_hong_kong_park_three_free.mp4",
@@ -152,7 +152,7 @@
  "headline": {
   "en": "{3 FREE} things\nHong Kong Park",
   "zh": "香港公園 {3樣免費}",
-  "until": 2.3,
+  "until": 1.15,
   "max_w": 760,
   "size_en": 60,
   "width": 830
@@ -340,7 +340,7 @@
  },
  "sameness": "main today is a night pick-one event; this is a daytime count list, MARKET receipt end card",
  "caveat": {
-  "at": 2.3,
+  "at": 1.5,
   "text": "Crafts cost extra",
   "zh": "手作要另外買",
   "tag": "caveat",
