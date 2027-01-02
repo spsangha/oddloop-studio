@@ -19,6 +19,8 @@ def _cloud(cr, x, y, w, k, seed):
     shape(); cr.set_source_rgba(.13, .16, .30, .55); cr.set_line_width(4.5); cr.set_line_join(cairo.LINE_JOIN_ROUND); cr.stroke()
 def apply(im, n, y1=800):
     a = np.asarray(im).astype(np.float32); t = n / 15.
+    top = np.median(a[30:200], axis=(0, 1))
+    if top[2] - top[0] < 18: return im          # indoor shot (grey ceiling): no stars or clouds
     lay = np.zeros((H, W, 4), np.uint8); s = cairo.ImageSurface.create_for_data(lay, cairo.FORMAT_ARGB32, W, H); cr = cairo.Context(s); cr.set_line_cap(cairo.LINE_CAP_ROUND)
     r = random.Random(11)
     for i in range(120):

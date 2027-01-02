@@ -1,0 +1,741 @@
+{
+ "slug": "shenzhen_flower_show",
+ "voice": {
+  "voice": "en-US-AvaNeural",
+  "rate": "+4%",
+  "fx": "b2",
+  "gaps": {
+   "default": 0.25,
+   "inner": 0.3
+  },
+  "max_silence": 0.28,
+  "silence_rms": 0.03
+ },
+ "format": "map",
+ "look": "map_day",
+ "captions_from": 3.0,
+ "tail": 1.45,
+ "music": null,
+ "foley": true,
+ "zh_min": 44,
+ "proof_at": 1.43,
+ "no_photo_reason": "owner rule: no real photos or video and no AI images; the whole Reel is drawn in code in Blender (sketch-motion ink method) with an OSM map beat",
+ "date": "2027-01-02",
+ "out": "HKUnlocked_shenzhen_flower_show.mp4",
+ "format_row": 0,
+ "credits": [
+  "Animation drawn in code by HK Unlocked (Blender)",
+  "Map data © OpenStreetMap contributors (ODbL)"
+ ],
+ "theme": "TRAM",
+ "category": "crossborder",
+ "route_guide": true,
+ "content_format": "F24 route map with a transport warning (MAIN, Saturday)",
+ "opener_pattern": "Free show, then a warning: do not wait for this bus",
+ "gate": {
+  "dur": [
+   30,
+   45
+  ],
+  "words": [
+   80,
+   110
+  ],
+  "proof_tag": "caveat"
+ },
+ "palette": [
+  "2f6b4c",
+  "fbf5e6",
+  "f6c431",
+  "d9478a",
+  "26332b"
+ ],
+ "lines": [
+  {
+   "text": "Free: 100,000 flowers in Shenzhen, until this Sunday.",
+   "zh": "深圳10萬盆菊花 免費 到星期日",
+   "caps": [
+    [
+     2,
+     "免費 10萬盆花"
+    ],
+    [
+     3,
+     "就喺深圳"
+    ],
+    [
+     3,
+     "到今個星期日"
+    ]
+   ],
+   "say": "Free: a hundred thousand flowers in Shenzhen, until this Sunday."
+  },
+  {
+   "text": "But this weekend, don't wait for the shuttle bus.",
+   "zh": "但係週末 唔好等接駁車",
+   "caps": [
+    [
+     3,
+     "但係今個週末"
+    ],
+    [
+     6,
+     "唔好等接駁巴士"
+    ]
+   ]
+  },
+  {
+   "text": "It only runs on workdays.",
+   "zh": "佢只係平日行走",
+   "caps": [
+    [
+     5,
+     "只係平日先有"
+    ]
+   ]
+  },
+  {
+   "text": "From Lo Wu, take metro Line 1 for three stops, then Line 5 for five.",
+   "zh": "羅湖搭1號線3個站 轉5號線5個站",
+   "caps": [
+    [
+     3,
+     "由羅湖過關"
+    ],
+    [
+     7,
+     "地鐵1號線 3個站"
+    ],
+    [
+     5,
+     "轉5號線 5個站"
+    ]
+   ],
+   "say": "From Lo Wu, take metro Line One for three stops, then Line Five for five."
+  },
+  {
+   "text": "Get off at Tai'an, Exit C. It's an 18-minute walk to the West Gate.",
+   "zh": "太安站C出口 行18分鐘到西大門",
+   "caps": [
+    [
+     6,
+     "太安站 C出口"
+    ],
+    [
+     8,
+     "行18分鐘到西大門"
+    ]
+   ],
+   "say": "Get off at Tie Ahn, Exit C. It's an eighteen-minute walk to the West Gate."
+  },
+  {
+   "text": "You walk in under an eight-metre scroll of flowers.",
+   "zh": "入門見8米高花卷",
+   "caps": [
+    [
+     3,
+     "一入西大門"
+    ],
+    [
+     6,
+     "就見8米高花卷"
+    ]
+   ]
+  },
+  {
+   "text": "Then look for the chrysanthemums under the water.",
+   "zh": "再去搵水底嘅菊花",
+   "caps": [
+    [
+     3,
+     "跟住去搵"
+    ],
+    [
+     5,
+     "水底嘅菊花"
+    ]
+   ]
+  },
+  {
+   "text": "There are over 300 kinds. No ticket, no booking, open until 11 pm.",
+   "zh": "300幾個品種 免預約 開到夜晚11點",
+   "caps": [
+    [
+     5,
+     "有300幾個品種"
+    ],
+    [
+     4,
+     "免門票 免預約"
+    ],
+    [
+     4,
+     "開到夜晚11點"
+    ]
+   ],
+   "say": "There are over three hundred kinds. No ticket, no booking, open until eleven p.m."
+  },
+  {
+   "text": "Bring your Home Return Permit or passport.",
+   "zh": "帶回鄉證或護照",
+   "caps": [
+    [
+     7,
+     "帶回鄉證或護照"
+    ]
+   ]
+  },
+  {
+   "text": "Who would you take?",
+   "zh": "你會帶邊個去？",
+   "caps": [
+    [
+     4,
+     "你會帶邊個去？"
+    ]
+   ]
+  }
+ ],
+ "headline": {
+  "en": "{FREE} flower show\nShenzhen, ends Sunday",
+  "zh": "深圳菊花展 {免費} 到星期日",
+  "until": 1.05,
+  "max_w": 760,
+  "size_en": 58,
+  "width": 830,
+  "flag": "快訊 NEW"
+ },
+ "plate": {
+  "file": "blender/plates/%04d.png",
+  "made_by": "HK Unlocked, Blender",
+  "frames": 424,
+  "blend": false,
+  "vignette": 0.1,
+  "keys": [
+   [
+    0,
+    0
+   ],
+   [
+    2.399,
+    35
+   ],
+   [
+    2.4,
+    36
+   ],
+   [
+    "L2-0.001",
+    64
+   ],
+   [
+    "L2",
+    65
+   ],
+   [
+    "L3-0.001",
+    102
+   ],
+   [
+    "L3",
+    103
+   ],
+   [
+    "L4-0.001",
+    129
+   ],
+   [
+    "L4",
+    130
+   ],
+   [
+    "L4+3.199",
+    177
+   ],
+   [
+    "L4+3.2",
+    178
+   ],
+   [
+    "L5-0.001",
+    200
+   ],
+   [
+    "L6",
+    201
+   ],
+   [
+    "L7-0.001",
+    241
+   ],
+   [
+    "L7",
+    242
+   ],
+   [
+    "L8-0.001",
+    277
+   ],
+   [
+    "L8",
+    278
+   ],
+   [
+    "L8+2.499",
+    315
+   ],
+   [
+    "L8+2.5",
+    316
+   ],
+   [
+    "L9-0.001",
+    353
+   ],
+   [
+    "L9",
+    354
+   ],
+   [
+    "L10-0.001",
+    387
+   ],
+   [
+    "L10",
+    388
+   ],
+   [
+    "end",
+    423
+   ]
+  ],
+  "tags": [
+   {
+    "from": "L2+0.4",
+    "until": "L3-0.1",
+    "en": "No shuttle at weekends",
+    "zh": "週末冇接駁車",
+    "kind": "chip",
+    "pos": [
+     97,
+     285
+    ]
+   },
+   {
+    "from": "L4+0.3",
+    "until": "L4+3.1",
+    "en": "Lo Wu to Grand Theater",
+    "zh": "羅湖去大劇院 3個站",
+    "kind": "chip",
+    "pos": [
+     97,
+     285
+    ]
+   },
+   {
+    "from": "L4+3.3",
+    "until": "L5-0.1",
+    "en": "Grand Theater to Tai'an",
+    "zh": "大劇院去太安 5個站",
+    "kind": "chip",
+    "pos": [
+     97,
+     285
+    ]
+   },
+   {
+    "from": "L6+0.3",
+    "until": "L7-0.1",
+    "en": "West Gate: 8 m scroll",
+    "zh": "西大門 8米花卷",
+    "kind": "chip",
+    "pos": [
+     97,
+     285
+    ]
+   },
+   {
+    "from": "L7+0.3",
+    "until": "L8-0.1",
+    "en": "Azalea Garden",
+    "zh": "杜鵑園 水底菊花",
+    "kind": "chip",
+    "pos": [
+     97,
+     285
+    ]
+   },
+   {
+    "from": "L8+2.6",
+    "until": "L9-0.1",
+    "en": "6 am to 11 pm, free",
+    "zh": "早上6點至夜晚11點",
+    "kind": "chip",
+    "pos": [
+     97,
+     285
+    ]
+   },
+   {
+    "from": "L9+0.3",
+    "until": "L10-0.1",
+    "en": "HK ID alone won't work",
+    "zh": "淨係帶身份證唔得",
+    "kind": "chip",
+    "pos": [
+     97,
+     285
+    ]
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "from": 0,
+   "kind": "plate"
+  },
+  {
+   "from": "L5",
+   "kind": "map"
+  },
+  {
+   "from": "L6",
+   "kind": "plate"
+  },
+  {
+   "from": "L10",
+   "kind": "summary",
+   "on_plate": true,
+   "big": true,
+   "y": 330,
+   "title_en": "East Lake Park",
+   "title_zh": "深圳東湖公園",
+   "rows": [
+    {
+     "en": "Ends Sunday",
+     "zh": "星期日最後一日",
+     "value": "3 Jan"
+    },
+    {
+     "en": "Ticket, booking",
+     "zh": "免門票 免預約",
+     "value": "None"
+    },
+    {
+     "en": "Tai'an Exit C",
+     "zh": "太安站C出口",
+     "value": "18 min"
+    }
+   ],
+   "foot": "Luohu District Government, 2 Jan 2027 · OSM"
+  }
+ ],
+ "caveat": {
+  "at": 1.43,
+  "text": "No ticket, no booking",
+  "zh": "免門票 免預約",
+  "tag": "caveat",
+  "pos": [
+   60,
+   276
+  ],
+  "until": "L2"
+ },
+ "topic": {
+  "place": "Shenzhen East Lake Park chrysanthemum show (深圳東湖公園菊花賞)",
+  "angle": "free until Sunday 3 January, but the RMB2 shuttle that guides recommend stops at weekends: walk 18 minutes from Tai'an Exit C",
+  "category": "crossborder",
+  "tags": [
+   "east lake park",
+   "donghu park",
+   "shenzhen",
+   "chrysanthemum",
+   "luohu"
+  ],
+  "note": "replaces the scheduled Zhuhai topic: free event with a deadline"
+ },
+ "improve": {
+  "fixes": "the transport trap is told in the first 7 seconds",
+  "new": "8 m flower scroll, flower sea pattern, underwater chrysanthemums, thatched cottage, Shenzhen Metro platforms, route map in Shenzhen",
+  "from": "content list F24"
+ },
+ "sameness": "1 Jan main was a night pick-one (HARBOUR ticket), quick a three-things count (MARKET receipt); this is a warning route guide, TRAM enamel board",
+ "map": {
+  "area": "eastlake27",
+  "view": [
+   114.1255,
+   22.562,
+   114.1465,
+   22.584
+  ],
+  "mpp": 0.5,
+  "route": [],
+  "extra_routes": [
+   {
+    "from": "L5+1.1",
+    "dur": 2.2,
+    "pts": [
+     [
+      114.13226,
+      22.57698
+     ],
+     [
+      114.13231,
+      22.5769
+     ],
+     [
+      114.13248,
+      22.57685
+     ],
+     [
+      114.13261,
+      22.57681
+     ],
+     [
+      114.13273,
+      22.57677
+     ],
+     [
+      114.13274,
+      22.57673
+     ],
+     [
+      114.13296,
+      22.57666
+     ],
+     [
+      114.13307,
+      22.57665
+     ],
+     [
+      114.13335,
+      22.5765
+     ],
+     [
+      114.13353,
+      22.57641
+     ],
+     [
+      114.13508,
+      22.5759
+     ],
+     [
+      114.13509,
+      22.57585
+     ],
+     [
+      114.13621,
+      22.57545
+     ],
+     [
+      114.13626,
+      22.57542
+     ],
+     [
+      114.13629,
+      22.57539
+     ],
+     [
+      114.13645,
+      22.57509
+     ],
+     [
+      114.13627,
+      22.57466
+     ],
+     [
+      114.1363,
+      22.57462
+     ],
+     [
+      114.13637,
+      22.57445
+     ],
+     [
+      114.1364,
+      22.5743
+     ],
+     [
+      114.1364,
+      22.57415
+     ],
+     [
+      114.13638,
+      22.57403
+     ],
+     [
+      114.13615,
+      22.57348
+     ],
+     [
+      114.13635,
+      22.57286
+     ],
+     [
+      114.13636,
+      22.57281
+     ],
+     [
+      114.13634,
+      22.57276
+     ],
+     [
+      114.13612,
+      22.57241
+     ],
+     [
+      114.13603,
+      22.57227
+     ],
+     [
+      114.13726,
+      22.57161
+     ],
+     [
+      114.13739,
+      22.57156
+     ],
+     [
+      114.13749,
+      22.57154
+     ],
+     [
+      114.13748,
+      22.57132
+     ],
+     [
+      114.13749,
+      22.5711
+     ],
+     [
+      114.13754,
+      22.57089
+     ],
+     [
+      114.13766,
+      22.57092
+     ],
+     [
+      114.1377,
+      22.57077
+     ],
+     [
+      114.13779,
+      22.57054
+     ],
+     [
+      114.13786,
+      22.57032
+     ],
+     [
+      114.13797,
+      22.5702
+     ],
+     [
+      114.13809,
+      22.56951
+     ],
+     [
+      114.13811,
+      22.56936
+     ],
+     [
+      114.13823,
+      22.56934
+     ],
+     [
+      114.13834,
+      22.56952
+     ],
+     [
+      114.1384,
+      22.5697
+     ]
+    ]
+   }
+  ],
+  "camera": [
+   [
+    "L5",
+    114.1356,
+    22.573,
+    0.98
+   ],
+   [
+    "L6",
+    114.1356,
+    22.573,
+    0.9
+   ],
+   [
+    "end",
+    114.1356,
+    22.573,
+    0.9
+   ]
+  ],
+  "progress": [
+   [
+    0,
+    0.0
+   ],
+   [
+    "end",
+    0.0
+   ]
+  ],
+  "pins": [
+   {
+    "at": [
+     114.13226,
+     22.57698
+    ],
+    "col": "gold",
+    "from": "L5+0.1"
+   },
+   {
+    "at": [
+     114.1384,
+     22.5697
+    ],
+    "col": "coral",
+    "from": "L5+2.6"
+   }
+  ],
+  "labels": [
+   {
+    "en": "Tai'an, Exit C",
+    "zh": "太安站 C出口",
+    "at": [
+     114.13226,
+     22.57698
+    ],
+    "off": [
+     60,
+     -70
+    ],
+    "anchor": "mb",
+    "size": 54,
+    "from": "L5+0.1",
+    "until": "L6"
+   },
+   {
+    "en": "West Gate, 18 min",
+    "zh": "西大門 行18分鐘",
+    "at": [
+     114.1384,
+     22.5697
+    ],
+    "off": [
+     -330,
+     110
+    ],
+    "anchor": "mb",
+    "size": 54,
+    "from": "L5+2.6",
+    "until": "L6"
+   }
+  ],
+  "north_land": true
+ }
+}

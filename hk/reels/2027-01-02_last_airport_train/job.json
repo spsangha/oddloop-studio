@@ -1,0 +1,361 @@
+{
+ "slug": "last_airport_train",
+ "voice": {
+  "voice": "en-US-AvaNeural",
+  "rate": "+4%",
+  "fx": "b2",
+  "gaps": {
+   "default": 0.25,
+   "inner": 0.3
+  },
+  "max_silence": 0.28,
+  "silence_rms": 0.03
+ },
+ "format": "map",
+ "look": "map_day",
+ "captions_from": 3.0,
+ "tail": 1.2,
+ "music": null,
+ "foley": true,
+ "zh_min": 44,
+ "proof_at": 1.43,
+ "no_photo_reason": "owner rule: no real photos or video and no AI images; the whole Reel is drawn in code in Blender",
+ "date": "2027-01-02",
+ "out": "HKUnlocked_last_airport_train.mp4",
+ "format_row": 0,
+ "credits": [
+  "Animation drawn in code by HK Unlocked (Blender)"
+ ],
+ "theme": "TILE",
+ "category": "tips",
+ "route_guide": false,
+ "content_format": "F30 HK vs other cities no. 1 (QUICK, Saturday)",
+ "opener_pattern": "Question over a plane landing at night",
+ "gate": {
+  "dur": [
+   10,
+   20
+  ],
+  "words": [
+   28,
+   56
+  ],
+  "proof_tag": "caveat",
+  "wps": [
+   2.3,
+   3.4
+  ]
+ },
+ "palette": [
+  "22405e",
+  "f2f4fb",
+  "f2b23c",
+  "d65a4a",
+  "22283c"
+ ],
+ "lines": [
+  {
+   "text": "Landing late? Which city runs its last airport train latest?",
+   "zh": "夜機到埗 邊個城市尾班車最夜？",
+   "caps": [
+    [
+     2,
+     "夜機到埗"
+    ],
+    [
+     8,
+     "邊個城市尾班車最夜？"
+    ]
+   ]
+  },
+  {
+   "text": "Singapore, 11:18.",
+   "zh": "新加坡 11:18",
+   "caps": [
+    [
+     2,
+     "新加坡 夜晚11:18"
+    ]
+   ],
+   "say": "Singapore, eleven eighteen."
+  },
+  {
+   "text": "Seoul Incheon, 11:38.",
+   "zh": "首爾仁川 11:38",
+   "caps": [
+    [
+     3,
+     "首爾仁川 夜晚11:38"
+    ]
+   ],
+   "say": "Seoul Incheon, eleven thirty-eight."
+  },
+  {
+   "text": "Tokyo Haneda, 12:10.",
+   "zh": "東京羽田 00:10",
+   "caps": [
+    [
+     3,
+     "東京羽田 凌晨00:10"
+    ]
+   ],
+   "say": "Tokyo Haneda, twelve ten."
+  },
+  {
+   "text": "Hong Kong wins: 12:48.",
+   "zh": "香港贏 00:48",
+   "caps": [
+    [
+     4,
+     "香港贏 凌晨00:48"
+    ]
+   ],
+   "say": "Hong Kong wins: twelve forty-eight."
+  },
+  {
+   "text": "Missed it? Bus N21 to Tsim Sha Tsui is HK$23.8.",
+   "zh": "走咗？N21巴士去尖沙咀 $23.8",
+   "caps": [
+    [
+     2,
+     "走咗尾班車？"
+    ],
+    [
+     6,
+     "N21巴士去尖沙咀"
+    ],
+    [
+     2,
+     "車費$23.8"
+    ]
+   ],
+   "say": "Missed it? Bus N twenty-one to Tsim Sha Tsui is twenty-three dollars eighty."
+  },
+  {
+   "text": "Ever missed yours?",
+   "zh": "你試過走咗尾班車未？",
+   "caps": [
+    [
+     3,
+     "你試過走車未？"
+    ]
+   ]
+  }
+ ],
+ "headline": {
+  "en": "Landing at {midnight}?\nLast train home",
+  "zh": "{半夜}到埗 尾班車幾點？",
+  "until": 1.05,
+  "max_w": 760,
+  "size_en": 60,
+  "width": 830
+ },
+ "plate": {
+  "file": "blender/plates/%04d.png",
+  "made_by": "HK Unlocked, Blender",
+  "frames": 276,
+  "blend": false,
+  "vignette": 0.1,
+  "night_sky": true,
+  "keys": [
+   [
+    0,
+    0
+   ],
+   [
+    2.399,
+    35
+   ],
+   [
+    2.4,
+    36
+   ],
+   [
+    "L2-0.001",
+    53
+   ],
+   [
+    "L2",
+    54
+   ],
+   [
+    "L3-0.001",
+    81
+   ],
+   [
+    "L3",
+    82
+   ],
+   [
+    "L4-0.001",
+    113
+   ],
+   [
+    "L4",
+    114
+   ],
+   [
+    "L5-0.001",
+    145
+   ],
+   [
+    "L5",
+    146
+   ],
+   [
+    "L6-0.001",
+    178
+   ],
+   [
+    "L6",
+    179
+   ],
+   [
+    "L6+2.099",
+    210
+   ],
+   [
+    "L6+2.1",
+    211
+   ],
+   [
+    "L7-0.001",
+    243
+   ],
+   [
+    "L7",
+    244
+   ],
+   [
+    "end",
+    275
+   ]
+  ],
+  "tags": [
+   {
+    "from": "L2+0.15",
+    "until": "L3-0.1",
+    "en": "Changi to the city",
+    "zh": "樟宜去市區",
+    "kind": "chip",
+    "pos": [
+     97,
+     285
+    ]
+   },
+   {
+    "from": "L3+0.15",
+    "until": "L4-0.1",
+    "en": "Incheon T1 to Seoul Station",
+    "zh": "仁川T1去首爾站",
+    "kind": "chip",
+    "pos": [
+     97,
+     285
+    ]
+   },
+   {
+    "from": "L4+0.15",
+    "until": "L5-0.1",
+    "en": "Haneda T3, monorail",
+    "zh": "羽田T3 單軌電車",
+    "kind": "chip",
+    "pos": [
+     97,
+     285
+    ]
+   },
+   {
+    "from": "L5+0.15",
+    "until": "L6-0.1",
+    "en": "24 min to Hong Kong Station",
+    "zh": "24分鐘到香港站",
+    "kind": "chip",
+    "pos": [
+     97,
+     285
+    ]
+   },
+   {
+    "from": "L6+0.3",
+    "until": "L7-0.1",
+    "en": "From 12:20 am",
+    "zh": "凌晨12:20起",
+    "kind": "chip",
+    "pos": [
+     97,
+     285
+    ]
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "from": 0,
+   "kind": "plate"
+  },
+  {
+   "from": "L7",
+   "kind": "summary",
+   "on_plate": true,
+   "big": true,
+   "y": 310,
+   "title_en": "Last airport train",
+   "title_zh": "機場尾班車",
+   "rows": [
+    {
+     "en": "Hong Kong",
+     "zh": "香港 機場快綫",
+     "value": "00:48"
+    },
+    {
+     "en": "Tokyo Haneda",
+     "zh": "東京羽田",
+     "value": "00:10"
+    },
+    {
+     "en": "Seoul Incheon",
+     "zh": "首爾仁川",
+     "value": "23:38"
+    },
+    {
+     "en": "Singapore",
+     "zh": "新加坡樟宜",
+     "value": "23:18"
+    }
+   ],
+   "foot": "MTR and airport timetables, 2 Jan 2027"
+  }
+ ],
+ "caveat": {
+  "at": 1.43,
+  "text": "Local times, to the city",
+  "zh": "當地時間 往市區",
+  "tag": "caveat",
+  "pos": [
+   60,
+   276
+  ],
+  "until": "L2"
+ },
+ "topic": {
+  "place": "Hong Kong Airport Express vs Changi, Incheon, Haneda (機場尾班車)",
+  "angle": "Hong Kong's last airport train leaves latest of four cities; N21 is the backup",
+  "category": "tips",
+  "tags": [
+   "airport express",
+   "last train",
+   "n21",
+   "haneda",
+   "incheon",
+   "changi"
+  ],
+  "note": "F30 no. 1, fair winner Hong Kong"
+ },
+ "improve": {
+  "fixes": "one question, four times, one winner",
+  "new": "night landing, four city platforms with own trains, N21 bus, TST at night",
+  "from": "content list F30"
+ },
+ "sameness": "main today is a daytime Shenzhen flower route guide (TRAM enamel board); this is a night four-city ranking, TILE menu board"
+}
