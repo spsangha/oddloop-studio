@@ -1379,5 +1379,41 @@
   "format_row": 15,
   "opener_pattern": "Count promise over a wide park view",
   "route_guide": true
+ },
+ {
+  "date": "2027-01-02",
+  "look": "map_day",
+  "slug": "shenzhen_flower_show",
+  "place": "Shenzhen East Lake Park chrysanthemum show (深圳東湖公園菊花展)",
+  "angle": "free until 3 Jan; shuttle stops at weekends, so walk 18 min from Tai'an Exit C",
+  "category": "event",
+  "tags": [
+   "shenzhen",
+   "east lake park",
+   "flower show"
+  ],
+  "hook": "Free: 100,000 flowers in Shenzhen, until this Sunday.",
+  "theme": "TRAM",
+  "format_row": 24,
+  "opener_pattern": "Free plus a number over the gate scroll",
+  "route_guide": true
+ },
+ {
+  "date": "2027-01-02",
+  "look": "map_day",
+  "slug": "last_airport_train",
+  "place": "Airport Express vs Changi, Incheon, Haneda",
+  "angle": "last train to the city, four airports, Hong Kong latest at 00:48; N21 back-up",
+  "category": "transport",
+  "tags": [
+   "airport express",
+   "n21",
+   "hk vs other cities"
+  ],
+  "hook": "Landing late? Which city runs its last airport train latest?",
+  "theme": "TILE",
+  "format_row": 30,
+  "opener_pattern": "Question over a landing plane",
+  "route_guide": false
  }
 ]

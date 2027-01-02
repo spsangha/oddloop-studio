@@ -30,7 +30,7 @@ The run follows this table for its date. A bigger verified deal that day may sti
 | Wed 30 Dec | Event | New Year's Eve fireworks guide: 15 min from midnight, 50,000+ fireworks, the 8 official viewing spots, MTR and crowd plan (list 49). USED 2026-12-30 new_year_fireworks_spots (main) and chaozhou_wrong_station (quick, F26 getaway) |
 | Thu 31 Dec | Macau | Macau New Year's Eve countdown, or HK day-of NYE road closures if Macau has no confirmed event. USED 2026-12-31 tst_clock_tower_bell (main, F13; Macau skipped because 30 Dec quick was Chaozhou, no two border Reels in a row) and january_dates_2027 (quick, F23) |
 | Fri 1 Jan | Event | New Year's Day: Hong Kong Trade Fair at Victoria Park (to 4 Jan) and free things on the holiday |
-| Sat 2 Jan | Guangdong | Zhuhai Chimelong by bridge bus (list 44) or Shenzhen shopping (main: NOT F8, because the quick Reel is a comparison). QUICK 20:30: F30 no. 1, last airport train (section 14) |
+| Sat 2 Jan | Guangdong | USED 2027-01-02 shenzhen_flower_show (main 12:30, F24 route map) and last_airport_train (quick 20:30, F30 no. 1). SWAP: Zhuhai Chimelong / Shenzhen shopping moved to a later Guangdong day, because the free flower show ends 3 Jan |
 | Sun 3 Jan | Hike | Tai Mo Shan winter frost and sea of clouds (list 59) |
 Next: (dropped: Ocean Park HK$50 is SOLD OUT, owner 20 Dec; no reminder, never repost the deal); Lunar New Year markets and fireworks (7 Feb 2027) from late January.
 
@@ -440,7 +440,7 @@ Rules:
 - Check both sides on the official site that day; show local currency plus HK$ and the date.
 | No. | Date | Question | Expected winner | Figures so far (re-check) |
 |---|---|---|---|---|
-| 1 | Sat 2 Jan | Landing late: last train to the city | Hong Kong | HK 00:48 (mtr.com.hk timetable). Tokyo Haneda T3 00:10 monorail (Narita Skyliner 23:00). Seoul T1 23:38 all-stop (express 22:48: do NOT use as the last train). Singapore 23:18 to the city (changiairport.com); 00:06 goes to Pasir Ris only |
+| 1 (USED 2027-01-02) | Sat 2 Jan | Landing late: last train to the city | Hong Kong | HK 00:48 (mtr.com.hk timetable). Tokyo Haneda T3 00:10 monorail (Narita Skyliner 23:00). Seoul T1 23:38 all-stop (express 22:48: do NOT use as the last train). Singapore 23:18 to the city (changiairport.com); 00:06 goes to Pasir Ris only |
 | 2 | Sat 9 Jan | Cheapest train from the airport | Singapore | HK Airport Express HK$120; Singapore MRT about S$2.24 to City Hall. Not like for like: express vs metro, say so. Tip: A21 bus HK$34.6 |
 | 3 | Sat 16 Jan | What gets added to the restaurant bill | Hong Kong | Singapore 10% service + 9% GST = 19.9%; HK often 10% service, no sales tax |
 | 4 | Sat 23 Jan | Cheapest Disneyland day ticket | Tokyo | HK from HK$669, Tokyo from 8,900 yen, Shanghai from CNY 475. Tip: HK 2-day ticket value |
